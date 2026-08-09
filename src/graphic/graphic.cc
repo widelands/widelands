@@ -137,7 +137,7 @@ void Graphic::initialize(const TraceGl& trace_gl,
 #endif
 	SDL_DisplayMode disp_mode;
 	for (int i = 0; i < SDL_GetNumVideoDisplays(); ++i) {
-		if (SDL_GetCurrentDisplayMode(i, &disp_mode) == 0) {
+		if (SDL_GetCurrentDisplayMode(i, &disp_mode)) {
 			log_info("Display #%d: %dx%d @ %dhz %s\n", i, disp_mode.w, disp_mode.h,
 			         disp_mode.refresh_rate, SDL_GetPixelFormatName(disp_mode.format));
 		} else {
@@ -175,7 +175,7 @@ Graphic::~Graphic() {
 int Graphic::get_display_at(int x, int y) const {
 	for (int i = 0; i < SDL_GetNumVideoDisplays(); ++i) {
 		SDL_Rect r;
-		if (SDL_GetDisplayBounds(i, &r) == 0 && r.x <= x && x < r.x + r.w && r.y <= y &&
+		if (SDL_GetDisplayBounds(i, &r) && r.x <= x && x < r.x + r.w && r.y <= y &&
 		    y < r.y + r.h) {
 			return i;
 		}

@@ -610,7 +610,7 @@ void Options::add_displays(const OptionsCtrl::OptionsStruct& opt) {
 	   pgettext("multiscreen", "Follow mouse"), kDropdownFollowMouse, nullptr, opt.display < 0);
 	for (int i = 0; i < SDL_GetNumVideoDisplays(); ++i) {
 		SDL_Rect r;
-		if (SDL_GetDisplayBounds(i, &r) == 0) {
+		if (SDL_GetDisplayBounds(i, &r)) {
 			display_dropdown_.add(
 			   /** TRANSLATORS: Display index and virtual coordinates, e.g, '#0 (0, 0, 1920, 1080)'*/
 			   format(_("#%1% (%2%, %3%, %4%, %5%)"), i, r.x, r.y, r.w, r.h), i, nullptr,

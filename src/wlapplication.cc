@@ -441,7 +441,7 @@ WLApplication::WLApplication(int const argc, char const* const* const argv)
 		int ignored = 0;
 		int handled = 0;
 
-		while (SDL_PollEvent(&ev) != 0) {
+		while (!SDL_PollEvent(&ev)) {
 			if (ev.type == SDL_WINDOWEVENT) {
 				handle_window_event(ev);
 				++handled;
@@ -469,7 +469,7 @@ WLApplication::WLApplication(int const argc, char const* const* const argv)
 	 * These could be moved later if we decide to show some graphic (an hourglass?) instead
 	 * of the text label in the initial splash screen to draw it faster.
 	 */
-	if (TTF_Init() == -1) {
+	if (!TTF_Init()) {
 		log_err("True Type library did not initialize: %s\n", TTF_GetError());
 		exit(2);
 	}
@@ -1066,7 +1066,7 @@ void WLApplication::run() {
  * \return true if an event was returned inside ev, false otherwise
  */
 bool WLApplication::poll_event(SDL_Event& ev) const {
-	if (SDL_PollEvent(&ev) == 0) {
+	if (SDL_PollEvent(&ev)) {
 		return false;
 	}
 
