@@ -347,15 +347,13 @@ MainMenuMapOptions::MainMenuMapOptions(EditorInteractive& parent, Registry& regi
 	// ### Main tab ###
 
 	// Calculate the overall remaining space for MultilineEditboxes.
-	const int label_height = labelh_;
-	const int remaining_space =
-	   std::max(0, main_box_.get_inner_h() - 7 * label_height - 5 * static_cast<int>(indent_));
+	uint32_t remaining_space = std::max(0u, main_box_.get_inner_h() - 7 * labelh_ - 5 * indent_);
 
 	// We need less space for the hint and the description, but it should at least have 1 line
 	// height.
-	const int hinth = std::max(label_height, remaining_space / 3);
+	const int16_t hinth = std::max(labelh_, remaining_space / 3);
 	descr_ = new UI::MultilineEditbox(&main_box_, "editbox_description", 0, 0, max_w_,
-	                                  std::max(0, remaining_space - hinth), UI::PanelStyle::kWui);
+	                                  std::max(0u, remaining_space - hinth), UI::PanelStyle::kWui);
 	hint_ = new UI::MultilineEditbox(
 	   &main_box_, "editbox_hint", 0, 0, max_w_, hinth, UI::PanelStyle::kWui);
 
