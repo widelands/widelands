@@ -23,7 +23,7 @@
 #include "graphic/font_handler.h"
 #include "logic/map_objects/tribes/building.h"
 #include "logic/map_objects/tribes/market.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/player.h"
 #include "logic/playersmanager.h"
 #include "ui/basic/box.h"
@@ -604,7 +604,8 @@ TradeExtensionDialog::TradeExtensionDialog(InteractivePlayer& parent, Widelands:
               _("Batches:"),
               1,
               1,
-              Widelands::kMaxBatches) {
+              Widelands::kMaxBatches,
+              false) {
 	custom_content_box_->add(&batches_, UI::Box::Resizing::kFullSize);
 
 	initialization_complete();

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-01-01 03:54+0000\n"
+"POT-Creation-Date: 2026-09-07 07:01+0000\n"
 "PO-Revision-Date: 2015-02-03 14:53+0000\n"
 "Last-Translator: D M <kamera001dm@gmail.com>, 2017,2021,2023,2026\n"
 "Language-Team: Swedish (http://app.transifex.com/widelands/widelands/language/sv/)\n"
@@ -564,7 +564,7 @@ msgid ""
 "This light wooden armor is a basic piece of armor for the Amazons’ soldiers."
 " It is produced by a dressmaker and used in a training glade – together with"
 " food – to train soldiers from health level 0 to level 1."
-msgstr "Denna lätta trärustning är en grundläggande del av rustningen för amasonernas soldater. Den tillverkas av en klänningsmakare och används i en träningsglänta – tillsammans med mat – för att träna soldater från hälsonivå 0 till nivå 1."
+msgstr "Denna lätta trärustning är en grundläggande del av rustningen för amasonernas soldater. Den tillverkas av en sömmerska och används i en träningsglänta – tillsammans med mat – för att träna soldater från hälsonivå 0 till nivå 1."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Wodden Helmet
 #: ../../../../data/tribes/initialization/amazons/units.lua:515
@@ -599,7 +599,7 @@ msgid ""
 "Swift boots are light and durable footwear for soldiers to be quicker on "
 "their feet. They are produced by the dressmaker and used to train soldiers’ "
 "evade from level 1 to level 2."
-msgstr "Swift boots är lätta och slitstarka skor som gör soldaterna snabbare på fötterna. De tillverkas av skräddaren och används för att träna soldaternas förmåga att parera från nivå 1 till nivå 2."
+msgstr "Snabba stövlar är lätta och slitstarka skor som gör soldaterna snabbare på fötterna. De tillverkas av skräddaren och används för att träna soldaternas förmåga att parera från nivå 1 till nivå 2."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Hero Boots
 #: ../../../../data/tribes/initialization/amazons/units.lua:559
@@ -815,7 +815,7 @@ msgstr "Resterna av ett gammalt träd."
 #: ../../../../data/tribes/initialization/amazons/units.lua:858
 #: ../../../../data/tribes/initialization/amazons/units.lua:886
 msgid "This balsa tree has just been planted."
-msgstr "Denna balsaträd har just planterats."
+msgstr "Det här balsaträdet har just planterats."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Balsa Tree Pole
 #: ../../../../data/tribes/initialization/amazons/units.lua:809
@@ -823,7 +823,7 @@ msgstr "Denna balsaträd har just planterats."
 #: ../../../../data/tribes/initialization/amazons/units.lua:865
 #: ../../../../data/tribes/initialization/amazons/units.lua:893
 msgid "This balsa tree is growing."
-msgstr "Denna balsaträd växer."
+msgstr "Det här balsaträdet växer."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Balsa Tree Mature
 #: ../../../../data/tribes/initialization/amazons/units.lua:816
@@ -883,7 +883,7 @@ msgstr "Detta järnträd är redo att skördas av en mästerskogshuggare. Andra 
 #: ../../../../data/tribes/initialization/amazons/units.lua:1082
 #: ../../../../data/tribes/initialization/amazons/units.lua:1110
 msgid "This rubber tree has just been planted."
-msgstr "Denna gummiträd har just planterats."
+msgstr "Det här gummiträdet har just planterats."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Rubber Tree Pole
 #: ../../../../data/tribes/initialization/amazons/units.lua:1033
@@ -891,7 +891,7 @@ msgstr "Denna gummiträd har just planterats."
 #: ../../../../data/tribes/initialization/amazons/units.lua:1089
 #: ../../../../data/tribes/initialization/amazons/units.lua:1117
 msgid "This rubber tree is growing."
-msgstr "Denna gummiträd växer."
+msgstr "Det här gummiträdet växer."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Rubber Tree Mature
 #: ../../../../data/tribes/initialization/amazons/units.lua:1040
@@ -979,12 +979,12 @@ msgstr "Denna åker har skördats."
 #. TRANSLATORS: Helptext for an Amazon immovable: Cocoa Tree Sapling
 #: ../../../../data/tribes/initialization/amazons/units.lua:1173
 msgid "This cocoa tree has just been planted."
-msgstr "Denna kakaoträd har just planterats."
+msgstr "Det här kakaoträdet har just planterats."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Cocoa Tree Pole
 #: ../../../../data/tribes/initialization/amazons/units.lua:1180
 msgid "This cocoa tree is growing."
-msgstr "Denna kakaoträd växer."
+msgstr "Det här kakaoträdet växer."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Cocoa Tree Mature
 #: ../../../../data/tribes/initialization/amazons/units.lua:1187
@@ -1259,7 +1259,7 @@ msgid ""
 "This building can produce one meat or one fish between %1$s and %2$s, "
 "depending on how far the hunter-gatherer has to walk. If both kinds of food "
 "are available, then one of each kind is produced between %3$s and %4$s."
-msgstr "Denna byggnad kan producera ett kött eller en fisk mellan %1$s och %2$s, beroende på hur långt jägare-samlaren måste gå. Om båda typerna av mat är tillgängliga produceras en av varje sort mellan %3$s och %4$s."
+msgstr "Denna byggnad kan producera en köttportion eller en fisk mellan %1$s och %2$s, beroende på hur långt jägare-samlaren måste gå. Om båda typerna av mat är tillgängliga produceras en av varje sort mellan %3$s och %4$s."
 
 #. TRANSLATORS: Lore author helptext for an Amazon production site: Liana
 #. Cutter's Hut
@@ -1350,10 +1350,10 @@ msgstr "Skördar sällsynta träd i omgivningen. Levererar järnträ, balsaträ 
 msgctxt "amazons_building"
 msgid ""
 "This building can produce one rare wood between %1$s and %2$s, depending on "
-"how far the woodcutter has to walk. If all kinds of rare tree are available "
-"within her work area, then one of each kind is produced between %3$s and "
-"%4$s."
-msgstr "Denna byggnad kan producera mellan %1$s och %2$s sällsynta träslag, beroende på hur långt skogshuggaren måste gå. Om alla sällsynta träslag finns tillgängliga inom hennes arbetsområde produceras ett av varje sort mellan %3$s och %4$s."
+"how far the master woodcutter has to walk. If all kinds of rare tree are "
+"available within her work area, then one of each kind is produced between "
+"%3$s and %4$s."
+msgstr "Den här byggnaden kan producera ett sällsynt träslag mellan %1$s och %2$s, beroende på hur långt mästerskogshuggaren måste gå. Om alla sorters sällsynta träd finns inom hennes arbetsområde produceras en av varje sort mellan %3$s och %4$s."
 
 #. TRANSLATORS: Purpose helptext for an Amazon production site: Wilderness
 #. Keeper's Tent
@@ -1643,7 +1643,7 @@ msgctxt "amazons_building"
 msgid ""
 "The jungle master can perform one terraform between %1$s and %2$s, depending"
 " on how far she has to walk."
-msgstr "Djungelmästaren kan utföra en terraform mellan %1$s och %2$s, beroende på hur långt hon måste gå."
+msgstr "Djungelmästaren kan omvandla terrängen en gång mellan %1$s och %2$s, beroende på hur långt hon måste gå."
 
 #. TRANSLATORS: Purpose helptext for an Amazon production site: Tapir Farm
 #: ../../../../data/tribes/initialization/amazons/units.lua:1571
@@ -1853,7 +1853,7 @@ msgstr "Om alla nödvändiga varor levereras i tid kan en träningsglänta i gen
 #: ../../../../data/tribes/initialization/amazons/units.lua:1720
 msgctxt "amazons_building"
 msgid "Garrisons soldiers to expand your territory."
-msgstr "Garrisons soldater för att utvidga ditt territorium."
+msgstr "Stationerar soldater för att utvidga ditt territorium."
 
 #. TRANSLATORS: Note helptext for an Amazon military site: Patrol Post
 #. TRANSLATORS: Note helptext for an Amazon military site: Warriors’ Dwelling
@@ -3389,7 +3389,7 @@ msgid ""
 "Smoked meat is made out of meat in a smokery. It is delivered to the mines "
 "and training sites (labyrinth and dungeon) where the miners and soldiers "
 "prepare a nutritious lunch for themselves."
-msgstr "Rökt kött görs av kött i ett rökeri. Det levereras till gruvor och täningsplatser (labyrint och fängelsehåla) där gruvarbetarna och soldaterna själva tillreder en näringsrik lunch av det."
+msgstr "Rökt kött görs av kött i ett rökeri. Det levereras till gruvor och träningsplatser (labyrint och fängelsehåla) där gruvarbetarna och soldaterna själva tillreder en näringsrik lunch av det."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Water, part 2
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:531
@@ -4745,7 +4745,7 @@ msgid ""
 " takes %2$s on average. If only one kind of food is needed by the economy, "
 "production of one smoked fish takes %3$s and one smoked meat takes %4$s on "
 "average."
-msgstr "Om denna byggnad är fullt försörjd och ekonomin behöver alla typer av rökt mat, tar det i genomsnitt %1$s att producera en rökt fisk och %2$s att producera ett rökt kött. Om ekonomin bara behöver en typ av mat, tar det i genomsnitt %3$s att producera en rökt fisk och %4$s att producera ett rökt kött."
+msgstr "Om denna byggnad är fullt försörjd och ekonomin behöver alla typer av rökt mat, tar det i genomsnitt %1$s att producera en rökt fisk och %2$s att producera rökt kött. Om ekonomin bara behöver en typ av mat, tar det i genomsnitt %3$s att producera en rökt fisk och %4$s att producera rökt kött."
 
 #. TRANSLATORS: Purpose helptext for an Atlantean production site: Mill
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1700
@@ -4908,7 +4908,7 @@ msgid ""
 " production of one iron takes %1$s and one gold takes %2$s on average. If "
 "only one kind of metal is needed by the economy, production of one iron "
 "takes %3$s and one gold takes %4$s on average."
-msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar produktionen av ett järn %1$s och ett guld %2$s i genomsnitt. Om endast en sorts metall behövs av ekonomin, tar produktionen av ett järn %3$s och ett guld %4$s i genomsnitt."
+msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar det i genomsnitt %1$s att framställa järn och %2$s att framställa guld. Om endast en sorts metall behövs av ekonomin, tar det i genomsnitt %3$s att framställa järn och %4$s att framställa guld."
 
 #. TRANSLATORS: Purpose helptext for an Atlantean production site: Toolsmithy
 #. TRANSLATORS: Purpose helptext for a Barbarian production site: Metal
@@ -5251,7 +5251,7 @@ msgid ""
 " diamond takes %3$s on average. If only one kind of mineral is needed by the"
 " economy, production of one granite takes %4$s, one quartz takes %5$s and "
 "one diamond takes %6$s on average."
-msgstr "Om denna byggnad är fullt försörjd och alla mineraler behövs av ekonomin, tar produktionen av en granit %1$s, en kvarts %2$s och en diamant %3$s i genomsnitt. Om endast en typ av mineral behövs av ekonomin, tar produktionen av en granit %4$s, en kvarts %5$s och en diamant %6$s i genomsnitt."
+msgstr "Om denna byggnad är fullt försörjd och alla mineraler behövs av ekonomin, tar det i genomsnitt %1$s att framställa granit, %2$s att framställa kvarts och %3$s att framställa en diamant. Om endast en typ av mineral behövs av ekonomin, tar det i genomsnitt %4$s att framställa granit, %5$s att framställa kvarts och %6$s att framställa en diamant."
 
 #. TRANSLATORS: Purpose helptext for an Atlantean production site: Coal Mine
 #. TRANSLATORS: Purpose helptext for production site: Coal Mine
@@ -5475,7 +5475,7 @@ msgstr "Om alla nödvändiga varor levereras i tid kan en labyrint i genomsnitt 
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:2077
 msgctxt "atlanteans_building"
 msgid "Garrisons soldiers to expand your territory."
-msgstr "Garrisons soldater för att utvidga ditt territorium."
+msgstr "Stationerar soldater för att utvidga ditt territorium."
 
 #. TRANSLATORS: Note helptext for an Atlantean military site: Guardhouse
 #. TRANSLATORS: Note helptext for an Atlantean military site: Guardhall
@@ -7565,7 +7565,7 @@ msgid ""
 " production of one iron takes %1$s and one gold takes %2$s on average. If "
 "only one kind of metal is needed by the economy, production of one iron "
 "takes %3$s and one gold takes %4$s on average."
-msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar produktionen av ett järn %1$s och ett guld %2$s i genomsnitt. Om endast en sorts metall behövs av ekonomin, tar produktionen av ett järn %3$s och ett guld %4$s i genomsnitt."
+msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar det i genomsnitt %1$s att framställa järn och %2$s att framställa guld. Om endast en sorts metall behövs av ekonomin, tar det i genomsnitt %3$s att framställa järn och %4$s att framställa guld."
 
 #. TRANSLATORS: Lore helptext for a Barbarian production site: Metal Workshop
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1458
@@ -8107,7 +8107,7 @@ msgstr "Boldreth,<br>om sin tid som ung soldat"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1823
 msgctxt "barbarians_building"
 msgid "Garrisons soldiers to expand your territory."
-msgstr "Garrisons soldater för att utvidga ditt territorium."
+msgstr "Stationerar soldater för att utvidga ditt territorium."
 
 #. TRANSLATORS: Note helptext for a Barbarian military site: Sentry
 #. TRANSLATORS: Note helptext for a Barbarian military site: Barrier
@@ -10733,7 +10733,7 @@ msgid ""
 "smithy. In combination with a wooden spear, it is the equipment to fit out "
 "young soldiers. Helmets are also used in training camps – together with food"
 " – to train soldiers from health level 0 to level 1."
-msgstr "Hjälmen är soldatens grundläggande skydd. Den tillverkas i en vapensmedja. Tillsammans med ett träspruta är det den utrustning som unga soldater förses med. Hjälmar används också i träningsläger – tillsammans med mat – för att träna soldater från hälsonivå 0 till nivå 1."
+msgstr "Hjälmen är soldatens grundläggande skydd. Den tillverkas i en vapensmedja. Tillsammans med ett träspjut är det den utrustning som unga soldater förses med. Hjälmar används också i träningsläger – tillsammans med mat – för att träna soldater från hälsonivå 0 till nivå 1."
 
 #. TRANSLATORS: Helptext for an Empire ware: Armor
 #: ../../../../data/tribes/initialization/empire/units.lua:567
@@ -11213,7 +11213,7 @@ msgctxt "empire_building"
 msgid ""
 "This building can produce one granite between %1$s and %2$s and one marble "
 "between %3$s and %4$s, depending on how far the stonemason has to walk."
-msgstr "Denna byggnad kan producera en granit mellan %1$s och %2$s och en marmor mellan %3$s och %4$s, beroende på hur långt stenhuggaren måste gå."
+msgstr "Denna byggnad kan producera granit mellan %1$s och %2$s och marmor mellan %3$s och %4$s, beroende på hur långt stenhuggaren måste gå."
 
 #. TRANSLATORS: Performance helptext for an Empire production site: Quarry,
 #. part 2
@@ -11862,7 +11862,7 @@ msgid ""
 " production of one iron takes %1$s and one gold takes %2$s on average. If "
 "only one kind of metal is needed by the economy, production of one iron "
 "takes %3$s and one gold takes %4$s on average."
-msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar produktionen av ett järn %1$s och ett guld %2$s i genomsnitt. Om endast en sorts metall behövs av ekonomin, tar produktionen av ett järn %3$s och ett guld %4$s i genomsnitt."
+msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar det i genomsnitt %1$s att framställa järn och %2$s att framställa guld. Om endast en sorts metall behövs av ekonomin, tar det i genomsnitt %3$s att framställa järn och %4$s att framställa guld."
 
 #. TRANSLATORS: DO NOT TRANSLATE, but you may transliterate into non-latin
 #. fonts.
@@ -12203,7 +12203,7 @@ msgid ""
 "spear is needed by the economy, production of one wooden spear takes %2$s, "
 "one spear, one advanced spear, one heavy spear or one war spear takes %3$s "
 "on average."
-msgstr "Om denna byggnad är fullt utrustad och alla spjut behövs av ekonomin, tar produktionen av ett spjut i genomsnitt %1$s. Om endast en typ av spjut behövs av ekonomin, tar produktionen av ett träsprut %2$s, ett spjut, ett avancerat spjut, ett tungt spjut eller ett krigssprut i genomsnitt %3$s."
+msgstr "Om denna byggnad är fullt utrustad och alla spjut behövs av ekonomin, tar produktionen av ett av varje spjut i genomsnitt %1$s. Om endast en typ av spjut behövs av ekonomin, tar det i genomsnitt %2$s att tillverka ett träspjut och %3$s att tillverka ett spjut, ett avancerat spjut, ett tungt spjut eller ett krigsspjut."
 
 #. TRANSLATORS: DO NOT TRANSLATE, but you may transliterate into non-latin
 #. fonts.
@@ -12625,7 +12625,7 @@ msgstr "General Passerus Claudius Pedestrus om varför han inte beordrade först
 #: ../../../../data/tribes/initialization/empire/units.lua:2333
 msgctxt "empire_building"
 msgid "Garrisons soldiers to expand your territory."
-msgstr "Garrisons soldater för att utvidga ditt territorium."
+msgstr "Stationerar soldater för att utvidga ditt territorium."
 
 #. TRANSLATORS: Note helptext for an Empire military site: Blockhouse
 #. TRANSLATORS: Note helptext for an Empire military site: Sentry
@@ -14173,8 +14173,9 @@ msgstr "Kol bryts i kolgruvor eller framställs av stockar av en kolbrännare i 
 #: ../../../../data/tribes/initialization/frisians/units.lua:308
 msgctxt "frisians_ware"
 msgid ""
-"The fires of the brick kilns, furnaces and armor smithies are fed with coal."
-msgstr "Eldarna i tegelugnarna, smältugnarna och vapensmedjorna eldas med kol."
+"The fires of the brick kilns, furnaces, armor smithies and recycling centers"
+" are fed with coal."
+msgstr "Eldarna i tegelfabrikerna, ugnarna, rustningssmedjorna och återvinningscentralerna eldas med kol."
 
 #. TRANSLATORS: Helptext for a Frisian ware: Iron Ore, part 2
 #: ../../../../data/tribes/initialization/frisians/units.lua:321
@@ -15375,7 +15376,7 @@ msgid ""
 " production of one iron takes %1$s and one gold takes %2$s on average. If "
 "only one kind of metal is needed by the economy, production of one iron "
 "takes %3$s and one gold takes %4$s on average."
-msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar produktionen av ett järn %1$s och ett guld %2$s i genomsnitt. Om endast en sorts metall behövs av ekonomin, tar produktionen av ett järn %3$s och ett guld %4$s i genomsnitt."
+msgstr "Om denna byggnad är fullt försörjd och alla metaller behövs av ekonomin, tar det i genomsnitt %1$s att framställa järn och %2$s att framställa guld. Om endast en sorts metall behövs av ekonomin, tar det i genomsnitt %3$s att framställa järn och %4$s att framställa guld."
 
 #. TRANSLATORS: Lore helptext for a Frisian production site: Recycling Center
 #: ../../../../data/tribes/initialization/frisians/units.lua:1858
@@ -15412,7 +15413,7 @@ msgid ""
 "takes %3$s on average. If only one kind of material is needed by the "
 "economy, production of one fur takes %4$s, one iron takes %5$s and one gold "
 "takes %6$s on average."
-msgstr "Om denna byggnad är fullt försörjd och alla material behövs av ekonomin, tar produktionen av en päls %1$s, ett järn %2$s och ett guld %3$s i genomsnitt. Om endast en typ av material behövs av ekonomin, tar produktionen av en päls %4$s, ett järn %5$s och ett guld %6$s i genomsnitt."
+msgstr "Om denna byggnad är fullt försörjd och alla material behövs av ekonomin, tar det i genomsnitt %1$s att framställa en päls, %2$s att framställa järn och %3$s att framställa guld. Om endast en typ av material behövs av ekonomin, tar det i genomsnitt %4$s att framställa en päls, %5$s att framställa järn och %6$s att framställa guld."
 
 #. TRANSLATORS: Lore helptext for a Frisian production site: Blacksmithy
 #: ../../../../data/tribes/initialization/frisians/units.lua:1871
@@ -15616,7 +15617,7 @@ msgctxt "frisians_building"
 msgid ""
 "If this building is fully supplied, production of one of each smoked food "
 "takes %s on average."
-msgstr "Om denna byggnad är fullt försörjd tar produktionen av en av varje rökt livsmedel i genomsnitt %s."
+msgstr "Om denna byggnad är fullt försörjd tar produktionen av en av varje sort rökt mat i genomsnitt %s."
 
 #. TRANSLATORS: Lore helptext for a Frisian production site: Bakery
 #: ../../../../data/tribes/initialization/frisians/units.lua:1962
@@ -15716,7 +15717,7 @@ msgstr "Om du gillar öl har du aldrig smakat mjöd."
 #: ../../../../data/tribes/initialization/frisians/units.lua:2003
 msgctxt "frisians_building"
 msgid "Slogan over a mead brewery"
-msgstr "Slogan över en mjödbryggeri"
+msgstr "Slogan över ett mjödbryggeri"
 
 #. TRANSLATORS: Purpose helptext for a Frisian production site: Mead Brewery
 #: ../../../../data/tribes/initialization/frisians/units.lua:2005
@@ -15735,7 +15736,7 @@ msgid ""
 " production of one beer takes %1$s and one mead takes %2$s on average. If "
 "only one kind of drink is needed by the economy, production of one beer or "
 "one mead takes %3$s on average."
-msgstr "Om denna byggnad är fullt försörjd och alla drycker behövs av ekonomin, tar produktionen av en öl %1$s och en mjöd %2$s i genomsnitt. Om endast en sorts dryck behövs av ekonomin, tar produktionen av en öl eller en mjöd %3$s i genomsnitt."
+msgstr "Om denna byggnad är fullt försörjd och alla drycker behövs av ekonomin, tar det i genomsnitt %1$s att brygga öl och %2$s att brygga mjöd. Om endast en sorts dryck behövs av ekonomin, tar det i genomsnitt %3$s att brygga öl eller mjöd."
 
 #. TRANSLATORS: Lore helptext for a Frisian production site: Tavern
 #: ../../../../data/tribes/initialization/frisians/units.lua:2014
@@ -15851,7 +15852,7 @@ msgctxt "frisians_building"
 msgid ""
 "If the supply is steady and there is continuous demand for fur, then the "
 "reindeer farm produces one meat after producing three pieces of fur."
-msgstr "Om tillgången är stabil och det finns en kontinuerlig efterfrågan på päls, producerar renfarmen ett kött efter att ha producerat tre pälsar."
+msgstr "Om tillgången är stabil och det finns en kontinuerlig efterfrågan på päls, producerar renfarmen en köttportion efter att ha producerat tre pälsar."
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Reindeer
 #. Farm
@@ -15925,7 +15926,7 @@ msgid ""
 "times. You can manually remove breakwaters when the land is sufficiently "
 "secured to prevent wasting resources; to do so, build a flag, road, or "
 "building in the dike’s place."
-msgstr "Dike-karaktären kommer att terraforma marken runt varje vågbrytare han bygger flera gånger. Du kan manuellt ta bort vågbrytare när marken är tillräckligt säkrad för att undvika slöseri med resurser. För att göra detta bygger du en flagga, väg eller byggnad på platsen för diket."
+msgstr "Dikesgrävaren omvandlar marken runt varje vågbrytare han bygger flera gånger. Du kan manuellt ta bort vågbrytare när marken är tillräckligt säkrad för att undvika slöseri med resurser. För att göra detta bygger du en flagga, väg eller byggnad på platsen där vallen står."
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Diker's
 #. House
@@ -15934,7 +15935,7 @@ msgctxt "frisians_building"
 msgid ""
 "If this building is fully supplied, the diker can perform one terraform "
 "between %1$s and %2$s, depending on how far he has to walk."
-msgstr "Om denna byggnad är fullt försörjd kan diker utföra en terraform mellan %1$s och %2$s, beroende på hur långt han måste gå."
+msgstr "Om denna byggnad är fullt försörjd kan dikesgrävaren omvandla terrängen en gång mellan %1$s och %2$s, beroende på hur långt han måste gå."
 
 #. TRANSLATORS: Purpose helptext for a Frisian production site: Rock Mine
 #. TRANSLATORS: Purpose helptext for a Frisian production site: Deep Rock Mine
@@ -16125,7 +16126,7 @@ msgstr "Om alla nödvändiga varor levereras i tid kan en träningsarena i genom
 #: ../../../../data/tribes/initialization/frisians/units.lua:2261
 msgctxt "frisians_building"
 msgid "Garrisons soldiers to expand your territory."
-msgstr "Garrisons soldater för att utvidga ditt territorium."
+msgstr "Stationerar soldater för att utvidga ditt territorium."
 
 #. TRANSLATORS: Note helptext for a Frisian military site: Wooden Tower
 #. TRANSLATORS: Note helptext for a Frisian military site: High Wooden Tower
@@ -16731,243 +16732,243 @@ msgstr[1] "%1%(+%2%) soldater"
 
 #. TRANSLATORS: Lore helptext for a building - it hasn't been written yet.
 #. TRANSLATORS: Purpose helptext for a building - it hasn't been written yet.
-#: ../../../../data/tribes/scripting/help/building_help.lua:240
-#: ../../../../data/tribes/scripting/help/building_help.lua:318
+#: ../../../../data/tribes/scripting/help/building_help.lua:250
+#: ../../../../data/tribes/scripting/help/building_help.lua:328
 msgid "Text needed"
 msgstr "Text saknas"
 
 #. TRANSLATORS: Heading for a flavour text in the building help.
-#: ../../../../data/tribes/scripting/help/building_help.lua:245
+#: ../../../../data/tribes/scripting/help/building_help.lua:255
 msgid "Lore"
 msgstr "Bra att veta"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:254
+#: ../../../../data/tribes/scripting/help/building_help.lua:264
 #: ../../../../data/tribes/scripting/help/init.lua:90
 #: ../../../../data/tribes/scripting/help/tips.lua:29
 msgid "General"
 msgstr "Generellt"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:255
+#: ../../../../data/tribes/scripting/help/building_help.lua:265
 msgid "Purpose:"
 msgstr "Syfte:"
 
 #. TRANSLATORS: Note helptext for a mine.
-#: ../../../../data/tribes/scripting/help/building_help.lua:338
+#: ../../../../data/tribes/scripting/help/building_help.lua:348
 msgid ""
 "This mine will exploit %1%%% of its resources. From there on out, it will "
 "only have a %2%%% chance of finding any more of them."
 msgstr "Denna gruva kommer att utvinna %1%%% av sina resurser. Därefter kommer den endast att ha en %2%%% chans att hitta fler resurser."
 
 #. TRANSLATORS: Note helptext for a mine.
-#: ../../../../data/tribes/scripting/help/building_help.lua:341
+#: ../../../../data/tribes/scripting/help/building_help.lua:351
 msgid ""
 "This mine will exploit all of its resources down to the deepest level. But "
 "even after having done so, it will still have a %1%%% chance of finding some"
 " more of them."
 msgstr "Denna gruva kommer att utvinna alla sina resurser ända ner till den djupaste nivån. Men även efter att ha gjort det kommer den fortfarande att ha en %1%%% chans att hitta fler resurser."
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:349
-#: ../../../../data/tribes/scripting/help/building_help.lua:496
+#: ../../../../data/tribes/scripting/help/building_help.lua:359
+#: ../../../../data/tribes/scripting/help/building_help.lua:506
 msgid "Note:"
 msgstr "Observera:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:354
+#: ../../../../data/tribes/scripting/help/building_help.lua:364
 msgid "Work area radius:"
 msgstr "Arbetsområdets radie:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:358
-#: ../../../../data/tribes/scripting/help/building_help.lua:363
+#: ../../../../data/tribes/scripting/help/building_help.lua:368
+#: ../../../../data/tribes/scripting/help/building_help.lua:373
 msgid "Healing:"
 msgstr "Läkning:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:359
-#: ../../../../data/tribes/scripting/help/building_help.lua:364
+#: ../../../../data/tribes/scripting/help/building_help.lua:369
+#: ../../../../data/tribes/scripting/help/building_help.lua:374
 #, lua-format
 msgid "Garrisoned soldiers heal %d health point per second."
 msgid_plural "Garrisoned soldiers heal %d health points per second."
 msgstr[0] "Garnisonerade soldater läker %d hälsopoäng per sekund."
 msgstr[1] "Garnisonerade soldater läker %d hälsopoäng per sekund."
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:360
-#: ../../../../data/tribes/scripting/help/building_help.lua:366
+#: ../../../../data/tribes/scripting/help/building_help.lua:370
+#: ../../../../data/tribes/scripting/help/building_help.lua:376
 msgid "Conquer range:"
 msgstr "Erövringsområde:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:365
-#: ../../../../data/tribes/scripting/help/building_help.lua:370
+#: ../../../../data/tribes/scripting/help/building_help.lua:375
+#: ../../../../data/tribes/scripting/help/building_help.lua:380
 msgid "Capacity:"
 msgstr "Kapacitet:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:367
+#: ../../../../data/tribes/scripting/help/building_help.lua:377
 msgid "Vision range:"
 msgstr "Synfält:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:397
+#: ../../../../data/tribes/scripting/help/building_help.lua:407
 msgid "%1$s from: %2$s"
 msgstr "%1$s från: %2$s"
 
 #. TRANSLATORS: Heading in the building help for wares that a building accepts
 #. (e.g. wheat for a mill).
-#: ../../../../data/tribes/scripting/help/building_help.lua:403
+#: ../../../../data/tribes/scripting/help/building_help.lua:413
 msgid "Incoming:"
 msgstr "Inkommande:"
 
 #. TRANSLATORS: This is a verb (The miner mines)
-#: ../../../../data/tribes/scripting/help/building_help.lua:412
+#: ../../../../data/tribes/scripting/help/building_help.lua:422
 msgid "Mines:"
 msgstr "Bryter:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:414
+#: ../../../../data/tribes/scripting/help/building_help.lua:424
 msgid "Collects:"
 msgstr "Samlar:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:423
+#: ../../../../data/tribes/scripting/help/building_help.lua:433
 msgid "Creates:"
 msgstr "Skapar:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:464
+#: ../../../../data/tribes/scripting/help/building_help.lua:474
 msgid "Outgoing:"
 msgstr "Utgående:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:465
+#: ../../../../data/tribes/scripting/help/building_help.lua:475
 msgid "None"
 msgstr "Inga"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:466
+#: ../../../../data/tribes/scripting/help/building_help.lua:476
 msgid "Dependencies"
 msgstr "Beroenden"
 
 #. TRANSLATORS: This is the header for the "Building" section in the building
 #. help, containing size info, buildcost etc.
-#: ../../../../data/tribes/scripting/help/building_help.lua:481
+#: ../../../../data/tribes/scripting/help/building_help.lua:491
 msgid "Building requirements"
 msgstr "Byggnadskrav"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:497
+#: ../../../../data/tribes/scripting/help/building_help.lua:507
 msgid ""
 "This building can either be built directly or obtained by enhancing another "
 "building."
 msgstr "Denna byggnad kan antingen byggas direkt eller genom att bygga ut en annan byggnad."
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:503
+#: ../../../../data/tribes/scripting/help/building_help.lua:513
 msgid "Direct build cost:"
 msgstr "Kostnad för att bygga direkt:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:505
+#: ../../../../data/tribes/scripting/help/building_help.lua:515
 #: ../../../../data/tribes/scripting/help/immovable_help.lua:59
 msgid "Build cost:"
 msgstr "Byggkostnad:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:516
+#: ../../../../data/tribes/scripting/help/building_help.lua:526
 msgid "Or enhanced from:"
 msgstr "Eller utbyggd från:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:518
+#: ../../../../data/tribes/scripting/help/building_help.lua:528
 msgid "Enhanced from:"
 msgstr "Utbyggd från:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:527
+#: ../../../../data/tribes/scripting/help/building_help.lua:537
 msgid "Cumulative cost:"
 msgstr "Sammanräknad kostnad:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:572
-#: ../../../../data/tribes/scripting/help/building_help.lua:621
+#: ../../../../data/tribes/scripting/help/building_help.lua:582
+#: ../../../../data/tribes/scripting/help/building_help.lua:631
 msgid "Unknown"
 msgstr "Okänd"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:577
+#: ../../../../data/tribes/scripting/help/building_help.lua:587
 msgid "If built directly, dismantle yields:"
 msgstr "Om den byggs direkt återvinns vid rivning:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:582
+#: ../../../../data/tribes/scripting/help/building_help.lua:592
 msgid "If enhanced, dismantle yields:"
 msgstr "Om den är utbyggd återvinns vid rivning:"
 
 #. TRANSLATORS: This is a heading for the resources that you will get back
 #. when you dismantle a building of this type. What dismantling will give you.
-#: ../../../../data/tribes/scripting/help/building_help.lua:585
-#: ../../../../data/tribes/scripting/help/building_help.lua:626
+#: ../../../../data/tribes/scripting/help/building_help.lua:595
+#: ../../../../data/tribes/scripting/help/building_help.lua:636
 msgid "Dismantle yields:"
 msgstr "Rivning ger:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:635
+#: ../../../../data/tribes/scripting/help/building_help.lua:645
 msgid "Can be enhanced to:"
 msgstr "Kan byggas ut till:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:665
+#: ../../../../data/tribes/scripting/help/building_help.lua:675
 msgid "Crew required:"
 msgstr "Nödvändig besättning:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:665
+#: ../../../../data/tribes/scripting/help/building_help.lua:675
 #: ../../../../data/tribes/scripting/help/init.lua:123
 msgid "Workers"
 msgstr "Arbetare"
 
 #. TRANSLATORS: %s is a worker name, e.g. "Chief Miner" or "Brewer".
-#: ../../../../data/tribes/scripting/help/building_help.lua:687
+#: ../../../../data/tribes/scripting/help/building_help.lua:697
 #, lua-format
 msgid "%s or better"
 msgstr "%s eller bättre"
 
 #. TRANSLATORS: Tribal Encyclopedia: Heading for which tool 1 worker uses
-#: ../../../../data/tribes/scripting/help/building_help.lua:699
+#: ../../../../data/tribes/scripting/help/building_help.lua:709
 msgid "Worker uses:"
 msgstr "Arbetare använder:"
 
 #. TRANSLATORS: Tribal Encyclopedia: Heading for which tool more than 1 worker
 #. uses
-#: ../../../../data/tribes/scripting/help/building_help.lua:702
+#: ../../../../data/tribes/scripting/help/building_help.lua:712
 msgid "Workers use:"
 msgstr "Arbetare använder:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:712
+#: ../../../../data/tribes/scripting/help/building_help.lua:722
 #: ../../../../data/tribes/scripting/help/worker_help.lua:179
 msgid "Experience levels"
 msgstr "Erfarenhetsnivåer"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:734
+#: ../../../../data/tribes/scripting/help/building_help.lua:744
 msgid "Production"
 msgstr "Produktion"
 
 #. TRANSLATORS: Building Encyclopedia Skill trained by a trainingsite
-#: ../../../../data/tribes/scripting/help/building_help.lua:744
+#: ../../../../data/tribes/scripting/help/building_help.lua:754
 msgid "Health improvement:"
 msgstr "Hälsoförbättring:"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:745
-#: ../../../../data/tribes/scripting/help/building_help.lua:753
-#: ../../../../data/tribes/scripting/help/building_help.lua:761
-#: ../../../../data/tribes/scripting/help/building_help.lua:769
+#: ../../../../data/tribes/scripting/help/building_help.lua:755
+#: ../../../../data/tribes/scripting/help/building_help.lua:763
+#: ../../../../data/tribes/scripting/help/building_help.lua:771
+#: ../../../../data/tribes/scripting/help/building_help.lua:779
 msgid "From %1% to %2%"
 msgstr "Från %1% till %2%"
 
 #. TRANSLATORS: Building Encyclopedia Skill trained by a trainingsite
-#: ../../../../data/tribes/scripting/help/building_help.lua:752
+#: ../../../../data/tribes/scripting/help/building_help.lua:762
 msgid "Attack training:"
 msgstr "Attackträning:"
 
 #. TRANSLATORS: Building Encyclopedia Skill trained by a trainingsite
-#: ../../../../data/tribes/scripting/help/building_help.lua:760
+#: ../../../../data/tribes/scripting/help/building_help.lua:770
 msgid "Defense training:"
 msgstr "Försvarsutbildning:"
 
 #. TRANSLATORS: Building Encyclopedia Skill trained by a trainingsite
-#: ../../../../data/tribes/scripting/help/building_help.lua:768
+#: ../../../../data/tribes/scripting/help/building_help.lua:778
 msgid "Evade training:"
 msgstr "Pareringsträning:"
 
 #. TRANSLATORS: Ware Encyclopedia: 1 ware produced by a productionsite
-#: ../../../../data/tribes/scripting/help/building_help.lua:778
-#: ../../../../data/tribes/scripting/help/building_help.lua:795
-#: ../../../../data/tribes/scripting/help/building_help.lua:803
+#: ../../../../data/tribes/scripting/help/building_help.lua:788
+#: ../../../../data/tribes/scripting/help/building_help.lua:805
+#: ../../../../data/tribes/scripting/help/building_help.lua:813
 #: ../../../../data/tribes/scripting/help/ware_help.lua:60
 msgid "Ware produced:"
 msgstr "Vara producerad:"
 
 #. TRANSLATORS: Ware Encyclopedia: More than 1 ware produced by a
 #. productionsite
-#: ../../../../data/tribes/scripting/help/building_help.lua:781
-#: ../../../../data/tribes/scripting/help/building_help.lua:806
+#: ../../../../data/tribes/scripting/help/building_help.lua:791
+#: ../../../../data/tribes/scripting/help/building_help.lua:816
 #: ../../../../data/tribes/scripting/help/ware_help.lua:63
 msgid "Wares produced:"
 msgstr "Tillverkade varor:"
@@ -16976,18 +16977,18 @@ msgstr "Tillverkade varor:"
 #. productionsite
 #. TRANSLATORS: Worker Encyclopedia: More than 1 worker recruited by a
 #. productionsite
-#: ../../../../data/tribes/scripting/help/building_help.lua:819
+#: ../../../../data/tribes/scripting/help/building_help.lua:829
 #: ../../../../data/tribes/scripting/help/worker_help.lua:56
 msgid "Workers recruited:"
 msgstr "Rekryterade arbetstagare:"
 
 #. TRANSLATORS: Performance helptext for a building - it hasn't been written
 #. yet.
-#: ../../../../data/tribes/scripting/help/building_help.lua:830
+#: ../../../../data/tribes/scripting/help/building_help.lua:840
 msgid "Calculation needed"
 msgstr "Beräkning saknas"
 
-#: ../../../../data/tribes/scripting/help/building_help.lua:834
+#: ../../../../data/tribes/scripting/help/building_help.lua:844
 msgid "Performance:"
 msgstr "Prestation:"
 
@@ -17095,84 +17096,84 @@ msgid "While removing a flag: Remove all flags up to the first junction"
 msgstr "Medan en flagga tas bort: Alla flaggor fram till närmaste korsning tas bort"
 
 #. TRANSLATORS: Size of a map immovablee
-#: ../../../../data/tribes/scripting/help/format_help.lua:60
+#: ../../../../data/tribes/scripting/help/format_help.lua:68
 msgid "Small"
 msgstr "Liten"
 
 #. TRANSLATORS: Size of a map immovable
-#: ../../../../data/tribes/scripting/help/format_help.lua:63
+#: ../../../../data/tribes/scripting/help/format_help.lua:71
 msgid "Medium"
 msgstr "Medel"
 
 #. TRANSLATORS: Size of a map immovable
-#: ../../../../data/tribes/scripting/help/format_help.lua:66
+#: ../../../../data/tribes/scripting/help/format_help.lua:74
 msgid "Big"
 msgstr "Stor"
 
 #. TRANSLATORS: Size of a map immovable
 #. TRANSLATORS: Space on the map required for building a building there
-#: ../../../../data/tribes/scripting/help/format_help.lua:76
+#: ../../../../data/tribes/scripting/help/format_help.lua:84
 msgid "Mine plot"
 msgstr "Gruvplats"
 
 #. TRANSLATORS: Space on the map required for building a building there
-#: ../../../../data/tribes/scripting/help/format_help.lua:80
+#: ../../../../data/tribes/scripting/help/format_help.lua:88
 msgid "Port plot"
 msgstr "Hamnplats"
 
 #. TRANSLATORS: Space on the map required for building a building there
-#: ../../../../data/tribes/scripting/help/format_help.lua:84
+#: ../../../../data/tribes/scripting/help/format_help.lua:92
 msgid "Small plot"
 msgstr "Liten plats"
 
 #. TRANSLATORS: Space on the map required for building a building there
-#: ../../../../data/tribes/scripting/help/format_help.lua:88
+#: ../../../../data/tribes/scripting/help/format_help.lua:96
 msgid "Medium plot"
 msgstr "Mellanstor plats"
 
 #. TRANSLATORS: Space on the map required for building a building there
-#: ../../../../data/tribes/scripting/help/format_help.lua:92
+#: ../../../../data/tribes/scripting/help/format_help.lua:100
 msgid "Big plot"
 msgstr "Stor plats"
 
 #. TRANSLATORS: Space on the map required for building a building there
-#: ../../../../data/tribes/scripting/help/format_help.lua:99
+#: ../../../../data/tribes/scripting/help/format_help.lua:106
 msgid "Space required:"
 msgstr "Utrymme som behövs:"
 
 #. TRANSLATORS: %1$d is a number, %2$s the name of a ware, e.g. 12x Stone
-#: ../../../../data/tribes/scripting/help/format_help.lua:154
-#: ../../../../data/tribes/scripting/help/format_help.lua:248
+#: ../../../../data/tribes/scripting/help/format_help.lua:204
+#: ../../../../data/tribes/scripting/help/format_help.lua:298
 msgid "%1$dx %2$s"
 msgstr "%1$dx %2$s"
 
 #. TRANSLATORS: EP = Experience Points
-#: ../../../../data/tribes/scripting/help/format_help.lua:170
-#: ../../../../data/tribes/scripting/help/format_help.lua:180
+#: ../../../../data/tribes/scripting/help/format_help.lua:220
+#: ../../../../data/tribes/scripting/help/format_help.lua:230
 #, lua-format
 msgid "%s to %s (%s EP)"
 msgstr "%s till %s (%s EP)"
 
-#: ../../../../data/tribes/scripting/help/format_help.lua:256
+#: ../../../../data/tribes/scripting/help/format_help.lua:306
 #, lua-format
 msgid "%s and"
 msgstr "%s och"
 
 #. TRANSLATORS: Tribal Encyclopedia: Heading for wares and workers consumed by
 #. a productionsite
-#: ../../../../data/tribes/scripting/help/format_help.lua:278
+#: ../../../../data/tribes/scripting/help/format_help.lua:328
 msgid "Wares and workers consumed:"
 msgstr "Förbrukade varor och arbetare:"
 
 #. TRANSLATORS: Tribal Encyclopedia: Heading for workers consumed by a
 #. productionsite
-#: ../../../../data/tribes/scripting/help/format_help.lua:281
+#: ../../../../data/tribes/scripting/help/format_help.lua:331
 msgid "Workers consumed:"
 msgstr "Förbrukade arbetare:"
 
 #. TRANSLATORS: Tribal Encyclopedia: Heading for wares consumed by a
 #. productionsite
-#: ../../../../data/tribes/scripting/help/format_help.lua:285
+#: ../../../../data/tribes/scripting/help/format_help.lua:335
 msgid "Wares consumed:"
 msgstr "Förbrukade varor:"
 

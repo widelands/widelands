@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-04-11 04:23+0000\n"
+"POT-Creation-Date: 2026-11-21 09:09+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hindi (http://app.transifex.com/widelands/widelands/language/hi/)\n"
@@ -76,7 +76,7 @@ msgstr ""
 #. TRANSLATORS: Put 2 sentences one after the other.
 #. TRANSLATORS: Languages using Chinese script probably want to lose the blank
 #. space here.
-#: ../../../../data/scripting/richtext.lua:675
+#: ../../../../data/scripting/richtext.lua:699
 #, lua-format
 msgctxt "sentence_separator"
 msgid "%s %s"
@@ -84,7 +84,7 @@ msgstr ""
 
 #. * TRANSLATORS: Concatenate the last 2 items on a list.
 #. * TRANSLATORS: RTL languages might want to change the word order here.
-#: ../../../../data/scripting/richtext.lua:703
+#: ../../../../data/scripting/richtext.lua:727
 #: ../../../../src/base/i18n.cc:335
 #, c-format
 msgid "%1$s & %2$s"
@@ -92,7 +92,7 @@ msgstr ""
 
 #. * TRANSLATORS: Join the last 2 items on a list with "or".
 #. * TRANSLATORS: RTL languages might want to change the word order here.
-#: ../../../../data/scripting/richtext.lua:705
+#: ../../../../data/scripting/richtext.lua:729
 #: ../../../../src/base/i18n.cc:339
 #, c-format
 msgid "%1$s or %2$s"
@@ -102,8 +102,8 @@ msgstr ""
 #. * TRANSLATORS: RTL languages might want to change the word order here.
 #. * TRANSLATORS: Concatenate 2 items at in the middle of a list.
 #. * TRANSLATORS: RTL languages might want to change the word order here.
-#: ../../../../data/scripting/richtext.lua:707
-#: ../../../../data/scripting/richtext.lua:712
+#: ../../../../data/scripting/richtext.lua:731
+#: ../../../../data/scripting/richtext.lua:736
 #: ../../../../src/base/i18n.cc:343 ../../../../src/base/i18n.cc:352
 #: ../../../../src/logic/addons.cc:245
 #, c-format
@@ -113,8 +113,8 @@ msgstr ""
 #. * TRANSLATORS: Concatenate the last 2 items on a list.
 #. * TRANSLATORS: RTL languages might want to change the word order here.
 #. * TRANSLATORS: The current value of a spinbox, "X hours and Y minutes"
-#: ../../../../data/scripting/richtext.lua:709
-#: ../../../../src/base/i18n.cc:347 ../../../../src/ui/basic/spinbox.cc:543
+#: ../../../../data/scripting/richtext.lua:733
+#: ../../../../src/base/i18n.cc:347 ../../../../src/ui/basic/spinbox.cc:503
 #, c-format
 msgid "%1$s and %2$s"
 msgstr ""
@@ -172,7 +172,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:94
+#: ../../../../src/base/time_string.cc:93
 msgid "Jan"
 msgstr ""
 
@@ -181,7 +181,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:100
+#: ../../../../src/base/time_string.cc:99
 msgid "Feb"
 msgstr ""
 
@@ -190,7 +190,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:106
+#: ../../../../src/base/time_string.cc:105
 msgid "Mar"
 msgstr ""
 
@@ -199,7 +199,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:112
+#: ../../../../src/base/time_string.cc:111
 msgid "Apr"
 msgstr ""
 
@@ -208,7 +208,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:118
+#: ../../../../src/base/time_string.cc:117
 msgid "May"
 msgstr ""
 
@@ -217,7 +217,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:124
+#: ../../../../src/base/time_string.cc:123
 msgid "Jun"
 msgstr ""
 
@@ -226,7 +226,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:130
+#: ../../../../src/base/time_string.cc:129
 msgid "Jul"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:136
+#: ../../../../src/base/time_string.cc:135
 msgid "Aug"
 msgstr ""
 
@@ -244,7 +244,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:142
+#: ../../../../src/base/time_string.cc:141
 msgid "Sep"
 msgstr ""
 
@@ -253,7 +253,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:148
+#: ../../../../src/base/time_string.cc:147
 msgid "Oct"
 msgstr ""
 
@@ -262,7 +262,7 @@ msgstr ""
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
 #. * TRANSLATORS: https://www.unicode.org/cldr/charts/latest/summary/root.html
-#: ../../../../src/base/time_string.cc:154
+#: ../../../../src/base/time_string.cc:153
 msgid "Nov"
 msgstr ""
 
@@ -270,8 +270,83 @@ msgstr ""
 #. * TRANSLATORS: Use the "Months - abbreviated - Formatting" definition from
 #. the CLDR
 #. * TRANSLATORS: definition if there is one for your language.
-#: ../../../../src/base/time_string.cc:159
+#: ../../../../src/base/time_string.cc:158
 msgid "Dec"
+msgstr ""
+
+#. * TRANSLATORS: Sunday. Keep this to 4 letters maximum.
+#. * TRANSLATORS: Use the "Day - Stand-alone - Short Names" definition from
+#. the CLDR
+#. * TRANSLATORS: definition if there is one for your language.
+#: ../../../../src/base/time_string.cc:170
+msgctxt "day_of_month"
+msgid "Sun"
+msgstr ""
+
+#. * TRANSLATORS: Monday. Keep this to 4 letters maximum.
+#. * TRANSLATORS: Use the "Day - Stand-alone - Short Names" definition from
+#. the CLDR
+#. * TRANSLATORS: definition if there is one for your language.
+#: ../../../../src/base/time_string.cc:175
+msgctxt "day_of_month"
+msgid "Mon"
+msgstr ""
+
+#. * TRANSLATORS: Tuesday. Keep this to 4 letters maximum.
+#. * TRANSLATORS: Use the "Day - Stand-alone - Short Names" definition from
+#. the CLDR
+#. * TRANSLATORS: definition if there is one for your language.
+#: ../../../../src/base/time_string.cc:180
+msgctxt "day_of_month"
+msgid "Tue"
+msgstr ""
+
+#. * TRANSLATORS: Wednesday. Keep this to 4 letters maximum.
+#. * TRANSLATORS: Use the "Day - Stand-alone - Short Names" definition from
+#. the CLDR
+#. * TRANSLATORS: definition if there is one for your language.
+#: ../../../../src/base/time_string.cc:185
+msgctxt "day_of_month"
+msgid "Wed"
+msgstr ""
+
+#. * TRANSLATORS: Thursday. Keep this to 4 letters maximum.
+#. * TRANSLATORS: Use the "Day - Stand-alone - Short Names" definition from
+#. the CLDR
+#. * TRANSLATORS: definition if there is one for your language.
+#: ../../../../src/base/time_string.cc:190
+msgctxt "day_of_month"
+msgid "Thu"
+msgstr ""
+
+#. * TRANSLATORS: Friday. Keep this to 4 letters maximum.
+#. * TRANSLATORS: Use the "Day - Stand-alone - Short Names" definition from
+#. the CLDR
+#. * TRANSLATORS: definition if there is one for your language.
+#: ../../../../src/base/time_string.cc:195
+msgctxt "day_of_month"
+msgid "Fri"
+msgstr ""
+
+#. * TRANSLATORS: Saturday. Keep this to 4 letters maximum.
+#. * TRANSLATORS: Use the "Day - Stand-alone - Short Names" definition from
+#. the CLDR
+#. * TRANSLATORS: definition if there is one for your language.
+#: ../../../../src/base/time_string.cc:200
+msgctxt "day_of_month"
+msgid "Sat"
+msgstr ""
+
+#. * TRANSLATORS: Display date.
+#. * Placeholders are: day_of_month month day, year, hour:minute
+#: ../../../../src/base/time_string.cc:212
+msgid "%1% %2% %3%, %4%, %5%:%6%"
+msgstr ""
+
+#. * TRANSLATORS: Display time.
+#. * Placeholders are: hour:minute:second
+#: ../../../../src/base/time_string.cc:258
+msgid "%1%:%2%:%3%"
 msgstr ""
 
 #: ../../../../src/commands/cmd_diplomacy.cc:43
@@ -493,7 +568,7 @@ msgstr ""
 #. * TRANSLATORS: Basic error message when we can't handle the graphics
 #. driver. Font
 #. support is limited here, so do not use advanced typography *
-#: ../../../../src/graphic/gl/initialize.cc:179
+#: ../../../../src/graphic/gl/initialize.cc:177
 msgid ""
 "Widelands won't work because we were unable to detect the shading language "
 "version."
@@ -502,8 +577,8 @@ msgstr ""
 #. * TRANSLATORS: Basic error message when we can't handle the graphics
 #. driver. Font
 #. support is limited here, so do not use advanced typography *
-#: ../../../../src/graphic/gl/initialize.cc:183
-#: ../../../../src/graphic/gl/initialize.cc:196
+#: ../../../../src/graphic/gl/initialize.cc:181
+#: ../../../../src/graphic/gl/initialize.cc:194
 msgid ""
 "There is an unknown problem with reading the information from the graphics "
 "driver."
@@ -512,7 +587,7 @@ msgstr ""
 #. * TRANSLATORS: Basic error message when we can't handle the graphics
 #. driver. Font
 #. support is limited here, so do not use advanced typography *
-#: ../../../../src/graphic/gl/initialize.cc:193
+#: ../../../../src/graphic/gl/initialize.cc:191
 msgid ""
 "Widelands won't work because we were unable to detect the OpenGL version."
 msgstr ""
@@ -520,15 +595,15 @@ msgstr ""
 #. * TRANSLATORS: Basic error message when we can't handle the graphics
 #. driver.
 #. Font support is limited here, so do not use advanced typography *
-#: ../../../../src/graphic/gl/initialize.cc:224
-#: ../../../../src/graphic/gl/initialize.cc:244
+#: ../../../../src/graphic/gl/initialize.cc:222
+#: ../../../../src/graphic/gl/initialize.cc:242
 msgid "Widelands won’t work because your graphics driver is too old."
 msgstr ""
 
 #. * TRANSLATORS: Basic error message when we can't handle the graphics
 #. driver.
 #. Font support is limited here, so do not use advanced typography *
-#: ../../../../src/graphic/gl/initialize.cc:227
+#: ../../../../src/graphic/gl/initialize.cc:225
 #, c-format
 msgid "The %1$s version needs to be version %2$u.%3$u or newer."
 msgstr ""
@@ -536,16 +611,16 @@ msgstr ""
 #. * TRANSLATORS: Basic error message when we can't handle the graphics
 #. driver.
 #. Font support is limited here, so do not use advanced typography *
-#: ../../../../src/graphic/gl/initialize.cc:247
+#: ../../../../src/graphic/gl/initialize.cc:245
 #, c-format
 msgid "The %1$s needs to be version %2$u.%3$u or newer."
 msgstr ""
 
-#: ../../../../src/graphic/gl/initialize.cc:263
+#: ../../../../src/graphic/gl/initialize.cc:261
 msgid "OpenGL"
 msgstr ""
 
-#: ../../../../src/graphic/gl/initialize.cc:310
+#: ../../../../src/graphic/gl/initialize.cc:308
 msgid "Shading Language"
 msgstr ""
 
@@ -618,27 +693,27 @@ msgstr ""
 msgid "off"
 msgstr ""
 
-#: ../../../../src/logic/addons.cc:48 ../../../../src/ui/basic/dropdown.cc:360
-#: ../../../../src/ui/basic/dropdown.cc:362
+#: ../../../../src/logic/addons.cc:48 ../../../../src/ui/basic/dropdown.cc:361
+#: ../../../../src/ui/basic/dropdown.cc:363
 #: ../../../../src/ui/editor/editorinteractive.cc:1279
-#: ../../../../src/ui/fsmenu/addons/contact.cc:82
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2022
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2033
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2105
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2113
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2138
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2208
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2318
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2398
+#: ../../../../src/ui/fsmenu/addons/contact.cc:81
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1984
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1995
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2067
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2075
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2100
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2170
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2280
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2360
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:108
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:315
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:589
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:746
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:316
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:597
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:754
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:576
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:582
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:126
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:330
-#: ../../../../src/ui/fsmenu/main.cc:305 ../../../../src/wlapplication.cc:2033
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:125
+#: ../../../../src/ui/fsmenu/launch_mpg.cc:315
+#: ../../../../src/ui/fsmenu/main.cc:305 ../../../../src/wlapplication.cc:2037
 msgid "Error"
 msgstr ""
 
@@ -658,7 +733,7 @@ msgstr ""
 #: ../../../../src/ui/editor/field_info_window.cc:229
 #: ../../../../src/ui/fsmenu/mapdetailsbox.cc:161
 #: ../../../../src/ui/fsmenu/netsetup_lan.cc:143
-#: ../../../../src/ui/shared/mapdetails.cc:138
+#: ../../../../src/ui/shared/mapdetails.cc:136
 #: ../../../../src/ui/wui/minimap.cc:142
 msgid "Map"
 msgstr ""
@@ -1160,7 +1235,7 @@ msgstr ""
 
 #. * TRANSLATORS: A world name for the random map generator in the editor
 #: ../../../../src/logic/map.cc:66
-#: ../../../../src/ui/editor/main_menu_random_map.cc:320
+#: ../../../../src/ui/editor/main_menu_random_map.cc:312
 msgid "Wasteland"
 msgstr ""
 
@@ -1173,7 +1248,7 @@ msgstr ""
 #: ../../../../src/logic/map.h:246
 #: ../../../../src/ui/editor/editorinteractive.cc:1339
 #: ../../../../src/ui/editor/main_menu_new_map.cc:115
-#: ../../../../src/ui/editor/main_menu_random_map.cc:629
+#: ../../../../src/ui/editor/main_menu_random_map.cc:621
 #: ../../../../src/ui/editor/main_menu_save_map.cc:144
 #: ../../../../src/ui/shared/mapdata.cc:50
 msgid "No Name"
@@ -1183,8 +1258,8 @@ msgstr ""
 #: ../../../../src/logic/map.h:247
 #: ../../../../src/ui/editor/editorinteractive.cc:1342
 #: ../../../../src/ui/editor/main_menu_new_map.cc:116
-#: ../../../../src/ui/editor/main_menu_random_map.cc:630
-#: ../../../../src/ui/fsmenu/addons/packager.cc:412
+#: ../../../../src/ui/editor/main_menu_random_map.cc:622
+#: ../../../../src/ui/fsmenu/addons/packager.cc:409
 msgctxt "author_name"
 msgid "Unknown"
 msgstr ""
@@ -1564,7 +1639,7 @@ msgstr ""
 #. * TRANSLATORS: Percent in building statistics window, e.g. 85%
 #. * TRANSLATORS: If you wish to add a space, translate as '%i %%'
 #: ../../../../src/logic/map_objects/tribes/productionsite.cc:484
-#: ../../../../src/ui/game/building_statistics_menu.cc:726
+#: ../../../../src/ui/game/building_statistics_menu.cc:723
 #, c-format
 msgid "%i%%"
 msgstr ""
@@ -1599,242 +1674,58 @@ msgid ""
 "able to build ferries."
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:402
-msgid "Destination Gone"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:402
-msgid "Ship Destination Vanished"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:403
-msgid "Your ship’s destination has disappeared."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:430
-msgid "Ship Arrived"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:430
-msgid "Ship Reached Destination"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:431
-msgid "Your ship has arrived at its destination."
-msgstr ""
-
-#. * TRANSLATORS: Ship fleets had to be split
-#: ../../../../src/logic/map_objects/tribes/ship.cc:595
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2283
-msgctxt "ship"
-msgid "Fleet split"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:595
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2283
-msgid "Ship Fleet split"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:596
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2284
-msgid ""
-"A ship fleet had to be split, because a terrain change blocked a passage."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:656
-msgid "A warship arrived at a known port build space."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:657
-msgid "An expedition ship arrived at a known port build space."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:658
-#: ../../../../src/logic/map_objects/tribes/ship.cc:666
-msgid "Port Space"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:658
-msgid "Port Space Spotted"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:664
-msgid "A warship found a new port build space."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:665
-msgid "An expedition ship found a new port build space."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:666
-msgid "Port Space Found"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:766
-msgid "Enemy Ship"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:766
-msgid "Enemy Ship Spotted"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:767
-msgid "A warship spotted an enemy ship."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:797
-#: ../../../../src/logic/map_objects/tribes/ship.cc:816
-msgid "Destination Unreachable"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:797
-#: ../../../../src/logic/map_objects/tribes/ship.cc:816
-msgid "Ship Destination Unreachable"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:798
-msgid "Your ship could not find a path to its destination."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:817
-#, c-format
-msgid "Your ship could not find a path to its destination port ‘%s’."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1335
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1618
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:97
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:364
 msgid "Enemy Ship Attacking"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1335
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1617
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:97
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:363
 msgid "Naval Attack"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1336
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:98
 #, c-format
 msgid "Your ship ‘%s’ is under attack from an enemy warship."
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1455
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:201
 msgid "Ship Destroyed"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1455
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:201
 msgid "Ship Sunk"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1456
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:202
 msgid "An enemy ship has destroyed your warship."
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1619
+#: ../../../../src/logic/map_objects/tribes/ship/battle.cc:365
 msgid "Your coast is under attack from an enemy warship."
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1900
-msgid "Island Circumnavigated"
-msgstr ""
-
-#. * TRANSLATORS: A ship has circumnavigated an island and is waiting
-#. for orders
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1900
-msgctxt "ship"
-msgid "Waiting"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1901
-msgid "An expedition ship sailed around its island without any events."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1966
-msgid "Coast Reached"
-msgstr ""
-
-#. * TRANSLATORS: A ship has discovered land
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1966
-msgid "Land Ahoy!"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:1967
-msgid ""
-"An expedition ship reached a coast and is waiting for further commands."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2020
-msgid "New port construction site is gone"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2020
-msgid "Port Lost!"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2021
-msgid "Unloading of wares failed, expedition is cancelled now."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2078
-msgid "No Port Can Be Built"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2078
-msgid "Port Space Lost!"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2079
-msgid ""
-"A discovered port build space is not available for building a port anymore."
-msgstr ""
-
-#. * TRANSLATORS: Warship ready
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2332
-msgctxt "ship"
-msgid "Warship"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2332
-msgid "Warship Ready"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2333
-msgid "A warship is waiting for your commands."
-msgstr ""
-
-#. * TRANSLATORS: Ship expedition ready
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2338
-msgctxt "ship"
-msgid "Expedition"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2338
-msgid "Expedition Ready"
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2339
-msgid "An expedition ship is waiting for your commands."
-msgstr ""
-
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2516
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:42
 msgctxt "ship_state"
 msgid "Sinking"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2518
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:44
 msgctxt "ship_state"
 msgid "Fighting"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2522
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:48
 msgctxt "ship_state"
 msgid "Refitting to Transport Ship"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2525
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:51
 msgctxt "ship_state"
 msgid "Refitting to Warship"
 msgstr ""
 
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2533
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:59
 #: ../../../../src/ui/game/seafaring_statistics_menu.cc:270
 msgctxt "ship_state"
 msgid "Warship"
@@ -1846,10 +1737,10 @@ msgstr ""
 #. * currently sailing to a specific destination note.
 #. * TRANSLATORS: This is a ship state. The ship is currently sailing
 #. * to a specific destination port without transporting wares.
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2539
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2549
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2555
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2569
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:65
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:75
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:81
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:95
 #, c-format
 msgctxt "ship_state"
 msgid "Sailing to %s"
@@ -1857,7 +1748,7 @@ msgstr ""
 
 #. * TRANSLATORS: This is a ship state. The ship is ready
 #. * to transport wares, but has nothing to do.
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2544
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:70
 #: ../../../../src/ui/game/seafaring_statistics_menu.cc:260
 msgctxt "ship_state"
 msgid "Empty"
@@ -1865,7 +1756,7 @@ msgstr ""
 
 #. * TRANSLATORS: This is a ship state. The ship is currently
 #. * transporting wares to a specific destination port.
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2564
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:90
 #, c-format
 msgctxt "ship_state"
 msgid "Shipping to %s"
@@ -1873,7 +1764,7 @@ msgstr ""
 
 #. * TRANSLATORS: This is a ship state. An expedition is waiting for your
 #. commands.
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2576
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:102
 #: ../../../../src/ui/game/seafaring_statistics_menu.cc:264
 msgctxt "ship_state"
 msgid "Waiting"
@@ -1881,14 +1772,14 @@ msgstr ""
 
 #. * TRANSLATORS: This is a ship state. An expedition is scouting for port
 #. spaces.
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2580
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:106
 #: ../../../../src/ui/game/seafaring_statistics_menu.cc:266
 msgctxt "ship_state"
 msgid "Scouting"
 msgstr ""
 
 #. * TRANSLATORS: This is a ship state. An expedition has found a port space.
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2584
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:110
 #: ../../../../src/ui/game/seafaring_statistics_menu.cc:268
 msgctxt "ship_state"
 msgid "Port Space Found"
@@ -1897,9 +1788,201 @@ msgstr ""
 #. * TRANSLATORS: This is a ship state. An expedition is unloading
 #. wares/workers to
 #. * build a port.
-#: ../../../../src/logic/map_objects/tribes/ship.cc:2589
+#: ../../../../src/logic/map_objects/tribes/ship/draw.cc:115
 msgctxt "ship_state"
 msgid "Founding a Colony"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:169
+msgid "A warship arrived at a known port build space."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:170
+msgid "An expedition ship arrived at a known port build space."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:171
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:179
+msgid "Port Space"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:171
+msgid "Port Space Spotted"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:177
+msgid "A warship found a new port build space."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:178
+msgid "An expedition ship found a new port build space."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:179
+msgid "Port Space Found"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:304
+msgid "No Port Can Be Built"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:304
+msgid "Port Space Lost!"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:305
+msgid ""
+"A discovered port build space is not available for building a port anymore."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/ship.cc:90
+msgid "A new ship has been built."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/ship.cc:90
+msgid "New Ship"
+msgstr ""
+
+#. * TRANSLATORS: Warship ready
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:80
+msgctxt "ship"
+msgid "Warship"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:80
+msgid "Warship Ready"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:81
+msgid "A warship is waiting for your commands."
+msgstr ""
+
+#. * TRANSLATORS: Ship expedition ready
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:86
+msgctxt "ship"
+msgid "Expedition"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:86
+msgid "Expedition Ready"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:87
+msgid "An expedition ship is waiting for your commands."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:127
+msgid "Enemy Ship"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:127
+msgid "Enemy Ship Spotted"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:128
+msgid "A warship spotted an enemy ship."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:158
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:177
+msgid "Destination Unreachable"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:158
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:177
+msgid "Ship Destination Unreachable"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:159
+msgid "Your ship could not find a path to its destination."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_expedition.cc:178
+#, c-format
+msgid "Your ship could not find a path to its destination port ‘%s’."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:144
+msgid "Island Circumnavigated"
+msgstr ""
+
+#. * TRANSLATORS: A ship has circumnavigated an island and is waiting
+#. for orders
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:144
+msgctxt "ship"
+msgid "Waiting"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:145
+msgid "An expedition ship sailed around its island without any events."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:210
+msgid "Coast Reached"
+msgstr ""
+
+#. * TRANSLATORS: A ship has discovered land
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:210
+msgid "Land Ahoy!"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:211
+msgid ""
+"An expedition ship reached a coast and is waiting for further commands."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:264
+msgid "New port construction site is gone"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:264
+msgid "Port Lost!"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:265
+msgid "Unloading of wares failed, expedition is cancelled now."
+msgstr ""
+
+#. * TRANSLATORS: Ship fleets had to be split
+#: ../../../../src/logic/map_objects/tribes/ship/task_movement.cc:86
+#: ../../../../src/logic/map_objects/tribes/ship/task_transport.cc:96
+msgctxt "ship"
+msgid "Fleet split"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_movement.cc:86
+#: ../../../../src/logic/map_objects/tribes/ship/task_transport.cc:96
+msgid "Ship Fleet split"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_movement.cc:87
+#: ../../../../src/logic/map_objects/tribes/ship/task_transport.cc:97
+msgid ""
+"A ship fleet had to be split, because a terrain change blocked a passage."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_ship.cc:81
+msgid "Destination Gone"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_ship.cc:81
+msgid "Ship Destination Vanished"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_ship.cc:82
+msgid "Your ship’s destination has disappeared."
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_ship.cc:109
+msgid "Ship Arrived"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_ship.cc:109
+msgid "Ship Reached Destination"
+msgstr ""
+
+#: ../../../../src/logic/map_objects/tribes/ship/task_ship.cc:110
+msgid "Your ship has arrived at its destination."
 msgstr ""
 
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
@@ -2112,17 +2195,17 @@ msgstr ""
 msgid "Saving game…"
 msgstr ""
 
-#: ../../../../src/logic/save_handler.cc:152
+#: ../../../../src/logic/save_handler.cc:153
 msgid "Saving skipped"
 msgstr ""
 
-#: ../../../../src/logic/save_handler.cc:170
-#: ../../../../src/ui/game/main_menu_save_game.cc:377
+#: ../../../../src/logic/save_handler.cc:171
+#: ../../../../src/ui/game/main_menu_save_game.cc:379
 msgid "Saving failed!"
 msgstr ""
 
-#: ../../../../src/logic/save_handler.cc:186
-#: ../../../../src/ui/game/main_menu_save_game.cc:360
+#: ../../../../src/logic/save_handler.cc:187
+#: ../../../../src/ui/game/main_menu_save_game.cc:362
 msgid "Game saved"
 msgstr ""
 
@@ -2130,8 +2213,8 @@ msgstr ""
 #: ../../../../src/logic/single_player_game_settings_provider.cc:106
 #: ../../../../src/map_io/map_player_names_and_tribes_packet.cc:65
 #: ../../../../src/map_io/map_player_names_and_tribes_packet.cc:99
-#: ../../../../src/ui/editor/player_menu.cc:169
-#: ../../../../src/ui/editor/player_menu.cc:299
+#: ../../../../src/ui/editor/player_menu.cc:171
+#: ../../../../src/ui/editor/player_menu.cc:297
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:140
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:208
 #: ../../../../src/ui/fsmenu/singleplayersetupbox.cc:63
@@ -2207,7 +2290,7 @@ msgstr ""
 #: ../../../../src/map_io/widelands_map_loader.cc:275
 #: ../../../../src/ui/editor/editorinteractive.cc:352
 #: ../../../../src/ui/editor/field_info_window.cc:220
-#: ../../../../src/ui/editor/main_menu_random_map.cc:114
+#: ../../../../src/ui/editor/main_menu_random_map.cc:112
 #: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:42
 msgid "Resources"
 msgstr ""
@@ -2339,7 +2422,7 @@ msgstr ""
 #: ../../../../src/network/gameclient.cc:171
 #: ../../../../src/network/gamehost.cc:580
 #: ../../../../src/ui/fsmenu/launch_spg.cc:174
-#: ../../../../src/wlapplication.cc:919
+#: ../../../../src/wlapplication.cc:920
 msgid "Preparing game…"
 msgstr ""
 
@@ -2356,42 +2439,42 @@ msgid ""
 " you tried to connect."
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:838
+#: ../../../../src/network/gameclient.cc:842
 #, c-format
 msgid "%u add-on mismatch detected:\n"
 msgid_plural "%u add-on mismatches detected:\n"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/network/gameclient.cc:840
+#: ../../../../src/network/gameclient.cc:844
 #, c-format
 msgid ""
 "%1$s\n"
 "• ‘%2$s’ required by host not found"
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:843
+#: ../../../../src/network/gameclient.cc:847
 #, c-format
 msgid ""
 "%1$s\n"
 "• ‘%2$s’ installed at version %3$s but host uses version %4$s"
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:1010
+#: ../../../../src/network/gameclient.cc:1014
 msgid "/me ’s file failed md5 checksumming."
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:1052
+#: ../../../../src/network/gameclient.cc:1056
 msgid ""
 "/me checked the received file. Although md5 check summing succeeded, I can "
 "not handle the file."
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:1374
+#: ../../../../src/network/gameclient.cc:1404
 msgid "Disconnected"
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:1375
+#: ../../../../src/network/gameclient.cc:1405
 #, c-format
 msgid ""
 "The connection with the host was lost for the following reason:\n"
@@ -2513,13 +2596,13 @@ msgid ""
 "Probably some other process is already running a server on our port."
 msgstr ""
 
-#: ../../../../src/network/gamehost.cc:1681
-#: ../../../../src/ui/editor/main_menu_random_map.cc:747
+#: ../../../../src/network/gamehost.cc:1702
+#: ../../../../src/ui/editor/main_menu_random_map.cc:739
 #, c-format
 msgid "Computer %u"
 msgstr ""
 
-#: ../../../../src/network/gamehost.cc:1940
+#: ../../../../src/network/gamehost.cc:1984
 #, c-format
 msgid "%li second"
 msgid_plural "%li seconds"
@@ -2746,12 +2829,12 @@ msgid ""
 "request in time."
 msgstr ""
 
-#: ../../../../src/network/net_addons.cc:896
+#: ../../../../src/network/net_addons.cc:926
 #, c-format
 msgid "Sending metadata for %s"
 msgstr ""
 
-#: ../../../../src/network/net_addons.cc:938
+#: ../../../../src/network/net_addons.cc:968
 #, c-format
 msgid "Uploading %s"
 msgstr ""
@@ -2929,8 +3012,13 @@ msgstr ""
 msgid "Cheating: Client %1$s now controls %2$s"
 msgstr ""
 
-#. * TRANSLATORS: %1 and %2 are user and player names
 #: ../../../../src/network/network_gaming_messages.cc:82
+#, c-format
+msgid "Client %1$s has enabled the following additional add-on(s): %2$s"
+msgstr ""
+
+#. * TRANSLATORS: %1 and %2 are user and player names
+#: ../../../../src/network/network_gaming_messages.cc:84
 #, c-format
 msgid "Client %1$s is cheating, acting as %2$s!"
 msgstr ""
@@ -2968,130 +3056,130 @@ msgid ""
 "%s"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:259
+#: ../../../../src/ui/basic/color_chooser.cc:260
 msgid "Choose Color…"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:278
-#: ../../../../src/ui/basic/messagebox.cc:111
-#: ../../../../src/ui/basic/text_prompt.cc:46
+#: ../../../../src/ui/basic/color_chooser.cc:279
+#: ../../../../src/ui/basic/messagebox.cc:115
+#: ../../../../src/ui/basic/text_prompt.cc:43
 #: ../../../../src/ui/editor/main_menu_load_or_save_map.cc:112
 #: ../../../../src/ui/editor/main_menu_map_options.cc:250
 #: ../../../../src/ui/editor/main_menu_save_map_make_directory.cc:62
 #: ../../../../src/ui/editor/player_menu.cc:87
-#: ../../../../src/ui/fsmenu/addons/manager.cc:522
-#: ../../../../src/ui/fsmenu/addons/packager.cc:134
+#: ../../../../src/ui/fsmenu/addons/manager.cc:491
+#: ../../../../src/ui/fsmenu/addons/packager.cc:131
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:197
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:488
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:720
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:496
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:728
 #: ../../../../src/ui/fsmenu/helpwindow.cc:56
 #: ../../../../src/ui/fsmenu/keyboard_options.cc:68
 #: ../../../../src/ui/fsmenu/keyboard_options.cc:232
 #: ../../../../src/ui/fsmenu/menu.cc:166
-#: ../../../../src/ui/fsmenu/options.cc:95
-#: ../../../../src/ui/fsmenu/training_wheel_options.cc:154
+#: ../../../../src/ui/fsmenu/options.cc:118
+#: ../../../../src/ui/fsmenu/training_wheel_options.cc:153
 #: ../../../../src/ui/game/main_menu_save_game.cc:100
 #: ../../../../src/ui/game/pinned_note.cc:51
 #: ../../../../src/ui/game/story_message_box.cc:72
-#: ../../../../src/ui/shared/addons_login_box.cc:54
+#: ../../../../src/ui/shared/addons_login_box.cc:51
 msgid "OK"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:287
-#: ../../../../src/ui/basic/messagebox.cc:120
-#: ../../../../src/ui/basic/text_prompt.cc:55
+#: ../../../../src/ui/basic/color_chooser.cc:288
+#: ../../../../src/ui/basic/messagebox.cc:124
+#: ../../../../src/ui/basic/text_prompt.cc:52
 #: ../../../../src/ui/editor/main_menu_load_or_save_map.cc:113
 #: ../../../../src/ui/editor/main_menu_map_options.cc:258
 #: ../../../../src/ui/editor/main_menu_new_map.cc:70
-#: ../../../../src/ui/editor/main_menu_random_map.cc:871
+#: ../../../../src/ui/editor/main_menu_random_map.cc:863
 #: ../../../../src/ui/editor/main_menu_save_map_make_directory.cc:70
-#: ../../../../src/ui/fsmenu/addons/contact.cc:56
+#: ../../../../src/ui/fsmenu/addons/contact.cc:55
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:213
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:496
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:63
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:504
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:62
 #: ../../../../src/ui/fsmenu/keyboard_options.cc:63
 #: ../../../../src/ui/fsmenu/login_box.cc:46
-#: ../../../../src/ui/fsmenu/options.cc:93
-#: ../../../../src/ui/fsmenu/training_wheel_options.cc:108
+#: ../../../../src/ui/fsmenu/options.cc:116
+#: ../../../../src/ui/fsmenu/training_wheel_options.cc:107
 #: ../../../../src/ui/game/economy_options_window.cc:683
 #: ../../../../src/ui/game/main_menu_save_game.cc:99
 #: ../../../../src/ui/game/pinned_note.cc:67
-#: ../../../../src/ui/shared/addons_login_box.cc:63
+#: ../../../../src/ui/shared/addons_login_box.cc:60
 msgid "Cancel"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:296
+#: ../../../../src/ui/basic/color_chooser.cc:297
 msgid "Initial Color"
 msgstr ""
 
 #. * TRANSLATORS: First letter of the word "Red"
-#: ../../../../src/ui/basic/color_chooser.cc:305
+#: ../../../../src/ui/basic/color_chooser.cc:306
 msgctxt "color"
 msgid "R"
 msgstr ""
 
 #. * TRANSLATORS: First letter of the word "Green"
-#: ../../../../src/ui/basic/color_chooser.cc:314
+#: ../../../../src/ui/basic/color_chooser.cc:315
 msgctxt "color"
 msgid "G"
 msgstr ""
 
 #. * TRANSLATORS: First letter of the word "Blue"
-#: ../../../../src/ui/basic/color_chooser.cc:323
+#: ../../../../src/ui/basic/color_chooser.cc:324
 msgctxt "color"
 msgid "B"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:333
+#: ../../../../src/ui/basic/color_chooser.cc:334
 msgid "Default Color"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:345
+#: ../../../../src/ui/basic/color_chooser.cc:343
 msgid "Red"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:358
+#: ../../../../src/ui/basic/color_chooser.cc:354
 msgid "Green"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:371
+#: ../../../../src/ui/basic/color_chooser.cc:365
 msgid "Blue"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:490
+#: ../../../../src/ui/basic/color_chooser.cc:486
 msgid "Remove from favorites"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:490
-#: ../../../../src/ui/fsmenu/addons/packager.cc:109
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:171
+#: ../../../../src/ui/basic/color_chooser.cc:486
+#: ../../../../src/ui/fsmenu/addons/packager.cc:106
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:168
 #: ../../../../src/ui/game/quicknavigation.cc:286
 msgid "–"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:497
+#: ../../../../src/ui/basic/color_chooser.cc:493
 #: ../../../../src/ui/editor/main_menu_map_options.cc:108
-#: ../../../../src/ui/fsmenu/addons/packager.cc:100
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:153
+#: ../../../../src/ui/fsmenu/addons/packager.cc:97
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:150
 #: ../../../../src/ui/game/quicknavigation.cc:196
 msgid "+"
 msgstr ""
 
-#: ../../../../src/ui/basic/color_chooser.cc:497
+#: ../../../../src/ui/basic/color_chooser.cc:493
 msgid "Add current color to favorites"
 msgstr ""
 
-#: ../../../../src/ui/basic/dropdown.cc:113
+#: ../../../../src/ui/basic/dropdown.cc:114
 msgctxt "dropdown"
 msgid "Select Item"
 msgstr ""
 
 #. * TRANSLATORS: Label: Value.
 #. * TRANSLATORS: %1% = terrain name, %2% = list of terrain types
-#: ../../../../src/ui/basic/dropdown.cc:308
-#: ../../../../src/ui/basic/dropdown.cc:360
-#: ../../../../src/ui/basic/dropdown.cc:431
-#: ../../../../src/ui/basic/dropdown.cc:439
+#: ../../../../src/ui/basic/dropdown.cc:309
+#: ../../../../src/ui/basic/dropdown.cc:361
+#: ../../../../src/ui/basic/dropdown.cc:432
+#: ../../../../src/ui/basic/dropdown.cc:440
 #: ../../../../src/ui/editor/tool_set_terrain_options_menu.cc:76
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:370
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:197
@@ -3099,7 +3187,7 @@ msgid "%1%: %2%"
 msgstr ""
 
 #. * TRANSLATORS: Selection in Dropdown menus.
-#: ../../../../src/ui/basic/dropdown.cc:424
+#: ../../../../src/ui/basic/dropdown.cc:425
 msgctxt "dropdown"
 msgid "Not Selected"
 msgstr ""
@@ -3108,25 +3196,25 @@ msgstr ""
 msgid "No matches"
 msgstr ""
 
-#: ../../../../src/ui/basic/pagination.cc:39
+#: ../../../../src/ui/basic/pagination.cc:50
 msgid "Go to first page"
 msgstr ""
 
-#: ../../../../src/ui/basic/pagination.cc:48
+#: ../../../../src/ui/basic/pagination.cc:59
 msgid "Go to last page"
 msgstr ""
 
-#: ../../../../src/ui/basic/pagination.cc:56
+#: ../../../../src/ui/basic/pagination.cc:67
 msgid "Items per page"
 msgstr ""
 
-#: ../../../../src/ui/basic/pagination.cc:195
+#: ../../../../src/ui/basic/pagination.cc:208
 msgctxt "all_items"
 msgid "All"
 msgstr ""
 
-#: ../../../../src/ui/basic/pagination.cc:219
-#: ../../../../src/ui/basic/pagination.cc:228
+#: ../../../../src/ui/basic/pagination.cc:232
+#: ../../../../src/ui/basic/pagination.cc:241
 #, c-format
 msgid "Go to page %d"
 msgstr ""
@@ -3139,33 +3227,33 @@ msgstr ""
 msgid "Game ending – please wait…"
 msgstr ""
 
-#: ../../../../src/ui/basic/progresswindow.cc:83
-#: ../../../../src/wlapplication.cc:489
+#: ../../../../src/ui/basic/progresswindow.cc:80
+#: ../../../../src/wlapplication.cc:490
 msgid "Loading…"
 msgstr ""
 
-#: ../../../../src/ui/basic/spinbox.cc:151
+#: ../../../../src/ui/basic/spinbox.cc:161
 msgid "Decrease the value"
 msgstr ""
 
 #. * TRANSLATORS: You may want to treat this as "Decrease the value %s", you
 #. get
 #. the chance to translate the substituted text as "by <n units>"
-#: ../../../../src/ui/basic/spinbox.cc:155
-#: ../../../../src/ui/basic/spinbox.cc:183
+#: ../../../../src/ui/basic/spinbox.cc:165
+#: ../../../../src/ui/basic/spinbox.cc:193
 #, c-format
 msgid "Decrease the value by %s"
 msgstr ""
 
-#: ../../../../src/ui/basic/spinbox.cc:164
+#: ../../../../src/ui/basic/spinbox.cc:174
 msgid "Increase the value"
 msgstr ""
 
 #. * TRANSLATORS: You may want to treat this as "Increase the value %s", you
 #. get
 #. the chance to translate the substituted text as "by <n units>"
-#: ../../../../src/ui/basic/spinbox.cc:168
-#: ../../../../src/ui/basic/spinbox.cc:187
+#: ../../../../src/ui/basic/spinbox.cc:178
+#: ../../../../src/ui/basic/spinbox.cc:197
 #, c-format
 msgid "Increase the value by %s"
 msgstr ""
@@ -3173,7 +3261,7 @@ msgstr ""
 #. * TRANSLATORS: "Increase/Decrease the value by <n> minutes"
 #. You may want to treat this as "by <n> minutes", depending on how you
 #. translated "Increase/Decrease the value by %s".
-#: ../../../../src/ui/basic/spinbox.cc:513
+#: ../../../../src/ui/basic/spinbox.cc:473
 #, c-format
 msgctxt "spinbox_change"
 msgid "%d minute"
@@ -3182,8 +3270,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. * TRANSLATORS: The current value of a spinbox
-#: ../../../../src/ui/basic/spinbox.cc:516
-#: ../../../../src/ui/basic/spinbox.cc:567
+#: ../../../../src/ui/basic/spinbox.cc:476
+#: ../../../../src/ui/basic/spinbox.cc:527
 #, c-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -3193,7 +3281,7 @@ msgstr[1] ""
 #. * TRANSLATORS: "Increase/Decrease the value by <n> hours"
 #. You may want to treat this as "by <n> hours", depending on how you
 #. translated "Increase/Decrease the value by %s".
-#: ../../../../src/ui/basic/spinbox.cc:526
+#: ../../../../src/ui/basic/spinbox.cc:486
 #, c-format
 msgctxt "spinbox_change"
 msgid "%d hour"
@@ -3202,8 +3290,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. * TRANSLATORS: The current value of a spinbox
-#: ../../../../src/ui/basic/spinbox.cc:529
-#: ../../../../src/ui/basic/spinbox.cc:555
+#: ../../../../src/ui/basic/spinbox.cc:489
+#: ../../../../src/ui/basic/spinbox.cc:515
 #, c-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -3216,7 +3304,7 @@ msgstr[1] ""
 #. translated "Increase/Decrease the value by %s". You can also defer
 #. translation
 #. of "by X hours" and "by Y minutes".
-#: ../../../../src/ui/basic/spinbox.cc:541
+#: ../../../../src/ui/basic/spinbox.cc:501
 #, c-format
 msgctxt "spinbox_change_hours_mins"
 msgid "%1$s and %2$s"
@@ -3227,7 +3315,7 @@ msgstr ""
 #. You may want to treat this as "by <n> hours", depending on how you
 #. translated
 #. "Increase/Decrease the value by %s" and "%1$s and %2$s".
-#: ../../../../src/ui/basic/spinbox.cc:552
+#: ../../../../src/ui/basic/spinbox.cc:512
 #, c-format
 msgctxt "spinbox_change_hours_mins"
 msgid "%d hour"
@@ -3239,7 +3327,7 @@ msgstr[1] ""
 #. The minutes part of "Increase/Decrease the value by X hours and Y minutes"
 #. You may want to treat this as "by <n> minutes", depending on how you
 #. translated "Increase/Decrease the value by %s" and "%1$s and %2$s".
-#: ../../../../src/ui/basic/spinbox.cc:564
+#: ../../../../src/ui/basic/spinbox.cc:524
 #, c-format
 msgctxt "spinbox_change_hours_mins"
 msgid "%d minute"
@@ -3250,7 +3338,7 @@ msgstr[1] ""
 #. * TRANSLATORS: "Increase/Decrease the value by <n> weeks"
 #. You may want to treat this as "by <n> weeks", depending on how you
 #. translated "Increase/Decrease the value by %s".
-#: ../../../../src/ui/basic/spinbox.cc:577
+#: ../../../../src/ui/basic/spinbox.cc:537
 #, c-format
 msgctxt "spinbox_change"
 msgid "%d week"
@@ -3259,7 +3347,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. * TRANSLATORS: The current value of a spinbox
-#: ../../../../src/ui/basic/spinbox.cc:580
+#: ../../../../src/ui/basic/spinbox.cc:540
 #, c-format
 msgid "%d week"
 msgid_plural "%d weeks"
@@ -3269,7 +3357,7 @@ msgstr[1] ""
 #. * TRANSLATORS: "Increase/Decrease the value by <n> pixels"
 #. You may want to treat this as "by <n> pixels", depending on how you
 #. translated "Increase/Decrease the value by %s".
-#: ../../../../src/ui/basic/spinbox.cc:586
+#: ../../../../src/ui/basic/spinbox.cc:546
 #, c-format
 msgctxt "spinbox_change"
 msgid "%d pixel"
@@ -3278,7 +3366,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. * TRANSLATORS: The current value of a spinbox
-#: ../../../../src/ui/basic/spinbox.cc:589
+#: ../../../../src/ui/basic/spinbox.cc:549
 #, c-format
 msgid "%d pixel"
 msgid_plural "%d pixels"
@@ -3288,7 +3376,7 @@ msgstr[1] ""
 #. * TRANSLATORS: "Increase/Decrease the value by <n> fields"
 #. You may want to treat this as "by <n> fields", depending on how you
 #. translated "Increase/Decrease the value by %s".
-#: ../../../../src/ui/basic/spinbox.cc:595
+#: ../../../../src/ui/basic/spinbox.cc:555
 #, c-format
 msgctxt "spinbox_change"
 msgid "%d field"
@@ -3297,7 +3385,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. * TRANSLATORS: The current value of a spinbox
-#: ../../../../src/ui/basic/spinbox.cc:598
+#: ../../../../src/ui/basic/spinbox.cc:558
 #, c-format
 msgid "%d field"
 msgid_plural "%d fields"
@@ -3307,16 +3395,16 @@ msgstr[1] ""
 #. * TRANSLATORS: "Increase/Decrease the value by <n>%"
 #. You may want to treat this as "by <n>%", depending on how you
 #. translated "Increase/Decrease the value by %s".
-#: ../../../../src/ui/basic/spinbox.cc:604
+#: ../../../../src/ui/basic/spinbox.cc:564
 #, c-format
 msgctxt "spinbox_change"
 msgid "%i %%"
 msgstr ""
 
 #. * TRANSLATORS: The current value of a spinbox
-#: ../../../../src/ui/basic/spinbox.cc:607
-#: ../../../../src/ui/editor/main_menu_random_map.cc:193
-#: ../../../../src/ui/editor/main_menu_random_map.cc:509
+#: ../../../../src/ui/basic/spinbox.cc:567
+#: ../../../../src/ui/editor/main_menu_random_map.cc:185
+#: ../../../../src/ui/editor/main_menu_random_map.cc:501
 #, c-format
 msgid "%i %%"
 msgstr ""
@@ -3324,24 +3412,24 @@ msgstr ""
 #. * TRANSLATORS: "Increase/Decrease the value by <n>"
 #. You may want to treat this as "by <n>", depending on how you
 #. translated "Increase/Decrease the value by %s".
-#: ../../../../src/ui/basic/spinbox.cc:613
+#: ../../../../src/ui/basic/spinbox.cc:573
 #, c-format
 msgctxt "spinbox_change"
 msgid "%d"
 msgstr ""
 
-#: ../../../../src/ui/basic/table.cc:157
+#: ../../../../src/ui/basic/table.cc:163
 msgid "Click to reverse sorting"
 msgstr ""
 
-#: ../../../../src/ui/basic/table.cc:157
+#: ../../../../src/ui/basic/table.cc:163
 msgid "Click to sort by this column"
 msgstr ""
 
 #. * TRANSLATORS: Tooltip format for table headers: %1 is column description,
 #. %2 is
 #. "Click to sort ..." or "Click to reverse..."
-#: ../../../../src/ui/basic/table.cc:163
+#: ../../../../src/ui/basic/table.cc:169
 #, c-format
 msgid "%1$s<br>(%2$s)"
 msgstr ""
@@ -3373,7 +3461,7 @@ msgstr ""
 
 #: ../../../../src/ui/basic/textinput.cc:385
 #: ../../../../src/ui/editor/main_menu_map_options.cc:61
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:438
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:435
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:69
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:94
 #: ../../../../src/ui/game/economy_options_window.cc:684
@@ -3459,7 +3547,7 @@ msgstr ""
 
 #. * TRANSLATORS: %s are the currently selected items in an editor tool
 #: ../../../../src/ui/editor/categorized_item_selection_menu.h:214
-#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:189
+#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:185
 #, c-format
 msgid "Current: %s"
 msgstr ""
@@ -3530,7 +3618,7 @@ msgstr ""
 
 #. * TRANSLATORS: An entry in the editor's main menu
 #: ../../../../src/ui/editor/editorinteractive.cc:222
-#: ../../../../src/ui/editor/main_menu_random_map.cc:853
+#: ../../../../src/ui/editor/main_menu_random_map.cc:845
 #: ../../../../src/wlapplication_options.cc:456
 msgid "New Random Map"
 msgstr ""
@@ -3584,7 +3672,7 @@ msgstr ""
 
 #. * TRANSLATORS: An entry in the editor's tool menu
 #: ../../../../src/ui/editor/editorinteractive.cc:310
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:96
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:90
 msgid "Random height"
 msgstr ""
 
@@ -3705,7 +3793,7 @@ msgid "Hide Building Spaces"
 msgstr ""
 
 #: ../../../../src/ui/editor/editorinteractive.cc:477
-#: ../../../../src/ui/fsmenu/options.cc:305
+#: ../../../../src/ui/fsmenu/options.cc:330
 #: ../../../../src/ui/wui/interactive_gamebase.cc:271
 msgid "Show Building Spaces"
 msgstr ""
@@ -3823,7 +3911,7 @@ msgid "Are you sure you wish to exit the editor?"
 msgstr ""
 
 #: ../../../../src/ui/editor/editorinteractive.cc:1281
-#: ../../../../src/ui/fsmenu/main.cc:289 ../../../../src/wlapplication.cc:2035
+#: ../../../../src/ui/fsmenu/main.cc:289 ../../../../src/wlapplication.cc:2039
 #, c-format
 msgid ""
 "An error has occured. The error message is:\n"
@@ -3905,7 +3993,7 @@ msgid "The add-on could not be written to the disk."
 msgstr ""
 
 #: ../../../../src/ui/editor/editorinteractive.cc:1698
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:109
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:108
 msgid "Uploading…"
 msgstr ""
 
@@ -4054,7 +4142,7 @@ msgid "Author: %s"
 msgstr ""
 
 #: ../../../../src/ui/editor/field_info_window.cc:244
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:297
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:294
 #: ../../../../src/ui/fsmenu/main.cc:468
 #: ../../../../src/ui/fsmenu/mapdetailsbox.cc:126
 #, c-format
@@ -4080,7 +4168,7 @@ msgstr ""
 #: ../../../../src/ui/editor/help.cc:36
 #: ../../../../src/ui/fsmenu/login_box.cc:255
 #: ../../../../src/ui/fsmenu/main.cc:287
-#: ../../../../src/ui/fsmenu/main.cc:1191
+#: ../../../../src/ui/fsmenu/main.cc:1193
 #: ../../../../src/ui/game/tribal_encyclopedia.cc:55
 #: ../../../../src/ui/wui/encyclopedia_window.cc:146
 msgid "Error!"
@@ -4089,7 +4177,7 @@ msgstr ""
 #. * TRANSLATORS: Directory name for user maps in map selection
 #: ../../../../src/ui/editor/main_menu_load_map.cc:113
 #: ../../../../src/ui/editor/main_menu_save_map.cc:283
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:217
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:214
 #: ../../../../src/ui/shared/mapdata.cc:199
 msgid "My Maps"
 msgstr ""
@@ -4165,14 +4253,14 @@ msgid "Map name:"
 msgstr ""
 
 #: ../../../../src/ui/editor/main_menu_map_options.cc:366
-#: ../../../../src/ui/fsmenu/addons/packager.cc:166
+#: ../../../../src/ui/fsmenu/addons/packager.cc:163
 msgid "Author:"
 msgstr ""
 
 #: ../../../../src/ui/editor/main_menu_map_options.cc:372
-#: ../../../../src/ui/fsmenu/addons/packager.cc:189
+#: ../../../../src/ui/fsmenu/addons/packager.cc:186
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:161
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:78
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:77
 msgid "Description:"
 msgstr ""
 
@@ -4222,7 +4310,7 @@ msgstr ""
 #. * TRANSLATORS: Map Options: Waterways are disabled
 #. * TRANSLATORS: Placeholder for scroll direction when function should not
 #. use scroll wheel
-#: ../../../../src/ui/editor/main_menu_map_options.cc:451
+#: ../../../../src/ui/editor/main_menu_map_options.cc:450
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:57
 msgid "Disabled"
 msgstr ""
@@ -4243,7 +4331,7 @@ msgid "Main Options"
 msgstr ""
 
 #: ../../../../src/ui/editor/main_menu_map_options.cc:502
-#: ../../../../src/ui/shared/mapdetails.cc:179
+#: ../../../../src/ui/shared/mapdetails.cc:177
 msgid "Tags"
 msgstr ""
 
@@ -4272,111 +4360,111 @@ msgstr ""
 msgid "Creating empty map…"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:81
+#: ../../../../src/ui/editor/main_menu_random_map.cc:78
 #: ../../../../src/ui/shared/gamedetails.cc:169
 msgid "Players:"
 msgstr ""
 
 #. * TRANSLATORS: Amount of resources in the random map generator in the
 #. editor
-#: ../../../../src/ui/editor/main_menu_random_map.cc:88
+#: ../../../../src/ui/editor/main_menu_random_map.cc:86
 msgid "Low"
 msgstr ""
 
 #. * TRANSLATORS: Amount of resources in the random map generator in the
 #. editor
-#: ../../../../src/ui/editor/main_menu_random_map.cc:90
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:277
+#: ../../../../src/ui/editor/main_menu_random_map.cc:88
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:278
 msgid "Medium"
 msgstr ""
 
 #. * TRANSLATORS: Amount of resources in the random map generator in the
 #. editor
-#: ../../../../src/ui/editor/main_menu_random_map.cc:92
+#: ../../../../src/ui/editor/main_menu_random_map.cc:90
 msgid "High"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:102
+#: ../../../../src/ui/editor/main_menu_random_map.cc:100
 msgid "Climate"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:126
+#: ../../../../src/ui/editor/main_menu_random_map.cc:124
 msgid "Terrain Distribution"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:143
+#: ../../../../src/ui/editor/main_menu_random_map.cc:138
 msgid "Water:"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:157
+#: ../../../../src/ui/editor/main_menu_random_map.cc:150
 msgid "Land:"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:171
+#: ../../../../src/ui/editor/main_menu_random_map.cc:162
 msgid "Wasteland:"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:184
+#: ../../../../src/ui/editor/main_menu_random_map.cc:176
 msgid "Mountains:"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:195
+#: ../../../../src/ui/editor/main_menu_random_map.cc:187
 msgid "Island mode"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:220
+#: ../../../../src/ui/editor/main_menu_random_map.cc:212
 msgid "Random number:"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:235
+#: ../../../../src/ui/editor/main_menu_random_map.cc:227
 msgid "Generate a new random number"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:244
+#: ../../../../src/ui/editor/main_menu_random_map.cc:236
 msgid "Map ID:"
 msgstr ""
 
 #. * TRANSLATORS: Default Map Generator
-#: ../../../../src/ui/editor/main_menu_random_map.cc:257
+#: ../../../../src/ui/editor/main_menu_random_map.cc:249
 msgctxt "map_generator"
 msgid "Default"
 msgstr ""
 
 #. * TRANSLATORS: Random Climate
-#: ../../../../src/ui/editor/main_menu_random_map.cc:285
+#: ../../../../src/ui/editor/main_menu_random_map.cc:277
 msgctxt "climate"
 msgid "Random"
 msgstr ""
 
 #. * TRANSLATORS: Default Terrain Distribution
-#: ../../../../src/ui/editor/main_menu_random_map.cc:316
+#: ../../../../src/ui/editor/main_menu_random_map.cc:308
 msgctxt "terrain"
 msgid "Default"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:318
+#: ../../../../src/ui/editor/main_menu_random_map.cc:310
 msgid "Alpine"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:319
+#: ../../../../src/ui/editor/main_menu_random_map.cc:311
 msgid "Atoll"
 msgstr ""
 
 #. * TRANSLATORS: Random Terrain Distribution
-#: ../../../../src/ui/editor/main_menu_random_map.cc:322
+#: ../../../../src/ui/editor/main_menu_random_map.cc:314
 msgctxt "terrain"
 msgid "Random"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:633
+#: ../../../../src/ui/editor/main_menu_random_map.cc:625
 msgid "Generating random map…"
 msgstr ""
 
 #. * TRANSLATORS: Window title. This is shown after a random map has been
 #. created in the
 #. editor.
-#: ../../../../src/ui/editor/main_menu_random_map.cc:702
-#: ../../../../src/ui/editor/main_menu_random_map.cc:736
+#: ../../../../src/ui/editor/main_menu_random_map.cc:694
+#: ../../../../src/ui/editor/main_menu_random_map.cc:728
 #: ../../../../src/ui/fsmenu/main.cc:440
 msgid "Random Map"
 msgstr ""
@@ -4387,7 +4475,7 @@ msgstr ""
 #. * TRANSLATORS: as long as the user understands that he needs to check the
 #. player
 #. positions.
-#: ../../../../src/ui/editor/main_menu_random_map.cc:708
+#: ../../../../src/ui/editor/main_menu_random_map.cc:700
 msgid ""
 "The map has been generated. Please double-check the player starting "
 "positions to make sure that your carriers won’t drown, or be stuck on an "
@@ -4399,29 +4487,29 @@ msgstr ""
 #. * TRANSLATORS: You don't need to be literal with your translation, as long
 #. as
 #. * TRANSLATORS: the user understands that the map's quality is pretty poor.
-#: ../../../../src/ui/editor/main_menu_random_map.cc:714
+#: ../../../../src/ui/editor/main_menu_random_map.cc:706
 msgid ""
 "The map generator could not produce a good-enough map with the provided "
 "settings. This map will probably need extensive editing to be playable. "
 "Consider creating a new map with different parameters."
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:737
+#: ../../../../src/ui/editor/main_menu_random_map.cc:729
 msgid "The Widelands Random Map Generator"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:739
+#: ../../../../src/ui/editor/main_menu_random_map.cc:731
 msgid ""
 "This map was generated automatically by the Widelands Random Map Generator."
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:747
+#: ../../../../src/ui/editor/main_menu_random_map.cc:739
 #: ../../../../src/ui/game/marketwindow.cc:68
 #: ../../../../src/ui/game/summary.cc:117
 msgid "Player"
 msgstr ""
 
-#: ../../../../src/ui/editor/main_menu_random_map.cc:863
+#: ../../../../src/ui/editor/main_menu_random_map.cc:855
 msgid "Generate Map"
 msgstr ""
 
@@ -4457,7 +4545,7 @@ msgid "Error while creating directory ‘%s’."
 msgstr ""
 
 #: ../../../../src/ui/editor/main_menu_save_map.cc:312
-#: ../../../../src/ui/game/main_menu_save_game.cc:325
+#: ../../../../src/ui/game/main_menu_save_game.cc:327
 #, c-format
 msgid "A file with the name ‘%s’ already exists. Overwrite?"
 msgstr ""
@@ -4523,8 +4611,8 @@ msgid "Number of players"
 msgstr ""
 
 #. * TRANSLATORS: Header for campaign tribe
-#: ../../../../src/ui/editor/player_menu.cc:195
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:482
+#: ../../../../src/ui/editor/player_menu.cc:198
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:479
 #: ../../../../src/ui/fsmenu/campaign_select.cc:48
 #: ../../../../src/ui/fsmenu/campaigndetails.cc:56
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:227
@@ -4532,7 +4620,7 @@ msgstr ""
 msgid "Tribe"
 msgstr ""
 
-#: ../../../../src/ui/editor/player_menu.cc:203
+#: ../../../../src/ui/editor/player_menu.cc:206
 #: ../../../../src/ui/fsmenu/mapdetailsbox.cc:32
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:461
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:97
@@ -4540,7 +4628,7 @@ msgctxt "tribe"
 msgid "Random"
 msgstr ""
 
-#: ../../../../src/ui/editor/player_menu.cc:205
+#: ../../../../src/ui/editor/player_menu.cc:208
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:463
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:99
 msgid "The tribe will be selected at random."
@@ -4548,7 +4636,7 @@ msgstr ""
 
 #. * TRANSLATORS: Button tooltip in the editor for using a player's starting
 #. position tool
-#: ../../../../src/ui/editor/player_menu.cc:223
+#: ../../../../src/ui/editor/player_menu.cc:226
 msgid "Set this player’s starting position"
 msgstr ""
 
@@ -4556,62 +4644,62 @@ msgstr ""
 msgid "Height Tools Options"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:54
+#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:51
 msgid "Increase/Decrease height by:"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:67
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:75
+#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:62
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:68
 msgid "Set height to:"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:78
+#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:74
 msgid "Pick height from map …"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:79
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:115
+#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:75
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:114
 msgid "Select the height of a field by clicking on it on the map"
 msgstr ""
 
 #. * TRANSLATORS: Editor change height access keys. *
-#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:84
+#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:80
 msgid ""
 "Click on the map to increase, Shift + Click on the map to decrease terrain "
 "height"
 msgstr ""
 
 #. * TRANSLATORS: Editor set height access key. *
-#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:87
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:88
+#: ../../../../src/ui/editor/tool_change_height_options_menu.cc:83
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:82
 msgid "Ctrl + Click on the map to set terrain height"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:63
+#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:60
 msgid "Increase/Decrease amount by:"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:76
+#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:71
 msgid "Set amount to:"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:98
+#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:94
 msgid "Pick resource from map …"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:99
+#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:95
 msgid "Select a resource type by clicking on it on the map"
 msgstr ""
 
 #. * TRANSLATORS: Editor change rseources access keys. *
-#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:105
+#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:101
 msgid ""
 "Click on the map to increase, Shift + Click on the map to decrease the "
 "amount of the selected resource"
 msgstr ""
 
 #. * TRANSLATORS: Editor set rseources access key. *
-#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:109
+#: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:105
 msgid ""
 "Ctrl + Click on the map to set the amount of the selected resource. This "
 "will replace already set resources."
@@ -4621,27 +4709,27 @@ msgstr ""
 msgid "Random Height Options"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:49
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:46
 msgid "Minimum height:"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:62
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:57
 msgid "Maximum height:"
 msgstr ""
 
 #. * TRANSLATORS: Editor random height access key. *
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:82
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:85
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:76
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:79
 msgid ""
 "Click on the map to set terrain height to a random value within the "
 "specified range"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:106
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:100
 msgid "Fixed height"
 msgstr ""
 
-#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:123
+#: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:122
 msgid "Pick …"
 msgstr ""
 
@@ -4733,23 +4821,23 @@ msgid ""
 "Click to restore, Shift + Click to delete, and Ctrl + Click to pin an item."
 msgstr ""
 
-#: ../../../../src/ui/editor/toolsize_menu.cc:39
+#: ../../../../src/ui/editor/toolsize_menu.cc:37
 msgid "Tool Size"
 msgstr ""
 
-#: ../../../../src/ui/editor/toolsize_menu.cc:51
+#: ../../../../src/ui/editor/toolsize_menu.cc:46
 msgid "Size:"
 msgstr ""
 
-#: ../../../../src/ui/editor/toolsize_menu.cc:64
+#: ../../../../src/ui/editor/toolsize_menu.cc:57
 msgid "Gaps:"
 msgstr ""
 
-#: ../../../../src/ui/editor/toolsize_menu.cc:67
+#: ../../../../src/ui/editor/toolsize_menu.cc:61
 msgid "Radius of the active tool"
 msgstr ""
 
-#: ../../../../src/ui/editor/toolsize_menu.cc:68
+#: ../../../../src/ui/editor/toolsize_menu.cc:62
 msgid "Amount of random gaps in the tool’s area"
 msgstr ""
 
@@ -4766,23 +4854,23 @@ msgstr ""
 msgid "Technical Info"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/contact.cc:36
+#: ../../../../src/ui/fsmenu/addons/contact.cc:35
 msgid "Contact Form"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/contact.cc:48
+#: ../../../../src/ui/fsmenu/addons/contact.cc:47
 msgid "Send message"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/contact.cc:72
+#: ../../../../src/ui/fsmenu/addons/contact.cc:71
 msgid "Send Message"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/contact.cc:73
+#: ../../../../src/ui/fsmenu/addons/contact.cc:72
 msgid "Send this message now?"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/contact.cc:83
+#: ../../../../src/ui/fsmenu/addons/contact.cc:82
 #, c-format
 msgid ""
 "Unable to submit your enquiry.\n"
@@ -4790,209 +4878,209 @@ msgid ""
 "%s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/contact.cc:91
+#: ../../../../src/ui/fsmenu/addons/contact.cc:90
 msgid "Sent"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/contact.cc:92
+#: ../../../../src/ui/fsmenu/addons/contact.cc:91
 msgid ""
 "Your message has been sent to the Widelands Development Team, and we will "
 "respond as soon as we can. Don’t forget to check your website inbox "
 "frequently."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:66
+#: ../../../../src/ui/fsmenu/addons/manager.cc:62
 #, c-format
 msgid "%.2f GB"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:69
+#: ../../../../src/ui/fsmenu/addons/manager.cc:65
 #, c-format
 msgid "%.2f MB"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:72
+#: ../../../../src/ui/fsmenu/addons/manager.cc:68
 #, c-format
 msgid "%.2f kB"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:74
+#: ../../../../src/ui/fsmenu/addons/manager.cc:70
 #, c-format
 msgid "%u bytes"
 msgstr ""
 
 #. * TRANSLATORS: This is an add-on code quality rating
-#: ../../../../src/ui/fsmenu/addons/manager.cc:144
+#: ../../../../src/ui/fsmenu/addons/manager.cc:129
 msgctxt "quality"
 msgid "Any"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:144
+#: ../../../../src/ui/fsmenu/addons/manager.cc:129
 msgid "Quality not yet evaluated"
 msgstr ""
 
 #. * TRANSLATORS: This is an add-on code quality rating
-#: ../../../../src/ui/fsmenu/addons/manager.cc:150
+#: ../../../../src/ui/fsmenu/addons/manager.cc:135
 msgctxt "quality"
 msgid "Poor"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:151
+#: ../../../../src/ui/fsmenu/addons/manager.cc:136
 msgid "This add-on may cause major glitches and errors."
 msgstr ""
 
 #. * TRANSLATORS: This is an add-on code quality rating
-#: ../../../../src/ui/fsmenu/addons/manager.cc:157
+#: ../../../../src/ui/fsmenu/addons/manager.cc:142
 msgctxt "quality"
 msgid "Good"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:157
+#: ../../../../src/ui/fsmenu/addons/manager.cc:142
 msgid "This add-on works as advertised."
 msgstr ""
 
 #. * TRANSLATORS: This is an add-on code quality rating
-#: ../../../../src/ui/fsmenu/addons/manager.cc:162
+#: ../../../../src/ui/fsmenu/addons/manager.cc:147
 msgctxt "quality"
 msgid "Excellent"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:163
+#: ../../../../src/ui/fsmenu/addons/manager.cc:148
 msgid "This add-on has been decorated for its remarkably high quality."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:175
+#: ../../../../src/ui/fsmenu/addons/manager.cc:160
 msgid "Add-On Manager"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:312
+#: ../../../../src/ui/fsmenu/addons/manager.cc:297
 msgid "Verified only"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:313
+#: ../../../../src/ui/fsmenu/addons/manager.cc:298
 msgid "Show only verified add-ons"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:321
-#: ../../../../src/ui/fsmenu/addons/manager.cc:332
+#: ../../../../src/ui/fsmenu/addons/manager.cc:306
+#: ../../../../src/ui/fsmenu/addons/manager.cc:317
 msgid "Sort by"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:343
+#: ../../../../src/ui/fsmenu/addons/manager.cc:328
 msgid "Minimum quality"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:357
+#: ../../../../src/ui/fsmenu/addons/manager.cc:339
 msgid "Min Players:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:370
+#: ../../../../src/ui/fsmenu/addons/manager.cc:350
 msgid "Min Width:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:383
+#: ../../../../src/ui/fsmenu/addons/manager.cc:361
 msgid "Min Height:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:396
+#: ../../../../src/ui/fsmenu/addons/manager.cc:372
 msgid "Min Size:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:409
+#: ../../../../src/ui/fsmenu/addons/manager.cc:383
 msgid "Max Players:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:422
+#: ../../../../src/ui/fsmenu/addons/manager.cc:394
 msgid "Max Width:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:435
+#: ../../../../src/ui/fsmenu/addons/manager.cc:405
 msgid "Max Height:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:448
+#: ../../../../src/ui/fsmenu/addons/manager.cc:416
 msgid "Max Size:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:458
+#: ../../../../src/ui/fsmenu/addons/manager.cc:427
 msgid "Choose add-on to upload…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:469
+#: ../../../../src/ui/fsmenu/addons/manager.cc:438
 msgid "Upload a screenshot…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:477
+#: ../../../../src/ui/fsmenu/addons/manager.cc:446
 msgid "Understood and confirmed"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:478
+#: ../../../../src/ui/fsmenu/addons/manager.cc:447
 msgid ""
 "By ticking this checkbox, you confirm that you have read and agree to the "
 "above terms."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:487
-#: ../../../../src/ui/fsmenu/addons/manager.cc:496
+#: ../../../../src/ui/fsmenu/addons/manager.cc:456
+#: ../../../../src/ui/fsmenu/addons/manager.cc:465
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:205
-#: ../../../../src/ui/fsmenu/training_wheel_options.cc:119
-#: ../../../../src/ui/shared/addons_login_box.cc:72
+#: ../../../../src/ui/fsmenu/training_wheel_options.cc:118
+#: ../../../../src/ui/shared/addons_login_box.cc:69
 msgid "Reset"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:488
-#: ../../../../src/ui/fsmenu/addons/manager.cc:497
+#: ../../../../src/ui/fsmenu/addons/manager.cc:457
+#: ../../../../src/ui/fsmenu/addons/manager.cc:466
 msgid "Reset the filters"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:513
+#: ../../../../src/ui/fsmenu/addons/manager.cc:482
 msgid "Refresh"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:514
+#: ../../../../src/ui/fsmenu/addons/manager.cc:483
 msgid "Refresh the list of add-ons available from the server"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:531
+#: ../../../../src/ui/fsmenu/addons/manager.cc:500
 msgid "Fix dependencies…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:532
+#: ../../../../src/ui/fsmenu/addons/manager.cc:501
 msgid "Try to automatically fix the dependency errors"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:542
+#: ../../../../src/ui/fsmenu/addons/manager.cc:511
 msgid "Move selected add-on to top"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:551
+#: ../../../../src/ui/fsmenu/addons/manager.cc:520
 msgid "Move selected add-on one step up"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:560
+#: ../../../../src/ui/fsmenu/addons/manager.cc:529
 msgid "Move selected add-on one step down"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:569
+#: ../../../../src/ui/fsmenu/addons/manager.cc:538
 msgid "Move selected add-on to bottom"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:577
+#: ../../../../src/ui/fsmenu/addons/manager.cc:546
 msgid "Launch the add-ons packager…"
 msgstr ""
 
 #. * TRANSLATORS: This button allows the user to send a message to the
 #. Widelands
 #. Development Team
-#: ../../../../src/ui/fsmenu/addons/manager.cc:588
+#: ../../../../src/ui/fsmenu/addons/manager.cc:557
 msgid "Contact us…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:615
+#: ../../../../src/ui/fsmenu/addons/manager.cc:584
 msgid "Tools for Add-Ons Developers"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:623
+#: ../../../../src/ui/fsmenu/addons/manager.cc:592
 msgid ""
 "The interactive add-ons packager allows you to create, edit, and delete add-"
 "ons. You can bundle maps designed with the Widelands Map Editor as an add-on"
@@ -5000,14 +5088,14 @@ msgid ""
 "having to write a single line of code."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:638
+#: ../../../../src/ui/fsmenu/addons/manager.cc:607
 #, c-format
 msgid ""
 "For more information regarding how to develop and package your own add-ons, "
 "please visit %s."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:654
+#: ../../../../src/ui/fsmenu/addons/manager.cc:623
 #, c-format
 msgid ""
 "Here, you can upload your add-ons to the server to make them available to "
@@ -5018,7 +5106,7 @@ msgid ""
 " main menu or see %s."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:663
+#: ../../../../src/ui/fsmenu/addons/manager.cc:632
 msgid ""
 "It is forbidden to upload add-ons containing harmful or malicious content or"
 " spam. By uploading an add-on, you assert that the add-on is of your own "
@@ -5026,7 +5114,7 @@ msgid ""
 " stead."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:669
+#: ../../../../src/ui/fsmenu/addons/manager.cc:638
 msgid ""
 "You are required to have read the add-ons documentation under the link given"
 " further above before submitting content. Since the documentation is subject"
@@ -5034,7 +5122,7 @@ msgid ""
 "followed all guidelines stated there."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:675
+#: ../../../../src/ui/fsmenu/addons/manager.cc:644
 msgid ""
 "The Widelands Development Team will review your add-on soon after uploading."
 " In case they have further inquiries, they will contact you via a PM on the "
@@ -5042,7 +5130,7 @@ msgid ""
 "profile page frequently."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:705
+#: ../../../../src/ui/fsmenu/addons/manager.cc:674
 #, c-format
 msgid ""
 "Technical problems? Unclear documentation? Advanced needs such as deletion "
@@ -5051,7 +5139,7 @@ msgid ""
 "be happy to help."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:722
+#: ../../../../src/ui/fsmenu/addons/manager.cc:691
 msgid ""
 "Alternatively you can also send a message to the Widelands Development Team "
 "and we’ll try to help you with your enquiry as soon as we can. Only the "
@@ -5062,15 +5150,15 @@ msgid ""
 " website user profile page."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:767
+#: ../../../../src/ui/fsmenu/addons/manager.cc:736
 msgid "Manage your installed add-ons"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:769
+#: ../../../../src/ui/fsmenu/addons/manager.cc:738
 msgid "Browse and install add-ons available on the server"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:771
+#: ../../../../src/ui/fsmenu/addons/manager.cc:740
 #, c-format
 msgid ""
 "Browse and install maps from the widelands.org website maps archive. Like "
@@ -5078,166 +5166,166 @@ msgid ""
 "directory under the Widelands home directory."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:775
+#: ../../../../src/ui/fsmenu/addons/manager.cc:744
 msgid "Development"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:775
+#: ../../../../src/ui/fsmenu/addons/manager.cc:744
 msgid "Tools for add-on developers"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons alphabetically by name
-#: ../../../../src/ui/fsmenu/addons/manager.cc:779
+#: ../../../../src/ui/fsmenu/addons/manager.cc:748
 msgid "Name"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons alphabetically by name (inverted)
-#: ../../../../src/ui/fsmenu/addons/manager.cc:781
+#: ../../../../src/ui/fsmenu/addons/manager.cc:750
 msgid "Name (descending)"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons by average rating
-#: ../../../../src/ui/fsmenu/addons/manager.cc:783
+#: ../../../../src/ui/fsmenu/addons/manager.cc:752
 msgid "Most popular"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons by average rating
-#: ../../../../src/ui/fsmenu/addons/manager.cc:785
+#: ../../../../src/ui/fsmenu/addons/manager.cc:754
 msgid "Least popular"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons by how often they were downloaded
-#: ../../../../src/ui/fsmenu/addons/manager.cc:787
+#: ../../../../src/ui/fsmenu/addons/manager.cc:756
 msgid "Most often downloaded"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons by how often they were downloaded
-#: ../../../../src/ui/fsmenu/addons/manager.cc:789
+#: ../../../../src/ui/fsmenu/addons/manager.cc:758
 msgid "Least often downloaded"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons by upload date/time
-#: ../../../../src/ui/fsmenu/addons/manager.cc:791
+#: ../../../../src/ui/fsmenu/addons/manager.cc:760
 msgid "Oldest"
 msgstr ""
 
 #. * TRANSLATORS: Sort add-ons by upload date/time
-#: ../../../../src/ui/fsmenu/addons/manager.cc:793
+#: ../../../../src/ui/fsmenu/addons/manager.cc:762
 msgid "Newest"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:802
+#: ../../../../src/ui/fsmenu/addons/manager.cc:771
 msgid "Filter add-ons by name"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:803
+#: ../../../../src/ui/fsmenu/addons/manager.cc:772
 msgid "Filter maps by name"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:814
+#: ../../../../src/ui/fsmenu/addons/manager.cc:783
 #, c-format
 msgid "Toggle category ‘%s’"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:830
+#: ../../../../src/ui/fsmenu/addons/manager.cc:799
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:712
 msgid "One World"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:838
+#: ../../../../src/ui/fsmenu/addons/manager.cc:807
 #, c-format
 msgid "Toggle world ‘%s’"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:936
+#: ../../../../src/ui/fsmenu/addons/manager.cc:902
 msgctxt "nr_players"
 msgid "Unlimited"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:938
-#: ../../../../src/ui/fsmenu/addons/manager.cc:940
-#: ../../../../src/ui/fsmenu/addons/manager.cc:942
+#: ../../../../src/ui/fsmenu/addons/manager.cc:904
+#: ../../../../src/ui/fsmenu/addons/manager.cc:906
+#: ../../../../src/ui/fsmenu/addons/manager.cc:908
 msgctxt "map_size"
 msgid "Unlimited"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1074
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1040
 #, c-format
 msgid "Are you certain that you want to upgrade this %u add-on?"
 msgid_plural "Are you certain that you want to upgrade these %u add-ons?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1080
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1046
 #, c-format
 msgid ""
 "\n"
 "• %1$s (%2$s) by %3$s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1081
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1047
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:498
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:532
 msgid "NOT VERIFIED"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1081
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1047
 msgid "verified"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1085
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1051
 msgid "Upgrade All"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1247
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1205
 msgid "Not logged in"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1248
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1206
 msgid ""
 "Click to log in. You can then comment and vote on add-ons and upload your "
 "own add-ons."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1252
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1210
 msgid "Please log in to upload add-ons"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1254
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1212
 msgid "Please log in to upload content"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1256
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1214
 msgid "Please log in to send an enquiry"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1261
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1219
 #, c-format
 msgid "Logged in as %s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1261
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1219
 #, c-format
 msgid "Logged in as %s (admin)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1262
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1220
 msgid "Click to log out"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1267
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1225
 msgid "Please tick the confirmation checkbox to upload add-ons"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1270
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1228
 msgid "Please tick the confirmation checkbox to upload content"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1297
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1255
 msgid "Server Error"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1298
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1256
 #, c-format
 msgid ""
 "Unable to connect to the server.\n"
@@ -5245,114 +5333,114 @@ msgid ""
 "%s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1306
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1264
 msgid "Wrong Password"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1307
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1265
 #, c-format
 msgid ""
 "The entered username or password is invalid:\n"
 "%s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1424
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1382
 #, c-format
 msgid "Fetching add-ons… (%.1f%%)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1427
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1385
 msgid "Connecting to the server…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1450
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1408
 msgid "Server Connection Error"
 msgstr ""
 
 #. * TRANSLATORS: This will be inserted into the string "Server Connection
 #. Error <br> by %s"
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1452
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1410
 msgid "a networking bug"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1453
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1411
 #, c-format
 msgid ""
 "Unable to fetch the list of available add-ons from the server!<br>Error "
 "Message: %s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1611
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1569
 #, c-format
 msgid "Installed (%u)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1661
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1619
 msgid "Translations for website maps"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1664
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1622
 #, c-format
 msgid "Upgrade all (%u)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1667
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1625
 msgid "No upgrades are available for your installed add-ons"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1669
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1627
 #, c-format
 msgid "Upgrade the following %u add-on:"
 msgid_plural "Upgrade the following %u add-ons:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1674
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1632
 #, c-format
 msgid "• %s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1679
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1637
 msgid "Browse"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1680
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1638
 #, c-format
 msgid "Browse (%u)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1744
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1702
 msgid "Website Maps"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1745
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1703
 #, c-format
 msgid "Website Maps (%u)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1819
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1777
 #, c-format
 msgid "• ‘%1$s’ requires ‘%2$s’ which could not be found"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1824
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1782
 #, c-format
 msgid "• ‘%1$s’ requires ‘%2$s’ which is disabled"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1831
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1789
 #, c-format
 msgid "• ‘%1$s’ requires ‘%2$s’ which is listed below the requiring add-on"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1859
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1817
 #, c-format
 msgid ""
 "• ‘%1$s’ requires first ‘%2$s’ and then ‘%3$s’, but they are listed in the "
 "wrong order"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1875
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1833
 #, c-format
 msgid ""
 "An enabled add-on is defective. No games can be started with the current configuration.\n"
@@ -5360,67 +5448,67 @@ msgid ""
 "%s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1892
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1850
 #, c-format
 msgid "%u Dependency Error"
 msgid_plural "%u Dependency Errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:1894
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1852
 msgid ""
 "Add-Ons with dependency errors may work incorrectly or prevent games and "
 "maps from loading."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2023
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1985
 #, c-format
 msgid ""
 "The add-on ‘%1$s’ can not be uploaded because its version (%2$s) is not "
 "newer than the version present on the server (%3$s)."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2034
+#: ../../../../src/ui/fsmenu/addons/manager.cc:1996
 #, c-format
 msgid ""
 "The add-on ‘%1$s’ can not be uploaded because its category (%2$s) does not "
 "match the category of the version present on the server (%3$s)."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2045
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:55
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2007
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:54
 msgid "Upload"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2046
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2008
 #, c-format
 msgid "Do you really want to upload the add-on ‘%s’ to the server?"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2056
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2018
 #, c-format
 msgid "Uploading ‘%s’…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2063
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2194
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2283
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2025
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2156
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2245
 msgid "%1% / %2%"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2087
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2049
 #, c-format
 msgid "‘%s’"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2095
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2057
 #, c-format
 msgid ""
 "The add-on ‘%s’ may not be uploaded to the server because the following "
 "filenames contained in the add-on are not allowed:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2099
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2061
 msgid ""
 "Filenames may only contain alphanumeric characters (A-Z, a-z, 0-9) and "
 "simple punctuation (period, hyphen, and underscore; not multiple periods). "
@@ -5428,7 +5516,7 @@ msgid ""
 "exceed 80 characters."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2114
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2076
 #, c-format
 msgid ""
 "The add-on ‘%1$s’ could not be uploaded to the server.\n"
@@ -5437,7 +5525,7 @@ msgid ""
 "%2$s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2140
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2102
 #, c-format
 msgid ""
 "The map ‘%1$s’ could not be downloaded from the server.\n"
@@ -5446,12 +5534,12 @@ msgid ""
 "%2$s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2173
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2135
 #, c-format
 msgid "Downloading ‘%s’…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2210
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2172
 #, c-format
 msgid ""
 "The add-on ‘%1$s’ could not be downloaded from the server. Installing/upgrading this add-on will be skipped.\n"
@@ -5460,7 +5548,7 @@ msgid ""
 "%2$s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2319
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2281
 #, c-format
 msgid ""
 "The translations for the add-on ‘%1$s’ could not be downloaded from the server. Installing/upgrading the translations will be skipped.\n"
@@ -5469,90 +5557,90 @@ msgid ""
 "%2$s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2342
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2304
 msgid "Website Maps Translations"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2343
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2305
 msgid "Downloading website maps translations…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/manager.cc:2399
+#: ../../../../src/ui/fsmenu/addons/manager.cc:2361
 #, c-format
 msgid "The required add-on ‘%s’ could not be found on the server."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:49
+#: ../../../../src/ui/fsmenu/addons/packager.cc:46
 msgid "Add-Ons Packager"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:101
+#: ../../../../src/ui/fsmenu/addons/packager.cc:98
 msgid "New add-on"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:110
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:839
+#: ../../../../src/ui/fsmenu/addons/packager.cc:107
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:847
 msgid "Delete this add-on"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:118
+#: ../../../../src/ui/fsmenu/addons/packager.cc:115
 msgid "Discard changes"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:126
+#: ../../../../src/ui/fsmenu/addons/packager.cc:123
 msgid "Save changes"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:136
+#: ../../../../src/ui/fsmenu/addons/packager.cc:133
 msgid "Writing Add-Ons…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:138
+#: ../../../../src/ui/fsmenu/addons/packager.cc:135
 msgid "Please be patient while your changes are written."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:161
+#: ../../../../src/ui/fsmenu/addons/packager.cc:158
 msgid "Name:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:171
+#: ../../../../src/ui/fsmenu/addons/packager.cc:168
 #: ../../../../src/ui/fsmenu/tech_info.cc:76
 msgid "Version:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:177
-#: ../../../../src/ui/shared/mapdetails.cc:201
-#: ../../../../src/ui/shared/mapdetails.cc:206
+#: ../../../../src/ui/fsmenu/addons/packager.cc:174
+#: ../../../../src/ui/shared/mapdetails.cc:199
+#: ../../../../src/ui/shared/mapdetails.cc:204
 msgid "Minimum Widelands Version:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:183
+#: ../../../../src/ui/fsmenu/addons/packager.cc:180
 msgid "Maximum Widelands Version:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:356
+#: ../../../../src/ui/fsmenu/addons/packager.cc:353
 msgid "New Add-On"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:357
+#: ../../../../src/ui/fsmenu/addons/packager.cc:354
 msgid "Enter the name for the new add-on."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:359
+#: ../../../../src/ui/fsmenu/addons/packager.cc:356
 msgid "Category"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:380
-#: ../../../../src/ui/fsmenu/addons/packager.cc:396
-#: ../../../../src/ui/fsmenu/addons/packager.cc:401
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:402
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:418
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:424
+#: ../../../../src/ui/fsmenu/addons/packager.cc:377
+#: ../../../../src/ui/fsmenu/addons/packager.cc:393
+#: ../../../../src/ui/fsmenu/addons/packager.cc:398
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:399
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:415
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:421
 msgid "Invalid Name"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:381
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:404
+#: ../../../../src/ui/fsmenu/addons/packager.cc:378
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:401
 #, c-format
 msgid ""
 "This name is invalid. Reason: %s\n"
@@ -5560,26 +5648,26 @@ msgid ""
 "Please choose a different name."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:396
+#: ../../../../src/ui/fsmenu/addons/packager.cc:393
 msgid "An add-on with this internal name already exists."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:401
+#: ../../../../src/ui/fsmenu/addons/packager.cc:398
 msgid ""
 "An add-on with this internal name was deleted recently. Please commit your "
 "changes before using this name again."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:427
+#: ../../../../src/ui/fsmenu/addons/packager.cc:424
 msgid "Delete Add-on"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:429
+#: ../../../../src/ui/fsmenu/addons/packager.cc:426
 #, c-format
 msgid "Do you really want to delete the add-on ‘%s’?"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:430
+#: ../../../../src/ui/fsmenu/addons/packager.cc:427
 #, c-format
 msgid ""
 "Do you really want to delete the local add-on ‘%s’?\n"
@@ -5587,7 +5675,7 @@ msgid ""
 "Note that this add-on can not be downloaded again from the server."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:451
+#: ../../../../src/ui/fsmenu/addons/packager.cc:448
 #, c-format
 msgid ""
 "If you quit the packager now, all changes to the following %u add-on will be"
@@ -5598,25 +5686,25 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:460
-#: ../../../../src/ui/fsmenu/addons/packager.cc:487
-#: ../../../../src/ui/fsmenu/addons/packager.cc:512
+#: ../../../../src/ui/fsmenu/addons/packager.cc:457
+#: ../../../../src/ui/fsmenu/addons/packager.cc:484
+#: ../../../../src/ui/fsmenu/addons/packager.cc:509
 #, c-format
 msgid ""
 "%1$s\n"
 "• %2$s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:463
+#: ../../../../src/ui/fsmenu/addons/packager.cc:460
 msgid "Quit Packager"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:478
+#: ../../../../src/ui/fsmenu/addons/packager.cc:475
 #, c-format
 msgid "Do you really want to discard all changes to the add-on ‘%s’?"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:482
+#: ../../../../src/ui/fsmenu/addons/packager.cc:479
 #, c-format
 msgid "Do you really want to discard all changes to the following %u add-on?"
 msgid_plural ""
@@ -5624,16 +5712,16 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:491
+#: ../../../../src/ui/fsmenu/addons/packager.cc:488
 msgid "Discard Changes"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:503
+#: ../../../../src/ui/fsmenu/addons/packager.cc:500
 #, c-format
 msgid "Do you really want to commit all changes to the add-on ‘%s’ to disk?"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:507
+#: ../../../../src/ui/fsmenu/addons/packager.cc:504
 #, c-format
 msgid ""
 "Do you really want to commit all changes to the following %u add-on to disk?"
@@ -5643,42 +5731,42 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:516
+#: ../../../../src/ui/fsmenu/addons/packager.cc:513
 msgid ""
 "Warning: If you manually edited any files in this add-on, your changes may "
 "be overwritten!"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:519
+#: ../../../../src/ui/fsmenu/addons/packager.cc:516
 msgid "Confirm Saving"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:590
+#: ../../../../src/ui/fsmenu/addons/packager.cc:587
 msgid "Invalid Version Requirement"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:591
+#: ../../../../src/ui/fsmenu/addons/packager.cc:588
 #, c-format
 msgid ""
 "The minimum Widelands version ‘%1$s’ may not be newer than the maximum "
 "Widelands version ‘%2$s’. The add-on ‘%3$s’ will not be saved."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:598
+#: ../../../../src/ui/fsmenu/addons/packager.cc:595
 msgid "Invalid Version"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:599
+#: ../../../../src/ui/fsmenu/addons/packager.cc:596
 #, c-format
 msgid ""
 "‘%1$s’ is not a valid version string. The add-on ‘%2$s’ will not be saved."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:612
+#: ../../../../src/ui/fsmenu/addons/packager.cc:609
 msgid "Version Requirement"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:614
+#: ../../../../src/ui/fsmenu/addons/packager.cc:611
 #, c-format
 msgid ""
 "The add-on ‘%1$s’ does not specify a minimum Widelands version. None of the "
@@ -5686,7 +5774,7 @@ msgid ""
 "minimum version requirement will automatically be set accordingly."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:619
+#: ../../../../src/ui/fsmenu/addons/packager.cc:616
 #, c-format
 msgid ""
 "The add-on ‘%1$s’ specifies a minimum Widelands version of %2$s. However, "
@@ -5694,86 +5782,86 @@ msgid ""
 " %3$s. The version requirement will automatically be changed accordingly."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:641
+#: ../../../../src/ui/fsmenu/addons/packager.cc:638
 msgid "Error Writing Addon"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager.cc:642
+#: ../../../../src/ui/fsmenu/addons/packager.cc:639
 #, c-format
 msgid ""
 "The add-on ‘%1$s’ can not be saved to disk:\n"
 "%2$s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:55
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:52
 msgid "Invalid filename"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:58
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:55
 msgid "Name too long"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:63
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:60
 #, c-format
 msgid "Invalid character ‘%c’"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:68
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:65
 #, c-format
 msgid "Filename may not contain ‘%s’"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:154
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:151
 msgid "Add selected map"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:162
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:159
 msgid "*"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:163
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:160
 msgid "Create subdirectory"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:172
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:169
 msgid "Remove selected map or directory"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:194
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:191
 msgid ""
 "The selected internal directory name is used multiple times. All directories"
 " with the same internal name will also share the same display name."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:200
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:197
 msgid "Directory Display Name"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:208
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:205
 msgid "Directory Tree"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:282
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:279
 #: ../../../../src/ui/fsmenu/main.cc:461
 #, c-format
 msgid "Name: %s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:285
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:282
 #: ../../../../src/ui/fsmenu/main.cc:463
 #: ../../../../src/ui/fsmenu/mapdetailsbox.cc:114
 #, c-format
 msgid "Size: %s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:287
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:284
 #: ../../../../src/ui/fsmenu/main.cc:465
 #: ../../../../src/ui/fsmenu/mapdetailsbox.cc:116
 #, c-format
 msgid "%1$u×%2$u"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:288
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:285
 #: ../../../../src/ui/fsmenu/main.cc:415 ../../../../src/ui/fsmenu/main.cc:466
 #: ../../../../src/ui/fsmenu/main.cc:496
 #: ../../../../src/ui/fsmenu/mapdetailsbox.cc:121
@@ -5781,30 +5869,30 @@ msgstr ""
 msgid "Players: %s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:291
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:288
 #, c-format
 msgid "Minimum Widelands Version: %s"
 msgstr ""
 
 #. * TRANSLATORS: No minimum required version
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:295
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:292
 msgctxt "version"
 msgid "(none)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:325
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:322
 msgid "Top-level directory"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:390
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:387
 msgid "New Directory"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:391
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:388
 msgid "Enter the name for the new directory."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:411
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:408
 #, c-format
 msgid ""
 "Directories may not use the extension ‘%s’.\n"
@@ -5812,37 +5900,37 @@ msgid ""
 "Please choose a different name."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:424
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:421
 msgid "A directory with this name already exists."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:440
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:437
 #, c-format
 msgid "Do you really want to delete the directory ‘%s’ and all its contents?"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:442
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:439
 #, c-format
 msgid "Do you really want to delete the map ‘%s’?"
 msgstr ""
 
 #. * TRANSLATORS: Header for campaign difficulty
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:493
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:490
 #: ../../../../src/ui/fsmenu/campaign_select.cc:47
 #: ../../../../src/ui/fsmenu/campaigndetails.cc:60
 #: ../../../../src/ui/fsmenu/scenario_select.cc:70
 msgid "Difficulty"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:503
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:500
 msgid "Difficulty:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:528
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:525
 msgid "The campaigns difficulty. One word."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/packager_box.cc:529
+#: ../../../../src/ui/fsmenu/addons/packager_box.cc:526
 msgid "Short description, which will be appended to the difficulty."
 msgstr ""
 
@@ -5872,102 +5960,102 @@ msgid "Write Comment"
 msgstr ""
 
 #. * TRANSLATORS: Short for Bold text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:235
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:236
 msgctxt "markup"
 msgid "B"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:235
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:236
 msgid "Bold"
 msgstr ""
 
 #. * TRANSLATORS: Short for Italic text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:239
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:240
 msgctxt "markup"
 msgid "I"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:239
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:240
 msgid "Italic"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:243
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:244
 msgid "Underline"
 msgstr ""
 
 #. * TRANSLATORS: Short for Underline text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:243
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:244
 msgctxt "markup"
 msgid "_"
 msgstr ""
 
 #. * TRANSLATORS: Short for Shadow text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:247
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:248
 msgctxt "markup"
 msgid "S"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:247
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:248
 msgid "Shadow"
 msgstr ""
 
 #. * TRANSLATORS: Short for Color text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:253
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:254
 msgctxt "markup"
 msgid "C"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:253
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:254
 msgid "Color…"
 msgstr ""
 
 #. * TRANSLATORS: Short for Tiny text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:269
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:270
 msgctxt "markup"
 msgid "1"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:269
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:270
 msgid "Tiny"
 msgstr ""
 
 #. * TRANSLATORS: Short for Small text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:273
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:274
 msgctxt "markup"
 msgid "2"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:273
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:274
 msgid "Small"
 msgstr ""
 
 #. * TRANSLATORS: Short for Medium text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:277
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:278
 msgctxt "markup"
 msgid "3"
 msgstr ""
 
 #. * TRANSLATORS: Short for Large text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:281
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:282
 msgctxt "markup"
 msgid "4"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:281
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:282
 msgid "Large"
 msgstr ""
 
 #. * TRANSLATORS: Short for Huge text markup
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:285
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:286
 msgctxt "markup"
 msgid "5"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:285
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:286
 msgid "Huge"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:316
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:317
 #, c-format
 msgid ""
 "The comment could not be submitted.\n"
@@ -5976,138 +6064,138 @@ msgid ""
 "%s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:334
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:335
 msgid "Preview:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:359
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:360
 msgid "The comment contains invalid richtext markup:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:404
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:405
 msgctxt "tx"
 msgid "Priority:"
 msgstr ""
 
 #. * TRANSLATORS: "Resource" here refers to the name of a translation unit
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:413
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:414
 msgctxt "tx"
 msgid "Resource Name:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:420
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:421
 msgctxt "tx"
 msgid "Categories (whitespace-separated; characters only):"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:428
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:429
 msgid "This may take several minutes. Please be patient."
-msgstr ""
-
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:433
-msgctxt "priority"
-msgid "Low"
 msgstr ""
 
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:434
 msgctxt "priority"
-msgid "Normal"
+msgid "Low"
 msgstr ""
 
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:435
 msgctxt "priority"
+msgid "Normal"
+msgstr ""
+
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:436
+msgctxt "priority"
 msgid "High"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:504
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:512
 msgid "Please explain why you are deleting this add-on."
 msgstr ""
 
 #. * TRANSLATORS: This add-on has not yet been verified
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:523
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:531
 msgid "Unchecked"
 msgstr ""
 
 #. * TRANSLATORS: This add-on has been verified
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:525
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:533
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:498
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:532
 msgid "Verified"
 msgstr ""
 
 #. * TRANSLATORS: This add-on is known to cause desyncs
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:529
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:537
 msgid "Desyncs"
 msgstr ""
 
 #. * TRANSLATORS: This add-on will not cause desyncs
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:531
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:539
 msgid "Sync-safe"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:672
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:680
 msgid "Your vote"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:702
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:710
 msgid "Next screenshot"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:711
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:719
 msgid "Previous screenshot"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:719
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:727
 msgid "Write a comment…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:729
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:737
 msgid "Administrator actions"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:736
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:744
 msgid "Not voted"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:747
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:755
 #, c-format
 msgid ""
 "The vote could not be submitted.\n"
 "Error code: %s"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:811
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:819
 #, c-format
 msgid "Screenshots (%u)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:834
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:842
 msgid "Change verification status"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:835
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:843
 msgid "Change quality rating"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:836
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:844
 msgid "Change sync-safety status"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:838
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:846
 msgid "Configure Transifex integration"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:888
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:898
 #, c-format
 msgid "Comments (%u)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:889
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:899
 #, c-format
 msgid "Votes (%u)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:893
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:903
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:594
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:765
 #, c-format
@@ -6116,57 +6204,57 @@ msgid_plural "Average rating: %1$.3f (%2$u votes)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:896
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:906
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:597
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:768
 msgid "No votes yet"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:914
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:924
 msgid "No comments yet."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:915
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:925
 #, c-format
 msgid "%u comment:"
 msgid_plural "%u comments:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:926
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:936
 #, c-format
 msgid "%1$s (edited on %2$s)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:932
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:942
 #, c-format
 msgid "%1$s (edited by ‘%2$s’ on %3$s)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:939
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:950
 #, c-format
 msgid "‘%1$s’ commented:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:940
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:951
 #, c-format
 msgid "‘%1$s’ commented on version %2$s:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:966
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:977
 #, c-format
 msgid "%1$u / %2$u"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:1002
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:1013
 msgid "This screenshot could not be fetched from the server due to an error."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:1020
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:1031
 msgid "Please log in to comment"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:1022
+#: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:1033
 msgid "Please log in to vote"
 msgstr ""
 
@@ -6414,23 +6502,23 @@ msgstr ""
 msgid "%1$s   %2$s   ⬇ %3$u   ★ %4$s   “” %5$u"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:42
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:41
 #, c-format
 msgid "Upload Screenshot for ‘%s’"
 msgstr ""
 
 #. * TRANSLATORS: Header for campaign description
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:96
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:95
 #: ../../../../src/ui/fsmenu/campaigndetails.cc:67
 #: ../../../../src/ui/fsmenu/scenariodetails.cc:64
-#: ../../../../src/ui/shared/mapdetails.cc:212
+#: ../../../../src/ui/shared/mapdetails.cc:210
 #: ../../../../src/ui/shared/savegametable.cc:148
 #: ../../../../src/ui/shared/savegametable.cc:200
 #: ../../../../src/ui/shared/savegametable.cc:259
 msgid "Description"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:127
+#: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:126
 #, c-format
 msgid ""
 "The screenshot ‘%1$s’ for the add-on ‘%2$s’ could not be uploaded to the server.\n"
@@ -6704,156 +6792,156 @@ msgid ""
 "An enabled add-on is known to cause desyncs. No replay will be written."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:90
+#: ../../../../src/ui/fsmenu/launch_game.cc:87
 msgid "Playing time"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:104
+#: ../../../../src/ui/fsmenu/launch_game.cc:102
 msgid "Show or hide additional game configuration options"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:117
+#: ../../../../src/ui/fsmenu/launch_game.cc:115
 msgid "Peaceful mode"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:125
+#: ../../../../src/ui/fsmenu/launch_game.cc:123
 msgid "No fog of war"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:133
+#: ../../../../src/ui/fsmenu/launch_game.cc:131
 msgid "Forbid diplomacy"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:141
+#: ../../../../src/ui/fsmenu/launch_game.cc:139
 msgid "Enable naval warfare (experimental feature)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:149
+#: ../../../../src/ui/fsmenu/launch_game.cc:147
 msgid "Custom starting positions"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:157
+#: ../../../../src/ui/fsmenu/launch_game.cc:155
 msgid "Write Replay"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:167
+#: ../../../../src/ui/fsmenu/launch_game.cc:165
 msgid "Change map…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:177
+#: ../../../../src/ui/fsmenu/launch_game.cc:175
 msgid "Change saved game…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:203
+#: ../../../../src/ui/fsmenu/launch_game.cc:201
 msgid "Start game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:289
+#: ../../../../src/ui/fsmenu/launch_game.cc:286
 msgid "Show fewer options"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:289
+#: ../../../../src/ui/fsmenu/launch_game.cc:286
 msgid "Show more options"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:305
+#: ../../../../src/ui/fsmenu/launch_game.cc:302
 msgid "The relations between players are set by the scenario"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:307
+#: ../../../../src/ui/fsmenu/launch_game.cc:304
 msgid "The relations between players are set by the saved game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:309
+#: ../../../../src/ui/fsmenu/launch_game.cc:306
 msgid "The selected win condition does not allow peaceful matches"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:311
+#: ../../../../src/ui/fsmenu/launch_game.cc:308
 msgid "Forbid fighting between players"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:342
+#: ../../../../src/ui/fsmenu/launch_game.cc:339
 msgid "All selected starting conditions ignore the map’s starting positions"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:348
+#: ../../../../src/ui/fsmenu/launch_game.cc:345
 msgid "The starting positions are set by the scenario"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:350
+#: ../../../../src/ui/fsmenu/launch_game.cc:347
 msgid "The starting positions are set by the saved game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:353
+#: ../../../../src/ui/fsmenu/launch_game.cc:350
 msgid ""
 "Allow the players to choose their own starting positions at the beginning of"
 " the game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:373
+#: ../../../../src/ui/fsmenu/launch_game.cc:370
 msgid "Player vision is set by the scenario"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:375
+#: ../../../../src/ui/fsmenu/launch_game.cc:372
 msgid "Player vision is set by the saved game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:377
+#: ../../../../src/ui/fsmenu/launch_game.cc:374
 msgid "Give all players permanent vision of the entire map"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:399
+#: ../../../../src/ui/fsmenu/launch_game.cc:396
 msgid "Naval warfare is set by the scenario"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:401
+#: ../../../../src/ui/fsmenu/launch_game.cc:398
 msgid "Naval warfare is set by the saved game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:404
+#: ../../../../src/ui/fsmenu/launch_game.cc:401
 msgid ""
 "Enable coastal invasions and ship-to-ship battles. This feature is "
 "experimental and may undergo substantial redesign in future versions of "
 "Widelands."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:425
+#: ../../../../src/ui/fsmenu/launch_game.cc:422
 msgid "Player relations are set by the scenario"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:427
+#: ../../../../src/ui/fsmenu/launch_game.cc:424
 msgid "Player relations are set by the saved game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:429
+#: ../../../../src/ui/fsmenu/launch_game.cc:426
 msgid "Disallow players to change their alliances during the game"
 msgstr ""
 
 #. * TRANSLATORS: This is a map tag
-#: ../../../../src/ui/fsmenu/launch_game.cc:438
+#: ../../../../src/ui/fsmenu/launch_game.cc:435
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:506
 #: ../../../../src/ui/fsmenu/scenariodetails.cc:47
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:283
 #: ../../../../src/ui/shared/map_tags.cc:66
-#: ../../../../src/ui/shared/mapdetails.cc:138
+#: ../../../../src/ui/shared/mapdetails.cc:136
 msgid "Scenario"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:439
+#: ../../../../src/ui/fsmenu/launch_game.cc:436
 msgid "Win condition is set through the scenario"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:445
+#: ../../../../src/ui/fsmenu/launch_game.cc:442
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:510
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:287
 msgid "Saved Game"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:447
+#: ../../../../src/ui/fsmenu/launch_game.cc:444
 msgid "The game is a saved game – the win condition was set before."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_game.cc:522
+#: ../../../../src/ui/fsmenu/launch_game.cc:519
 #, c-format
 msgid ""
 "Unable to determine valid win conditions because the map ‘%s’ could not be "
@@ -6872,23 +6960,12 @@ msgstr ""
 msgid "The host has not yet selected a map or saved game."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:221
-msgid "Saved Game is Directory"
-msgstr ""
-
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:222
-msgid ""
-"WARNING:\n"
-"The saved game you selected is a directory. This happens if you set the option ‘nozip’ to true or manually unzipped the saved game.\n"
-"Widelands is not able to transfer directory structures to the clients, please select another saved game or zip the directories’ content."
-msgstr ""
-
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:241
+#: ../../../../src/ui/fsmenu/launch_mpg.cc:226
 #: ../../../../src/ui/fsmenu/launch_spg.cc:134
 msgid "File not found"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:242
+#: ../../../../src/ui/fsmenu/launch_mpg.cc:227
 #: ../../../../src/ui/fsmenu/launch_spg.cc:135
 #, c-format
 msgid ""
@@ -6897,19 +6974,19 @@ msgid ""
 "If this happens in a network game, the host might have selected a file that you do not own. Normally, such a file should be sent from the host to you, but perhaps the transfer was not yet finished!?!"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:283
+#: ../../../../src/ui/fsmenu/launch_mpg.cc:268
 msgid ""
 "The selected file can not be found. If it is not automatically transferred "
 "to you, please write to the host about this problem."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:332
+#: ../../../../src/ui/fsmenu/launch_mpg.cc:317
 #, c-format
 msgid "Unable to load the win condition script file ‘%s’."
 msgstr ""
 
 #. * TRANSLATORS: This is a heading for a help window
-#: ../../../../src/ui/fsmenu/launch_mpg.cc:459
+#: ../../../../src/ui/fsmenu/launch_mpg.cc:444
 msgid "Multiplayer Game Setup"
 msgstr ""
 
@@ -6926,22 +7003,38 @@ msgstr ""
 msgid "Show Filenames"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/loadgame.cc:79
-msgid "Load this replay"
-msgstr ""
-
-#: ../../../../src/ui/fsmenu/loadgame.cc:81
+#: ../../../../src/ui/fsmenu/loadgame.cc:80
 #: ../../../../src/ui/fsmenu/mapselect.cc:72
 msgid "Return to the multiplayer game setup"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/loadgame.cc:82
+#: ../../../../src/ui/fsmenu/loadgame.cc:81
 #: ../../../../src/ui/fsmenu/mapselect.cc:74
 msgid "Return to the single player menu"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/loadgame.cc:83
+#: ../../../../src/ui/fsmenu/loadgame.cc:187
 msgid "Load this game"
+msgstr ""
+
+#. * TRANSLATORS: Tooltip for OK button. The user has a file to select
+#: ../../../../src/ui/fsmenu/loadgame.cc:187
+msgid "Load this replay"
+msgstr ""
+
+#. * TRANSLATORS: Tooltip for the delete button. The user has
+#. no files to select
+#: ../../../../src/ui/fsmenu/loadgame.cc:194
+#: ../../../../src/ui/shared/load_or_save_game.cc:200
+msgid "No game selected"
+msgstr ""
+
+#. * TRANSLATORS: Tooltip for OK button. The user has no files to select
+#. * TRANSLATORS: Tooltip for the delete button. The user has
+#. no files to select
+#: ../../../../src/ui/fsmenu/loadgame.cc:194
+#: ../../../../src/ui/shared/load_or_save_game.cc:197
+msgid "No replay selected"
 msgstr ""
 
 #: ../../../../src/ui/fsmenu/login_box.cc:37
@@ -6964,12 +7057,12 @@ msgid "Nickname:"
 msgstr ""
 
 #: ../../../../src/ui/fsmenu/login_box.cc:63
-#: ../../../../src/ui/shared/addons_login_box.cc:100
+#: ../../../../src/ui/shared/addons_login_box.cc:97
 msgid "Password:"
 msgstr ""
 
 #: ../../../../src/ui/fsmenu/login_box.cc:71
-#: ../../../../src/ui/shared/addons_login_box.cc:81
+#: ../../../../src/ui/shared/addons_login_box.cc:78
 #, c-format
 msgid ""
 "In order to use a registered account, you need an account on the Widelands "
@@ -6982,7 +7075,7 @@ msgstr ""
 #. * and must not be "team".
 #: ../../../../src/ui/fsmenu/login_box.cc:119
 #: ../../../../src/ui/fsmenu/netsetup_lan.cc:140
-#: ../../../../src/wlapplication.cc:837
+#: ../../../../src/wlapplication.cc:838
 msgid "nobody"
 msgstr ""
 
@@ -7177,7 +7270,7 @@ msgid "Install and manage add-ons"
 msgstr ""
 
 #: ../../../../src/ui/fsmenu/main.cc:530
-#: ../../../../src/ui/fsmenu/options.cc:89
+#: ../../../../src/ui/fsmenu/options.cc:112
 #: ../../../../src/wlapplication_options.cc:329
 msgid "Options"
 msgstr ""
@@ -7214,33 +7307,33 @@ msgid ""
 "General Public License V2.0"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/main.cc:890
+#: ../../../../src/ui/fsmenu/main.cc:892
 msgid "Click for the main menu"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/main.cc:968
+#: ../../../../src/ui/fsmenu/main.cc:970
 msgid "Desyncing Add-On Found"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/main.cc:969
+#: ../../../../src/ui/fsmenu/main.cc:971
 msgid "An enabled add-on is known to cause desyncs. Proceed at your own risk."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/main.cc:1079
+#: ../../../../src/ui/fsmenu/main.cc:1081
 #: ../../../../src/ui/fsmenu/netsetup_lan.cc:354
 msgid "No tribes found!"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/main.cc:1080
+#: ../../../../src/ui/fsmenu/main.cc:1082
 #: ../../../../src/ui/fsmenu/netsetup_lan.cc:355
 msgid "No tribes found in data/tribes/initialization/[tribename]/init.lua."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/main.cc:1126
+#: ../../../../src/ui/fsmenu/main.cc:1128
 msgid "Exit Confirmation"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/main.cc:1127
+#: ../../../../src/ui/fsmenu/main.cc:1129
 msgid "Are you sure you wish to exit Widelands?"
 msgstr ""
 
@@ -7687,30 +7780,53 @@ msgstr ""
 msgid "The entered hostname or address is invalid and can’t be connected to."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:94
+#. * TRANSLATORS: This is a UI scaling integer value of the form "2×"
+#: ../../../../src/ui/fsmenu/options.cc:85
+#, c-format
+msgctxt "ui_scaling_factor"
+msgid "%d×"
+msgstr ""
+
+#. * TRANSLATORS: This is a UI scaling integer value of the form "1.5×" or
+#. "1,5×"
+#: ../../../../src/ui/fsmenu/options.cc:89
+#, c-format
+msgctxt "ui_scaling_factor"
+msgid "%.1f×"
+msgstr ""
+
+#. * TRANSLATORS: This is a UI scaling integer value of the form "1.25×" or
+#. "1,75×"
+#: ../../../../src/ui/fsmenu/options.cc:93
+#, c-format
+msgctxt "ui_scaling_factor"
+msgid "%.2f×"
+msgstr ""
+
+#: ../../../../src/ui/fsmenu/options.cc:117
 msgid "Apply"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:137
+#: ../../../../src/ui/fsmenu/options.cc:160
 msgid "Language"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:148
+#: ../../../../src/ui/fsmenu/options.cc:171
 msgid "Window Size"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:159
+#: ../../../../src/ui/fsmenu/options.cc:182
 msgctxt "multiscreen"
 msgid "Display"
 msgstr ""
 
 #. * TRANSLATORS: short description for the sdl_cursor option
-#: ../../../../src/ui/fsmenu/options.cc:168
+#: ../../../../src/ui/fsmenu/options.cc:191
 msgid "Let the system draw the mouse cursor"
 msgstr ""
 
 #. * TRANSLATORS: tooltip text for the sdl_cursor option
-#: ../../../../src/ui/fsmenu/options.cc:170
+#: ../../../../src/ui/fsmenu/options.cc:193
 msgid ""
 "If in doubt, leave this enabled. When disabled, cursor updates may be slow "
 "and the cursor appears frozen during long operations. Disable it only if the"
@@ -7718,66 +7834,70 @@ msgid ""
 " or screencasts."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:179
+#: ../../../../src/ui/fsmenu/options.cc:202
 msgid "Accessibility mode for tooltips"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:189
+#: ../../../../src/ui/fsmenu/options.cc:212
 msgid "Dock windows to edges"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:202
+#: ../../../../src/ui/fsmenu/options.cc:222
 msgid "Distance for windows to snap to other panels:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:215
+#: ../../../../src/ui/fsmenu/options.cc:233
 msgid "Distance for windows to snap to borders:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:225
+#: ../../../../src/ui/fsmenu/options.cc:246
+msgid "User interface scaling factor"
+msgstr ""
+
+#: ../../../../src/ui/fsmenu/options.cc:256
 msgid "Edit keyboard and mouse actions…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:241
+#: ../../../../src/ui/fsmenu/options.cc:269
 msgid "Save game automatically every:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:255
+#: ../../../../src/ui/fsmenu/options.cc:281
 msgid "Maximum number of autosave files:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:271
+#: ../../../../src/ui/fsmenu/options.cc:295
 msgid "Delete replays after:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:281
+#: ../../../../src/ui/fsmenu/options.cc:306
 msgid "Skip autosaves while inactive"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:288
+#: ../../../../src/ui/fsmenu/options.cc:313
 msgid "Compress Widelands data files (maps, replays, and savegames)"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:296
+#: ../../../../src/ui/fsmenu/options.cc:321
 msgid "Keep history of sent chat messages in a file"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:307
+#: ../../../../src/ui/fsmenu/options.cc:332
 #: ../../../../src/ui/wui/interactive_gamebase.cc:278
 msgid "Show Census"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:309
+#: ../../../../src/ui/fsmenu/options.cc:334
 #: ../../../../src/ui/wui/interactive_gamebase.cc:287
 msgid "Show Status"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:314
+#: ../../../../src/ui/fsmenu/options.cc:339
 #: ../../../../src/ui/wui/interactive_gamebase.cc:296
 msgid "Show Soldier Levels"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:316
+#: ../../../../src/ui/fsmenu/options.cc:341
 #: ../../../../src/ui/wui/interactive_gamebase.cc:305
 msgid "Show Buildings"
 msgstr ""
@@ -7785,135 +7905,139 @@ msgstr ""
 #. * TRANSLATORS: An entry in the game's show/hide menu to toggle whether
 #. workarea overlaps
 #. * are highlighted
-#: ../../../../src/ui/fsmenu/options.cc:321
+#: ../../../../src/ui/fsmenu/options.cc:346
 #: ../../../../src/ui/wui/interactive_player.cc:381
 msgid "Show Workarea Overlaps"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:334
+#: ../../../../src/ui/fsmenu/options.cc:356
 msgid "Pause game when inactive for:"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:344
+#: ../../../../src/ui/fsmenu/options.cc:367
 msgid "Start building road after placing a flag"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:349
+#: ../../../../src/ui/fsmenu/options.cc:372
 msgid "Show in-game chat with transparent background"
 msgstr ""
 
 #. * TRANSLATORS: A watchwindow is a window where you keep watching an object
 #. or a map region,
 #. * TRANSLATORS: and it also lets you jump to it on the map.
-#: ../../../../src/ui/fsmenu/options.cc:360
+#: ../../../../src/ui/fsmenu/options.cc:383
 msgid "Use single watchwindow mode"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:365
+#: ../../../../src/ui/fsmenu/options.cc:388
 msgid "Display system time in the info panel"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:370
+#: ../../../../src/ui/fsmenu/options.cc:393
 msgid "Allow diagonal scrolling with the numeric keypad"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:375
+#: ../../../../src/ui/fsmenu/options.cc:398
 msgid "Scroll when the mouse cursor is near the screen edge"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:380
+#: ../../../../src/ui/fsmenu/options.cc:403
 msgid "Invert click-and-drag map movement direction"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:385
+#: ../../../../src/ui/fsmenu/options.cc:408
 msgid "Animate automatic map movements"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:394
+#: ../../../../src/ui/fsmenu/options.cc:417
 msgid "Teach me how to play"
 msgstr ""
 
 #. * TRANSLATORS: Button to bring up a window to edit teaching progress in the
 #. Options
-#: ../../../../src/ui/fsmenu/options.cc:404
+#: ../../../../src/ui/fsmenu/options.cc:427
 msgid "Progress…"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:420
+#: ../../../../src/ui/fsmenu/options.cc:445
 msgid "Interface"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:421
+#: ../../../../src/ui/fsmenu/options.cc:446
 msgid "Sound"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:422
+#: ../../../../src/ui/fsmenu/options.cc:447
 msgid "Saving"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:423
+#: ../../../../src/ui/fsmenu/options.cc:448
 msgid "New Games"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:424
+#: ../../../../src/ui/fsmenu/options.cc:449
 msgid "In-Game"
 msgstr ""
 
+#: ../../../../src/ui/fsmenu/options.cc:474
+msgid "User interface scaling factor:"
+msgstr ""
+
 #. * TRANSLATORS: Options: Save game automatically every:
-#: ../../../../src/ui/fsmenu/options.cc:525
-#: ../../../../src/ui/fsmenu/options.cc:526
+#: ../../../../src/ui/fsmenu/options.cc:558
+#: ../../../../src/ui/fsmenu/options.cc:559
 msgid "Off"
 msgstr ""
 
 #. * TRANSLATORS: Options: Delete replays after:
-#: ../../../../src/ui/fsmenu/options.cc:528
+#: ../../../../src/ui/fsmenu/options.cc:561
 msgid "Never"
 msgstr ""
 
 #. * TRANSLATORS: Entry in the display selection dropdown
-#: ../../../../src/ui/fsmenu/options.cc:583
+#: ../../../../src/ui/fsmenu/options.cc:616
 msgctxt "multiscreen"
 msgid "Follow mouse"
 msgstr ""
 
 #. * TRANSLATORS: Display index and virtual coordinates, e.g, '#0 (0, 0, 1920,
 #. 1080)'
-#: ../../../../src/ui/fsmenu/options.cc:589
+#: ../../../../src/ui/fsmenu/options.cc:622
 msgid "#%1% (%2%, %3%, %4%, %5%)"
 msgstr ""
 
 #. * TRANSLATORS: Entry in the window size dropdown
-#: ../../../../src/ui/fsmenu/options.cc:604
+#: ../../../../src/ui/fsmenu/options.cc:637
 msgid "Fullscreen"
 msgstr ""
 
 #. * TRANSLATORS: Entry in the window size dropdown
-#: ../../../../src/ui/fsmenu/options.cc:607
+#: ../../../../src/ui/fsmenu/options.cc:640
 msgid "Maximized"
 msgstr ""
 
 #. * TRANSLATORS: Screen resolution, e.g. 800 × 600
-#: ../../../../src/ui/fsmenu/options.cc:623
-#: ../../../../src/ui/fsmenu/options.cc:631
+#: ../../../../src/ui/fsmenu/options.cc:656
+#: ../../../../src/ui/fsmenu/options.cc:664
 msgid "%1% × %2%"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:699
+#: ../../../../src/ui/fsmenu/options.cc:717
 msgid "Try system language"
 msgstr ""
 
 #. * TRANSLATORS: %s = language name
-#: ../../../../src/ui/fsmenu/options.cc:811
+#: ../../../../src/ui/fsmenu/options.cc:829
 #, c-format
 msgid "The translation into %s is complete."
 msgstr ""
 
 #. * TRANSLATORS: %1% = language name, %2% = percentage
-#: ../../../../src/ui/fsmenu/options.cc:815
+#: ../../../../src/ui/fsmenu/options.cc:833
 msgid "The translation into %1% is %2%%% complete."
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/options.cc:827
+#: ../../../../src/ui/fsmenu/options.cc:845
 #, c-format
 msgid "If you wish to help us translate, please visit %s"
 msgstr ""
@@ -7999,7 +8123,7 @@ msgstr ""
 #. * TRANSLATORS: Label in campaign scenario details if there is 1 author
 #. * TRANSLATORS: Label in map details if there is 1 author
 #: ../../../../src/ui/fsmenu/scenariodetails.cc:55
-#: ../../../../src/ui/shared/mapdetails.cc:164
+#: ../../../../src/ui/shared/mapdetails.cc:162
 msgid "Author"
 msgstr ""
 
@@ -8010,7 +8134,7 @@ msgstr ""
 #. need plural
 #. forms here, please let us know.
 #: ../../../../src/ui/fsmenu/scenariodetails.cc:58
-#: ../../../../src/ui/shared/mapdetails.cc:167
+#: ../../../../src/ui/shared/mapdetails.cc:165
 msgid "Authors"
 msgstr ""
 
@@ -8121,11 +8245,11 @@ msgstr ""
 
 #. * TRANSLATORS: Button label to mark or unmark all checkboxes in an options
 #. window
-#: ../../../../src/ui/fsmenu/training_wheel_options.cc:182
+#: ../../../../src/ui/fsmenu/training_wheel_options.cc:181
 msgid "Mark All"
 msgstr ""
 
-#: ../../../../src/ui/fsmenu/training_wheel_options.cc:182
+#: ../../../../src/ui/fsmenu/training_wheel_options.cc:181
 msgid "Unmark All"
 msgstr ""
 
@@ -8229,11 +8353,11 @@ msgstr ""
 msgid "Batches:"
 msgstr ""
 
-#: ../../../../src/ui/game/actionconfirm.cc:639
+#: ../../../../src/ui/game/actionconfirm.cc:640
 msgid "Unpause?"
 msgstr ""
 
-#: ../../../../src/ui/game/actionconfirm.cc:640
+#: ../../../../src/ui/game/actionconfirm.cc:641
 msgid ""
 "Do you really want to unpause this trade?\n"
 "\n"
@@ -8379,81 +8503,81 @@ msgstr ""
 msgid "HP: %1$u/%2$u  AT: %3$u/%4$u  DE: %5$u/%6$u  EV: %7$u/%8$u"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:52
+#: ../../../../src/ui/game/building_statistics_menu.cc:51
 #: ../../../../src/wlapplication_options.cc:651
 msgid "Building Statistics"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:82
+#: ../../../../src/ui/game/building_statistics_menu.cc:81
 msgid "(no building selected)"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:88
+#: ../../../../src/ui/game/building_statistics_menu.cc:87
 msgid "Owned:"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:94
+#: ../../../../src/ui/game/building_statistics_menu.cc:93
 msgid "Under construction:"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:124
+#: ../../../../src/ui/game/building_statistics_menu.cc:123
 msgid "Low productivity threshold:"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:135
-#: ../../../../src/ui/game/building_statistics_menu.cc:154
-#: ../../../../src/ui/game/building_statistics_menu.cc:173
+#: ../../../../src/ui/game/building_statistics_menu.cc:134
+#: ../../../../src/ui/game/building_statistics_menu.cc:153
+#: ../../../../src/ui/game/building_statistics_menu.cc:172
 msgid "Show previous building"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:144
-#: ../../../../src/ui/game/building_statistics_menu.cc:163
-#: ../../../../src/ui/game/building_statistics_menu.cc:182
+#: ../../../../src/ui/game/building_statistics_menu.cc:143
+#: ../../../../src/ui/game/building_statistics_menu.cc:162
+#: ../../../../src/ui/game/building_statistics_menu.cc:181
 msgid "Show next building"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:232
+#: ../../../../src/ui/game/building_statistics_menu.cc:229
 msgid ""
 "Buildings will be considered unproductive if their productivity falls below "
 "this percentage"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:366
+#: ../../../../src/ui/game/building_statistics_menu.cc:363
 msgid "Small buildings"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:368
+#: ../../../../src/ui/game/building_statistics_menu.cc:365
 msgid "Medium buildings"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:370
+#: ../../../../src/ui/game/building_statistics_menu.cc:367
 msgid "Big buildings"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:372
+#: ../../../../src/ui/game/building_statistics_menu.cc:369
 msgid "Mines"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:374
+#: ../../../../src/ui/game/building_statistics_menu.cc:371
 msgid "Ports"
 msgstr ""
 
-#: ../../../../src/ui/game/building_statistics_menu.cc:735
+#: ../../../../src/ui/game/building_statistics_menu.cc:732
 msgid "Low productivity:"
 msgstr ""
 
 #. * TRANSLATORS: Buildings: owned / under construction
 #. * TRANSLATORS: %1% = the experience a worker has
 #. * TRANSLATORS: %2% = the experience a worker needs to reach the next level
-#: ../../../../src/ui/game/building_statistics_menu.cc:744
-#: ../../../../src/ui/game/building_statistics_menu.cc:763
-#: ../../../../src/ui/game/building_statistics_menu.cc:765
+#: ../../../../src/ui/game/building_statistics_menu.cc:741
+#: ../../../../src/ui/game/building_statistics_menu.cc:760
+#: ../../../../src/ui/game/building_statistics_menu.cc:762
 #: ../../../../src/ui/game/productionsitewindow.cc:233
 msgid "%1%/%2%"
 msgstr ""
 
 #. * TRANSLATORS: Label for number of buildings that are waiting for soldiers
-#: ../../../../src/ui/game/building_statistics_menu.cc:754
+#: ../../../../src/ui/game/building_statistics_menu.cc:751
 msgid "Lacking soldiers:"
 msgstr ""
 
@@ -8770,13 +8894,13 @@ msgid "Retract"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:403
-#: ../../../../src/ui/game/marketwindow.cc:936
+#: ../../../../src/ui/game/marketwindow.cc:937
 #, c-format
 msgid "Trade Offers (%u)"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:414
-#: ../../../../src/ui/game/marketwindow.cc:449
+#: ../../../../src/ui/game/marketwindow.cc:450
 msgid "Nobody has offered you any trades at the moment."
 msgstr ""
 
@@ -8786,7 +8910,7 @@ msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:442
 #: ../../../../src/ui/game/diplomacy_menu.cc:673
-#: ../../../../src/ui/game/marketwindow.cc:614
+#: ../../../../src/ui/game/marketwindow.cc:615
 #, c-format
 msgid "%s (closest)"
 msgstr ""
@@ -8799,12 +8923,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:452
-#: ../../../../src/ui/game/marketwindow.cc:468
+#: ../../../../src/ui/game/marketwindow.cc:469
 msgid "Accept this trade offer"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:455
-#: ../../../../src/ui/game/marketwindow.cc:471
+#: ../../../../src/ui/game/marketwindow.cc:472
 msgid "Reject this trade offer"
 msgstr ""
 
@@ -8813,7 +8937,7 @@ msgid "Build a market to accept trade offers."
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:498
-#: ../../../../src/ui/game/marketwindow.cc:930
+#: ../../../../src/ui/game/marketwindow.cc:931
 #, c-format
 msgid "Proposed Trades (%u)"
 msgstr ""
@@ -8830,25 +8954,25 @@ msgid "Center view on this market"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:536
-#: ../../../../src/ui/game/marketwindow.cc:339
+#: ../../../../src/ui/game/marketwindow.cc:340
 msgid "Retract this trade offer"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:548
-#: ../../../../src/ui/game/marketwindow.cc:347
+#: ../../../../src/ui/game/marketwindow.cc:348
 msgid "Move this trade proposal…"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:558
-#: ../../../../src/ui/game/marketwindow.cc:358
+#: ../../../../src/ui/game/marketwindow.cc:359
 #, c-format
 msgid "Move this trade proposal to %s"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:563
 #: ../../../../src/ui/game/diplomacy_menu.cc:683
-#: ../../../../src/ui/game/marketwindow.cc:364
-#: ../../../../src/ui/game/marketwindow.cc:624
+#: ../../../../src/ui/game/marketwindow.cc:365
+#: ../../../../src/ui/game/marketwindow.cc:625
 msgid "You have no markets you could move this trade to."
 msgstr ""
 
@@ -8863,13 +8987,13 @@ msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:649
 #: ../../../../src/ui/game/diplomacy_menu.cc:657
-#: ../../../../src/ui/game/marketwindow.cc:570
-#: ../../../../src/ui/game/marketwindow.cc:578
+#: ../../../../src/ui/game/marketwindow.cc:571
+#: ../../../../src/ui/game/marketwindow.cc:579
 msgid "Propose extending this trade"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:650
-#: ../../../../src/ui/game/marketwindow.cc:571
+#: ../../../../src/ui/game/marketwindow.cc:572
 #, c-format
 msgid "Hold down Ctrl to extend it by %d batch"
 msgid_plural "Hold down Ctrl to extend it by %d batches"
@@ -8877,7 +9001,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:655
-#: ../../../../src/ui/game/marketwindow.cc:576
+#: ../../../../src/ui/game/marketwindow.cc:577
 msgid "Hold down Shift to extend the trade indefinitely"
 msgstr ""
 
@@ -8886,32 +9010,32 @@ msgid "Cancel this trade agreement"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:663
-#: ../../../../src/ui/game/marketwindow.cc:601
+#: ../../../../src/ui/game/marketwindow.cc:602
 msgid "Move this trade…"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:676
-#: ../../../../src/ui/game/marketwindow.cc:617
+#: ../../../../src/ui/game/marketwindow.cc:618
 #, c-format
 msgid "Move this trade to %s (closest)"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:677
-#: ../../../../src/ui/game/marketwindow.cc:618
+#: ../../../../src/ui/game/marketwindow.cc:619
 #, c-format
 msgid "Move this trade to %s"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:737
-#: ../../../../src/ui/game/marketwindow.cc:703
-#: ../../../../src/ui/game/marketwindow.cc:789
+#: ../../../../src/ui/game/marketwindow.cc:704
+#: ../../../../src/ui/game/marketwindow.cc:790
 #, c-format
 msgid "%1$s proposed to extend this trade indefinitely."
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:740
-#: ../../../../src/ui/game/marketwindow.cc:706
-#: ../../../../src/ui/game/marketwindow.cc:784
+#: ../../../../src/ui/game/marketwindow.cc:707
+#: ../../../../src/ui/game/marketwindow.cc:785
 #, c-format
 msgid "%1$s proposed to extend this trade by %2$d batch."
 msgid_plural "%1$s proposed to extend this trade by %2$d batches."
@@ -8919,22 +9043,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:749
-#: ../../../../src/ui/game/marketwindow.cc:716
+#: ../../../../src/ui/game/marketwindow.cc:717
 msgid "Reject this trade extension proposal"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:753
-#: ../../../../src/ui/game/marketwindow.cc:720
+#: ../../../../src/ui/game/marketwindow.cc:721
 msgid "Accept this trade extension proposal"
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:783
-#: ../../../../src/ui/game/marketwindow.cc:763
+#: ../../../../src/ui/game/marketwindow.cc:764
 msgid "You proposed to extend this trade indefinitely."
 msgstr ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:784
-#: ../../../../src/ui/game/marketwindow.cc:759
+#: ../../../../src/ui/game/marketwindow.cc:760
 #, c-format
 msgid "You proposed to extend this trade by %d batch."
 msgid_plural "You proposed to extend this trade by %d batches."
@@ -8942,7 +9066,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:793
-#: ../../../../src/ui/game/marketwindow.cc:769
+#: ../../../../src/ui/game/marketwindow.cc:770
 msgid "Retract this trade extension proposal"
 msgstr ""
 
@@ -9000,7 +9124,7 @@ msgid "The predefined profiles cannot be deleted"
 msgstr ""
 
 #: ../../../../src/ui/game/economy_options_window.cc:602
-msgid "Delete the selected profiles"
+msgid "Delete the selected profile"
 msgstr ""
 
 #: ../../../../src/ui/game/economy_options_window.cc:624
@@ -9225,43 +9349,43 @@ msgstr ""
 msgid "Ship Fleet Options"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:141
+#: ../../../../src/ui/game/fleet_options_window.cc:139
 msgid "Toggle infinite production"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:151
+#: ../../../../src/ui/game/fleet_options_window.cc:149
 msgid "Fleet Statistics"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:175
+#: ../../../../src/ui/game/fleet_options_window.cc:173
 msgid "Ports:"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:176
+#: ../../../../src/ui/game/fleet_options_window.cc:174
 msgid "Ships:"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:178
+#: ../../../../src/ui/game/fleet_options_window.cc:176
 msgid "Total waterways:"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:179
+#: ../../../../src/ui/game/fleet_options_window.cc:177
 msgid "Unserviced waterways:"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:180
+#: ../../../../src/ui/game/fleet_options_window.cc:178
 msgid "Total ferries:"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:181
+#: ../../../../src/ui/game/fleet_options_window.cc:179
 msgid "Unemployed ferries:"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:192
+#: ../../../../src/ui/game/fleet_options_window.cc:190
 msgid "Desired number of transport ships:"
 msgstr ""
 
-#: ../../../../src/ui/game/fleet_options_window.cc:193
+#: ../../../../src/ui/game/fleet_options_window.cc:191
 msgid "Desired number of unemployed ferries:"
 msgstr ""
 
@@ -9345,56 +9469,56 @@ msgid "Priority: Very High"
 msgstr ""
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue
-#: ../../../../src/ui/game/inputqueuedisplay.cc:140
+#: ../../../../src/ui/game/inputqueuedisplay.cc:139
 msgid "Increase the number of wares you want to be stored here"
 msgstr ""
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue
-#: ../../../../src/ui/game/inputqueuedisplay.cc:142
+#: ../../../../src/ui/game/inputqueuedisplay.cc:141
 msgid "Decrease the number of wares you want to be stored here"
 msgstr ""
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue -
 #. option explanation
-#: ../../../../src/ui/game/inputqueuedisplay.cc:146
+#: ../../../../src/ui/game/inputqueuedisplay.cc:145
 msgid "Hold down Shift to increase all ware types at the same time"
 msgstr ""
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue -
 #. option explanation
-#: ../../../../src/ui/game/inputqueuedisplay.cc:149
+#: ../../../../src/ui/game/inputqueuedisplay.cc:148
 msgid "Hold down Shift to decrease all ware types at the same time"
 msgstr ""
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue -
 #. option explanation
-#: ../../../../src/ui/game/inputqueuedisplay.cc:154
+#: ../../../../src/ui/game/inputqueuedisplay.cc:153
 msgid "Hold down Ctrl to allow all of this ware"
 msgstr ""
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue -
 #. option explanation
-#: ../../../../src/ui/game/inputqueuedisplay.cc:157
+#: ../../../../src/ui/game/inputqueuedisplay.cc:156
 msgid "Hold down Ctrl to allow none of this ware"
 msgstr ""
 
-#: ../../../../src/ui/game/inputqueuedisplay.cc:217
+#: ../../../../src/ui/game/inputqueuedisplay.cc:216
 msgid "Remove ware"
 msgstr ""
 
-#: ../../../../src/ui/game/inputqueuedisplay.cc:226
+#: ../../../../src/ui/game/inputqueuedisplay.cc:225
 msgid "Add ware"
 msgstr ""
 
-#: ../../../../src/ui/game/inputqueuedisplay.cc:713
+#: ../../../../src/ui/game/inputqueuedisplay.cc:712
 msgid "Hide controls"
 msgstr ""
 
-#: ../../../../src/ui/game/inputqueuedisplay.cc:713
+#: ../../../../src/ui/game/inputqueuedisplay.cc:712
 msgid "Show controls"
 msgstr ""
 
-#: ../../../../src/ui/game/inputqueuedisplay.cc:769
+#: ../../../../src/ui/game/inputqueuedisplay.cc:768
 #, c-format
 msgid "+%u"
 msgstr ""
@@ -9407,114 +9531,114 @@ msgstr ""
 msgid "Save Game"
 msgstr ""
 
-#: ../../../../src/ui/game/main_menu_save_game.cc:327
-#: ../../../../src/ui/game/main_menu_save_game.cc:367
+#: ../../../../src/ui/game/main_menu_save_game.cc:329
+#: ../../../../src/ui/game/main_menu_save_game.cc:369
 msgid "Error Saving Game!"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:80
+#: ../../../../src/ui/game/marketwindow.cc:81
 msgid "Propose"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:96
+#: ../../../../src/ui/game/marketwindow.cc:97
 msgid "You offer:"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:100
+#: ../../../../src/ui/game/marketwindow.cc:101
 msgid "You demand:"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:106
+#: ../../../../src/ui/game/marketwindow.cc:107
 msgid "Decrease amount by 10"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:113
+#: ../../../../src/ui/game/marketwindow.cc:114
 msgid "Decrease amount"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:121
+#: ../../../../src/ui/game/marketwindow.cc:122
 msgid "Increase amount"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:128
+#: ../../../../src/ui/game/marketwindow.cc:129
 msgid "Increase amount by 10"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:189
+#: ../../../../src/ui/game/marketwindow.cc:190
 msgid "Please select the player you want to trade with."
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:195
+#: ../../../../src/ui/game/marketwindow.cc:196
 msgid "Please select the wares you want to send and receive."
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:230
+#: ../../../../src/ui/game/marketwindow.cc:231
 #, c-format
 msgid "It is not allowed to exchange more than %d ware per batch."
 msgid_plural "It is not allowed to exchange more than %d wares per batch."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../../../../src/ui/game/marketwindow.cc:239
+#: ../../../../src/ui/game/marketwindow.cc:240
 #, c-format
 msgid "You cannot both send and receive the same ware type (%s)."
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:245
+#: ../../../../src/ui/game/marketwindow.cc:246
 msgid "Propose the configured trade to the selected player"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:313
+#: ../../../../src/ui/game/marketwindow.cc:314
 msgid ""
 "There are no pending trade proposals at the moment. You can propose a new "
 "trade from the first tab."
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:316
+#: ../../../../src/ui/game/marketwindow.cc:317
 msgid "There are no pending trade proposals at the moment."
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:587
+#: ../../../../src/ui/game/marketwindow.cc:588
 msgid "Cancel this trade"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:809
+#: ../../../../src/ui/game/marketwindow.cc:810
 msgid ""
 "Resume this paused trade. This requires all queues to be at their maximum "
 "capacity."
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:813
+#: ../../../../src/ui/game/marketwindow.cc:814
 msgid "Pause this trade"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:824
+#: ../../../../src/ui/game/marketwindow.cc:825
 msgid "You need to pause the trade before you can change the queue capacity."
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:825
+#: ../../../../src/ui/game/marketwindow.cc:826
 msgid "Pause Trade?"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:826
+#: ../../../../src/ui/game/marketwindow.cc:827
 msgid ""
 "Changing the capacity of the input queues will cause the trade to be paused."
 " Pause the trade now?"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:977
+#: ../../../../src/ui/game/marketwindow.cc:978
 msgid "Propose Trade"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:982
+#: ../../../../src/ui/game/marketwindow.cc:983
 msgid "Proposed Trades"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:988
+#: ../../../../src/ui/game/marketwindow.cc:989
 msgid "Trade Offers"
 msgstr ""
 
-#: ../../../../src/ui/game/marketwindow.cc:999
+#: ../../../../src/ui/game/marketwindow.cc:1000
 msgid "Active Trade"
 msgstr ""
 
@@ -9641,6 +9765,10 @@ msgstr ""
 
 #: ../../../../src/ui/game/music_player.cc:96
 msgid "Shuffle"
+msgstr ""
+
+#: ../../../../src/ui/game/music_player.cc:103
+msgid "Current Song:"
 msgstr ""
 
 #. * TRANSLATORS: An entry in the game's main menu
@@ -10005,7 +10133,7 @@ msgstr ""
 
 #. * TRANSLATORS: An entry in the game's statistics menu
 #: ../../../../src/ui/game/stock_menu.cc:40
-#: ../../../../src/ui/game/ware_statistics_menu.cc:152
+#: ../../../../src/ui/game/ware_statistics_menu.cc:150
 #: ../../../../src/ui/wui/interactive_player.cc:319
 msgid "Stock"
 msgstr ""
@@ -10150,20 +10278,20 @@ msgstr ""
 msgid "Soldiers in training"
 msgstr ""
 
-#: ../../../../src/ui/game/ware_statistics_menu.cc:105
+#: ../../../../src/ui/game/ware_statistics_menu.cc:103
 #: ../../../../src/wlapplication_options.cc:646
 msgid "Ware Statistics"
 msgstr ""
 
-#: ../../../../src/ui/game/ware_statistics_menu.cc:132
+#: ../../../../src/ui/game/ware_statistics_menu.cc:130
 msgid "Production"
 msgstr ""
 
-#: ../../../../src/ui/game/ware_statistics_menu.cc:139
+#: ../../../../src/ui/game/ware_statistics_menu.cc:137
 msgid "Consumption"
 msgstr ""
 
-#: ../../../../src/ui/game/ware_statistics_menu.cc:146
+#: ../../../../src/ui/game/ware_statistics_menu.cc:144
 msgid "Economy health"
 msgstr ""
 
@@ -10250,11 +10378,11 @@ msgstr ""
 msgid "Center the main view on this"
 msgstr ""
 
-#: ../../../../src/ui/shared/addons_login_box.cc:37
+#: ../../../../src/ui/shared/addons_login_box.cc:34
 msgid "Login"
 msgstr ""
 
-#: ../../../../src/ui/shared/addons_login_box.cc:93
+#: ../../../../src/ui/shared/addons_login_box.cc:90
 msgid "Username:"
 msgstr ""
 
@@ -10321,7 +10449,7 @@ msgid "Win Condition:"
 msgstr ""
 
 #: ../../../../src/ui/shared/gamedetails.cc:184
-#: ../../../../src/ui/shared/mapdetails.cc:185
+#: ../../../../src/ui/shared/mapdetails.cc:183
 msgid "Add-Ons:"
 msgstr ""
 
@@ -10343,24 +10471,24 @@ msgid ""
 msgstr ""
 
 #. * TRANSLATORS: Tooltip for the delete button. The user has selected 1 file
-#: ../../../../src/ui/shared/load_or_save_game.cc:183
+#: ../../../../src/ui/shared/load_or_save_game.cc:182
 msgid "Delete this replay"
 msgstr ""
 
 #. * TRANSLATORS: Tooltip for the delete button. The user has selected 1 file
-#: ../../../../src/ui/shared/load_or_save_game.cc:185
+#: ../../../../src/ui/shared/load_or_save_game.cc:184
 msgid "Delete this game"
 msgstr ""
 
 #. * TRANSLATORS: Tooltip for the delete button. The user has
 #. selected multiple files
-#: ../../../../src/ui/shared/load_or_save_game.cc:190
+#: ../../../../src/ui/shared/load_or_save_game.cc:189
 msgid "Delete these replays"
 msgstr ""
 
 #. * TRANSLATORS: Tooltip for the delete button. The user has
 #. selected multiple files
-#: ../../../../src/ui/shared/load_or_save_game.cc:193
+#: ../../../../src/ui/shared/load_or_save_game.cc:192
 msgid "Delete these games"
 msgstr ""
 
@@ -10509,7 +10637,7 @@ msgstr ""
 msgid "empty"
 msgstr ""
 
-#: ../../../../src/ui/shared/mapdetails.cc:131
+#: ../../../../src/ui/shared/mapdetails.cc:129
 msgid "Directory"
 msgstr ""
 
@@ -10517,7 +10645,7 @@ msgstr ""
 #. being
 #. displayed.
 #. * TRANSLATORS: %s is the English name of the map.
-#: ../../../../src/ui/shared/mapdetails.cc:148
+#: ../../../../src/ui/shared/mapdetails.cc:146
 #, c-format
 msgid "The original name of this map: %s"
 msgstr ""
@@ -10526,17 +10654,17 @@ msgstr ""
 #. displayed in
 #. English.
 #. * TRANSLATORS: %s is the localized name of the map.
-#: ../../../../src/ui/shared/mapdetails.cc:154
+#: ../../../../src/ui/shared/mapdetails.cc:152
 #, c-format
 msgid "The name of this map in your language: %s"
 msgstr ""
 
 #. * TRANSLATORS: Map hint header when selecting a map.
-#: ../../../../src/ui/shared/mapdetails.cc:217
+#: ../../../../src/ui/shared/mapdetails.cc:215
 msgid "Hint"
 msgstr ""
 
-#: ../../../../src/ui/shared/mapdetails.cc:243
+#: ../../../../src/ui/shared/mapdetails.cc:241
 msgid "Game data error"
 msgstr ""
 
@@ -10646,7 +10774,7 @@ msgstr ""
 
 #. * TRANSLATORS: This text is on a separate line with an error message below
 #: ../../../../src/ui/shared/savegameloader.cc:131
-#: ../../../../src/wlapplication.cc:1017 ../../../../src/wlapplication.cc:1022
+#: ../../../../src/wlapplication.cc:1018 ../../../../src/wlapplication.cc:1023
 msgid "Error message:"
 msgstr ""
 
@@ -11224,87 +11352,87 @@ msgstr ""
 msgid "game"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:969
+#: ../../../../src/wlapplication.cc:970
 msgid "Widelands could not find the last edited map."
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:974
+#: ../../../../src/wlapplication.cc:975
 msgid "No Last Edited Map"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1004
+#: ../../../../src/wlapplication.cc:1005
 msgid "No last saved replay."
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1006
+#: ../../../../src/wlapplication.cc:1007
 msgid "No last saved game."
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1016
+#: ../../../../src/wlapplication.cc:1017
 #, c-format
 msgid "Widelands could not find the file \"%s\"."
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1018
+#: ../../../../src/wlapplication.cc:1019
 msgid "File system error"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1579
+#: ../../../../src/wlapplication.cc:1583
 #, c-format
 msgid "Command line parameter --%s can not use a value"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1584
+#: ../../../../src/wlapplication.cc:1588
 #, c-format
 msgid "Empty value of command line parameter --%s"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1590
+#: ../../../../src/wlapplication.cc:1594
 #, c-format
 msgid "Command line parameters --%1$s and --%2$s can not be combined"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1776
+#: ../../../../src/wlapplication.cc:1780
 #, c-format
 msgid ""
 "Unknown command line parameter: %s\n"
 "Maybe a '=' is missing?"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1795
+#: ../../../../src/wlapplication.cc:1799
 #, c-format
 msgid "Non-integer value for command line parameter --messagebox-timeout=%s"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1809
+#: ../../../../src/wlapplication.cc:1813
 #, c-format
 msgid ""
 "Value is out of range for command line parameter --messagebox-timeout=%s"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1877
+#: ../../../../src/wlapplication.cc:1881
 #, c-format
 msgid "Non-integer value for command line parameter --difficulty=%s"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:1974
+#: ../../../../src/wlapplication.cc:1978
 #, c-format
 msgid "Unknown command line parameter: %s"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:2008
+#: ../../../../src/wlapplication.cc:2012
 msgid "Incompatible"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:2048
+#: ../../../../src/wlapplication.cc:2052
 msgid "Game ended unexpectedly"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:2048
+#: ../../../../src/wlapplication.cc:2052
 msgid "Unexpected error during the game"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:2051
+#: ../../../../src/wlapplication.cc:2055
 #, c-format
 msgid ""
 "An error occured during the game. The error message is:\n"
@@ -11318,7 +11446,7 @@ msgid ""
 "Would you like Widelands to attempt to create an emergency savegame? It is often – though not always – possible to load it and continue playing."
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:2060
+#: ../../../../src/wlapplication.cc:2064
 #, c-format
 msgid ""
 "The game ended unexpectedly for the following reason:\n"
@@ -11328,11 +11456,11 @@ msgid ""
 "Would you like Widelands to attempt to create an emergency savegame? It is often – though not always – possible to load it and continue playing."
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:2094
+#: ../../../../src/wlapplication.cc:2098
 msgid "Emergency save failed"
 msgstr ""
 
-#: ../../../../src/wlapplication.cc:2095
+#: ../../../../src/wlapplication.cc:2099
 #, c-format
 msgid ""
 "We are sorry, but Widelands was unable to create an emergency savegame for the following reason:\n"
@@ -11665,7 +11793,7 @@ msgid "Pick From Map"
 msgstr ""
 
 #: ../../../../src/wlapplication_options.cc:481
-msgid "Toggle Tools Menu"
+msgid "Show Tools Menu"
 msgstr ""
 
 #: ../../../../src/wlapplication_options.cc:486
