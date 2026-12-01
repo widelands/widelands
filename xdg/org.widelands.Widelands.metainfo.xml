@@ -285,10 +285,10 @@ Widelands همچنین دارای یک هوش مصنوعی برای به چال�
       Widelands - Širozemlje - nudi mod za jednog igrača sa kampanjama koje pričaju priče plemena i njihovih borbi u Widelands univerzumu. Ipak, naseljavanje zaista počinje kada se ujediniš sa prijateljima preko interneta ili LAN-a da sagradite svoja carstva zajedno - ili da se rušite međusobno u pepelu rata. Widelands takođe u ponudi ima i AI da te izazove.
     </p>
     <p xml:lang="sv">
-      Du är ledaren för en liten klan. Din uppgift är att bygga en ständigt växande bosättning. Varje medlem i din klan gör sin del i att tillverka mer resurser för ytterligare tillväxt.
+      Du är ledare för en liten klan. Din uppgift är att bygga en ständigt växande bosättning. Varje medlem i klanen bidrar till att ta fram fler resurser som gör att den kan växa.
     </p>
     <p xml:lang="sv">
-      Widelands erbjuder ett enspelarläge med fälttåg som berättar historier om stammarna och deras kamp i Widelands värld. Men bosättandet börjar verkligen på riktigt när du slår dig samman med vänner över internet eller LAN för att bygga nya imperium tillsammans – eller för att krossa varandra i krigets damm. Widelands erbjuder också artificiell intelligens för att utmana dig.
+      Widelands har ett enspelarläge med fälttåg som berättar om stammarnas kamp i Widelands värld. Det är dock först när du spelar med vänner över internet eller LAN som ni tillsammans kan bygga upp nya imperier – eller krossa varandra i krigets damm. Widelands har även en AI-motståndare som utmanar dig.
     </p>
     <p xml:lang="tr">
       Küçük bir klanın yetkili vekilisiniz. Göreviniz sürekli büyüyecek bir yerleşim kurmak. Klanınızın her üyesi bu uğurda daha fazla kaynak üreterek üzerine düşen görevi yapacak. 
@@ -371,6 +371,7 @@ Widelands size yapay zeka ile size meydan okuma tercihini de sunar.
         <li xml:lang="cs">Výpis chyb skriptu</li>
         <li xml:lang="da">Udgivelse med fejlrettelser</li>
         <li xml:lang="de">Fehlerbehebung</li>
+        <li xml:lang="fi">Viankorjauspäivitys</li>
         <li xml:lang="fr"> 
 Version de correction de bugs</li>
         <li xml:lang="he">גרסת תיקון באגים</li>
@@ -382,6 +383,7 @@ Version de correction de bugs</li>
         <li xml:lang="nn">Feilrettingsutgåve</li>
         <li xml:lang="pl">Wydanie poprawkowe</li>
         <li xml:lang="pt_BR">Lançamento de correção de bugs</li>
+        <li xml:lang="ro">Versiune care fixează bug-uri</li>
         <li xml:lang="sk">Vydanie opravy chýb</li>
         <li xml:lang="sv">Buggfixutgåva</li>
         <li xml:lang="tr">Hata düzeltme güncellemesi</li>
@@ -425,6 +427,13 @@ Version de correction de bugs</li>
         <li xml:lang="de">Lade Homepagekarten als Erweiterung</li>
         <li xml:lang="de">Neue Darstellungsmodi im Editor</li>
         <li xml:lang="de">Viele neue Fähigkeiten für Erweiterungsentwickler</li>
+        <li xml:lang="fi">Market trading</li>
+        <li xml:lang="fi">Kuusi uutta karttaa lisätty ja kolme vanhaa karttaa poistettu</li>
+        <li xml:lang="fi">Talousalueet</li>
+        <li xml:lang="fi">Monia parannuksia pelin tietosanakirjalle.</li>
+        <li xml:lang="fi">Lataa verkkosivuston kartat lisäosina</li>
+        <li xml:lang="fi">Uudet visualisointimuodot editorissa</li>
+        <li xml:lang="fi">Lukuisia uusia ominaisuuksia laajennusten kehittäjille</li>
         <li xml:lang="fr">Négociation sur le marché</li>
         <li xml:lang="fr">Six nouvelles cartes ont été ajoutées et trois anciennes cartes ont été retirées</li>
         <li xml:lang="fr">économie des districts</li>
@@ -450,7 +459,7 @@ Version de correction de bugs</li>
         <li xml:lang="it">Sono state aggiunte sei nuove mappe e ne sono state rimosse tre mappe vecchie.</li>
         <li xml:lang="it">Distretti economici</li>
         <li xml:lang="it">Molti miglioramenti all'Enciclopedia dentro alla partita</li>
-        <li xml:lang="it">Download website maps as add-ons</li>
+        <li xml:lang="it">Scarica le mappe del sito web come add-on</li>
         <li xml:lang="it">Nuove modalità di visualizzazione nell'editor</li>
         <li xml:lang="it">Molte nuove funzionalità per gli sviluppatori di componenti aggiuntivi</li>
         <li xml:lang="lt">prekyba rinkoje</li>
@@ -502,6 +511,13 @@ Version de correction de bugs</li>
         <li xml:lang="pt_BR">Baixe mapas do site como add-ons</li>
         <li xml:lang="pt_BR">Novos modos de visualização no editor</li>
         <li xml:lang="pt_BR">Muitas novas funcionalidades para desenvolvedores de add-ons</li>
+        <li xml:lang="ro">Tranzacții la piață</li>
+        <li xml:lang="ro">Au fost adăugate șase hărți și scoase trei hărți vechi</li>
+        <li xml:lang="ro">Districte economice</li>
+        <li xml:lang="ro">Multe îmbunătățiri la Enciclopedia jocului</li>
+        <li xml:lang="ro">Descărcați hărți ca extensii</li>
+        <li xml:lang="ro">Tipuri noi de vizualizări în editor</li>
+        <li xml:lang="ro">Multe funcționalități noi pentru dezvoltatorii de extensii</li>
         <li xml:lang="sk">Obchodovanie v tržnici</li>
         <li xml:lang="sk">Pridaných 6 nových máp a 3 staré odstránené</li>
         <li xml:lang="sk">Ekonomické oblasti</li>
@@ -510,12 +526,12 @@ Version de correction de bugs</li>
         <li xml:lang="sk">Nové zobrazenia v editore</li>
         <li xml:lang="sk">Veľa nových funkcií pre vývoj doplnkov</li>
         <li xml:lang="sv">Marknadshandel</li>
-        <li xml:lang="sv">Sex nya kartor tillagda och tre gamla kartor borttagna</li>
+        <li xml:lang="sv">Sex nya kartor har lagts till och tre gamla har tagits bort</li>
         <li xml:lang="sv">Ekonomidistrikt</li>
-        <li xml:lang="sv">Många förbättringar till spelets uppslagsverk</li>
-        <li xml:lang="sv">Ladda ner webbplatskartor som tillägg</li>
+        <li xml:lang="sv">Många förbättringar av uppslagsverket i spelet</li>
+        <li xml:lang="sv">Hämta kartor från webbplatsen som tillägg</li>
         <li xml:lang="sv">Nya visuella lägen i redigeraren</li>
-        <li xml:lang="sv">Många nya förmågor för tilläggsutvecklare</li>
+        <li xml:lang="sv">Många nya möjligheter för tilläggsutvecklare</li>
         <li xml:lang="tr">Alışveriş - ticaret</li>
         <li xml:lang="tr">6 yeni harita eklendi, 3 eski harita kaldırıldı</li>
         <li xml:lang="tr">Ekonomi bölgeleri</li>
@@ -664,6 +680,7 @@ Version de correction de bugs</li>
     <name xml:lang="pl">Zespół rozwojowy Widelands</name>
     <name xml:lang="pt">A Equipa de Desenvolvimento The Widelands</name>
     <name xml:lang="pt_BR">Equipe de Desenvolvimento de Widelands</name>
+    <name xml:lang="ro">Echipa de dezvoltare a jocului Widelands</name>
     <name xml:lang="sk">Vývojový tím hry Widelands</name>
     <name xml:lang="sv">Widelands utvecklingsteam</name>
     <name xml:lang="tr">The Widelands Geliştirici Ekibi</name>

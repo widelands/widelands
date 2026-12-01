@@ -347,13 +347,15 @@ MainMenuMapOptions::MainMenuMapOptions(EditorInteractive& parent, Registry& regi
 	// ### Main tab ###
 
 	// Calculate the overall remaining space for MultilineEditboxes.
-	uint32_t remaining_space = main_box_.get_inner_h() - 7 * labelh_ - 5 * indent_;
+	uint32_t remaining_space =
+	   std::max(0, main_box_.get_inner_h() - static_cast<int>(7 * labelh_ + 5 * indent_));
 
 	// We need less space for the hint and the description, but it should at least have 1 line
 	// height.
 	const int16_t hinth = std::max(labelh_, remaining_space / 3);
 	descr_ = new UI::MultilineEditbox(&main_box_, "editbox_description", 0, 0, max_w_,
-	                                  remaining_space - hinth, UI::PanelStyle::kWui);
+	                                  std::max(0, static_cast<int>(remaining_space) - hinth),
+	                                  UI::PanelStyle::kWui);
 	hint_ = new UI::MultilineEditbox(
 	   &main_box_, "editbox_hint", 0, 0, max_w_, hinth, UI::PanelStyle::kWui);
 
@@ -444,8 +446,8 @@ MainMenuMapOptions::MainMenuMapOptions(EditorInteractive& parent, Registry& regi
 	waterway_length_warning_->set_handle_mouse(true);
 	waterway_length_box_ =
 	   new UI::SpinBox(ww_box, "waterway_length", UI::SpinBox::default_unit_width_wide(panel_style_),
-	                   1, 1, 50, UI::PanelStyle::kWui, std::string(), UI::SpinBox::Units::kFields,
-	                   UI::SpinBox::Type::kBig, 1, 5);
+	                   1, 1, 50, UI::PanelStyle::kWui, std::string(), false,
+	                   UI::SpinBox::Units::kFields, UI::SpinBox::Type::kBig, 1, 5);
 	/** TRANSLATORS: Map Options: Waterways are disabled */
 	waterway_length_box_->add_replacement(1, _("Disabled"));
 	waterway_length_box_->changed.connect([this]() { update_waterway_length_warning(); });
