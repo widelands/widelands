@@ -40,6 +40,14 @@ You will need to install the following dependencies:
 *  [Python](https://www.python.org) >= 1.5.2
 *  [libglew](http://glew.sourceforge.net) or [glbinding](https://glbinding.org/)
 
+On most common systems, you can install these automatically by running:
+
+~~~~
+./install-dependencies.sh
+~~~~
+
+It auto-detects your OS, or you can pass it explicitly, e.g. `./install-dependencies.sh debian`.
+
 
 ### Compiling with our convenience script
 
@@ -109,6 +117,7 @@ Note that CMake options are prefixed with `-D`. These are the available options:
 | `CMAKE_INSTALL_PREFIX` | A directory | See [CMake documentation](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html) | Define the target directory for the "install" target, e.g. `-DCMAKE_INSTALL_PREFIX=~/widelands-install`. |
 | `WL_INSTALL_BINDIR` | A directory | `${CMAKE_INSTALL_PREFIX}/games` | Define the destination of executables files (if installing) |
 | `WL_VERSION` | A version string | Autodetected from git/bzr, or set by adding a `VERSION` file | Define the Widelands version |
+| `USE_FLTO_IF_AVAILABLE` | `ON`/`OFF` | Autodetected | Use link-time optimization |
 | `USE_XDG` | `ON`/`OFF` | `ON` | Follow XDG-Basedir specification. Only available on Linux. |
 | `OPTION_USE_GLBINDING` | `ON`/`OFF` | `OFF` | Use glbinding instead of GLEW |
 | `OPTION_GLEW_STATIC` | `ON`/`OFF` | `OFF` | Use static GLEW Library |

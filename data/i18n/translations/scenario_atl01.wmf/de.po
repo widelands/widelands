@@ -8,10 +8,10 @@
 # Jonas Jonas <jonas.burger@googlemail.com>, 2016
 # Klaus Halfmann <klaus.halfmann@arcor.de>, 2016,2022
 # millimarg, 2015
-# millimarg, 2015
+# 9d627c5b4b41df59e6c19f0a569b0594_edcc82a, 2015
 # Mirian Margiani <mirian.margiani@gmail.com>, 2014
 # Simon Heimberg, 2023
-# Stephan Lutz <stephan-lutz@gmx.de>, 2019-2022,2025
+# Stephan Lutz <stephan-lutz@gmx.de>, 2019-2022,2025-2026
 # Venatrix, 2015
 # Elisabeth Jäger, 2015-2016
 # wl-zocker, 2014-2015
@@ -20,9 +20,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-01-01 03:54+0000\n"
+"POT-Creation-Date: 2026-05-02 05:04+0000\n"
 "PO-Revision-Date: 2015-02-03 14:29+0000\n"
-"Last-Translator: Stephan Lutz <stephan-lutz@gmx.de>, 2019-2022,2025\n"
+"Last-Translator: Stephan Lutz <stephan-lutz@gmx.de>, 2019-2022,2025-2026\n"
 "Language-Team: German (http://app.transifex.com/widelands/widelands/language/de/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -87,7 +87,7 @@ msgstr "Nahrungsproduktion"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:55
 msgid ""
-"Food is very important for mines and military training areas. Establish a "
+"Food is very important for mines and military training sites. Establish a "
 "well working food environment by building at least one farm, one blackroot "
 "farm and a mill. The two kinds of flour together with water from a well will"
 " be baked into bread in a bakery, so build a bakery and a well, too."
