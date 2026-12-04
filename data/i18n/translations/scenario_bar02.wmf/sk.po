@@ -269,7 +269,7 @@ msgid ""
 "These last days, we came closer to our capital. Many people have already "
 "joined us on our march and set their hopes on me. However, I fear that we "
 "are not strong enough to take up the battle against my brothers."
-msgstr "Počas posledných dní sme sa priblížili k hlavnému mestu. Na pochod sa k nám pridalo už mnoho ľudí a upriamilo vo mňa nádej. Bojím sa však, že na vojnu s mojimi bratmi nie sme dostatočne silní."
+msgstr "Počas posledných dní sme sa priblížili k hlavnému mestu. Na pochod sa k nám pridalo už mnoho ľudí a vkladá do mňa nádej. Bojím sa však, že na vojnu s mojimi bratmi nie sme dostatočne silní."
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar02.wmf/scripting/texts.lua:161

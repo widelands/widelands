@@ -1611,7 +1611,7 @@ msgstr "Chatrč rezačky lián"
 #. TRANSLATORS: Completed/Skipped/Did not start making clay because ...
 #: ../../../../data/tribes/buildings/productionsites/amazons/liana_cutters_hut/init.lua:47
 msgid "cutting lianas"
-msgstr "rezanie liany"
+msgstr "rezanie lián"
 
 #. TRANSLATORS: Short for "No Tree to Cut Lianas" for a resource
 #: ../../../../data/tribes/buildings/productionsites/amazons/liana_cutters_hut/init.lua:60
@@ -2217,11 +2217,11 @@ msgid ""
 "water where he can breed fish in his work area. Remember that you can only "
 "regenerate your fish resources if there ever were some fish in the vicinity "
 "in the first place."
-msgstr "Rybnikár pracujúci z tohto domu nedokáže vo svojej pracovnej oblasti nájsť žiadne miesto vody, kde by mohol chovať ryby. Pamätajte, že svoje rybie zdroje môžete obnoviť iba vtedy, ak sa v okolí niekedy nejaké ryby nachádzali."
+msgstr "Rybnikár pracujúci z tohto domu nedokáže vo svojej pracovnej oblasti nájsť žiadnu vodu, kde by mohol chovať ryby. Pamätajte, že svoje rybie zdroje môžete obnoviť iba vtedy, ak sa v okolí niekedy nejaké ryby nachádzali."
 
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/fishbreeders_house/init.lua:61
 msgid "The fishing grounds are full"
-msgstr "Rybárske revíre sú plné"
+msgstr "Rybárske revíry sú plné"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/fishers_house/init.lua:8
@@ -2286,7 +2286,7 @@ msgstr "Stajňa"
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/horsefarm/init.lua:49
 msgctxt "atlanteans_building"
 msgid "breeding horses"
-msgstr "chovanie koňov"
+msgstr "chovanie koní"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/hunters_house/init.lua:8
@@ -2533,7 +2533,7 @@ msgstr "vyrábanie loveckého luku"
 #. ...
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/toolsmithy/init.lua:160
 msgid "making milking tongs"
-msgstr "vyrábanie dojacích klieští"
+msgstr "vyrábanie klieští na dojenie"
 
 #. TRANSLATORS: Completed/Skipped/Did not start making a saw because ...
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/toolsmithy/init.lua:186
@@ -3777,7 +3777,7 @@ msgid ""
 "clay ponds in his work area. Please make sure there is a working clay pit "
 "nearby and the charcoal burner’s house is supplied with all needed wares, or"
 " consider dismantling or destroying this building."
-msgstr "Uhliar pracujúci z tohto domu nedokáže vo svojej pracovnej oblasti nájsť hlinené nádrže. Prosím uistite sa, že v okolí sa nachádza funkčná jama na hlinu a uhliareň je zásobená všetkým potrebným, prípadne uvažujte nad rozobratím alebo zničením tejto budovy."
+msgstr "Uhliar pracujúci z tohto domu nedokáže vo svojej pracovnej oblasti nájsť hlinené nádrže. Prosím, uistite sa, že v okolí sa nachádza funkčná jama na hlinu a uhliarov dom je zásobený všetkým potrebným, prípadne uvažujte nad rozobratím alebo zničením tejto budovy."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/charcoal_kiln/init.lua:8
@@ -3857,7 +3857,7 @@ msgstr "Došli kríky"
 
 #: ../../../../data/tribes/buildings/productionsites/frisians/collectors_house/init.lua:70
 msgid "Out of Berries"
-msgstr "Došli kríky"
+msgstr "Došli bobule"
 
 #: ../../../../data/tribes/buildings/productionsites/frisians/collectors_house/init.lua:71
 msgctxt "frisians_building"
@@ -5113,7 +5113,7 @@ msgstr "Horiace uhlie"
 #: ../../../../data/tribes/immovables/pond/coal/init.lua:8
 msgctxt "immovable"
 msgid "Pond With Charcoal"
-msgstr "Nádrž uhlia"
+msgstr "Nádrž s uhlím"
 
 #. TRANSLATORS: This is an immovable name used in lists of immovables
 #: ../../../../data/tribes/immovables/pond/dry/init.lua:8
@@ -5165,7 +5165,7 @@ msgstr "Trstinové pole (maličké)"
 #: ../../../../data/tribes/immovables/resi/frisians/gold_1/init.lua:8
 msgctxt "resource_indicator"
 msgid "Some Gold"
-msgstr "Trochu zlata"
+msgstr "Trocha zlata"
 
 #. TRANSLATORS: This is a resource name used in lists of resources
 #: ../../../../data/tribes/immovables/resi/amazons/gold_2/init.lua:8
@@ -5206,7 +5206,7 @@ msgstr "Veľa kremeňa"
 #: ../../../../data/tribes/immovables/resi/frisians/coal_1/init.lua:8
 msgctxt "resource_indicator"
 msgid "Some Coal"
-msgstr "Trochu uhlia"
+msgstr "Trocha uhlia"
 
 #. TRANSLATORS: This is a resource name used in lists of resources
 #: ../../../../data/tribes/immovables/resi/atlanteans/coal_2/init.lua:8
@@ -5224,7 +5224,7 @@ msgstr "Veľa uhlia"
 #: ../../../../data/tribes/immovables/resi/frisians/iron_1/init.lua:8
 msgctxt "resource_indicator"
 msgid "Some Iron"
-msgstr "Trochu železa"
+msgstr "Trocha železa"
 
 #. TRANSLATORS: This is a resource name used in lists of resources
 #: ../../../../data/tribes/immovables/resi/atlanteans/iron_2/init.lua:8
@@ -5239,7 +5239,7 @@ msgstr "Veľa železa"
 #: ../../../../data/tribes/immovables/resi/atlanteans/stones_1/init.lua:8
 msgctxt "resource_indicator"
 msgid "Some Crystals"
-msgstr "Trochu kryštálov"
+msgstr "Trocha kryštálov"
 
 #. TRANSLATORS: This is a resource name used in lists of resources
 #: ../../../../data/tribes/immovables/resi/atlanteans/stones_2/init.lua:8
@@ -5261,7 +5261,7 @@ msgstr "Voda"
 #: ../../../../data/tribes/immovables/resi/frisians/stones_1/init.lua:8
 msgctxt "resource_indicator"
 msgid "Some Granite"
-msgstr "Trochu žuly"
+msgstr "Trocha žuly"
 
 #. TRANSLATORS: This is a resource name used in lists of resources
 #: ../../../../data/tribes/immovables/resi/barbarians/stones_2/init.lua:8
@@ -5274,7 +5274,7 @@ msgstr "Veľa žuly"
 #: ../../../../data/tribes/immovables/resi/empire/stones_1/init.lua:8
 msgctxt "resource_indicator"
 msgid "Some Marble"
-msgstr "Trochu mramoru"
+msgstr "Trocha mramoru"
 
 #. TRANSLATORS: This is a resource name used in lists of resources
 #: ../../../../data/tribes/immovables/resi/empire/stones_2/init.lua:8

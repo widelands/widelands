@@ -1707,7 +1707,7 @@ msgstr ""
 msgid ""
 "Your ferry yard has not been built close enough to a shore. It will not be "
 "able to build ferries."
-msgstr "Váš trajektový dvor nebol postavená dostatočne blízko pobrežia. Nebude môcť stavať trajekty."
+msgstr "Váš trajektový dvor nebol postavený dostatočne blízko pobrežia. Nebude môcť stavať trajekty."
 
 #: ../../../../src/logic/map_objects/tribes/ship/battle.cc:97
 #: ../../../../src/logic/map_objects/tribes/ship/battle.cc:364
@@ -2232,7 +2232,7 @@ msgstr "Ukladanie hry…"
 
 #: ../../../../src/logic/save_handler.cc:153
 msgid "Saving skipped"
-msgstr ""
+msgstr "Ukladanie vynechané"
 
 #: ../../../../src/logic/save_handler.cc:171
 #: ../../../../src/ui/game/main_menu_save_game.cc:379
@@ -2722,7 +2722,7 @@ msgstr "UPOZORNENIE: Prijal sa príkaz %s, hoci nie sme v stave CONNECTING."
 msgid "Server time offset is %d second."
 msgid_plural "Server time offset is %d seconds."
 msgstr[0] "Časový posun servera je %d sekunda."
-msgstr[1] "Časový posun servera sú %d sekundy."
+msgstr[1] "Časový posun servera je %d sekundy."
 msgstr[2] "Časový posun servera je %d sekundy."
 msgstr[3] "Časový posun servera je %d sekúnd."
 
@@ -2976,7 +2976,7 @@ msgstr "Klient simuluje dlhšie než po herný čas dovolený hostiteľom."
 
 #: ../../../../src/network/network_gaming_messages.cc:59
 msgid "Client did not submit sync report in time."
-msgstr "Klient neposlal synchronizačné správu načas."
+msgstr "Klient neposlal synchronizačnú správu načas."
 
 #: ../../../../src/network/network_gaming_messages.cc:60
 msgid "The game has already started."
@@ -4164,7 +4164,7 @@ msgstr "Objekty"
 #: ../../../../src/ui/editor/field_info_window.cc:166
 #, c-format
 msgid "Immovable: %s"
-msgstr "Nehybné: %s"
+msgstr "Nehybný objekt: %s"
 
 #: ../../../../src/ui/editor/field_info_window.cc:198
 #, c-format
@@ -7967,7 +7967,7 @@ msgstr "Vymazať záznamy po dobe:"
 
 #: ../../../../src/ui/fsmenu/options.cc:306
 msgid "Skip autosaves while inactive"
-msgstr ""
+msgstr "Vynechať automatické ukladanie počas nečinnosti"
 
 #: ../../../../src/ui/fsmenu/options.cc:313
 msgid "Compress Widelands data files (maps, replays, and savegames)"
@@ -9062,13 +9062,13 @@ msgstr "Odvolať túto obchodnú ponuku"
 #: ../../../../src/ui/game/diplomacy_menu.cc:548
 #: ../../../../src/ui/game/marketwindow.cc:348
 msgid "Move this trade proposal…"
-msgstr ""
+msgstr "Presunúť tento obchodný návrh…"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:558
 #: ../../../../src/ui/game/marketwindow.cc:359
 #, c-format
 msgid "Move this trade proposal to %s"
-msgstr ""
+msgstr "Presunúť tento obchodný návrh do %s"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:563
 #: ../../../../src/ui/game/diplomacy_menu.cc:683
@@ -9115,19 +9115,19 @@ msgstr "Zrušiť túto obchodnú dohodu"
 #: ../../../../src/ui/game/diplomacy_menu.cc:663
 #: ../../../../src/ui/game/marketwindow.cc:602
 msgid "Move this trade…"
-msgstr ""
+msgstr "Presunúť tento obchod…"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:676
 #: ../../../../src/ui/game/marketwindow.cc:618
 #, c-format
 msgid "Move this trade to %s (closest)"
-msgstr ""
+msgstr "Presunúť tento obchod do %s (najbližšie)"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:677
 #: ../../../../src/ui/game/marketwindow.cc:619
 #, c-format
 msgid "Move this trade to %s"
-msgstr ""
+msgstr "Presunúť tento obchod do %s"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:737
 #: ../../../../src/ui/game/marketwindow.cc:704
@@ -9286,7 +9286,7 @@ msgstr "Označené na odstránenie pracovníkom – kliknutím zrušíte označe
 #: ../../../../src/ui/game/fieldaction.cc:413
 #: ../../../../src/ui/game/fieldaction.cc:420
 msgid "Immovable Actions"
-msgstr "Akcie s nehybnými objektami"
+msgstr "Akcie s nehybnými objektmi"
 
 #: ../../../../src/ui/game/fieldaction.cc:419
 msgid "Mark this immovable for timely removal by a suited worker"

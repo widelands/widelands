@@ -194,7 +194,7 @@ msgid ""
 "It really seems as if we have landed under the only palm trees existing in "
 "this far-away sandy desert. I fear we won’t find the help we need to get our"
 " ship repaired in good time."
-msgstr "Naozaj to vyzerá tak, akoby sme sa ocitli pod jedinými palmami v tejto ďalekej piesočnej púšti. Obávam sa, že včas nenájdeme pomoc na opravu našej lodi."
+msgstr "Naozaj to vyzerá tak, akoby sme sa ocitli pod jedinými palmami v tejto ďalekej piesočnej púšti. Obávam sa, že včas nenájdeme pomoc na opravu našej lode."
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:123
 msgid "A Foreboding"
