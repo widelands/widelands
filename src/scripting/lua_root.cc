@@ -1108,8 +1108,12 @@ int LuaDescriptions::new_tribe(lua_State* L) {
          ==============================================================  =======================================  =============================================================  =============
          Property descriptor                                             Values                                   Example                                                        Since version
          ==============================================================  =======================================  =============================================================  =============
-         :const:`"enhancement"`                                          **building_name**  (*string*)            ``wl.Descriptions():modify_unit("building", "frisians_farm",   1.1
-                                                                                                                  "enhancement", "frisians_farm_big")``
+         :const:`"enhancement"`                                          **enhancement**    (*table*)             ``wl.Descriptions():modify_unit("building", "frisians_farm",   1.1
+                                                                                                                  "enhancement", {
+                                                                                                                  name = "frisians_farm_big",
+                                                                                                                  enhancement_cost = { brick = 2 },
+                                                                                                                  enhancement_return_on_dismantle = {
+                                                                                                                  brick = 1 }})``
          :const:`"buildcost"`, :const:`"remove"`                         **ware_name**      (*string*)            ``wl.Descriptions():modify_unit("building", "frisians_farm",   1.1
                                                                                                                   "buildcost", "remove", "granite")``
          :const:`"buildcost"`, :const:`"set"`                            **ware_name**      (*string*),           ``wl.Descriptions():modify_unit("building", "frisians_farm",   1.1
@@ -1513,6 +1517,8 @@ void LuaDescriptions::do_modify_building(lua_State* L,
 	Widelands::BuildingDescr& bld = *descrs.get_mutable_building_descr(bldindex);
 
 	if (property == "enhancement") {
+		luaL_checktype(L, 5, LUA_TTABLE);
+		lua_pushvalue(L, 5);
 		std::unique_ptr<LuaTable> tbl(new LuaTable(L));
 		bld.set_enhancement(descrs, *tbl);
 		descrs.get_mutable_building_descr(bld.enhancement())->set_enhanced_from(bldindex);
