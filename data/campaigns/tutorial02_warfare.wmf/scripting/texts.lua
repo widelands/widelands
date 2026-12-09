@@ -291,7 +291,7 @@ obj_dismantle = {
 
 dismantle_done = {
    position = "topright",
-   title = _(""),
+   title = _("Soldiers dismissed"),
    body = p(_([[Well done. Now you know how to draw back your soldiers from the places where you don’t need them.]])),
    w = messagebox_w_step(-1),
    h = messagebox_h_step(-4),
@@ -328,7 +328,7 @@ training_preference_intro = {
    body = (
       h1(_("Training site preferences")) ..
       p(_("While the citadel is getting built, let me tell you about the soldier preference setting of trainingsites.")) ..
-      p(_("Just like in military buildings, you can control the soldiers in the training sites too, but the soldier settings are in the third (last) tab of the training site windows. The preference works a little different though: When there are empty positions, stronger or weaker soldiers will fill them according to the preference, just like in military buildings, but training sites will not replace soldiers automatically as long as they can be trained. Soldiers will be sent away either when they have reached the maximum levels the site can train, or when the site has not had the required wares to train any of the present soldiers for a while, but it has wares to train some other soldiers who are in a warehouse. You can also send soldiers away by clicking on them.")) ..
+      p(_("Just like in military buildings, you can control the soldiers in the training sites too, but the soldier settings are in the third (last) tab of the training site windows. The preference works a little differently though: When there are empty positions, stronger or weaker soldiers will fill them according to the preference, just like in military buildings, but training sites will not replace soldiers automatically as long as they can be trained. Soldiers will be sent away either when they have reached the maximum levels the site can train, or when the site has not had the required wares to train any of the present soldiers for a while, but it has wares to train some other soldiers who are in a warehouse. You can also send soldiers away by clicking on them.")) ..
       p(_("The other difference is that the soldier preference controls the training sequence too: If set to heroes or rookies, then the strongest or weakest soldier whose next level has the necessary wares will be trained next. If no preference is selected, then each training level will be tried in turn, and the first soldier who needs it will be trained, regardless of his relative strength."))
    ),
    h = messagebox_h_step(1)
@@ -342,7 +342,7 @@ watch_training = {
       p(_("Let me show you what this means.")) ..
       p(_("First of all, please open the windows of both the battle arena and the training camp, and select the soldiers tab in both. The preference should be heroes in both if you haven’t changed it earlier. If you did, please set it back to heroes.")) ..
       p(_("It may be easier to see the changes in the Soldier Statistics window. You can open it by pressing %s."):bformat(wl.ui.get_shortcut("game_stats_soldiers"))) ..
-      p(_("Also, please set the number of soldiers to four, so you will have soldiers of different levels to see the difference between the preference settings, but not too many soldiers to finish their training in the time we have.")) ..
+      p(_("Also, please set the number of soldiers to four in both. That will be enough to see the difference between the preference settings, but few enough to finish their training in the time we have.")) ..
       p(_("Each training step needs more than half a minute, so you may want to increase the game speed too."))
    ),
    w = messagebox_w_step(2),
@@ -378,7 +378,7 @@ obj_train_heroes = {
    name = "train_heroes",
    title = _("Training the strongest soldiers"),
    number = 1,
-   body = objective_text(_("Watch training the strongest soldiers"),
+   body = objective_text(_("Watch the strongest soldiers getting trained first"),
       li(_("Make sure the soldier preference is heroes in both the battle arena and the training camp."))
    )
 }
@@ -399,7 +399,7 @@ obj_train_rookies = {
    name = "train_rookies",
    title = _("Training the weakest soldiers"),
    number = 1,
-   body = objective_text(_("Watch training the weakest soldiers"),
+   body = objective_text(_("Watch the weakest soldiers getting trained first"),
       p(_("Set the soldier preference of both the battle arena and the training camp to rookies."))
    )
 }
@@ -437,18 +437,18 @@ function remind_training(missing)
       body = body .. li(_("Please keep both training site windows open at the soldiers tabs!"))
    end
    if missing.capacities then
-      body = body .. li(_("Please set both training site capacities to four! You won’t be able to see the differences."))
+      body = body .. li(_("Please set both training site capacities to four! Otherwise you won’t be able to see the differences."))
    end
    if missing.preferences then
-      local pref = ""
+      local set_pref = ""
       if missing.preferences == "heroes" then
-         pref = _("heroes")
+         set_pref = _("Please set both training site preferences to heroes!")
       elseif missing.preferences == "rookies" then
-         pref = _("rookies")
+         set_pref = _("Please set both training site preferences to rookies!")
       elseif missing.preferences == "any" then
-         pref = _("no preference")
+         set_pref = _("Please set both training site preferences to no preference!")
       end
-      body = body .. li(_("Please set both training site preferences to %s!"):bformat(pref))
+      body = body .. li(set_pref)
    end
 
    reminder_def.body = body

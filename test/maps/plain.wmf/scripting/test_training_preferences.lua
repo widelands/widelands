@@ -178,7 +178,7 @@ run(function()
       sleep(1000)
    end
    assert_equal(2, tc:get_soldiers{0, 0, 0, 0}, "Wrong number of level 0 soldiers in the training camp")
-   assert_equal(2, tc:get_soldiers{0, 1, 0, 0}, "Wrong number of level 0 soldiers in the training camp")
+   assert_equal(2, tc:get_soldiers{0, 1, 0, 0}, "Wrong number of level 1 soldiers in the training camp")
    assert_equal(2, tc:get_soldiers{0, 2, 0, 0}, "Wrong number of level 2 soldiers in the training camp")
    assert_equal(1, tc:get_soldiers{0, 3, 0, 0}, "Wrong number of level 3 soldiers in the training camp")
    assert_equal(0, tc:get_soldiers{0, 5, 0, 0}, "Wrong number of level 5 soldiers in the training camp")
