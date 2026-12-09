@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-11-21 09:09+0000\n"
+"POT-Creation-Date: 2026-12-04 02:51+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Tóth András <txa-dev@posteo.hu>, 2021-2026\n"
 "Language-Team: Hungarian (http://app.transifex.com/widelands/widelands/language/hu/)\n"
@@ -3499,7 +3499,7 @@ msgid "Select the entire text"
 msgstr "A teljes szöveg kiválasztása"
 
 #: ../../../../src/ui/basic/window.cc:80
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 #: ../../../../src/ui/fsmenu/about.cc:41
 #: ../../../../src/ui/fsmenu/crash_report.cc:71
 #: ../../../../src/ui/fsmenu/crash_report.cc:161
@@ -3509,43 +3509,43 @@ msgid "Close"
 msgstr "Bezárás"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Minimize"
 msgstr "Összecsukás"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Restore"
 msgstr "Visszaállítás"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 #: ../../../../src/ui/wui/info_panel.cc:209
 msgid "Pin"
 msgstr "Rögzítés"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 msgid "Unpin"
 msgstr "Feloldás"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Minimize the window"
 msgstr "Ablak összecsukása"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Unminimize the window"
 msgstr "Ablak visszaállítása"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Pin the window"
 msgstr "Ablak rögzítése"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Unpin the window"
 msgstr "Ablak feloldása"
 
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 msgid "Close the window"
 msgstr "Ablak bezárása"
 
@@ -4263,60 +4263,60 @@ msgstr "Csapatösszeállítás hozzáadása"
 msgid "Add another suggested team lineup"
 msgstr "Újabb javasolt csapatösszeállítás hozzáadása"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:361
+#: ../../../../src/ui/editor/main_menu_map_options.cc:363
 msgid "Map name:"
 msgstr "Térkép neve:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:366
+#: ../../../../src/ui/editor/main_menu_map_options.cc:368
 #: ../../../../src/ui/fsmenu/addons/packager.cc:163
 msgid "Author:"
 msgstr "Szerző:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:372
+#: ../../../../src/ui/editor/main_menu_map_options.cc:374
 #: ../../../../src/ui/fsmenu/addons/packager.cc:186
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:161
 #: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:77
 msgid "Description:"
 msgstr "Leírás:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:378
+#: ../../../../src/ui/editor/main_menu_map_options.cc:380
 msgid "Hint (optional):"
 msgstr "Tipp (nem kötelező):"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:389
+#: ../../../../src/ui/editor/main_menu_map_options.cc:391
 msgid "Tags:"
 msgstr "Címkék:"
 
 #. * TRANSLATORS: Header for suitable team line-up tags, like "Free for all",
 #. * "Teams of 2", etc.
-#: ../../../../src/ui/editor/main_menu_map_options.cc:397
+#: ../../../../src/ui/editor/main_menu_map_options.cc:399
 msgid "This map is suitable for:"
 msgstr "Ez a térkép az alábbi játékmódokhoz használható:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:399
+#: ../../../../src/ui/editor/main_menu_map_options.cc:401
 msgid ""
 "Please add suggested team line-ups in the next tab for all selected options"
 msgstr "Kérjük, add meg a csapatok javasolt összeállítását is minden bejelölt lehetőséghez a következő lapon!"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:415
+#: ../../../../src/ui/editor/main_menu_map_options.cc:417
 msgid ""
 "Mark whether the starting positions provide equal conditions for each player"
 msgstr "Annak jelzése, hogy a játékosok kezdő pozíciói egyenlő feltételeket biztosítanak-e a játékosok számára"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:420
+#: ../../../../src/ui/editor/main_menu_map_options.cc:422
 msgid "Set the theme for the game loadscreens"
 msgstr "A játékbetöltés alatti háttérképek hangulata"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:421
+#: ../../../../src/ui/editor/main_menu_map_options.cc:423
 msgctxt "map_theme"
 msgid "(none)"
 msgstr "(nincs)"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:432
+#: ../../../../src/ui/editor/main_menu_map_options.cc:434
 msgid "Ferry range:"
 msgstr "Kompok hatótávja:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:433
+#: ../../../../src/ui/editor/main_menu_map_options.cc:435
 msgid ""
 "Enable ferries, waterways, and ferry yards on this map by setting the "
 "maximum length of waterways for ferries"
@@ -4325,41 +4325,41 @@ msgstr "A kompok és a csónakkészítő műhelyek akkor lesznek használhatók 
 #. * TRANSLATORS: Map Options: Waterways are disabled
 #. * TRANSLATORS: Placeholder for scroll direction when function should not
 #. use scroll wheel
-#: ../../../../src/ui/editor/main_menu_map_options.cc:450
+#: ../../../../src/ui/editor/main_menu_map_options.cc:452
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:57
 msgid "Disabled"
 msgstr "Letiltva"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:473
+#: ../../../../src/ui/editor/main_menu_map_options.cc:475
 #, c-format
 msgid "%u Player"
 msgid_plural "%u Players"
 msgstr[0] "%u játékos"
 msgstr[1] "%u játékos"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:477
+#: ../../../../src/ui/editor/main_menu_map_options.cc:479
 msgid "Suggested Teams:"
 msgstr "Javasolt csapatok:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:500
+#: ../../../../src/ui/editor/main_menu_map_options.cc:502
 msgid "Main Options"
 msgstr "Főbeállítások"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:502
+#: ../../../../src/ui/editor/main_menu_map_options.cc:504
 #: ../../../../src/ui/shared/mapdetails.cc:177
 msgid "Tags"
 msgstr "Címkék"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:504
+#: ../../../../src/ui/editor/main_menu_map_options.cc:506
 msgid "Teams"
 msgstr "Csapatok"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:538
+#: ../../../../src/ui/editor/main_menu_map_options.cc:540
 #, c-format
 msgid "It is not recommended to permit waterway lengths greater than %u"
 msgstr "Nem javasolt %u-nál hosszabb kompjáratok engedélyezése"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:554
+#: ../../../../src/ui/editor/main_menu_map_options.cc:556
 msgid "Size: %1% x %2%"
 msgstr "Méret: %1% x %2%"
 

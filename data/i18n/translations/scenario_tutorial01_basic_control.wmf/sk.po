@@ -78,7 +78,7 @@ msgstr "Narábanie s oknom „Úlohy“"
 msgid ""
 "You can open and close the ‘Objectives’ window by clicking on the "
 "‘Objectives’ button in the toolbar on the bottom of the screen."
-msgstr "Kliknutím tlačidla „Úlohy“ v ponuke naspodku obrazovky môžete otvoriť a zatvoriť okno „Úlohy“."
+msgstr "Kliknutím na tlačidlo „Úlohy“ na paneli nástrojov naspodku obrazovky môžete otvoriť a zatvoriť okno „Úlohy“."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:57
 msgid ""
@@ -147,7 +147,7 @@ msgid ""
 "game are the basic construction wares: logs and granite. Let’s make sure "
 "that we do not run out of logs. For this, we need a lumberjack and a hut for"
 " him to stay in."
-msgstr "Hru zvyčajne začínate s jedným ústredím. Je to veľká budova s modrou vlajkou pred ňou. Na ústredí sa skladujú výrobky, pracovníci a vojaci. Niektoré výrobky sú potrebné na stavbu domov, iné na výrobu iných výrobkov. Je zrejmé, že počiatočné výrobky nevydržia večne, takže sa musíte postarať o ich doplnenie. Najdôležitejšími výrobkami na začiatku hry sú základné stavebné výrobky: kmene a žula. Dbajme na to, aby nám kmene nedošli. Na to potrebujeme drevorubača a chatrč, v ktorej bude bývať."
+msgstr "Hru zvyčajne začínate s jedným ústredím. Je to veľká budova s modrou vlajkou pred ňou. V ústredí sa skladujú výrobky, pracovníci a vojaci. Niektoré výrobky sú potrebné na stavbu domov, iné na výrobu iných výrobkov. Je zrejmé, že počiatočné výrobky nevydržia večne, takže sa musíte postarať o ich doplnenie. Najdôležitejšími výrobkami na začiatku hry sú základné stavebné výrobky: kmene a žula. Dbajme na to, aby nám kmene nedošli. Na to potrebujeme drevorubača a chatrč, v ktorej bude bývať."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:85
 msgid ""
@@ -165,7 +165,7 @@ msgstr "Ukážem vám, kde sa nachádza ponuka a kde sa zobrazujú a skrývajú 
 msgid ""
 "Now that I have shown you where to show and hide the building spaces, please"
 " switch them on so that we can place our first building."
-msgstr "Teraz, keď som vám ukázal, kde sa zobrazujú a skrývajú priestory pre budovy, zapnite ich, aby sme mohli umiestniť našu prvú budovu."
+msgstr "Teraz, keď som vám ukázal, kde sa zobrazujú a skrývajú stavebné miesta, zapnite ich, aby sme mohli umiestniť našu prvú budovu."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:106
 msgid "Lumberjack’s Spot"
@@ -352,7 +352,7 @@ msgstr "Presuňte pohľad"
 msgid ""
 "Moving your view is essential to get a complete overview of your whole "
 "economy. There are three ways to move your view in Widelands."
-msgstr "Presúvanie pohľadu umožňuje získať kompletný prehľad o celej vašej ekonomike. Existujú tri spôsoby, ako presunúť prehľad."
+msgstr "Presúvanie pohľadu umožňuje získať kompletný prehľad o celej vašej ekonomike. Existujú tri spôsoby, ako presunúť pohľad."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:263
 msgid "The first one is to use the cursor keys on your keyboard."
@@ -505,7 +505,7 @@ msgid ""
 "You can build four things on fields in Widelands: flags, small houses, "
 "medium houses and big houses. But not every field can hold everything. The "
 "build space symbols ease recognition:"
-msgstr "Na políčkach možno postaviť štyri veci: vlajky, malé budovy, stredné budovy a veľké budovy. Nie na každom políčku však možno postaviť hociktoré z nich. Symboly stavebných miest zľahčujú rozpoznávanie:"
+msgstr "Na políčkach možno postaviť štyri veci: vlajky, malé budovy, stredné budovy a veľké budovy. Nie na každom políčku však možno postaviť hociktoré z nich. Symboly stavebných miest uľahčujú rozpoznávanie:"
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:348
 msgid "Everything can be built on the green house symbol."
@@ -614,7 +614,7 @@ msgstr "Ak počas dokončovania cesty podržíte kláves Ctrl alebo Shift+Ctrl, 
 msgid ""
 "One more thing: around the field where your road would end, you can see "
 "different markers. They have the following meaning:"
-msgstr "Ešte niečo: okolo oblasti, kde by cesta končila, si môžete všimnúť rôzne značky. Majú nasledovný význam:"
+msgstr "Ešte niečo: okolo políčka, kde by sa cesta končila, si môžete všimnúť rôzne značky. Majú nasledovný význam:"
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:411
 msgid ""
@@ -684,7 +684,7 @@ msgstr "Postavte druhý kameňolom pri skalách a pripojte ho k cestnej sieti."
 msgid ""
 "You can connect the new road to any flag of your existing road network. You "
 "can create junctions everywhere, not only in front of buildings."
-msgstr "Novú cestu môžete pripojiť k hociktorej vlajke patriacej do existujúcej cestnej sieti. Križovatky môžete vytvárať všade, nielen pred budovami."
+msgstr "Novú cestu môžete pripojiť k hociktorej vlajke patriacej do existujúcej cestnej siete. Križovatky môžete vytvárať všade, nielen pred budovami."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:450
 msgid "Build a second quarry"
@@ -952,7 +952,7 @@ msgstr "Zničte kameňolomy"
 msgid ""
 "Since our quarries are useless now, you can destroy them and reuse the space"
 " later on."
-msgstr "Naše kameňolomy sú už zbytočné, teda môžete ich zničiť a uvoľniť miesto, ktoré zaberajú."
+msgstr "Naše kameňolomy sú už zbytočné, takže ich môžete zničiť a uvoľnené miesto neskôr znova využiť."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:599
 msgid ""
@@ -1009,7 +1009,7 @@ msgid ""
 "medium (yellow) building plots, but buildings can be built on a building "
 "plot that provides more space than they need. You should always keep that in"
 " mind when you search for a suitable place."
-msgstr "Pamätajte si, že veľké budovy (označené zelenou ikonou) nemožno postaviť na malých (označené červenou) alebo stredných (označené žltou) stavebných parcelách. Každú budovu však možno postaviť na parcele, ktorá poskytuje viac miesta, ako budova potrebuje. Nezabudnite na to, keď budete hľadať vhodné miesto."
+msgstr "Pamätajte si, že veľké budovy (označené zelenou ikonou) nemožno postaviť na malých (označených červenou) alebo stredných (označených žltou) stavebných parcelách. Každú budovu však možno postaviť na parcele, ktorá poskytuje viac miesta, ako budova potrebuje. Nezabudnite na to, keď budete hľadať vhodné miesto."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:628
 msgid "Expanding Your Territory!"
@@ -1033,7 +1033,7 @@ msgid ""
 "conquer around itself and the more soldiers can be stationed there. The "
 "buildings also vary in their vision range: buildings with a tower see "
 "farther than others."
-msgstr "Svoje územie jednoducho rozšírite tak, že na jeho kraji postavíte vojenskú budovu. Barbari majú výber štyroch odlišných vojenských budov: strážnice, hradby, veže a pevnosti. Čím je budova väčšia, tým nákladnejšie je ju postaviť, ale aj tým viac územia si okolo seba podmaní a tým viac vojakov v nej možno umiestniť. Budovy sa okrem toho líšia vo svojom dohľade: budovy s vežou dovidia ďalej ako tie ostatné."
+msgstr "Svoje územie jednoducho rozšírite tak, že na jeho kraji postavíte vojenskú budovu. Barbari majú na výber štyri rôzne vojenské budovy: strážnice, hradby, veže a pevnosti. Čím je budova väčšia, tým nákladnejšie je ju postaviť, ale aj tým viac územia si okolo seba podmaní a tým viac vojakov v nej možno umiestniť. Budovy sa okrem toho líšia vo svojom dohľade: budovy s vežou dovidia ďalej ako tie ostatné."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:633
 msgid ""

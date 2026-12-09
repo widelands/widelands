@@ -789,7 +789,7 @@ msgid ""
 "An economy consists of all buildings and flags connected by roads, ferries, "
 "or ships. The supplies and demands of buildings are handled in their "
 "economy. A player can have more than one economy."
-msgstr "Ekonomika sa skladá zo všetkých budov a vlajok spojenými cestami, trajektmi alebo loďami. Ponuku a dopyt každej budovy má na starosti príslušná ekonomika. Hráč môže mať viac ako jednu ekonomiku."
+msgstr "Ekonomika sa skladá zo všetkých budov a vlajok spojených cestami, trajektmi alebo loďami. Ponuku a dopyt každej budovy má na starosti príslušná ekonomika. Hráč môže mať viac ako jednu ekonomiku."
 
 #: ../../../../data/txts/tips/general_game.lua:69
 msgid ""

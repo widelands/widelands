@@ -7,7 +7,7 @@
 # Anton Khabarov <2233009@gmail.com>, 2015-2018,2021,2024
 # CupIvan <mail@cupivan.ru>, 2019
 # nskdmitry, 2021-2022
-# Максим Дронь <dronmax@gmail.com>, 2015
+# Максим Дронь, 2015
 # 66c17387c1d6640720971b8ab706da27_0feead1, 2019
 # GunChleoc, 2016,2018
 # aa26bd9ab58eaf66f2dd8a133c45eb7b_740a4a0 <e0546a0601f08ad77df0edd7ee27c670_658246>, 2017
@@ -25,7 +25,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-11-21 09:09+0000\n"
+"POT-Creation-Date: 2026-12-04 02:51+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Viktor Skachkov <awsswa59@gmail.com>, 2023,2026\n"
 "Language-Team: Russian (http://app.transifex.com/widelands/widelands/language/ru/)\n"
@@ -3565,7 +3565,7 @@ msgid "Select the entire text"
 msgstr "Выделить весь текст"
 
 #: ../../../../src/ui/basic/window.cc:80
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 #: ../../../../src/ui/fsmenu/about.cc:41
 #: ../../../../src/ui/fsmenu/crash_report.cc:71
 #: ../../../../src/ui/fsmenu/crash_report.cc:161
@@ -3575,43 +3575,43 @@ msgid "Close"
 msgstr "Закрыть"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Minimize"
 msgstr "Свернуть"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Restore"
 msgstr "Развернуть"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 #: ../../../../src/ui/wui/info_panel.cc:209
 msgid "Pin"
 msgstr "Закрепить"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 msgid "Unpin"
 msgstr "Освободить"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Minimize the window"
 msgstr "Свернуть окно"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Unminimize the window"
 msgstr "Развернуть окно"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Pin the window"
 msgstr "Закрепить окно"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Unpin the window"
 msgstr "Открепить окно"
 
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 msgid "Close the window"
 msgstr "Закрыть окно"
 
@@ -4329,60 +4329,60 @@ msgstr "Добавить состав"
 msgid "Add another suggested team lineup"
 msgstr "Предложить другой состав команды"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:361
+#: ../../../../src/ui/editor/main_menu_map_options.cc:363
 msgid "Map name:"
 msgstr "Имя карты:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:366
+#: ../../../../src/ui/editor/main_menu_map_options.cc:368
 #: ../../../../src/ui/fsmenu/addons/packager.cc:163
 msgid "Author:"
 msgstr "Автор: "
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:372
+#: ../../../../src/ui/editor/main_menu_map_options.cc:374
 #: ../../../../src/ui/fsmenu/addons/packager.cc:186
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:161
 #: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:77
 msgid "Description:"
 msgstr "Описание:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:378
+#: ../../../../src/ui/editor/main_menu_map_options.cc:380
 msgid "Hint (optional):"
 msgstr "Подсказки (по желанию):"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:389
+#: ../../../../src/ui/editor/main_menu_map_options.cc:391
 msgid "Tags:"
 msgstr "Метки:"
 
 #. * TRANSLATORS: Header for suitable team line-up tags, like "Free for all",
 #. * "Teams of 2", etc.
-#: ../../../../src/ui/editor/main_menu_map_options.cc:397
+#: ../../../../src/ui/editor/main_menu_map_options.cc:399
 msgid "This map is suitable for:"
 msgstr "Эта карта подходит для:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:399
+#: ../../../../src/ui/editor/main_menu_map_options.cc:401
 msgid ""
 "Please add suggested team line-ups in the next tab for all selected options"
 msgstr "Пожалуйста, добавьте предлагаемые составы команд на следующей вкладке для всех выбранных опций"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:415
+#: ../../../../src/ui/editor/main_menu_map_options.cc:417
 msgid ""
 "Mark whether the starting positions provide equal conditions for each player"
 msgstr "Отметьте, обеспечивают ли стартовые позиции равные условия для каждого игрока"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:420
+#: ../../../../src/ui/editor/main_menu_map_options.cc:422
 msgid "Set the theme for the game loadscreens"
 msgstr "Установить тему для игровых загрузочных экранов"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:421
+#: ../../../../src/ui/editor/main_menu_map_options.cc:423
 msgctxt "map_theme"
 msgid "(none)"
 msgstr "(ничего)"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:432
+#: ../../../../src/ui/editor/main_menu_map_options.cc:434
 msgid "Ferry range:"
 msgstr "Длина переправ:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:433
+#: ../../../../src/ui/editor/main_menu_map_options.cc:435
 msgid ""
 "Enable ferries, waterways, and ferry yards on this map by setting the "
 "maximum length of waterways for ferries"
@@ -4391,12 +4391,12 @@ msgstr "Включить паромы, переправы и паромные в
 #. * TRANSLATORS: Map Options: Waterways are disabled
 #. * TRANSLATORS: Placeholder for scroll direction when function should not
 #. use scroll wheel
-#: ../../../../src/ui/editor/main_menu_map_options.cc:450
+#: ../../../../src/ui/editor/main_menu_map_options.cc:452
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:57
 msgid "Disabled"
 msgstr "Отключено"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:473
+#: ../../../../src/ui/editor/main_menu_map_options.cc:475
 #, c-format
 msgid "%u Player"
 msgid_plural "%u Players"
@@ -4405,29 +4405,29 @@ msgstr[1] "%u игрока"
 msgstr[2] "%u игроков"
 msgstr[3] "%u игроков"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:477
+#: ../../../../src/ui/editor/main_menu_map_options.cc:479
 msgid "Suggested Teams:"
 msgstr "Предлагаемые команды:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:500
+#: ../../../../src/ui/editor/main_menu_map_options.cc:502
 msgid "Main Options"
 msgstr "Основные настройки"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:502
+#: ../../../../src/ui/editor/main_menu_map_options.cc:504
 #: ../../../../src/ui/shared/mapdetails.cc:177
 msgid "Tags"
 msgstr "Метки"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:504
+#: ../../../../src/ui/editor/main_menu_map_options.cc:506
 msgid "Teams"
 msgstr "Команды"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:538
+#: ../../../../src/ui/editor/main_menu_map_options.cc:540
 #, c-format
 msgid "It is not recommended to permit waterway lengths greater than %u"
 msgstr "Не рекомендуется устанавливать переправы длиннее чем %u"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:554
+#: ../../../../src/ui/editor/main_menu_map_options.cc:556
 msgid "Size: %1% x %2%"
 msgstr "Размер: %1% x %2%"
 

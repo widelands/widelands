@@ -762,7 +762,7 @@ msgstr "Dostala som pozvanie od Sidola. Prvý deň výcviku v novo postavenom la
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:379
 msgid "Jundlina Considers the Economy"
-msgstr "Jundlína sa zamyslí nad ekonomiku"
+msgstr "Jundlína sa zamyslí nad ekonomikou"
 
 #. TRANSLATORS: Jundlina
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:382
