@@ -95,6 +95,7 @@ function military_buildings()
 
    while #plr:get_buildings("barbarians_sentry") > 1 do sleep(200) end
    set_objective_done(o)
+   campaign_message_box(dismantle_done)
 
    while not (trainingcamp_done and battlearena_done) do
       sleep(3000)
@@ -192,7 +193,9 @@ function wait_watch(pref, duration)
    mv:add_plugin_timer("check_and_remind_training_watch()", 20 * 1000, "check_training_watch")
 
    -- make sure the player obeyed
-   while not check_training_windows(trainingsites) do sleep(1000) end
+   while not (check_training_windows(trainingsites) and check_training_prefs(trainingsites, pref)) do
+      sleep(1000)
+   end
 
    sleep(duration)
 
@@ -201,10 +204,26 @@ function wait_watch(pref, duration)
    mv:remove_plugin_timer("check_training_watch")
 end
 
-function training_preference()
+function delay_citadel()
    -- we have about 10 minutes until the citadel is finished, but we need more time for the
    -- demo, so we prevent it from being finished before we're done
+
+   -- but first we close its window to hide our little trick from the player
+   local wname = string.bformat("building_window_%u", citadel_field.immovable.serial)
+   local citadel_window = mv.windows[wname]
+   if citadel_window then
+      citadel_window:close()
+   end
+
    citadel_field.immovable:set_desired_fill("granite", 3)
+
+   -- and with the window gone, we should be able to set this too, just for extra safety
+   citadel_field.immovable.destruction_blocked = true
+end
+
+function training_preference()
+   delay_citadel()
+
    local watch_duration = 8 * 60 * 1000
 
    campaign_message_box(training_preference_intro)
@@ -215,15 +234,21 @@ function training_preference()
    wait_watch("heroes", watch_duration)
    set_objective_done(o)
 
+   sleep(1000)  -- let the save happen
+
    o = campaign_message_with_objective(train_rookies, obj_train_rookies)
    wait_watch("rookies", watch_duration)
    set_objective_done(o)
+
+   sleep(1000)  -- let the save happen
 
    o = campaign_message_with_objective(train_any, obj_train_any)
    wait_watch("any", watch_duration)
    set_objective_done(o)
 
    set_objective_done(o_watch)
+
+   sleep(1000)  -- let the save happen
 
    -- let the builder finish the citadel
    local construction = citadel_field.immovable

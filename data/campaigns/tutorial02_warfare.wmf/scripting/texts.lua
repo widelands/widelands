@@ -51,7 +51,7 @@ abilities = {
       -- TRANSLATORS: The last two %% after the placeholder are the percent symbol.
       p(_([[Evade is the chance that the soldier is able to dodge an attack. A level 0 Barbarian has a %1%%% chance to evade an attack, and this increases in steps of %2%%% for each level.]])):bformat(soldier.base_evade, soldier.evade_incr_per_level)
    ),
-   w = messagebox_w_step(2),
+   w = messagebox_w_step(3),
    h = messagebox_h_step(5)
 }
 
@@ -345,8 +345,8 @@ watch_training = {
       p(_("Also, please set the number of soldiers to four in both. That will be enough to see the difference between the preference settings, but few enough to finish their training in the time we have.")) ..
       p(_("Each training step needs more than half a minute, so you may want to increase the game speed too."))
    ),
-   w = messagebox_w_step(2),
-   h = messagebox_h_step(4)
+   w = messagebox_w_step(3),
+   h = messagebox_h_step(5)
 }
 
 obj_watch_training = {
@@ -359,7 +359,9 @@ obj_watch_training = {
       li(_("Increase the game speed.")) ..
       li(_("Open the Soldier Statistics window.")) ..
       li(_("Sit back and watch the little red dots accumulate and fully trained soldiers get replaced.")) ..
-      li(_("Try to guess which soldier will be the next."))
+      li(_("Try to guess which soldier will be the next.")) ..
+      li(_("You can also experiment with sending some soldiers away to see who they will be replaced with.")) ..
+      li(_("Whenever there are three soldiers of the same strength, send one or two of them away to have a good mix. Otherwise it will be harder to see the effect of the different preferences."))
    )
 }
 
@@ -410,8 +412,10 @@ train_any = {
    body = (
       h1(_("... and the last one")) ..
       p(_("Just a little more patience, please. Now we can switch to no preference.")) ..
-      p(_("As I said before, this setting tries each possible training step in turn. With a good supply, this will also usually train the same soldier through all levels, so if you start with all rookies, you won’t be able to tell the difference from the heroes setting. But now you should have a few soldiers of different levels, so you should be able to see that when a soldier finishes his training, a new rookie should start, not the next strongest soldier."))
-   )
+      p(_("As I said before, this setting tries each possible training step in turn. With a good supply, this will also usually train the same soldier through all levels, though it may switch soldiers any time when there are multiple candidates for the next training step. So if you start with all rookies, you won’t be able to tell the difference from the heroes setting.")) ..
+      p(_("Your soldiers are likely at similar levels at the trainingsites now, as the result of the rookies setting. If so, I suggest you send away one of them before changing the setting to get replaced by a rookie, then another after changing it to be replaced by some random soldier. This way you will have soldiers of different levels available for a better demostration of this setting. Then, when a soldier finishes his training, any other soldier may get picked who is at level 0 of the first training category of the site."))
+   ),
+   h = messagebox_h_step(3)
 }
 
 obj_train_any = {
@@ -419,7 +423,8 @@ obj_train_any = {
    title = _("Training with no preference"),
    number = 1,
    body = objective_text(_("Watch training with no preference"),
-      p(_("Set the soldier preference of both the battle arena and the training camp to “No preference”."))
+      li(_("Set the soldier preference of both the battle arena and the training camp to “No preference”.")) ..
+      li(_("Try to make sure that there is a varied mix of soldiers at both sites."))
    )
 }
 
