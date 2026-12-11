@@ -66,8 +66,6 @@ inline uint16_t level_from_key(const Widelands::TypeAndLevel key) {
 
 namespace Widelands {
 
-const uint32_t TrainingSite::training_state_multiplier_ = 1;
-
 /**
  * The contents of 'table' are documented in
  * /data/tribes/buildings/trainingsites/atlanteans/dungeon/init.lua
@@ -324,7 +322,7 @@ TrainingSite::TrainingSite(const TrainingSiteDescr& d)
 	init_upgrades();
 	current_upgrade_ = upgrades_.end();
 	set_post_timer(Duration(6000));
-	max_stall_val_ = training_state_multiplier_ * d.get_max_stall();
+	max_stall_val_ = d.get_max_stall();
 }
 
 /**

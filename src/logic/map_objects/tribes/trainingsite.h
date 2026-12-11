@@ -282,7 +282,6 @@ private:
 	OPtr<Soldier> selected_soldier_;
 
 	// These are used for kicking out soldiers prematurely
-	static const uint32_t training_state_multiplier_;
 	uint32_t max_stall_val_;
 	uint32_t failures_count_{0};
 
