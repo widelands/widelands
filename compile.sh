@@ -551,15 +551,15 @@ buildtool="" #Use ninja by default, fall back to make if that is not available.
   set_buildtool () {
     GENERATOR=""
     #Defaults to ninja, but if that is not found, we use make instead
-    if [ `command -v ninja` ] ; then
+    if command -v ninja >/dev/null 2>&1 ; then
       buildtool="ninja"
       GENERATOR="-G Ninja"
     #On some systems (most notably Fedora), the binary is called ninja-build
-    elif [ `command -v ninja-build` ] ; then
+    elif command -v ninja-build >/dev/null 2>&1 ; then
       buildtool="ninja-build"
       GENERATOR="-G Ninja"
     #... and some systems refer to GNU make as gmake
-    elif [ `command -v gmake` ] ; then
+    elif command -v gmake >/dev/null 2>&1 ; then
       buildtool="gmake"
     else
       buildtool="make"
