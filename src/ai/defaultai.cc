@@ -121,9 +121,9 @@ DefaultAI::DefaultAI(Widelands::Game& ggame, Widelands::PlayerNumber const pid, 
 	// Subscribe to TrainingSiteSoldierTrained.
 	soldiertrained_subscriber_ = Notifications::subscribe<Widelands::NoteTrainingSiteSoldierTrained>(
 	   [this](const Widelands::NoteTrainingSiteSoldierTrained& note) {
-			if (player_ == nullptr) {
-				return;
-			}
+		   if (player_ == nullptr) {
+			   return;
+		   }
 		   if (note.ts->owner().player_number() != player_->player_number()) {
 			   return;
 		   }
