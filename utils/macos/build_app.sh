@@ -28,8 +28,8 @@ if [ ! -d "$SDK_DIRECTORY" ]; then
 fi
 
 PYTHON=python
-if ! which python > /dev/null; then
-   if which python3 > /dev/null; then
+if ! command -v python >/dev/null 2>&1; then
+   if command -v python3 >/dev/null 2>&1; then
       PYTHON=python3
    else
       echo "No python executable found!"

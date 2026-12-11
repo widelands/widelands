@@ -28,9 +28,9 @@ if ! [ -d test/save ] ; then
    mkdir test/save
 fi
 
-if hash wget 2>/dev/null ; then
+if command -v wget >/dev/null 2>&1 ; then
    DOWNLOADER="wget -O"
-elif hash curl 2>/dev/null ; then
+elif command -v curl >/dev/null 2>&1 ; then
    DOWNLOADER="curl -Lo"
 else
    echo "Cannot find a suitable download tool."
