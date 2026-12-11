@@ -187,7 +187,7 @@ heroes_rookies = {
    title = _("Heroes and Rookies"),
    body = (
       h1(_("Heroes and Rookies")) ..
-      p(_([[While we wait for our soldiers to start training, let me tell you what we can do with them.]])) ..
+      p(_([[While we wait for our soldiers to start their training, let me tell you what we can do with them.]])) ..
       p(_([[In every military building, you can set the preference for heroes (trained soldiers) or rookies. From time to time, a soldier will walk out of the building and be replaced by a stronger/weaker one automatically – this is what you saw earlier.]])) ..
       p(_([[The initial setting depends on the type of the building. For the Barbarians, the sentry is the only building that prefers rookies by default. You should change this setting to fit your current needs.]])) ..
       p(_([[When you are expanding into no man’s land, you can make your buildings prefer rookies. When you are planning to attack, send heroes into that region. Conquered buildings always prefer heroes.]]))
@@ -268,7 +268,7 @@ dismantle = {
    title = _("Dismantle your sentry"),
    body = (
       h1(_("Dismantling military buildings")) ..
-      p(_([[You can only reduce the number of soldiers in military buildings to one. The last soldier of a building will never come out (unless this building is attacked). If you want to have your soldier elsewhere, you will have to dismantle or burn down the building.]])) ..
+      p(_([[In military buildings, you can only reduce the number of soldiers to one. The last soldier of a building will never come out (unless this building is attacked). If you want to have your soldier elsewhere, you will have to dismantle or burn down the building.]])) ..
       p(_([[However, destroying a military building is always linked with a risk: the land is still yours, but it is no longer protected. Any enemy that builds his own military sites can take over that land without a fight, causing your buildings to burst into flames. Furthermore, some parts of the land can now be hidden under the fog of war. You should therefore only dismantle military buildings deep inside your territory where you are safe from enemies.]])) ..
       p(_([[Have you seen your sentry? Since it cannot contain many soldiers and is next to a stronger barrier, it is rather useless.]])) ..
       -- TRANSLATORS: 'it' refers to the Barbarian sentry
@@ -329,7 +329,7 @@ training_preference_intro = {
       h1(_("Training site preferences")) ..
       p(_("While the citadel is getting built, let me tell you about the soldier preference setting of trainingsites.")) ..
       p(_("Just like in military buildings, you can control the soldiers in the training sites too, but the soldier settings are in the third (last) tab of the training site windows. The preference works a little differently though: When there are empty positions, stronger or weaker soldiers will fill them according to the preference, just like in military buildings, but training sites will not replace soldiers automatically as long as they can be trained. Soldiers will be sent away either when they have reached the maximum levels the site can train, or when the site has not had the required wares to train any of the present soldiers for a while, but it has wares to train some other soldiers who are in a warehouse. You can also send soldiers away by clicking on them.")) ..
-      p(_("The other difference is that the soldier preference controls the training sequence too: If set to heroes or rookies, then the strongest or weakest soldier whose next level has the necessary wares will be trained next. If no preference is selected, then each training level will be tried in turn, and the first soldier who needs it will be trained, regardless of his relative strength."))
+      p(_("The other difference is that the soldier preference controls the training sequence too: If set to heroes or rookies, then the strongest or weakest soldier, who has all required wares present in the building for his next level, will be trained next. If no preference is selected, then each training level will be tried in turn, and the first soldier who needs it will be trained, regardless of his relative strength."))
    ),
    h = messagebox_h_step(1)
 }
