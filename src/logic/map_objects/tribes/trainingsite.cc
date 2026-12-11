@@ -495,26 +495,26 @@ void TrainingSite::update_soldier_request(const bool needs_update_statuses) {
 			force_rebuild_soldier_requests_ = true;
 		}
 
-		if (needs_update_statuses && soldiers_.size() > capacity_) {
+		if (needs_update_statuses) {
 			update_upgrade_statuses(false);
 			drop_all_soldiers_from_vector(untrainable_soldiers_);
-			if (soldiers_.size() <= capacity_) {
-				// Let next run deal with refilling
-				return;
-			}
 		}
 
-		if (soldiers_.size() > capacity_) {
-			// TODO(tothxa): For the sake of simplicity, this drops the least preferred soldiers first,
-			//               even if they can be trained right away, and keeps the most preferred ones
-			//               even if they're stalled.
-			//               Should this be reversed? Or use a penalty system?
-			std::vector<Soldier*> soldiers_copy(soldiers_);
-			if (capacity_ == 0) {
-				drop_all_soldiers_from_vector(soldiers_copy);
-			} else {
-				drop_soldiers_from_vector(soldiers_copy, soldiers_.size() - capacity_);
-			}
+		if (soldiers_.size() <= capacity_) {
+			// If we dropped too many soldiers, then we leave it to the next run to deal with
+			// refilling instead of trying to cover all possible corner cases.
+			return;
+		}
+
+		// TODO(tothxa): For the sake of simplicity, this drops the least preferred soldiers first,
+		//               even if they can be trained right away, and keeps the most preferred ones
+		//               even if they're stalled.
+		//               Should this be reversed? Or use a penalty system?
+		std::vector<Soldier*> soldiers_copy(soldiers_);
+		if (capacity_ == 0) {
+			drop_all_soldiers_from_vector(soldiers_copy);
+		} else {
+			drop_soldiers_from_vector(soldiers_copy, soldiers_.size() - capacity_);
 		}
 
 		return;
