@@ -144,11 +144,11 @@ fi
 
 # nproc is a GNU tool, may not be available everywhere, but it is preferable,
 # when it is available
-if hash nproc 2>/dev/null ; then
+if command -v nproc >/dev/null 2>&1 ; then
   MAXCORES="$(nproc)"
 else
   # try BSD / OS X
-  if hash sysctl 2>/dev/null ; then
+  if command -v sysctl >/dev/null 2>&1 ; then
     MAXCORES="$(sysctl -n hw.ncpu)" 2>/dev/null
     # we will check result later
   fi

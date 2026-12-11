@@ -55,9 +55,9 @@ manual_instructions() {
    echo
 
    INSTALL="make install-data"
-   if hash sudo 2>/dev/null ; then
+   if command -v sudo >/dev/null 2>&1 ; then
       INSTALL="sudo $INSTALL"
-   elif hash doas 2>/dev/null ; then
+   elif command -v doas >/dev/null 2>&1 ; then
       INSTALL="doas $INSTALL"
    else
       INSTALL="su -c '$INSTALL'"
@@ -78,9 +78,9 @@ if ! mkdir -p "./$INSTALL_TARGET" ; then
 fi
 cd "./$INSTALL_TARGET"
 
-if hash wget 2>/dev/null ; then
+if command -v wget >/dev/null 2>&1 ; then
    DOWNLOADER="wget -O"
-elif hash curl 2>/dev/null ; then
+elif command -v curl >/dev/null 2>&1 ; then
    DOWNLOADER="curl -Lo"
 elif [ "$DISTRO" = OpenBSD -o "$DISTRO" = openbsd ] ; then
    DOWNLOADER="ftp -o"
@@ -91,9 +91,9 @@ else
    exit 4
 fi
 
-if hash md5sum 2>/dev/null ; then
+if command -v md5sum >/dev/null 2>&1 ; then
    MD5SUM=md5sum
-elif hash md5 2>/dev/null ; then
+elif command -v md5 >/dev/null 2>&1 ; then
    MD5SUM="md5 -r"
 else
    echo "Cannot find tool to verify integrity of downloaded file."
