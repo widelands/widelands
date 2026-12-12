@@ -12,7 +12,7 @@ jobs:
         osver: [15, 26]
         arch: [arm64]
         # Check https://github.com/actions/runner-images#available-images
-    name: macOS{{ matrix.osver }}_${{ matrix.arch }} ${{ matrix.config }} 
+    name: macOS${{ matrix.osver }}_${{ matrix.arch }} ${{ matrix.config }} 
     # ${{ matrix.compiler }}
     runs-on: macos-${{ matrix.osver }}
     env:
