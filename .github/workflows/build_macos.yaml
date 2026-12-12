@@ -9,18 +9,15 @@ jobs:
       matrix:
         config: [debug, release]
         compiler: [clang]
-        os: [15, 26, 26-intel]
+        osver: [15, 26]
+        arch: [arm64]
         # Check https://github.com/actions/runner-images#available-images
-        include:
-          - os: 26-intel
-            osname: macOS26_x86
-          - os: 15
-            osname: macOS15_arm64
-          - os: 26
-            osname: macOS26_arm64
-    name: ${{ matrix.osname}} ${{ matrix.config }} 
+    name: macOS{{ matrix.osver }}_${{ matrix.arch }} ${{ matrix.config }} 
     # ${{ matrix.compiler }}
-    runs-on: macos-${{ matrix.os }}
+    runs-on: macos-${{ matrix.osver }}
+    env:
+      osname: macOS${{ matrix.osver }}_${{ matrix.arch }}
+      dmg_export: ${{ github.workspace }}/Widelands-${{ github.sha }}-${{ env.osname }}-${{ matrix.config }}-${{ matrix.compiler }}.dmg
     steps:
     - name: Checkout
       uses: actions/checkout@v6
@@ -35,7 +32,7 @@ jobs:
     - name: Building
       env:
         # Exports for build_app.sh
-        MATRIX_OS: ${{ matrix.os }}
+        MATRIX_OS: ${{ matrix.osver }}
         TYPE: ${{ matrix.config }}
         COMPILER: ${{ matrix.compiler }}
       run: |
@@ -47,10 +44,10 @@ jobs:
         DMGPATH="$(pwd)"
         DMGFILE="$(ls *.dmg)"
         echo "DMG file is: $DMGPATH/$DMGFILE"
-        mv "$DMGFILE" "${{ github.workspace }}/Widelands-${{ github.sha }}-${{ matrix.osname }}-${{ matrix.config }}-${{ matrix.compiler }}.dmg"
+        mv "$DMGFILE" "${{ env.dmg_export }}"
 
     - name: Uploading DMG
       uses: actions/upload-artifact@v7
       with:
-        name: Widelands ${{ matrix.config }} ${{ matrix.compiler }} ${{ matrix.osname }} AppImage
-        path: "${{ github.workspace }}/Widelands-${{ github.sha }}-${{ matrix.osname }}-${{ matrix.config }}-${{ matrix.compiler }}.dmg"
+        name: Widelands ${{ matrix.config }} ${{ matrix.compiler }} ${{ env.osname }} AppImage
+        path: "${{ env.dmg_export }}"
