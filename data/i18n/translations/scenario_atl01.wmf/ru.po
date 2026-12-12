@@ -4,7 +4,7 @@
 # Translators:
 # Andrew Doubletrouble <vermilionjack@gmail.com>, 2016
 # Anton Khabarov <2233009@gmail.com>, 2015-2016
-# Максим Дронь <dronmax@gmail.com>, 2015
+# Максим Дронь, 2015
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2010
 # GunChleoc, 2014
 # GunChleoc, 2014
