@@ -17,7 +17,7 @@ jobs:
     runs-on: macos-${{ matrix.osver }}
     env:
       osname: macOS${{ matrix.osver }}_${{ matrix.arch }}
-      dmg_export: ${{ github.workspace }}/Widelands-${{ github.sha }}-${{ env.osname }}-${{ matrix.config }}-${{ matrix.compiler }}.dmg
+      dmg_export: ${{ github.workspace }}/Widelands-${{ github.sha }}-macOS${{ matrix.osver }}_${{ matrix.arch }}-${{ matrix.config }}-${{ matrix.compiler }}.dmg
     steps:
     - name: Checkout
       uses: actions/checkout@v6
