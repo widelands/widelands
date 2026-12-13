@@ -413,7 +413,7 @@ train_any = {
       h1(_("... and the last one")) ..
       p(_("Just a little more patience, please. Now we can switch to no preference.")) ..
       p(_("As I said before, this setting tries each possible training step in turn. With a good supply, this will also usually train the same soldier through all levels, though it may switch soldiers any time when there are multiple candidates for the next training step. So if you start with all rookies, you won’t be able to tell the difference from the heroes setting.")) ..
-      p(_("Your soldiers are likely at similar levels at the trainingsites now, as the result of the rookies setting. If so, I suggest you send away one of them before changing the setting to get replaced by a rookie, then another after changing it to be replaced by some random soldier. This way you will have soldiers of different levels available for a better demostration of this setting. Then, when a soldier finishes his training, any other soldier may get picked who is at level 0 of the first training category of the site."))
+      p(_("Your soldiers are likely at similar levels at the trainingsites now, as the result of the rookies setting. If so, I suggest you send away one of them before changing the setting to get replaced by a rookie, then another after changing it to be replaced by some random soldier. This way you will have soldiers of different levels available for a better demonstration of this setting. Then, when a soldier finishes his training, any other soldier may get picked who is at level 0 of the first training category of the site."))
    ),
    h = messagebox_h_step(3)
 }
