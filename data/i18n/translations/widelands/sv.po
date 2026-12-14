@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-12-04 02:51+0000\n"
+"POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>, 2025-2026\n"
 "Language-Team: Swedish (http://app.transifex.com/widelands/widelands/language/sv/)\n"
@@ -1040,139 +1040,139 @@ msgid "Cleaning up for loading: Map (3/3)"
 msgstr "Rensar upp för inläsning: Karta (3/3)"
 
 #. * TRANSLATORS: Win condition for this game has not been set.
-#: ../../../../src/logic/game.cc:190
+#: ../../../../src/logic/game.cc:189
 msgid "Not set"
 msgstr "Inte inställd"
 
-#: ../../../../src/logic/game.cc:291 ../../../../src/logic/game.cc:334
-#: ../../../../src/logic/game.cc:452 ../../../../src/logic/game.cc:507
+#: ../../../../src/logic/game.cc:290 ../../../../src/logic/game.cc:333
+#: ../../../../src/logic/game.cc:451 ../../../../src/logic/game.cc:506
 msgid "Preloading map…"
 msgstr "Läser in karta i förväg…"
 
-#: ../../../../src/logic/game.cc:390
+#: ../../../../src/logic/game.cc:389
 msgid "Initializing game…"
 msgstr "Initialiserar spel…"
 
 #. * TRANSLATORS: All players (plural)
-#: ../../../../src/logic/game.cc:649
+#: ../../../../src/logic/game.cc:648
 msgid "Creating player infrastructure…"
 msgstr "Skapar spelarinfrastruktur…"
 
-#: ../../../../src/logic/game.cc:666 ../../../../src/logic/player.cc:260
+#: ../../../../src/logic/game.cc:665 ../../../../src/logic/player.cc:260
 msgid "Missing starting position"
 msgstr "Saknar startposition"
 
-#: ../../../../src/logic/game.cc:667 ../../../../src/logic/player.cc:261
+#: ../../../../src/logic/game.cc:666 ../../../../src/logic/player.cc:261
 #, c-format
 msgid ""
 "Widelands could not start the game, because player %u has no starting position.\n"
 "You can manually add a starting position with the Widelands Editor to fix this problem."
 msgstr "Widelands kunde inte starta spelet eftersom spelare %u inte har någon startposition.\nDu kan lägga till en startposition för hand med kartredigeraren för att lösa detta problem."
 
-#: ../../../../src/logic/game.cc:767
+#: ../../../../src/logic/game.cc:766
 msgid "Initializing…"
 msgstr "Initialiserar…"
 
-#: ../../../../src/logic/game.cc:1335
+#: ../../../../src/logic/game.cc:1327
 msgid "Trade Offer"
 msgstr "Handelserbjudande"
 
-#: ../../../../src/logic/game.cc:1337
+#: ../../../../src/logic/game.cc:1329
 msgid "New trade offer received"
 msgstr "Nytt handelserbjudande mottaget"
 
-#: ../../../../src/logic/game.cc:1338
+#: ../../../../src/logic/game.cc:1330
 #, c-format
 msgid "You have received a new trade offer from %s."
 msgstr "Du har fått ett nytt handelserbjudande från %s."
 
-#: ../../../../src/logic/game.cc:1368
+#: ../../../../src/logic/game.cc:1360
 msgid "Trade Accepted"
 msgstr "Handel accepterad"
 
-#: ../../../../src/logic/game.cc:1369
+#: ../../../../src/logic/game.cc:1361
 msgid "Trade offer accepted"
 msgstr "Handelserbjudande accepterat"
 
-#: ../../../../src/logic/game.cc:1370
+#: ../../../../src/logic/game.cc:1362
 #, c-format
 msgid "%1$s has accepted your trade offer at %2$s."
 msgstr "%1$s har accepterat ditt handelserbjudande på %2$s."
 
-#: ../../../../src/logic/game.cc:1388
+#: ../../../../src/logic/game.cc:1380
 msgid "Trade Rejected"
 msgstr "Handel avvisad"
 
-#: ../../../../src/logic/game.cc:1389
+#: ../../../../src/logic/game.cc:1381
 msgid "Trade offer rejected"
 msgstr "Handelserbjudande avvisat"
 
-#: ../../../../src/logic/game.cc:1390
+#: ../../../../src/logic/game.cc:1382
 #, c-format
 msgid "%1$s has rejected your trade offer at %2$s."
 msgstr "%1$s har avvisat ditt handelserbjudande på %2$s."
 
-#: ../../../../src/logic/game.cc:1412
+#: ../../../../src/logic/game.cc:1404
 msgid "Trade Retracted"
 msgstr "Handeln återkallad"
 
-#: ../../../../src/logic/game.cc:1414
+#: ../../../../src/logic/game.cc:1406
 msgid "Trade offer retracted"
 msgstr "Handelserbjudande återkallat"
 
-#: ../../../../src/logic/game.cc:1415
+#: ../../../../src/logic/game.cc:1407
 #, c-format
 msgid "The trade offer by %s has been retracted."
 msgstr "Handelserbjudandet från %s har dragits tillbaka."
 
-#: ../../../../src/logic/game.cc:1526
+#: ../../../../src/logic/game.cc:1518
 msgid "Trade Extension Proposal"
 msgstr "Förslag om handelsförlängning"
 
-#: ../../../../src/logic/game.cc:1528
+#: ../../../../src/logic/game.cc:1520
 msgid "New trade extension proposal received"
 msgstr "Nytt förslag om handelsförlängning mottaget"
 
-#: ../../../../src/logic/game.cc:1529
+#: ../../../../src/logic/game.cc:1521
 #, c-format
 msgid "%s has proposed to extend a trade."
 msgstr "%s har föreslagit att förlänga en handel."
 
-#: ../../../../src/logic/game.cc:1556
+#: ../../../../src/logic/game.cc:1548
 msgid "Trade Extension Retracted"
 msgstr "Handelsförlängning återkallad"
 
-#: ../../../../src/logic/game.cc:1559
+#: ../../../../src/logic/game.cc:1551
 msgid "Trade extension proposal retracted"
 msgstr "Förslag om handelsförlängning återkallad"
 
-#: ../../../../src/logic/game.cc:1560
+#: ../../../../src/logic/game.cc:1552
 #, c-format
 msgid "The proposal by %s to extend a trade has been retracted."
 msgstr "Förslaget från %s om att förlänga en handel har dragits tillbaka."
 
-#: ../../../../src/logic/game.cc:1598
+#: ../../../../src/logic/game.cc:1590
 msgid "Trade Extension Rejected"
 msgstr "Handelsförlängning avvisad"
 
-#: ../../../../src/logic/game.cc:1601
+#: ../../../../src/logic/game.cc:1593
 msgid "Trade extension proposal rejected"
 msgstr "Förslag om handelsförlängning avvisat"
 
-#: ../../../../src/logic/game.cc:1602
+#: ../../../../src/logic/game.cc:1594
 #, c-format
 msgid "%s has rejected your proposal to extend a trade."
 msgstr "%s har avvisat ditt förslag om att förlänga en handel."
 
-#: ../../../../src/logic/game.cc:1653
+#: ../../../../src/logic/game.cc:1645
 msgid "Trade Extension Accepted"
 msgstr "Handelsförlängning accepterad"
 
-#: ../../../../src/logic/game.cc:1656
+#: ../../../../src/logic/game.cc:1648
 msgid "Trade extension proposal accepted"
 msgstr "Förslag om handelsförlängning accepterat"
 
-#: ../../../../src/logic/game.cc:1657
+#: ../../../../src/logic/game.cc:1649
 #, c-format
 msgid "%s has accepted your proposal to extend a trade."
 msgstr "%s har accepterat ditt förslag om att förlänga en handel."
@@ -1631,15 +1631,11 @@ msgid_plural "Recruited %s"
 msgstr[0] "Rekryterade %s"
 msgstr[1] "Rekryterade %s"
 
-#: ../../../../src/logic/map_objects/tribes/production_program.cc:1881
-msgid "No soldier found for this training level!"
-msgstr "Ingen soldat hittades för denna träningsnivå!"
-
 #. * TRANSLATORS: Success message of a trainingsite '%s' stands for the
 #. description of the
 #. * training program, e.g. Completed upgrading soldier evade from level 0 to
 #. level 1
-#: ../../../../src/logic/map_objects/tribes/production_program.cc:1924
+#: ../../../../src/logic/map_objects/tribes/production_program.cc:1879
 #, c-format
 msgid "Completed %s"
 msgstr "Färdig med att %s"
@@ -1997,6 +1993,10 @@ msgstr "Skeppet nådde destinationen"
 msgid "Your ship has arrived at its destination."
 msgstr "Ditt skepp har nått sin destination."
 
+#: ../../../../src/logic/map_objects/tribes/trainingsite.cc:736
+msgid "All training levels are missing some wares, no training is possible!"
+msgstr ""
+
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
 #: ../../../../src/logic/map_objects/tribes/tribe_descr.cc:160
 msgid "Loading %1%: %2% (%3%/%4%)"
@@ -2179,25 +2179,25 @@ msgstr "En kartfil är ogiltig:\n%s"
 msgid "This objective has no description."
 msgstr "Detta mål har ingen beskrivning."
 
-#: ../../../../src/logic/player.cc:2072
+#: ../../../../src/logic/player.cc:2059
 #, c-format
 msgctxt "shipname"
 msgid "Ship %d"
 msgstr "Skepp %d"
 
-#: ../../../../src/logic/player.cc:2092
+#: ../../../../src/logic/player.cc:2079
 #, c-format
 msgctxt "warehouse"
 msgid "Port %d"
 msgstr "Hamn %d"
 
-#: ../../../../src/logic/player.cc:2095
+#: ../../../../src/logic/player.cc:2082
 #, c-format
 msgctxt "market"
 msgid "Market %d"
 msgstr "Marknad %d"
 
-#: ../../../../src/logic/player.cc:2098
+#: ../../../../src/logic/player.cc:2085
 #, c-format
 msgctxt "warehouse"
 msgid "Warehouse %d"
@@ -2235,41 +2235,41 @@ msgstr "Spel sparat"
 msgid "Player %u"
 msgstr "Spelare %u"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:986
+#: ../../../../src/map_io/map_buildingdata_packet.cc:987
 msgid "Building’s inputs changed!"
 msgstr "Byggnadens ingång har ändrats!"
 
 #. * TRANSLATORS: The argument is the buiding name
-#: ../../../../src/map_io/map_buildingdata_packet.cc:997
+#: ../../../../src/map_io/map_buildingdata_packet.cc:998
 #, c-format
 msgid "%s: the building’s inputs have changed."
 msgstr "%s: byggnadens ingångar har ändrats."
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1000
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1001
 msgid "The following wares have been deleted:"
 msgstr "Följande varor har tagits bort:"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1007
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1008
 #, c-format
 msgid "%1$u piece of %2$s"
 msgid_plural "%1$u pieces of %2$s"
 msgstr[0] "%1$u styck av %2$s"
 msgstr[1] "%1$u stycken av %2$s"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1013
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1014
 #, c-format
 msgid "%1$u piece of an unknown ware"
 msgid_plural "%1$u pieces of unknown wares"
 msgstr[0] "%1$u styck okänd vara"
 msgstr[1] "%1$u stycken okända varor"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1019
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1020
 msgid ""
 "The game was probably saved with a different Widelands version or with "
 "different enabled add-ons."
 msgstr "Spelet sparades förmodligen med en annan version av Widelands eller med andra tillägg aktiverade."
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1022
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1023
 msgid "Please review the current production programs and input settings."
 msgstr "Granska de aktuella produktionsprogrammen och inställningarna."
 
@@ -6373,7 +6373,7 @@ msgstr "%1$s+%2$u"
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:251
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:468
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:698
-#: ../../../../src/ui/game/constructionsitewindow.cc:140
+#: ../../../../src/ui/game/constructionsitewindow.cc:139
 #, c-format
 msgid "(%s)"
 msgstr "(%s)"
@@ -8392,7 +8392,7 @@ msgstr[1] "%u skepp"
 #. * TRANSLATORS: Number of soldiers that should attack. Used in the attack
 #. window.
 #: ../../../../src/ui/game/attack_window.cc:293
-#: ../../../../src/ui/game/constructionsitewindow.cc:604
+#: ../../../../src/ui/game/constructionsitewindow.cc:573
 #, c-format
 msgid "%u soldier"
 msgid_plural "%u soldiers"
@@ -8510,7 +8510,7 @@ msgid "%1$s  HP: %2$u/%3$u  AT: +%4$u%%"
 msgstr "%1$s  HP: %2$u/%3$u  AT: +%4$u%%"
 
 #: ../../../../src/ui/game/attack_window.cc:635
-#: ../../../../src/ui/game/soldierlist.cc:558
+#: ../../../../src/ui/game/soldierlist.cc:511
 #, c-format
 msgid "HP: %1$u/%2$u  AT: %3$u/%4$u  DE: %5$u/%6$u  EV: %7$u/%8$u"
 msgstr "HÄ: %1$u/%2$u AT: %3$u/%4$u FÖ: %5$u/%6$u UN: %7$u/%8$u"
@@ -8664,7 +8664,7 @@ msgid "Show work area"
 msgstr "Visa arbetsområde"
 
 #: ../../../../src/ui/game/buildingwindow.cc:737
-#: ../../../../src/ui/game/constructionsitewindow.cc:318
+#: ../../../../src/ui/game/constructionsitewindow.cc:330
 msgid "Start an expedition"
 msgstr "Starta en expedition"
 
@@ -8730,82 +8730,67 @@ msgstr "Avsluta spel"
 msgid "Replace player with %s"
 msgstr "Ersätt spelare med%s"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:164
+#: ../../../../src/ui/game/constructionsitewindow.cc:163
 #: ../../../../src/ui/game/dismantlesitewindow.cc:79
 msgid "Send the builder away"
 msgstr "Skicka iväg byggaren"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:170
+#: ../../../../src/ui/game/constructionsitewindow.cc:169
 #: ../../../../src/ui/game/dismantlesitewindow.cc:85
 msgid "Building materials"
 msgstr "Byggnadsmaterial"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:246
+#: ../../../../src/ui/game/constructionsitewindow.cc:258
 msgid "Stopped"
 msgstr "Stoppad"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:247
+#: ../../../../src/ui/game/constructionsitewindow.cc:259
 msgid "Stop this building’s work after completion"
 msgstr "Stoppa denna byggnads arbete efter slutförande"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:276
+#: ../../../../src/ui/game/constructionsitewindow.cc:288
 #: ../../../../src/ui/game/warehousewindow.cc:158
 msgid "Normal policy"
 msgstr "Normal policy"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:280
+#: ../../../../src/ui/game/constructionsitewindow.cc:292
 #: ../../../../src/ui/game/warehousewindow.cc:159
 msgid "Preferably store selected wares here"
 msgstr "Föredra att lagra valda varor här"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:284
+#: ../../../../src/ui/game/constructionsitewindow.cc:296
 #: ../../../../src/ui/game/warehousewindow.cc:160
 msgid "Do not store selected wares here"
 msgstr "Lagra inte valda varor här"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:288
+#: ../../../../src/ui/game/constructionsitewindow.cc:300
 #: ../../../../src/ui/game/warehousewindow.cc:161
 msgid "Remove selected wares from here"
 msgstr "För ut valda varor härifrån"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:307
+#: ../../../../src/ui/game/constructionsitewindow.cc:319
 msgid "Ware settings to apply after construction"
 msgstr "Varuinställningar att tillämpa efter byggandet"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:310
+#: ../../../../src/ui/game/constructionsitewindow.cc:322
 msgid "Worker settings to apply after construction"
 msgstr "Arbetarinställningar att tillämpa efter byggandet"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:318
+#: ../../../../src/ui/game/constructionsitewindow.cc:330
 msgid "Start an expedition from this port after completion"
 msgstr "Starta en expedition från denna hamn efter färdigställandet"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:371
-#: ../../../../src/ui/game/soldierlist.cc:490
-msgid "Prefer rookies"
-msgstr "Föredra nybörjare"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:375
-#: ../../../../src/ui/game/soldierlist.cc:493
-msgid "Prefer heroes"
-msgstr "Föredra hjältar"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:379
-#: ../../../../src/ui/game/soldierlist.cc:496
-msgid "No preference"
-msgstr "Ingen preferens"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:414
+#: ../../../../src/ui/game/constructionsitewindow.cc:385
 msgid "Settings to apply after construction"
 msgstr "Inställningar att tillämpa efter byggandet"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:530
+#: ../../../../src/ui/game/constructionsitewindow.cc:499
 #: ../../../../src/ui/game/soldiercapacitycontrol.cc:85
 msgid ""
 "Decrease capacity. Hold down Ctrl to set the capacity to the lowest value"
 msgstr "Minska kapaciteten. Håll ner 'Ctrl' för att sätta kapaciteten på den lägsta nivån"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:540
+#: ../../../../src/ui/game/constructionsitewindow.cc:509
 #: ../../../../src/ui/game/soldiercapacitycontrol.cc:94
 msgid ""
 "Increase capacity. Hold down Ctrl to set the capacity to the highest value"
@@ -10089,6 +10074,18 @@ msgstr "Bygg om till krigsskepp"
 msgid "HP: %1$u/%2$u"
 msgstr "HP: %1$u/%2$u"
 
+#: ../../../../src/ui/game/soldier_preference_control.cc:63
+msgid "Prefer rookies"
+msgstr "Föredra nybörjare"
+
+#: ../../../../src/ui/game/soldier_preference_control.cc:66
+msgid "Prefer heroes"
+msgstr "Föredra hjältar"
+
+#: ../../../../src/ui/game/soldier_preference_control.cc:69
+msgid "No preference"
+msgstr "Ingen preferens"
+
 #: ../../../../src/ui/game/soldier_statistics_menu.cc:89
 #: ../../../../src/ui/game/soldier_statistics_menu.cc:182
 #, c-format
@@ -10139,7 +10136,7 @@ msgstr "×%u"
 msgid "Capacity"
 msgstr "Kapacitet"
 
-#: ../../../../src/ui/game/soldierlist.cc:566
+#: ../../../../src/ui/game/soldierlist.cc:519
 msgid "Click soldier to send away"
 msgstr "Klicka på en soldat för att skicka iväg"
 
