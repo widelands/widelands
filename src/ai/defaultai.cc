@@ -121,6 +121,9 @@ DefaultAI::DefaultAI(Widelands::Game& ggame, Widelands::PlayerNumber const pid, 
 	// Subscribe to TrainingSiteSoldierTrained.
 	soldiertrained_subscriber_ = Notifications::subscribe<Widelands::NoteTrainingSiteSoldierTrained>(
 	   [this](const Widelands::NoteTrainingSiteSoldierTrained& note) {
+		   if (player_ == nullptr) {
+			   return;
+		   }
 		   if (note.ts->owner().player_number() != player_->player_number()) {
 			   return;
 		   }
@@ -7608,9 +7611,9 @@ void DefaultAI::update_player_stat(const Time& gametime) {
 // This runs once in 15 minutes, and adjust wares targets based on number of
 // productionsites and ports
 void DefaultAI::review_wares_targets(const Time& gametime) {
-
-	player_ = game().get_player(player_number());
-	tribe_ = &player_->tribe();
+	if (tribe_ == nullptr) {
+		late_initialization();
+	}
 
 	// to avoid floats real multiplier is multiplier/10
 	const uint16_t multiplier =

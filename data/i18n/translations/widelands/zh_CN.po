@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-11-21 09:09+0000\n"
+"POT-Creation-Date: 2026-12-04 02:51+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: liu lizhi <xingzuo88@qq.com>, 2021\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/widelands/widelands/language/zh_CN/)\n"
@@ -3465,7 +3465,7 @@ msgid "Select the entire text"
 msgstr "选择全部文本"
 
 #: ../../../../src/ui/basic/window.cc:80
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 #: ../../../../src/ui/fsmenu/about.cc:41
 #: ../../../../src/ui/fsmenu/crash_report.cc:71
 #: ../../../../src/ui/fsmenu/crash_report.cc:161
@@ -3475,43 +3475,43 @@ msgid "Close"
 msgstr "关闭"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Minimize"
 msgstr "最小化"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Restore"
 msgstr "还原"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 #: ../../../../src/ui/wui/info_panel.cc:209
 msgid "Pin"
 msgstr "固定"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 msgid "Unpin"
 msgstr "解除固定"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Minimize the window"
 msgstr "最小化窗口"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Unminimize the window"
 msgstr "恢复窗口"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Pin the window"
 msgstr "固定窗口"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Unpin the window"
 msgstr "取消固定窗口"
 
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 msgid "Close the window"
 msgstr "关闭窗口"
 
@@ -4229,60 +4229,60 @@ msgstr "添加阵容"
 msgid "Add another suggested team lineup"
 msgstr "添加另外一个建议的团队阵容"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:361
+#: ../../../../src/ui/editor/main_menu_map_options.cc:363
 msgid "Map name:"
 msgstr "地图名："
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:366
+#: ../../../../src/ui/editor/main_menu_map_options.cc:368
 #: ../../../../src/ui/fsmenu/addons/packager.cc:163
 msgid "Author:"
 msgstr "作者："
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:372
+#: ../../../../src/ui/editor/main_menu_map_options.cc:374
 #: ../../../../src/ui/fsmenu/addons/packager.cc:186
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:161
 #: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:77
 msgid "Description:"
 msgstr "描述："
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:378
+#: ../../../../src/ui/editor/main_menu_map_options.cc:380
 msgid "Hint (optional):"
 msgstr "提示（可选项）"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:389
+#: ../../../../src/ui/editor/main_menu_map_options.cc:391
 msgid "Tags:"
 msgstr "标签："
 
 #. * TRANSLATORS: Header for suitable team line-up tags, like "Free for all",
 #. * "Teams of 2", etc.
-#: ../../../../src/ui/editor/main_menu_map_options.cc:397
+#: ../../../../src/ui/editor/main_menu_map_options.cc:399
 msgid "This map is suitable for:"
 msgstr "此地图适用于："
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:399
+#: ../../../../src/ui/editor/main_menu_map_options.cc:401
 msgid ""
 "Please add suggested team line-ups in the next tab for all selected options"
 msgstr "请在下一个标签页中为所有选定的选项添加建议的团队配置"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:415
+#: ../../../../src/ui/editor/main_menu_map_options.cc:417
 msgid ""
 "Mark whether the starting positions provide equal conditions for each player"
 msgstr "标记起始位置是否为每位玩家提供平等条件"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:420
+#: ../../../../src/ui/editor/main_menu_map_options.cc:422
 msgid "Set the theme for the game loadscreens"
 msgstr "设置游戏加载画面的主题"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:421
+#: ../../../../src/ui/editor/main_menu_map_options.cc:423
 msgctxt "map_theme"
 msgid "(none)"
 msgstr "（没有）"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:432
+#: ../../../../src/ui/editor/main_menu_map_options.cc:434
 msgid "Ferry range:"
 msgstr "渡口范围："
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:433
+#: ../../../../src/ui/editor/main_menu_map_options.cc:435
 msgid ""
 "Enable ferries, waterways, and ferry yards on this map by setting the "
 "maximum length of waterways for ferries"
@@ -4291,40 +4291,40 @@ msgstr "通过设置渡口水道的最大长度，在此地图上启用渡口、
 #. * TRANSLATORS: Map Options: Waterways are disabled
 #. * TRANSLATORS: Placeholder for scroll direction when function should not
 #. use scroll wheel
-#: ../../../../src/ui/editor/main_menu_map_options.cc:450
+#: ../../../../src/ui/editor/main_menu_map_options.cc:452
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:57
 msgid "Disabled"
 msgstr "无效的"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:473
+#: ../../../../src/ui/editor/main_menu_map_options.cc:475
 #, c-format
 msgid "%u Player"
 msgid_plural "%u Players"
 msgstr[0] "%u 玩家"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:477
+#: ../../../../src/ui/editor/main_menu_map_options.cc:479
 msgid "Suggested Teams:"
 msgstr "组队建议："
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:500
+#: ../../../../src/ui/editor/main_menu_map_options.cc:502
 msgid "Main Options"
 msgstr "主要选项"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:502
+#: ../../../../src/ui/editor/main_menu_map_options.cc:504
 #: ../../../../src/ui/shared/mapdetails.cc:177
 msgid "Tags"
 msgstr "标签"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:504
+#: ../../../../src/ui/editor/main_menu_map_options.cc:506
 msgid "Teams"
 msgstr "团队"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:538
+#: ../../../../src/ui/editor/main_menu_map_options.cc:540
 #, c-format
 msgid "It is not recommended to permit waterway lengths greater than %u"
 msgstr "不建议允许水道的长度大于%u"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:554
+#: ../../../../src/ui/editor/main_menu_map_options.cc:556
 msgid "Size: %1% x %2%"
 msgstr "大小: %1% x %2%"
 

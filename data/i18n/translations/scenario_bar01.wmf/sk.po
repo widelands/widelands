@@ -79,7 +79,7 @@ msgstr "Umiestnite vlajku na úbočí hory na východe (na horskom teréne, nie 
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:44
 msgid "some coal"
-msgstr "trochu uhlia"
+msgstr "trocha uhlia"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:45
 msgid "a lot of coal"
@@ -87,7 +87,7 @@ msgstr "veľa uhlia"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:46
 msgid "some iron"
-msgstr "trochu železa"
+msgstr "trocha železa"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:47
 msgid "a lot of iron"
@@ -95,7 +95,7 @@ msgstr "veľa železa"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:48
 msgid "some gold"
-msgstr "trochu zlata"
+msgstr "trocha zlata"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:49
 msgid "a lot of gold"
@@ -103,7 +103,7 @@ msgstr "veľa zlata"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:50
 msgid "some granite"
-msgstr "trochu žuly"
+msgstr "trocha žuly"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:51
 msgid "a lot of granite"
@@ -416,7 +416,7 @@ msgid ""
 "brothers will ever gain and hold control over the wooden throne, none of the"
 " tribes will be strong enough to subdue the other. There will be no end to "
 "this slaughter, unless… is this it? As father told me?"
-msgstr "Moji lovci dnes ku mne priviedli mužov, ženy a malé deti, ktoré sa skrývali v lesoch, pokúšajúc sa uniknúť pred vojnou, nenávisťou a pomstou zúriacou medzi kmeňmi, navzájom bojujúcich ako za starých čias, keď sme neboli nič viac ako divoké šelmy riadené a ovládané inštinktami. Ani jeden z mojich bratov si viac neudrží kontrolu nad dreveným trónom, žiaden kmeň nebude taký silný, aby si podmanil ten druhý. Toto zabíjanie nikdy neskončí, iba ak… je to ono? Ako mi otec povedal?"
+msgstr "Moji lovci dnes ku mne priviedli mužov, ženy a malé deti, ktoré sa skrývali v lesoch, pokúšajúc sa uniknúť pred vojnou, nenávisťou a pomstou zúriacou medzi kmeňmi, navzájom bojujúcimi ako za starých čias, keď sme neboli nič viac ako divoké šelmy riadené a ovládané inštinktami. Ani jeden z mojich bratov si viac neudrží kontrolu nad dreveným trónom, žiaden kmeň nebude taký silný, aby si podmanil ten druhý. Toto zabíjanie nikdy neskončí, iba ak… je to ono? Ako mi otec povedal?"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:205
