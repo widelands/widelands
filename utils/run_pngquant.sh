@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if ! which pngquant > /dev/null
+if ! command -v pngquant >/dev/null 2>&1
 then
   echo "ERROR: pngquant not found"
   exit 1
