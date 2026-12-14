@@ -49,5 +49,5 @@ jobs:
     - name: Uploading DMG
       uses: actions/upload-artifact@v7
       with:
-        name: Widelands ${{ matrix.config }} ${{ matrix.compiler }} ${{ env.osname }} AppImage
+        name: Widelands ${{ matrix.config }} ${{ matrix.compiler }} ${{ env.osname }} DiskImage
         path: "${{ env.dmg_export }}"
