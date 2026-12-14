@@ -38,6 +38,16 @@ return {
       sans_bold = "DejaVu/DejaVuSans-Bold.ttf",
       sans_italic = "DejaVu/DejaVuSans-Oblique.ttf",
       sans_bold_italic = "DejaVu/DejaVuSans-BoldOblique.ttf",
+      condensed = "DejaVu/DejaVuSansCondensed.ttf",
+      condensed_bold = "DejaVu/DejaVuSansCondensed-Bold.ttf",
+      condensed_italic = "DejaVu/DejaVuSansCondensed-Oblique.ttf",
+      condensed_bold_italic = "DejaVu/DejaVuSansCondensed-BoldOblique.ttf",
+      -- DejaVu serif doesn't have the Arabic glyphs
+      -- this one's a calligraphic Arabic font
+      serif = "amiri/amiri-regular.ttf",
+      serif_bold = "amiri/amiri-bold.ttf",
+      serif_italic = "amiri/amiri-slanted.ttf",
+      serif_bold_italic = "amiri/amiri-boldslanted.ttf",
       direction = "rtl",
       representative_character = "ا",
       size_offset = 0
@@ -60,6 +70,12 @@ return {
       sans_bold = "DejaVu/DejaVuSans-Bold.ttf",
       sans_italic = "DejaVu/DejaVuSans-Oblique.ttf",
       sans_bold_italic = "DejaVu/DejaVuSans-BoldOblique.ttf",
+      condensed = "DejaVu/DejaVuSansCondensed.ttf",
+      condensed_bold = "DejaVu/DejaVuSansCondensed-Bold.ttf",
+      condensed_italic = "DejaVu/DejaVuSansCondensed-Oblique.ttf",
+      condensed_bold_italic = "DejaVu/DejaVuSansCondensed-BoldOblique.ttf",
+      -- DejaVu serif doesn't have the Hebrew glyphs
+      -- this one's a calligraphic Hebrew font
       serif = "Culmus/FrankRuehlCLM-Medium.otf",
       serif_bold = "Culmus/FrankRuehlCLM-Bold.otf",
       serif_italic = "Culmus/FrankRuehlCLM-MediumOblique.otf",
