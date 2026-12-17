@@ -668,7 +668,7 @@ msgid ""
 "created from time to time. To do so, you will have to go back to the main "
 "menu and choose ‘Single Player’ → ‘Load Game’. And please be a bit more "
 "careful next time."
-msgstr "Du kan också ladda om spelet från en tidigare sparning. Som tur är skapas sådana med jämna mellanrum. Gå tillbaka till huvudmenyn och välj ’Enspelarläge’ → ’Ladda spel’. Var lite försiktigare nästa gång."
+msgstr "Du kan också ladda om spelet från ett tidigare sparat spel. Som tur är skapas sådana med jämna mellanrum. Gå tillbaka till huvudmenyn och välj ’Enspelarläge’ → ’Ladda spel’. Var lite försiktigare nästa gång."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:441
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:443

@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-12-04 02:51+0000\n"
+"POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Alex Rijckaert, 2023-2026\n"
 "Language-Team: Dutch (http://app.transifex.com/widelands/widelands/language/nl/)\n"
@@ -1038,139 +1038,139 @@ msgid "Cleaning up for loading: Map (3/3)"
 msgstr "Opruimen voor laden: Kaart (3/3)"
 
 #. * TRANSLATORS: Win condition for this game has not been set.
-#: ../../../../src/logic/game.cc:190
+#: ../../../../src/logic/game.cc:189
 msgid "Not set"
 msgstr "Niet ingesteld"
 
-#: ../../../../src/logic/game.cc:291 ../../../../src/logic/game.cc:334
-#: ../../../../src/logic/game.cc:452 ../../../../src/logic/game.cc:507
+#: ../../../../src/logic/game.cc:290 ../../../../src/logic/game.cc:333
+#: ../../../../src/logic/game.cc:451 ../../../../src/logic/game.cc:506
 msgid "Preloading map…"
 msgstr "Kaart vooraf laden..."
 
-#: ../../../../src/logic/game.cc:390
+#: ../../../../src/logic/game.cc:389
 msgid "Initializing game…"
 msgstr "Spel initialiseren…"
 
 #. * TRANSLATORS: All players (plural)
-#: ../../../../src/logic/game.cc:649
+#: ../../../../src/logic/game.cc:648
 msgid "Creating player infrastructure…"
 msgstr "Spelersinfrastructuur aanmaken…"
 
-#: ../../../../src/logic/game.cc:666 ../../../../src/logic/player.cc:260
+#: ../../../../src/logic/game.cc:665 ../../../../src/logic/player.cc:260
 msgid "Missing starting position"
 msgstr "Ontbrekende startpositie"
 
-#: ../../../../src/logic/game.cc:667 ../../../../src/logic/player.cc:261
+#: ../../../../src/logic/game.cc:666 ../../../../src/logic/player.cc:261
 #, c-format
 msgid ""
 "Widelands could not start the game, because player %u has no starting position.\n"
 "You can manually add a starting position with the Widelands Editor to fix this problem."
 msgstr "Widelands kon het spel niet starten omdat speler %u geen startpositie heeft.\nJe kunt handmatig een startpositie toevoegen met de Widelands Editor om dit probleem op te lossen."
 
-#: ../../../../src/logic/game.cc:767
+#: ../../../../src/logic/game.cc:766
 msgid "Initializing…"
 msgstr "Initialiseren..."
 
-#: ../../../../src/logic/game.cc:1335
+#: ../../../../src/logic/game.cc:1327
 msgid "Trade Offer"
 msgstr "Handelsvoorstel"
 
-#: ../../../../src/logic/game.cc:1337
+#: ../../../../src/logic/game.cc:1329
 msgid "New trade offer received"
 msgstr "Nieuw handelsaanbod ontvangen"
 
-#: ../../../../src/logic/game.cc:1338
+#: ../../../../src/logic/game.cc:1330
 #, c-format
 msgid "You have received a new trade offer from %s."
 msgstr "Je hebt een nieuw handelsvoorstel ontvangen van %s."
 
-#: ../../../../src/logic/game.cc:1368
+#: ../../../../src/logic/game.cc:1360
 msgid "Trade Accepted"
 msgstr "Ruil Geaccepteerd"
 
-#: ../../../../src/logic/game.cc:1369
+#: ../../../../src/logic/game.cc:1361
 msgid "Trade offer accepted"
 msgstr "Ruilvoorstel geaccepteerd"
 
-#: ../../../../src/logic/game.cc:1370
+#: ../../../../src/logic/game.cc:1362
 #, c-format
 msgid "%1$s has accepted your trade offer at %2$s."
 msgstr "%1$s  heeft uw ruilaanbod geaccepteerd op %2$s."
 
-#: ../../../../src/logic/game.cc:1388
+#: ../../../../src/logic/game.cc:1380
 msgid "Trade Rejected"
 msgstr "Ruil Afgewezen"
 
-#: ../../../../src/logic/game.cc:1389
+#: ../../../../src/logic/game.cc:1381
 msgid "Trade offer rejected"
 msgstr "Ruilvoorstel afgewezen"
 
-#: ../../../../src/logic/game.cc:1390
+#: ../../../../src/logic/game.cc:1382
 #, c-format
 msgid "%1$s has rejected your trade offer at %2$s."
 msgstr "%1$s heeft uw ruilaanbod afgewezen op %2$s."
 
-#: ../../../../src/logic/game.cc:1412
+#: ../../../../src/logic/game.cc:1404
 msgid "Trade Retracted"
 msgstr "Ruil Teruggetrokken"
 
-#: ../../../../src/logic/game.cc:1414
+#: ../../../../src/logic/game.cc:1406
 msgid "Trade offer retracted"
 msgstr "Ruilvoorstel ingetrokken"
 
-#: ../../../../src/logic/game.cc:1415
+#: ../../../../src/logic/game.cc:1407
 #, c-format
 msgid "The trade offer by %s has been retracted."
 msgstr "Het ruilaanbod van %s is ingetrokken."
 
-#: ../../../../src/logic/game.cc:1526
+#: ../../../../src/logic/game.cc:1518
 msgid "Trade Extension Proposal"
 msgstr "Voorstel tot Verlenging van de Ruil"
 
-#: ../../../../src/logic/game.cc:1528
+#: ../../../../src/logic/game.cc:1520
 msgid "New trade extension proposal received"
 msgstr "Nieuw voorstel voor ruiluitbreiding ontvangen"
 
-#: ../../../../src/logic/game.cc:1529
+#: ../../../../src/logic/game.cc:1521
 #, c-format
 msgid "%s has proposed to extend a trade."
 msgstr "%s heeft voorgesteld om een ruil uit te breiden."
 
-#: ../../../../src/logic/game.cc:1556
+#: ../../../../src/logic/game.cc:1548
 msgid "Trade Extension Retracted"
 msgstr "Ruiluitbreiding ingetrokken"
 
-#: ../../../../src/logic/game.cc:1559
+#: ../../../../src/logic/game.cc:1551
 msgid "Trade extension proposal retracted"
 msgstr "Voorstel tot verlenging van de ruilovereenkomst ingetrokken"
 
-#: ../../../../src/logic/game.cc:1560
+#: ../../../../src/logic/game.cc:1552
 #, c-format
 msgid "The proposal by %s to extend a trade has been retracted."
 msgstr "Het voorstel van %s om een ruil te verlengen is ingetrokken."
 
-#: ../../../../src/logic/game.cc:1598
+#: ../../../../src/logic/game.cc:1590
 msgid "Trade Extension Rejected"
 msgstr "Ruiluitbreiding Afgewezen"
 
-#: ../../../../src/logic/game.cc:1601
+#: ../../../../src/logic/game.cc:1593
 msgid "Trade extension proposal rejected"
 msgstr "Voorstel tot verlenging van de ruil afgewezen"
 
-#: ../../../../src/logic/game.cc:1602
+#: ../../../../src/logic/game.cc:1594
 #, c-format
 msgid "%s has rejected your proposal to extend a trade."
 msgstr "%s heeft uw voorstel om een ruil te verlengen afgewezen."
 
-#: ../../../../src/logic/game.cc:1653
+#: ../../../../src/logic/game.cc:1645
 msgid "Trade Extension Accepted"
 msgstr "Ruiluitbreiding Geaccepteerd"
 
-#: ../../../../src/logic/game.cc:1656
+#: ../../../../src/logic/game.cc:1648
 msgid "Trade extension proposal accepted"
 msgstr "Voorstel tot verlenging van de ruilovereenkomst aanvaard"
 
-#: ../../../../src/logic/game.cc:1657
+#: ../../../../src/logic/game.cc:1649
 #, c-format
 msgid "%s has accepted your proposal to extend a trade."
 msgstr "%s heeft uw voorstel om een ruil te verlengen geaccepteerd."
@@ -1629,15 +1629,11 @@ msgid_plural "Recruited %s"
 msgstr[0] "%s gerekruteerd"
 msgstr[1] "%s gerekruteerd"
 
-#: ../../../../src/logic/map_objects/tribes/production_program.cc:1881
-msgid "No soldier found for this training level!"
-msgstr "Geen soldaat gevonden voor dit trainingsniveau!"
-
 #. * TRANSLATORS: Success message of a trainingsite '%s' stands for the
 #. description of the
 #. * training program, e.g. Completed upgrading soldier evade from level 0 to
 #. level 1
-#: ../../../../src/logic/map_objects/tribes/production_program.cc:1924
+#: ../../../../src/logic/map_objects/tribes/production_program.cc:1879
 #, c-format
 msgid "Completed %s"
 msgstr "Afgerond %s"
@@ -1995,6 +1991,10 @@ msgstr "Schip Bestemming bereikt"
 msgid "Your ship has arrived at its destination."
 msgstr "Je schip is aangekomen op zijn bestemming."
 
+#: ../../../../src/logic/map_objects/tribes/trainingsite.cc:736
+msgid "All training levels are missing some wares, no training is possible!"
+msgstr ""
+
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
 #: ../../../../src/logic/map_objects/tribes/tribe_descr.cc:160
 msgid "Loading %1%: %2% (%3%/%4%)"
@@ -2177,25 +2177,25 @@ msgstr "Een kaart bestand is ongeldig\n%s"
 msgid "This objective has no description."
 msgstr "Deze doelstelling heeft geen beschrijving."
 
-#: ../../../../src/logic/player.cc:2072
+#: ../../../../src/logic/player.cc:2059
 #, c-format
 msgctxt "shipname"
 msgid "Ship %d"
 msgstr "Schip %d"
 
-#: ../../../../src/logic/player.cc:2092
+#: ../../../../src/logic/player.cc:2079
 #, c-format
 msgctxt "warehouse"
 msgid "Port %d"
 msgstr "Haven %d"
 
-#: ../../../../src/logic/player.cc:2095
+#: ../../../../src/logic/player.cc:2082
 #, c-format
 msgctxt "market"
 msgid "Market %d"
 msgstr "Markt %d"
 
-#: ../../../../src/logic/player.cc:2098
+#: ../../../../src/logic/player.cc:2085
 #, c-format
 msgctxt "warehouse"
 msgid "Warehouse %d"
@@ -2233,41 +2233,41 @@ msgstr "Het spel is opgeslagen"
 msgid "Player %u"
 msgstr "Speler %u"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:986
+#: ../../../../src/map_io/map_buildingdata_packet.cc:987
 msgid "Building’s inputs changed!"
 msgstr "De invoer van het gebouw is veranderd!"
 
 #. * TRANSLATORS: The argument is the buiding name
-#: ../../../../src/map_io/map_buildingdata_packet.cc:997
+#: ../../../../src/map_io/map_buildingdata_packet.cc:998
 #, c-format
 msgid "%s: the building’s inputs have changed."
 msgstr "%s: de invoer van het gebouw is veranderd."
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1000
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1001
 msgid "The following wares have been deleted:"
 msgstr "De volgende waren zijn verwijderd:"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1007
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1008
 #, c-format
 msgid "%1$u piece of %2$s"
 msgid_plural "%1$u pieces of %2$s"
 msgstr[0] "%1$u stuk van %2$s"
 msgstr[1] "%1$u stukken van%2$s"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1013
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1014
 #, c-format
 msgid "%1$u piece of an unknown ware"
 msgid_plural "%1$u pieces of unknown wares"
 msgstr[0] "%1$u stuk van een onbekend waren"
 msgstr[1] "%1$u stukken van onbekende waren"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1019
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1020
 msgid ""
 "The game was probably saved with a different Widelands version or with "
 "different enabled add-ons."
 msgstr "Het spel is waarschijnlijk opgeslagen met een andere Widelands-versie of met andere ingeschakelde add-ons."
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1022
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1023
 msgid "Please review the current production programs and input settings."
 msgstr "Controleer de huidige productieprogramma's en invoerinstellingen."
 
@@ -6371,7 +6371,7 @@ msgstr "%1$s+%2$u"
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:251
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:468
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:698
-#: ../../../../src/ui/game/constructionsitewindow.cc:140
+#: ../../../../src/ui/game/constructionsitewindow.cc:139
 #, c-format
 msgid "(%s)"
 msgstr "(%s)"
@@ -8390,7 +8390,7 @@ msgstr[1] "%u schepen"
 #. * TRANSLATORS: Number of soldiers that should attack. Used in the attack
 #. window.
 #: ../../../../src/ui/game/attack_window.cc:293
-#: ../../../../src/ui/game/constructionsitewindow.cc:604
+#: ../../../../src/ui/game/constructionsitewindow.cc:573
 #, c-format
 msgid "%u soldier"
 msgid_plural "%u soldiers"
@@ -8508,7 +8508,7 @@ msgid "%1$s  HP: %2$u/%3$u  AT: +%4$u%%"
 msgstr "%1$s  HP: %2$u/%3$u  AT: +%4$u%%"
 
 #: ../../../../src/ui/game/attack_window.cc:635
-#: ../../../../src/ui/game/soldierlist.cc:558
+#: ../../../../src/ui/game/soldierlist.cc:511
 #, c-format
 msgid "HP: %1$u/%2$u  AT: %3$u/%4$u  DE: %5$u/%6$u  EV: %7$u/%8$u"
 msgstr "L: %1$u/%2$u A: %3$u/%4$u V: %5$u/%6$u O: %7$u/%8$u"
@@ -8662,7 +8662,7 @@ msgid "Show work area"
 msgstr "Toon werkgebied"
 
 #: ../../../../src/ui/game/buildingwindow.cc:737
-#: ../../../../src/ui/game/constructionsitewindow.cc:318
+#: ../../../../src/ui/game/constructionsitewindow.cc:330
 msgid "Start an expedition"
 msgstr "Begin een expeditie"
 
@@ -8728,82 +8728,67 @@ msgstr "Verlaat Spel"
 msgid "Replace player with %s"
 msgstr "Vervang de speler door %s"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:164
+#: ../../../../src/ui/game/constructionsitewindow.cc:163
 #: ../../../../src/ui/game/dismantlesitewindow.cc:79
 msgid "Send the builder away"
 msgstr "Stuur de bouwvakker weg"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:170
+#: ../../../../src/ui/game/constructionsitewindow.cc:169
 #: ../../../../src/ui/game/dismantlesitewindow.cc:85
 msgid "Building materials"
 msgstr "Bouwmaterialen"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:246
+#: ../../../../src/ui/game/constructionsitewindow.cc:258
 msgid "Stopped"
 msgstr "Gestopt"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:247
+#: ../../../../src/ui/game/constructionsitewindow.cc:259
 msgid "Stop this building’s work after completion"
 msgstr "Stop de werkzaamheden van dit gebouw na voltooiing"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:276
+#: ../../../../src/ui/game/constructionsitewindow.cc:288
 #: ../../../../src/ui/game/warehousewindow.cc:158
 msgid "Normal policy"
 msgstr "Normaal beleid"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:280
+#: ../../../../src/ui/game/constructionsitewindow.cc:292
 #: ../../../../src/ui/game/warehousewindow.cc:159
 msgid "Preferably store selected wares here"
 msgstr "Sla geselecteerde goederen het liefst hier op"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:284
+#: ../../../../src/ui/game/constructionsitewindow.cc:296
 #: ../../../../src/ui/game/warehousewindow.cc:160
 msgid "Do not store selected wares here"
 msgstr "Sla geselecteerde goederen hier niet op"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:288
+#: ../../../../src/ui/game/constructionsitewindow.cc:300
 #: ../../../../src/ui/game/warehousewindow.cc:161
 msgid "Remove selected wares from here"
 msgstr "Verwijder geselecteerde goederen van hier"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:307
+#: ../../../../src/ui/game/constructionsitewindow.cc:319
 msgid "Ware settings to apply after construction"
 msgstr "Wareninstellingen toe te passen na bouw"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:310
+#: ../../../../src/ui/game/constructionsitewindow.cc:322
 msgid "Worker settings to apply after construction"
 msgstr "Werkersinstellingen toe te passen na bouw"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:318
+#: ../../../../src/ui/game/constructionsitewindow.cc:330
 msgid "Start an expedition from this port after completion"
 msgstr "Begin een expeditie vanuit deze haven na voltooiing"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:371
-#: ../../../../src/ui/game/soldierlist.cc:490
-msgid "Prefer rookies"
-msgstr "Prefereer groentjes"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:375
-#: ../../../../src/ui/game/soldierlist.cc:493
-msgid "Prefer heroes"
-msgstr "Prefereer helden"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:379
-#: ../../../../src/ui/game/soldierlist.cc:496
-msgid "No preference"
-msgstr "Geen voorkeur"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:414
+#: ../../../../src/ui/game/constructionsitewindow.cc:385
 msgid "Settings to apply after construction"
 msgstr "Instellingen toe te passen na bouw"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:530
+#: ../../../../src/ui/game/constructionsitewindow.cc:499
 #: ../../../../src/ui/game/soldiercapacitycontrol.cc:85
 msgid ""
 "Decrease capacity. Hold down Ctrl to set the capacity to the lowest value"
 msgstr "Verlaag capaciteit. Houd Ctrl ingedrukt voor een zo laag mogelijke capaciteit"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:540
+#: ../../../../src/ui/game/constructionsitewindow.cc:509
 #: ../../../../src/ui/game/soldiercapacitycontrol.cc:94
 msgid ""
 "Increase capacity. Hold down Ctrl to set the capacity to the highest value"
@@ -10087,6 +10072,18 @@ msgstr "Verbouwing tot oorlogsschip"
 msgid "HP: %1$u/%2$u"
 msgstr "HP: %1$u/%2$u"
 
+#: ../../../../src/ui/game/soldier_preference_control.cc:63
+msgid "Prefer rookies"
+msgstr "Prefereer groentjes"
+
+#: ../../../../src/ui/game/soldier_preference_control.cc:66
+msgid "Prefer heroes"
+msgstr "Prefereer helden"
+
+#: ../../../../src/ui/game/soldier_preference_control.cc:69
+msgid "No preference"
+msgstr "Geen voorkeur"
+
 #: ../../../../src/ui/game/soldier_statistics_menu.cc:89
 #: ../../../../src/ui/game/soldier_statistics_menu.cc:182
 #, c-format
@@ -10137,7 +10134,7 @@ msgstr "x %u"
 msgid "Capacity"
 msgstr "Capaciteit"
 
-#: ../../../../src/ui/game/soldierlist.cc:566
+#: ../../../../src/ui/game/soldierlist.cc:519
 msgid "Click soldier to send away"
 msgstr "Klik op een solaat om hem weg te sturen"
 
