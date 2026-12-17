@@ -571,7 +571,7 @@ msgstr "Sparar spel: %1$s (%2$d/%3$d)"
 
 #: ../../../../src/game_io/game_saver.cc:53
 msgid "Autosaving game…"
-msgstr "Automatisk sparning…"
+msgstr "Sparar spelet automatiskt …"
 
 #: ../../../../src/game_io/game_saver.cc:111
 msgid "Interactive player"
@@ -1186,7 +1186,7 @@ msgstr "Detta spel sparades i en äldre version av Widelands och kan inte längr
 #: ../../../../src/logic/generic_save_handler.cc:223
 #: ../../../../src/logic/generic_save_handler.cc:227
 msgid "File successfully saved!"
-msgstr "Sparning av fil lyckades!"
+msgstr "Filen sparades!"
 
 #: ../../../../src/logic/generic_save_handler.cc:228
 #, c-format
@@ -1995,7 +1995,7 @@ msgstr "Ditt skepp har nått sin destination."
 
 #: ../../../../src/logic/map_objects/tribes/trainingsite.cc:736
 msgid "All training levels are missing some wares, no training is possible!"
-msgstr ""
+msgstr "Det saknas varor för alla träningsnivåer. Ingen träning är möjlig!"
 
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
 #: ../../../../src/logic/map_objects/tribes/tribe_descr.cc:160
@@ -5751,7 +5751,7 @@ msgstr "Varning! Om du har gjort manuella förändringar i några filer i detta 
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:516
 msgid "Confirm Saving"
-msgstr "Bekräfta sparning"
+msgstr "Bekräfta att spelet sparas"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:587
 msgid "Invalid Version Requirement"
@@ -8693,7 +8693,7 @@ msgstr "Klient kopplades ifrån"
 msgid ""
 "A player disconnected from the game. An automatic save game has been "
 "created. Do you want to continue playing?"
-msgstr "En spelare kopplade ifrån spelet. En automatisk sparning har gjorts. Vill du fortsätta spela?"
+msgstr "En spelare kopplade ifrån spelet. Spelet har sparats automatiskt. Vill du fortsätta spela?"
 
 #. * TRANSLATORS: Button text
 #: ../../../../src/ui/game/client_disconnected.cc:87
@@ -9093,7 +9093,7 @@ msgstr "Öka målet med 10"
 
 #: ../../../../src/ui/game/economy_options_window.cc:123
 msgid "Profile to apply to the selected items"
-msgstr "Profil att applicera på valda föremål"
+msgstr "Profil att tillämpa på valda objekt"
 
 #: ../../../../src/ui/game/economy_options_window.cc:134
 msgid "Save target settings"
@@ -9531,7 +9531,7 @@ msgstr "Spara spel"
 #: ../../../../src/ui/game/main_menu_save_game.cc:329
 #: ../../../../src/ui/game/main_menu_save_game.cc:369
 msgid "Error Saving Game!"
-msgstr "Fel vid sparning av spel!"
+msgstr "Det gick inte att spara spelet!"
 
 #: ../../../../src/ui/game/marketwindow.cc:81
 msgid "Propose"
@@ -11074,7 +11074,7 @@ msgstr "Kartvy"
 #. * TRANSLATORS: Title for the plugins menu button in the game
 #: ../../../../src/ui/wui/interactive_base.cc:157
 msgid "Plugins"
-msgstr "Tilläggsmoduler"
+msgstr "Insticksmoduler"
 
 #. * TRANSLATORS: An entry in the game's map view menu
 #: ../../../../src/ui/wui/interactive_base.cc:324

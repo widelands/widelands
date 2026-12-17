@@ -1989,7 +1989,7 @@ msgstr "Dien Schipp is an sienem Enn ankomen."
 
 #: ../../../../src/logic/map_objects/tribes/trainingsite.cc:736
 msgid "All training levels are missing some wares, no training is possible!"
-msgstr ""
+msgstr "För all Övens-Standen hapern Waren, keen Öven kann stattfinnen!"
 
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
 #: ../../../../src/logic/map_objects/tribes/tribe_descr.cc:160

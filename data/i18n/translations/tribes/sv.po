@@ -4313,7 +4313,7 @@ msgstr "Ingen soldat att träna!"
 #: ../../../../data/tribes/buildings/trainingsites/amazons/warriors_gathering/init.lua:115
 msgctxt "amazons_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "Inga soldater hittades för de möjliga träningsnivåerna!"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/amazons/warriors_gathering/init.lua:8
@@ -4377,7 +4377,7 @@ msgstr "Ingen soldat att träna!"
 #: ../../../../data/tribes/buildings/trainingsites/atlanteans/labyrinth/init.lua:144
 msgctxt "atlanteans_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "Inga soldater hittades för de möjliga träningsnivåerna!"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/atlanteans/labyrinth/init.lua:8
@@ -4447,7 +4447,7 @@ msgstr "Ingen soldat att träna!"
 #: ../../../../data/tribes/buildings/trainingsites/barbarians/trainingcamp/init.lua:206
 msgctxt "barbarians_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "Inga soldater hittades för de möjliga träningsnivåerna!"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/barbarians/trainingcamp/init.lua:8
@@ -4549,7 +4549,7 @@ msgstr "uppgradera en soldats förmåga att parera från nivå 1 till 2"
 #: ../../../../data/tribes/buildings/trainingsites/empire/trainingcamp/init.lua:195
 msgctxt "empire_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "Inga soldater hittades för de möjliga träningsnivåerna!"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/empire/trainingcamp/init.lua:8
@@ -4654,7 +4654,7 @@ msgstr "Ingen soldat att träna!"
 #: ../../../../data/tribes/buildings/trainingsites/frisians/training_camp/init.lua:183
 msgctxt "frisians_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "Inga soldater hittades för de möjliga träningsnivåerna!"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/frisians/training_camp/init.lua:8

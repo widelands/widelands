@@ -272,7 +272,7 @@ msgstr "Detta scenario utspelar sig i en historisk kontext, men det mesta av han
 
 #: ../../../../data/campaigns/fri02.wmf/elemental:8
 msgid "An Icy Welcome"
-msgstr "Ett kyligt välkomnande"
+msgstr "Ett kylslaget välkomnande"
 
 #: ../../../../data/campaigns/fri02.wmf/elemental:10
 msgid ""

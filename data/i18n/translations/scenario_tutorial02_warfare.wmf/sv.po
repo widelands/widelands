@@ -406,7 +406,7 @@ msgstr "Hjältar och nybörjare"
 msgid ""
 "While we wait for our soldiers to start their training, let me tell you what"
 " we can do with them."
-msgstr ""
+msgstr "Medan vi väntar på att våra soldater ska börja träna ska jag berätta vad vi kan göra med dem."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:191
 msgid ""
@@ -488,31 +488,31 @@ msgstr "Den tredje siffran visar hur många soldater som saknas. Av de åtta sol
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:215
 msgid "Send some heroes to the sentry"
-msgstr ""
+msgstr "Skicka några hjältar till vakthuset"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
 msgid "Try it for yourself"
-msgstr ""
+msgstr "Prova själv"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:225
 msgid "Reinforcements"
-msgstr ""
+msgstr "Förstärkningar"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
 msgid "Send heroes to the south-eastern sentry"
-msgstr ""
+msgstr "Skicka hjältar till vakthuset i sydost"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:228
 msgid ""
 "Set the preference of the south-eastern sentry to heroes and watch as the "
 "replacements arrive."
-msgstr ""
+msgstr "Ställ in vakthuset i sydost på att föredra hjältar och se hur ersättarna anländer."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
 msgid ""
 "You can also use this opportunity to experiment with the heroes/rookies "
 "preference and the capacity in the other military buildings too."
-msgstr ""
+msgstr "Du kan också passa på att experimentera med valet mellan hjältar och rekryter och med kapaciteten i de andra militärbyggnaderna."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:237
@@ -526,7 +526,7 @@ msgid ""
 "it and its surroundings when attacked. On the other hand, there’s a "
 "difference too: you can’t start an attack with the soldiers in your "
 "headquarters."
-msgstr ""
+msgstr "Ditt högkvarter har också vissa egenskaper hos militära anläggningar. Det erövrar en del mark, fienden kan anfalla det direkt och de stationerade soldaterna försvarar det och dess omgivningar vid anfall. Det finns dock en skillnad. Du kan inte inleda ett anfall med soldaterna i högkvarteret."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:239
 msgid ""
@@ -568,20 +568,20 @@ msgid ""
 "You can see and change the soldier settings in the third (last) tab of the "
 "headquarters window. This tab also shows you the number of present soldiers "
 "of each possible training level combination."
-msgstr ""
+msgstr "Du kan se och ändra soldatinställningarna på den tredje och sista fliken i högkvarterets fönster. Fliken visar också hur många soldater som finns på plats för varje möjlig kombination av träningsnivåer."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:259
 msgid "We need guards in our headquarters!"
-msgstr ""
+msgstr "Vi behöver vakter i högkvarteret!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:261
 msgid "Bring some soldiers to the headquarters"
-msgstr ""
+msgstr "Hämta några soldater till högkvarteret"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:262
 msgid ""
 "Set the soldier capacity of the headquarters to 5 and watch them arrive."
-msgstr ""
+msgstr "Ställ in högkvarterets soldatkapacitet på 5 och se hur de anländer."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
 msgid "Dismantle your sentry"
@@ -597,7 +597,7 @@ msgid ""
 "The last soldier of a building will never come out (unless this building is "
 "attacked). If you want to have your soldier elsewhere, you will have to "
 "dismantle or burn down the building."
-msgstr ""
+msgstr "I militärbyggnader kan du bara minska antalet soldater till en. Den sista soldaten lämnar aldrig byggnaden, såvida den inte angrips. Om du vill ha soldaten någon annanstans måste du montera ned eller bränna ned byggnaden."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:272
 msgid ""
@@ -643,13 +643,13 @@ msgstr "Demontera din vaktpost åt nordväst, bredvid fortet."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:294
 msgid "Soldiers dismissed"
-msgstr ""
+msgstr "Soldater avskedade"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
 msgid ""
 "Well done. Now you know how to draw back your soldiers from the places where"
 " you don’t need them."
-msgstr ""
+msgstr "Bra gjort. Nu vet du hur du drar tillbaka dina soldater från platser där de inte behövs."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:302
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:317
@@ -664,7 +664,7 @@ msgstr "Bygga ut byggnader"
 msgid ""
 "Now that you have started training your soldiers, it is time to tell you how"
 " to reinforce your front line."
-msgstr ""
+msgstr "Nu när du har börjat träna dina soldater är det dags att berätta hur du förstärker frontlinjen."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:306
 msgid ""
@@ -708,17 +708,17 @@ msgstr "Citadellet rymmer 12 soldater och är den största militärbyggnad barba
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:327
 msgid "Training preferences: Introduction"
-msgstr ""
+msgstr "Träningspreferenser: Inledning"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:329
 msgid "Training site preferences"
-msgstr ""
+msgstr "Träningsplatsens preferenser"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:330
 msgid ""
 "While the citadel is getting built, let me tell you about the soldier "
 "preference setting of trainingsites."
-msgstr ""
+msgstr "Medan citadellet byggs ska jag berätta om inställningen för vilka soldater som föredras på träningsplatserna."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:331
 msgid ""
@@ -733,7 +733,7 @@ msgid ""
 " wares to train any of the present soldiers for a while, but it has wares to"
 " train some other soldiers who are in a warehouse. You can also send "
 "soldiers away by clicking on them."
-msgstr ""
+msgstr "Precis som i militärbyggnader kan du styra soldaterna på träningsplatserna, men soldatinställningarna finns på den tredje och sista fliken i träningsplatsernas fönster. Preferensen fungerar dock lite annorlunda. När det finns lediga platser fylls de av starkare eller svagare soldater beroende på inställningen, precis som i militärbyggnader. Träningsplatser byter däremot inte automatiskt ut soldater så länge de kan tränas. Soldater skickas antingen bort när de har nått de högsta nivåer som platsen kan erbjuda eller när det under en tid har saknats varor för att träna någon av de närvarande soldaterna, men det finns varor för att träna andra soldater i ett lager. Du kan också skicka bort soldater genom att klicka på dem."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:332
 msgid ""
@@ -743,19 +743,19 @@ msgid ""
 "level, will be trained next. If no preference is selected, then each "
 "training level will be tried in turn, and the first soldier who needs it "
 "will be trained, regardless of his relative strength."
-msgstr ""
+msgstr "En annan skillnad är att soldatpreferensen också styr träningsordningen. Om du väljer hjältar eller rekryter tränas den starkaste respektive svagaste soldaten som har alla varor för nästa nivå tillgängliga i byggnaden. Om du inte väljer någon preferens prövas varje träningsnivå i tur och ordning, och den första soldaten som behöver träningen får den oavsett styrka."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:339
 msgid "Training preferences: Watch the effect"
-msgstr ""
+msgstr "Träningspreferenser: Se effekten"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:341
 msgid "A little demonstration"
-msgstr ""
+msgstr "En liten demonstration"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:342
 msgid "Let me show you what this means."
-msgstr ""
+msgstr "Låt mig visa vad det här innebär."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:343
 msgid ""
@@ -763,84 +763,84 @@ msgid ""
 "training camp, and select the soldiers tab in both. The preference should be"
 " heroes in both if you haven’t changed it earlier. If you did, please set it"
 " back to heroes."
-msgstr ""
+msgstr "Öppna först fönstren för både stridsarenan och träningslägret och välj soldatfliken i båda. Om du inte har ändrat inställningen tidigare bör hjältar vara valt i båda. Om du har ändrat den, välj hjältar igen."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:344
 #, lua-format
 msgid ""
 "It may be easier to see the changes in the Soldier Statistics window. You "
 "can open it by pressing %s."
-msgstr ""
+msgstr "Det kan vara lättare att se förändringarna i fönstret för soldatstatistik. Du kan öppna det genom att trycka på %s."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:345
 msgid ""
 "Also, please set the number of soldiers to four in both. That will be enough"
 " to see the difference between the preference settings, but few enough to "
 "finish their training in the time we have."
-msgstr ""
+msgstr "Ställ också in antalet soldater på fyra i båda. Det räcker för att se skillnaden mellan inställningarna och är tillräckligt få för att hinna klart med träningen."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:346
 msgid ""
 "Each training step needs more than half a minute, so you may want to "
 "increase the game speed too."
-msgstr ""
+msgstr "Varje träningssteg tar mer än en halv minut, så du kanske vill öka spelhastigheten också."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:354
 msgid "Watch the training"
-msgstr ""
+msgstr "Se på träningen"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:356
 msgid "Watch your soldiers getting trained"
-msgstr ""
+msgstr "Se hur dina soldater tränas"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:357
 msgid ""
 "Open the windows of both the battle arena and the training camp, and select "
 "the soldiers tab in both."
-msgstr ""
+msgstr "Öppna fönstren för både stridsarenan och träningslägret och välj soldatfliken i båda."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:358
 msgid "Set the number of soldiers to four in both."
-msgstr ""
+msgstr "Ställ in antalet soldater på fyra i båda."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:359
 msgid "Increase the game speed."
-msgstr ""
+msgstr "Öka spelhastigheten."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:360
 msgid "Open the Soldier Statistics window."
-msgstr ""
+msgstr "Öppna fönstret för soldatstatistik."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:361
 msgid ""
 "Sit back and watch the little red dots accumulate and fully trained soldiers"
 " get replaced."
-msgstr ""
+msgstr "Luta dig tillbaka och se hur de små röda prickarna blir fler och fullt tränade soldater ersätts."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:362
 msgid "Try to guess which soldier will be the next."
-msgstr ""
+msgstr "Försök gissa vilken soldat som står på tur."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:363
 msgid ""
 "You can also experiment with sending some soldiers away to see who they will"
 " be replaced with."
-msgstr ""
+msgstr "Du kan också prova att skicka bort några soldater och se vilka som ersätter dem."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:364
 msgid ""
 "Whenever there are three soldiers of the same strength, send one or two of "
 "them away to have a good mix. Otherwise it will be harder to see the effect "
 "of the different preferences."
-msgstr ""
+msgstr "När det finns tre soldater med samma styrka kan du skicka bort en eller två för att få en bra blandning. Annars blir det svårare att se effekten av de olika inställningarna."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:370
 msgid "Training preferences: Heroes"
-msgstr ""
+msgstr "Träningspreferenser: Hjältar"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:372
 msgid "Strongest first"
-msgstr ""
+msgstr "Starkast först"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:373
 msgid ""
@@ -848,40 +848,40 @@ msgid ""
 " site has all wares and you start with all rookies, then a single soldier "
 "will go through all training steps. All others will wait patiently until he "
 "reaches the highest level of the site and leaves."
-msgstr ""
+msgstr "Det enklaste fallet är standardinställningen, där den starkaste soldaten alltid tränas. Om platsen har alla varor och du börjar med enbart rekryter går en enda soldat igenom alla träningssteg. Alla andra väntar tålmodigt tills han når platsens högsta nivå och lämnar den."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:374
 msgid ""
 "In this tutorial, we started with some soldiers with partial training. You "
 "will see that the training of the strongest will always be finished first, "
 "then the next strongest and so on."
-msgstr ""
+msgstr "I den här handledningen började vi med några delvis tränade soldater. Du kommer att se att den starkaste alltid blir färdigtränad först, sedan den näst starkaste och så vidare."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:381
 msgid "Training the strongest soldiers"
-msgstr ""
+msgstr "Träna de starkaste soldaterna"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:383
 msgid "Watch the strongest soldiers getting trained first"
-msgstr ""
+msgstr "Se hur de starkaste soldaterna tränas först"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:384
 msgid ""
 "Make sure the soldier preference is heroes in both the battle arena and the "
 "training camp."
-msgstr ""
+msgstr "Kontrollera att hjältar är valt som soldatpreferens i både stridsarenan och träningslägret."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:390
 msgid "Training preferences: Rookies"
-msgstr ""
+msgstr "Träningspreferenser: Rekryter"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:392
 msgid "It’s time for a change"
-msgstr ""
+msgstr "Dags för en förändring"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:393
 msgid "OK, that will be enough of the heroes setting. Now let’s see rookies."
-msgstr ""
+msgstr "Okej, nu räcker det med inställningen hjältar. Nu ska vi se på rekryter."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:394
 msgid ""
@@ -891,7 +891,7 @@ msgid ""
 "get all the training, and all the others who only need the final step keep "
 "waiting. This is not a very good use of all the costly equipment they needed"
 " for their training."
-msgstr ""
+msgstr "Om du alltid tränar den svagaste soldaten kommer alla i byggnaden upp till samma nivå. Det finns dock en hake. När den första soldaten blir en hjälte lämnar han platsen och en ny rekryt kommer. När han anländer får han all träning, medan de andra som bara behöver det sista steget får vänta. Det är inte ett särskilt bra sätt att använda den kostsamma utrustningen som behövdes för deras träning."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:395
 msgid ""
@@ -899,34 +899,34 @@ msgid ""
 "usually have a more mixed selection of soldiers, but even then, with the "
 "rookies preference, you should regularly check your training sites and "
 "manage soldier replacement manually."
-msgstr ""
+msgstr "I riktiga spel har du sällan så god tillgång på varor och får oftast en mer blandad uppsättning soldater. Även då bör du med inställningen rekryter regelbundet kontrollera träningsplatserna och själv styra bytet av soldater."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:402
 msgid "Training the weakest soldiers"
-msgstr ""
+msgstr "Träna de svagaste soldaterna"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:404
 msgid "Watch the weakest soldiers getting trained first"
-msgstr ""
+msgstr "Se hur de svagaste soldaterna tränas först"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:405
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " rookies."
-msgstr ""
+msgstr "Ställ in soldatpreferensen på rekryter i både stridsarenan och träningslägret."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:411
 msgid "Training preferences: No preference"
-msgstr ""
+msgstr "Träningspreferenser: Ingen preferens"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:413
 msgid "... and the last one"
-msgstr ""
+msgstr "… och den sista"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:414
 msgid ""
 "Just a little more patience, please. Now we can switch to no preference."
-msgstr ""
+msgstr "Lite tålamod till, tack. Nu kan vi byta till ingen preferens."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:415
 msgid ""
@@ -935,7 +935,7 @@ msgid ""
 "all levels, though it may switch soldiers any time when there are multiple "
 "candidates for the next training step. So if you start with all rookies, you"
 " won’t be able to tell the difference from the heroes setting."
-msgstr ""
+msgstr "Som jag sa tidigare prövar den här inställningen varje möjligt träningssteg i tur och ordning. Med god tillgång på varor tränas vanligtvis samma soldat genom alla nivåer, men den kan byta soldat när som helst om flera kan ta nästa steg. Om du börjar med enbart rekryter märker du därför ingen skillnad mot inställningen hjältar."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:416
 msgid ""
@@ -946,62 +946,62 @@ msgid ""
 "soldiers of different levels available for a better demonstration of this "
 "setting. Then, when a soldier finishes his training, any other soldier may "
 "get picked who is at level 0 of the first training category of the site."
-msgstr ""
+msgstr "Soldaterna på träningsplatserna har troligen liknande nivåer nu till följd av inställningen rekryter. Skicka i så fall bort en av dem innan du ändrar inställningen så att en rekryt ersätter honom. Skicka sedan bort en till efter bytet så att en slumpmässig soldat ersätter honom. Då får du soldater på olika nivåer och kan se skillnaden tydligare. När en soldat är färdigtränad kan vilken annan soldat som helst på nivå 0 i platsens första träningskategori väljas."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:423
 msgid "Training with no preference"
-msgstr ""
+msgstr "Träning utan preferens"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:425
 msgid "Watch training with no preference"
-msgstr ""
+msgstr "Se på träning utan preferens"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:426
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " “No preference”."
-msgstr ""
+msgstr "Ställ in soldatpreferensen på ”Ingen preferens” i både stridsarenan och träningslägret."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:427
 msgid "Try to make sure that there is a varied mix of soldiers at both sites."
-msgstr ""
+msgstr "Försök se till att det finns en blandning av soldater på båda platserna."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:434
 msgid "Please watch the training sequence!"
-msgstr ""
+msgstr "Titta på träningsordningen!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:442
 msgid "Please keep both training site windows open at the soldiers tabs!"
-msgstr ""
+msgstr "Låt båda träningsplatsernas fönster vara öppna på soldatfliken!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:445
 msgid ""
 "Please set both training site capacities to four! Otherwise you won’t be "
 "able to see the differences."
-msgstr ""
+msgstr "Ställ in kapaciteten på fyra på båda träningsplatserna! Annars kan du inte se skillnaderna."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:450
 msgid "Please set both training site preferences to heroes!"
-msgstr ""
+msgstr "Ställ in preferensen på hjältar på båda träningsplatserna!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:452
 msgid "Please set both training site preferences to rookies!"
-msgstr ""
+msgstr "Ställ in preferensen på rekryter på båda träningsplatserna!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:454
 msgid "Please set both training site preferences to no preference!"
-msgstr ""
+msgstr "Ställ in preferensen på ingen preferens på båda träningsplatserna!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:466
 msgid "End of demonstration"
-msgstr ""
+msgstr "Demonstrationen är slut"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:467
 msgid ""
 "Thank you for your patience. You may close the training site windows now. I "
 "hope I helped you better understand the effect of the different training "
 "preference options."
-msgstr ""
+msgstr "Tack för ditt tålamod. Nu kan du stänga träningsplatsernas fönster. Jag hoppas att jag har hjälpt dig att förstå hur de olika träningsinställningarna fungerar."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:475
 msgid "Defeat your Enemy"

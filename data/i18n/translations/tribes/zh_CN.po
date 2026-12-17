@@ -5,13 +5,14 @@
 # liu lizhi <xingzuo88@qq.com>, 2021
 # Roy Luo <1598359376@qq.com>, 2021
 # liu lizhi <xingzuo88@qq.com>, 2021
+# 杨光明, 2026
 msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
 "POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-11-03 18:55+0000\n"
-"Last-Translator: liu lizhi <xingzuo88@qq.com>, 2021\n"
+"Last-Translator: 杨光明, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/widelands/widelands/language/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -4307,7 +4308,7 @@ msgstr " 没有士兵训练！"
 #: ../../../../data/tribes/buildings/trainingsites/amazons/warriors_gathering/init.lua:115
 msgctxt "amazons_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "未找到符合任一可训练等级的士兵！"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/amazons/warriors_gathering/init.lua:8
@@ -4371,7 +4372,7 @@ msgstr " 没有士兵训练！"
 #: ../../../../data/tribes/buildings/trainingsites/atlanteans/labyrinth/init.lua:144
 msgctxt "atlanteans_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "未找到符合任一可训练等级的士兵！"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/atlanteans/labyrinth/init.lua:8
@@ -4441,7 +4442,7 @@ msgstr " 没有士兵训练！"
 #: ../../../../data/tribes/buildings/trainingsites/barbarians/trainingcamp/init.lua:206
 msgctxt "barbarians_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "未找到符合任一可训练等级的士兵！"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/barbarians/trainingcamp/init.lua:8
@@ -4543,7 +4544,7 @@ msgstr " 士兵的闪避从第1级升级到第2级 "
 #: ../../../../data/tribes/buildings/trainingsites/empire/trainingcamp/init.lua:195
 msgctxt "empire_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "未找到符合任一可训练等级的士兵！"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/empire/trainingcamp/init.lua:8
@@ -4648,7 +4649,7 @@ msgstr " 没有士兵训练！"
 #: ../../../../data/tribes/buildings/trainingsites/frisians/training_camp/init.lua:183
 msgctxt "frisians_building"
 msgid "No soldier found for the possible training levels!"
-msgstr ""
+msgstr "未找到符合任一可训练等级的士兵！"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/frisians/training_camp/init.lua:8
