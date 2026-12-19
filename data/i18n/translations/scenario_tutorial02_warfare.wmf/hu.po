@@ -10,14 +10,14 @@
 # GunChleoc, 2014
 # litoll <litoll@freemail.hu>, 2016
 # litoll <litoll@freemail.hu>, 2016
-# Tóth András <txa-dev@posteo.hu>, 2021,2023-2025
+# Tóth András <txa-dev@posteo.hu>, 2021,2023-2026
 msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
 "POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-03 14:47+0000\n"
-"Last-Translator: Tóth András <txa-dev@posteo.hu>, 2021,2023-2025\n"
+"Last-Translator: Tóth András <txa-dev@posteo.hu>, 2021,2023-2026\n"
 "Language-Team: Hungarian (http://app.transifex.com/widelands/widelands/language/hu/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -409,7 +409,7 @@ msgstr "Hősök és Újoncok"
 msgid ""
 "While we wait for our soldiers to start their training, let me tell you what"
 " we can do with them."
-msgstr ""
+msgstr "Amíg várunk, hogy a katonáid elkezdjék a kiképzést, hadd mutassam meg, hogyan vezényelheted őket!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:191
 msgid ""
@@ -491,31 +491,31 @@ msgstr "A harmadik szám mutatja, hogy hány katona hiányzik az épületből. A
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:215
 msgid "Send some heroes to the sentry"
-msgstr ""
+msgstr "Küldj néhány hőst az őrházba!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
 msgid "Try it for yourself"
-msgstr ""
+msgstr "Próbáld ki saját magad!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:225
 msgid "Reinforcements"
-msgstr ""
+msgstr "Erősítés"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
 msgid "Send heroes to the south-eastern sentry"
-msgstr ""
+msgstr "Küldj hősöket a dél-keleti őrházba!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:228
 msgid ""
 "Set the preference of the south-eastern sentry to heroes and watch as the "
 "replacements arrive."
-msgstr ""
+msgstr "Állítsd be, hogy a dél-keleti őrház a hősöket részesítse előnyben, és figyeld, ahogy leváltják a helyőrséget!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
 msgid ""
 "You can also use this opportunity to experiment with the heroes/rookies "
 "preference and the capacity in the other military buildings too."
-msgstr ""
+msgstr "Kísérletezhetsz kicsit a többi katonai épület beállításaival is."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:237
@@ -529,7 +529,7 @@ msgid ""
 "it and its surroundings when attacked. On the other hand, there’s a "
 "difference too: you can’t start an attack with the soldiers in your "
 "headquarters."
-msgstr ""
+msgstr "A főhadiszállásodnak vannak katonai képességei is: területet hódít, az ellenség meg tudja támadni közvetlenül, és a benne tárolt katonák megvédik, ha támadás éri. Abban viszont különbözik a katonai épületektől, hogy nem tudsz támadást indítani a főhadiszálláson tárolt katonáiddal."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:239
 msgid ""
@@ -571,20 +571,20 @@ msgid ""
 "You can see and change the soldier settings in the third (last) tab of the "
 "headquarters window. This tab also shows you the number of present soldiers "
 "of each possible training level combination."
-msgstr ""
+msgstr "A főhadiszállás ablakában a harmadik (legutolsó) fülön találod a katonai beállításokat. Ugyanitt láthatod az épületben található katonák számát minden lehetséges képzési szint kombinációhoz."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:259
 msgid "We need guards in our headquarters!"
-msgstr ""
+msgstr "Őröket a főhadiszállásra!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:261
 msgid "Bring some soldiers to the headquarters"
-msgstr ""
+msgstr "Hívj néhány katonát a főhadiszállásra!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:262
 msgid ""
 "Set the soldier capacity of the headquarters to 5 and watch them arrive."
-msgstr ""
+msgstr "Állítsd a főhadiszállás helyőrségének létszámát 5-re, és figyeld, ahogy megérkeznek!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
 msgid "Dismantle your sentry"
@@ -600,7 +600,7 @@ msgid ""
 "The last soldier of a building will never come out (unless this building is "
 "attacked). If you want to have your soldier elsewhere, you will have to "
 "dismantle or burn down the building."
-msgstr ""
+msgstr "A katonai épületekben csak egyig csökkentheted a helyőrség létszámát. Az utolsó katona soha nem hagyja el az épületet (csak amikor az ellenség már magát az épületet támadja). Ha máshová szeretnéd áthelyezni a katonádat, akkor le kell bontanod, vagy meg kell semmisítened az épületet."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:272
 msgid ""
@@ -646,13 +646,13 @@ msgstr "Bontsd le az északnyugati őrházat, a határőrház mellett!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:294
 msgid "Soldiers dismissed"
-msgstr ""
+msgstr "A katonák leléptek"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
 msgid ""
 "Well done. Now you know how to draw back your soldiers from the places where"
 " you don’t need them."
-msgstr ""
+msgstr "Rendben. Most már tudod, hogy hogyan vond vissza a katonáidat onnan, ahol nincs rájuk szükség."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:302
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:317
@@ -667,7 +667,7 @@ msgstr "Épületek fejlesztése"
 msgid ""
 "Now that you have started training your soldiers, it is time to tell you how"
 " to reinforce your front line."
-msgstr ""
+msgstr "Most, hogy elkezdted a katonáid kiképzését, ideje megtanulnod, hogyan erősítsd meg a frontvonaladat."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:306
 msgid ""
@@ -711,17 +711,17 @@ msgstr "A fellegvárba 12 katona fér, és ez a legnagyobb katonai épület, ami
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:327
 msgid "Training preferences: Introduction"
-msgstr ""
+msgstr "Kiképzési beállítások: Bevezetés"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:329
 msgid "Training site preferences"
-msgstr ""
+msgstr "A kiképzőhelyek beállításai"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:330
 msgid ""
 "While the citadel is getting built, let me tell you about the soldier "
 "preference setting of trainingsites."
-msgstr ""
+msgstr "Amíg a fellegvár felépül, mesélek neked a kiképzőhelyek katonai beállításairól."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:331
 msgid ""
@@ -736,7 +736,7 @@ msgid ""
 " wares to train any of the present soldiers for a while, but it has wares to"
 " train some other soldiers who are in a warehouse. You can also send "
 "soldiers away by clicking on them."
-msgstr ""
+msgstr "Ahogy a katonai épületekben, úgy a kiképzőhelyeken is tudod befolyásolni a katonáidat, de ezek a beállítások a harmadik (legutolsó) fülön vannak a kiképző épületek ablakában. Az előnyben részesítés azért kicsit másképp működik: Az üres helyeket ugyanúgy az erősebb vagy gyengébb katonák töltik fel a beállítástól függően,  viszont a kiképzőhelyek nem cserélik le a katonákat maguktól addig, amíg lehetséges a képzésük. A katonák akkor hagyják el a kiképzőhelyet, amikor elérték a legmagasabb szintet, amit az adott épületben tanulhatnak, vagy amikor már egy ideje egyik jelen lévő katona továbbképzéséhez sincsenek meg a szükséges áruk, viszont van elég áru valamelyik másik képzési szinthez más katonák számára. Illetve te is el tudod küldeni az egyes katonákat, ha rájuk kattintasz."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:332
 msgid ""
@@ -746,19 +746,19 @@ msgid ""
 "level, will be trained next. If no preference is selected, then each "
 "training level will be tried in turn, and the first soldier who needs it "
 "will be trained, regardless of his relative strength."
-msgstr ""
+msgstr "A másik különbség az, hogy az előnyben részesítés a kiképzés sorrendjére is vonatkozik: ha az épület a hősöket vagy az újoncokat részesíti előnyben, akkor az a legerősebb vagy leggyengébb katona lesz továbbképezve legközelebb, akinek a következő képzési szintjéhez szükséges összes áru rendelkezésre áll az adott épületben. Ha „Mindegy” van beállítva, akkor a lehetséges képzési szinteken halad sorba a képzés, és az elsőnek talált katona lesz képezve, akinek szüksége van a soron következő szintű képzésre, függetlenül az általános erősségétől."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:339
 msgid "Training preferences: Watch the effect"
-msgstr ""
+msgstr "Kiképzési beállítások: Figyeld a hatásukat!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:341
 msgid "A little demonstration"
-msgstr ""
+msgstr "Egy kis bemutató"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:342
 msgid "Let me show you what this means."
-msgstr ""
+msgstr "Hadd mutassam meg, mit is jelent ez!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:343
 msgid ""
@@ -766,84 +766,84 @@ msgid ""
 "training camp, and select the soldiers tab in both. The preference should be"
 " heroes in both if you haven’t changed it earlier. If you did, please set it"
 " back to heroes."
-msgstr ""
+msgstr "Először is, légy szíves nyisd meg a harci aréna és a kiképzőtábor ablakát és mindkettőben válaszd ki a katonák fület! Ha korábban nem állítottál rajta, akkor elvileg mindkettő a hősöket részesíti jelenleg előnyben. Ha nem, akkor légy szíves állítsd be erre!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:344
 #, lua-format
 msgid ""
 "It may be easier to see the changes in the Soldier Statistics window. You "
 "can open it by pressing %s."
-msgstr ""
+msgstr "A változások jobban látszanak a „Katonai statisztika” ablakban, amit a %s billentyűvel tudsz megnyitni."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:345
 msgid ""
 "Also, please set the number of soldiers to four in both. That will be enough"
 " to see the difference between the preference settings, but few enough to "
 "finish their training in the time we have."
-msgstr ""
+msgstr "Ezután kérlek állítsd a katonák számát négyre mindkét kiképzőhelyen. Ez elég sok ahhoz, hogy látsszon a különbség a beállítások között, de elég kevés ahhoz, hogy néhányan végére érjenek a kiképzésnek a rendelkezésünkre álló idő alatt."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:346
 msgid ""
 "Each training step needs more than half a minute, so you may want to "
 "increase the game speed too."
-msgstr ""
+msgstr "A kiképzés egy-egy lépése fél percnél is tovább tart, úgyhogy érdemes felgyorsítanod a játékot."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:354
 msgid "Watch the training"
-msgstr ""
+msgstr "Figyeld a kiképzést!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:356
 msgid "Watch your soldiers getting trained"
-msgstr ""
+msgstr "Figyeld, ahogy a katonáid fejlődnek!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:357
 msgid ""
 "Open the windows of both the battle arena and the training camp, and select "
 "the soldiers tab in both."
-msgstr ""
+msgstr "Nyisd meg a harci aréna és a kiképzőtábor ablakát is, és mindkettőben válaszd ki a katonák fület!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:358
 msgid "Set the number of soldiers to four in both."
-msgstr ""
+msgstr "Állítsd a katonák számát négyre mindkettőben!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:359
 msgid "Increase the game speed."
-msgstr ""
+msgstr "Növeld a játék sebességét!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:360
 msgid "Open the Soldier Statistics window."
-msgstr ""
+msgstr "Nyisd meg a katonai statisztika ablakot!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:361
 msgid ""
 "Sit back and watch the little red dots accumulate and fully trained soldiers"
 " get replaced."
-msgstr ""
+msgstr "Dőlj hátra, és csak figyeld, ahogy gyűlnek a kis piros pontok, és ahogy a teljesen kiképzett katonák lecserélődnek!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:362
 msgid "Try to guess which soldier will be the next."
-msgstr ""
+msgstr "Próbáld meg kitalálni,hogy melyik katona lesz a következő!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:363
 msgid ""
 "You can also experiment with sending some soldiers away to see who they will"
 " be replaced with."
-msgstr ""
+msgstr "Kísérletezhetsz kicsit a katonák elküldésével is, hogy lásd, ki jön a helyükre."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:364
 msgid ""
 "Whenever there are three soldiers of the same strength, send one or two of "
 "them away to have a good mix. Otherwise it will be harder to see the effect "
 "of the different preferences."
-msgstr ""
+msgstr "Mindig, amikor három egyforma képzettségű katona gyűlik össze a kiképzésen, küldj el közülük egyet vagy kettőt, hogy vegyesebb csapat legyen, különben nem lesz látványos a különbség a különböző beállítások között!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:370
 msgid "Training preferences: Heroes"
-msgstr ""
+msgstr "Kiképzési beállítások: Hősök"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:372
 msgid "Strongest first"
-msgstr ""
+msgstr "Erősebbek előre!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:373
 msgid ""
@@ -851,40 +851,40 @@ msgid ""
 " site has all wares and you start with all rookies, then a single soldier "
 "will go through all training steps. All others will wait patiently until he "
 "reaches the highest level of the site and leaves."
-msgstr ""
+msgstr "A legegyszerűbb beállítás az alapértelmezett: mindig a legerősebb katona legyen továbbképezve! Ha az épületben teljes az árukészlet és csupa újonccal kezdünk, akkor egy katona fog végigmenni az összes szinten. A többiek türelmesen kivárják, amíg ő eléri a legmagasabb szintet és elhagyja az épületet."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:374
 msgid ""
 "In this tutorial, we started with some soldiers with partial training. You "
 "will see that the training of the strongest will always be finished first, "
 "then the next strongest and so on."
-msgstr ""
+msgstr "Ezt az oktatójátékot többféle különböző szintű katonával kezdtük. Azt láthatod majd, hogy mindig az éppen legerősebb fogja először befejezni a képzést, utána a korábbi második legerősebb következik, és így tovább."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:381
 msgid "Training the strongest soldiers"
-msgstr ""
+msgstr "A legerősebb katonák képzése"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:383
 msgid "Watch the strongest soldiers getting trained first"
-msgstr ""
+msgstr "Figyeld, ahogy mindig a legerősebb katona kapja elsőnek a kiképzést!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:384
 msgid ""
 "Make sure the soldier preference is heroes in both the battle arena and the "
 "training camp."
-msgstr ""
+msgstr "Ellenőrizd, hogy a harci aréna és a kiképzőtábor is a hősöket részesítse előnyben!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:390
 msgid "Training preferences: Rookies"
-msgstr ""
+msgstr "Kiképzési beállítások: Újoncok"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:392
 msgid "It’s time for a change"
-msgstr ""
+msgstr "Ideje váltanunk!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:393
 msgid "OK, that will be enough of the heroes setting. Now let’s see rookies."
-msgstr ""
+msgstr "Rendben, ennyi elég lesz a hősök előnyben részesítéséből. Jöjjenek az újoncok!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:394
 msgid ""
@@ -894,7 +894,7 @@ msgid ""
 "get all the training, and all the others who only need the final step keep "
 "waiting. This is not a very good use of all the costly equipment they needed"
 " for their training."
-msgstr ""
+msgstr "Ha mindig a leggyengébb katona kapja a továbbképzést, akkor minden katona együtt fog haladni szintről szintre. Ezzel azonban van egy probléma: Amikor az első katona eléri a legfelső szintet, egy teljes újonc jön a helyére. Miután ő megérkezik, már csak ő fogja kapni mindig a képzést, amíg a többiek, akiknek már csak az utolsó szint hiányozna, csak várakoznak. Ez nem a leghatékonyabb felhasználási módja a sok drága felszerelésnek, amit megkaptak a korábbi képzésükhöz."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:395
 msgid ""
@@ -902,34 +902,34 @@ msgid ""
 "usually have a more mixed selection of soldiers, but even then, with the "
 "rookies preference, you should regularly check your training sites and "
 "manage soldier replacement manually."
-msgstr ""
+msgstr "Éles játékokban ritkán lesz ilyen jó utánpótlásod a szükséges árukból, úgyhogy általában vegyes szintekre fogod tudni kiképezni a katonáidat, de még így is, az újoncok beállítás esetén érdemes rendszeresen ránézni a kiképzőhelyeidre, és kézzel irányítani a katonák cseréjét."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:402
 msgid "Training the weakest soldiers"
-msgstr ""
+msgstr "A leggyengébb katonák képzése"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:404
 msgid "Watch the weakest soldiers getting trained first"
-msgstr ""
+msgstr "Figyeld, ahogy mindig a leggyengébb katona kapja elsőnek a kiképzést!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:405
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " rookies."
-msgstr ""
+msgstr "Állítsd be, hogy a harci aréna és a kiképzőtábor is az újoncokat részesítse előnyben!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:411
 msgid "Training preferences: No preference"
-msgstr ""
+msgstr "Kiképzési beállítások: Mindegy"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:413
 msgid "... and the last one"
-msgstr ""
+msgstr "… végül az utolsó"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:414
 msgid ""
 "Just a little more patience, please. Now we can switch to no preference."
-msgstr ""
+msgstr "Még egy kis türelmedet szeretném kérni. Most már átválthatunk a „Mindegy” beállításra."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:415
 msgid ""
@@ -938,7 +938,7 @@ msgid ""
 "all levels, though it may switch soldiers any time when there are multiple "
 "candidates for the next training step. So if you start with all rookies, you"
 " won’t be able to tell the difference from the heroes setting."
-msgstr ""
+msgstr "Ahogy korábban említettem, ennél a beállításnál a lehetséges képzési szinteken próbálunk haladni sorban. Ha folyamatos az áruellátás, akkor jellemzően ugyanaz a katona tud végigmenni az összes lépésen, de ha egy szintre több lehetséges jelölt is van, akkor bármikor lehet váltás is. Tehát, ha csupa újonccal kezdenénk, akkor nem látnánk a különbséget a hősök előnyben részesítéséhez képest."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:416
 msgid ""
@@ -949,62 +949,62 @@ msgid ""
 "soldiers of different levels available for a better demonstration of this "
 "setting. Then, when a soldier finishes his training, any other soldier may "
 "get picked who is at level 0 of the first training category of the site."
-msgstr ""
+msgstr "Az újoncok előnyben részesítésének eredményeként jelenleg valószínűleg hasonló szintű katonák vannak a kiképzőhelyeiden. Ha így van, akkor javaslom, küldj el egyet az egyformák közül még a beállítás megváltoztatása előtt, hogy helyette egy újonc jöjjön, a változtatás után pedig még egyet, aki helyett nem tudjuk előre, ki jön. Így remélhetőleg különböző szintű katonákkal tudod elkezdeni ennek a beállításnak a bemutatóját. Amikor egy katona befejezi a kiképzését, következőnek bármelyik katona következhet, aki az adott épület első képzési kategóriájában a 0. szinten van."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:423
 msgid "Training with no preference"
-msgstr ""
+msgstr "Kiképzés a „Mindegy” beállítással"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:425
 msgid "Watch training with no preference"
-msgstr ""
+msgstr "Figyeld a kiképzést a „Mindegy” beállítással!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:426
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " “No preference”."
-msgstr ""
+msgstr "Állítsd a harci aréna és a kiképzőtábor beállítását „Mindegy”-re!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:427
 msgid "Try to make sure that there is a varied mix of soldiers at both sites."
-msgstr ""
+msgstr "Igyekezz elérni, hogy mindkét kiképzőhelyen vegyes képzettségű katonák legyenek!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:434
 msgid "Please watch the training sequence!"
-msgstr ""
+msgstr "Légy szíves figyeld a képzés sorrendjét!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:442
 msgid "Please keep both training site windows open at the soldiers tabs!"
-msgstr ""
+msgstr "Légy szíves tartsd mindkét kiképzőhely ablakát nyitva a katonák fülnél!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:445
 msgid ""
 "Please set both training site capacities to four! Otherwise you won’t be "
 "able to see the differences."
-msgstr ""
+msgstr "Légy szíves állítsd mindkét kiképzőhelyen négyre a katonák számát, különben nem fogod jól látni a különbséget!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:450
 msgid "Please set both training site preferences to heroes!"
-msgstr ""
+msgstr "Légy szíves állítsd be mindkét kiképzőhelyen a hősök előnyben részesítését!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:452
 msgid "Please set both training site preferences to rookies!"
-msgstr ""
+msgstr "Légy szíves állítsd be mindkét kiképzőhelyen az újoncok előnyben részesítését!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:454
 msgid "Please set both training site preferences to no preference!"
-msgstr ""
+msgstr "Légy szíves állítsd mindkét kiképzőhely beállítását „Mindegy”-re!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:466
 msgid "End of demonstration"
-msgstr ""
+msgstr "Vége a bemutatónak"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:467
 msgid ""
 "Thank you for your patience. You may close the training site windows now. I "
 "hope I helped you better understand the effect of the different training "
 "preference options."
-msgstr ""
+msgstr "Köszönöm a türelmedet. Most már bezárhatod a kiképzőhelyek ablakait. Remélem sikerült jobban megértened a különböző képzési beállítások hatását."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:475
 msgid "Defeat your Enemy"

@@ -1998,7 +1998,7 @@ msgstr "A hajód megérkezett a kijelölt céljához."
 
 #: ../../../../src/logic/map_objects/tribes/trainingsite.cc:736
 msgid "All training levels are missing some wares, no training is possible!"
-msgstr ""
+msgstr "Egyik képzési szinthez sincs meg az összes áru, nem lehetséges semmilyen kiképzés!"
 
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
 #: ../../../../src/logic/map_objects/tribes/tribe_descr.cc:160
