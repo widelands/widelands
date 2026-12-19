@@ -2,12 +2,14 @@
 # Copyright (C) 2005-2026 Widelands Development Team
 # 
 # Translators:
+# # Cristian Romanescu, 2026
+# Cristian Romanescu, 2026
 # Tarța Vasile-Florin <florin13t@gmail.com>, 2016
 msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-01-01 03:54+0000\n"
+"POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-03 14:47+0000\n"
 "Last-Translator: Tarța Vasile-Florin <florin13t@gmail.com>, 2016\n"
 "Language-Team: Romanian (http://app.transifex.com/widelands/widelands/language/ro/)\n"
@@ -23,7 +25,7 @@ msgstr "Introducere"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:23
 msgid "Soldiers, Training and Warfare"
-msgstr ""
+msgstr "Soldați, antrenament și război"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:24
 msgid ""
@@ -32,18 +34,18 @@ msgid ""
 "burning down, there is an enemy you sometimes have to defeat. Yet warfare is"
 " mainly focused on economics, not on military strategies, and its mechanics "
 "deserve explanation."
-msgstr ""
+msgstr "În acest scenariu îți voi vorbi despre soldați, despre antrenamentul lor și despre meseria lor: războiul. Deși Widelands este despre construcție, nu despre distrugere, există uneori un dușman pe care trebuie să-l învingi. Totuși, războiul se bazează în principal pe economie, nu pe strategie militară, iar mecanismele lui merită explicate."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:25
 msgid ""
 "I’ve set up a small village that contains the most important buildings. You "
 "also have enough wares, so you do not have to take care of your weapons "
 "production. In a real game, you will not have this luxury."
-msgstr ""
+msgstr "Am pregătit un mic sat care conține cele mai importante clădiri. Ai și destule bunuri, așa că nu trebuie să te ocupi de producția de arme. Într-un joc adevărat nu vei avea acest lux."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:32
 msgid "Soldiers’ abilities"
-msgstr ""
+msgstr "Abilitățile soldaților"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:34
 msgid ""
@@ -51,7 +53,7 @@ msgid ""
 " from a warehouse (or your headquarters) to the barracks where they will "
 "receive some basic training and become soldiers. Basic Barbarian soldiers do"
 " not use armor, they only need an ax."
-msgstr ""
+msgstr "Soldații noi sunt creați altfel decât muncitorii obișnuiți: recruții vor merge de la un depozit (sau de la sediul central) la cazarmă, unde vor primi un antrenament de bază și vor deveni soldați. Soldații barbari de bază nu folosesc armură, au nevoie doar de un topor."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:35
 msgid ""
@@ -60,7 +62,7 @@ msgid ""
 "head that displays their remaining health, and they have four symbols, which"
 " symbolize the individual soldier’s current levels in the four different "
 "categories: health, attack, defense and evade."
-msgstr ""
+msgstr "Uită-te la soldații care se îndreaptă spre clădirile noastre militare. Arată altfel decât muncitorii obișnuiți: au deasupra capului o bară de sănătate care arată cât le-a mai rămas și au patru simboluri, care arată nivelurile actuale ale fiecărui soldat în cele patru categorii: sănătate, atac, apărare și eschivă."
 
 #. TRANSLATORS: the current stats are: 3 health, 5 attack, 0 defense, 2 evade.
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:37
@@ -68,22 +70,22 @@ msgid ""
 "If a Barbarian soldier is fully trained, he has level %1% health, level %2% "
 "attack, level %3% defense and level %4% evade. This is one fearsome warrior "
 "then! The individual abilities have the following meaning:"
-msgstr ""
+msgstr "Un soldat barbar complet antrenat are nivelul %1% la sănătate, nivelul %2% la atac, nivelul %3% la apărare și nivelul %4% la eschivă. Un războinic de temut, nu glumă! Fiecare abilitate are următoarea semnificație:"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:38
 msgid "Health:"
-msgstr ""
+msgstr "Sănătate:"
 
 #. TRANSLATORS: the current stats are: 13000 health, 2800 health gain.
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:40
 msgid ""
 "The total life of a soldier. A Barbarian soldier starts with %1% health, and"
 " he will gain %2% health with each health level."
-msgstr ""
+msgstr "Viața totală a unui soldat. Un soldat barbar începe cu %1% puncte de sănătate și câștigă %2% puncte de sănătate la fiecare nivel de sănătate."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:41
 msgid "Attack:"
-msgstr ""
+msgstr "Atac:"
 
 #. TRANSLATORS: the current stats are: 1400 damage, gains 850 damage points.
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:43
@@ -92,11 +94,11 @@ msgid ""
 "successful. A Barbarian soldier with attack level 0 inflicts ~%1% points of "
 "health damage when he succeeds in hitting an enemy. For each attack level, "
 "he gains %2% damage points."
-msgstr ""
+msgstr "Cantitatea de daune pe care un soldat o provoacă inamicului când un atac reușește. Un soldat barbar cu nivelul de atac 0 provoacă aproximativ ~%1% puncte de daune când reușește să lovească un inamic. La fiecare nivel de atac, câștigă %2% puncte de daune."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:45
 msgid "Defense:"
-msgstr ""
+msgstr "Apărare:"
 
 #. TRANSLATORS: the current stats are: 3%. The calculated health value is 3395
 #. TRANSLATORS: The last two %% after the placeholder are the percent symbol.
@@ -107,11 +109,11 @@ msgid ""
 "level 0, which means that the damage is always reduced by %1%%%. If an "
 "attacker with an attack value of 3500 points hits a Barbarian soldier, the "
 "Barbarian will lose 3500×%2%%% = %3% health."
-msgstr ""
+msgstr "Apărarea este procentul care se scade din valoarea atacului. Barbarii nu se pot antrena la această abilitate și de aceea au mereu nivelul de apărare 0, ceea ce înseamnă că daunele sunt întotdeauna reduse cu %1%%%. Dacă un atacator cu o valoare de atac de 3500 de puncte lovește un soldat barbar, barbarul va pierde 3500×%2%%% = %3% puncte de sănătate."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:49
 msgid "Evade:"
-msgstr ""
+msgstr "Eschivă:"
 
 #. TRANSLATORS: the current stats are: 25% evade, increases in steps of 15%.
 #. TRANSLATORS: The last two %% after the placeholder are the percent symbol.
@@ -120,393 +122,423 @@ msgid ""
 "Evade is the chance that the soldier is able to dodge an attack. A level 0 "
 "Barbarian has a %1%%% chance to evade an attack, and this increases in steps"
 " of %2%%% for each level."
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:57
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:79
-msgid "The Battle Arena"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:59
-msgid "Now I have talked about training and levels. Let me elaborate on that."
-msgstr ""
+msgstr "Eschiva este șansa ca soldatul să poată evita un atac. Un barbar de nivelul 0 are o șansă de %1%%% să se ferească de un atac, iar aceasta crește cu câte %2%%% la fiecare nivel."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:60
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:83
+msgid "The Battle Arena"
+msgstr "Arena de luptă"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:62
+msgid "Now I have talked about training and levels. Let me elaborate on that."
+msgstr "Am vorbit despre antrenament și niveluri. Hai să le explic mai pe larg."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:63
 msgid ""
 "A newly created soldier has no experience and is not very good at fighting. "
 "To make him stronger, you can build training sites."
-msgstr ""
+msgstr "Un soldat nou creat nu are experiență și nu se pricepe prea bine la luptă. Pentru a-l face mai puternic, poți construi centre de antrenament."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:61
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:64
 msgid ""
 "One of these training sites is the battle arena. It is a big and expensive "
 "building, and it trains soldiers in evade. Since soldiers get very hungry "
 "during their workout, this building needs a lot of food and strong beer. In "
 "a real game, you should have a good infrastructure before you build it."
-msgstr ""
+msgstr "Unul dintre aceste centre de antrenament este arena de luptă. Este o clădire mare și scumpă și îi antrenează pe soldați la eschivă. Pentru că soldații se înfometează foarte tare la antrenament, această clădire are nevoie de multă mâncare și de bere tare. Într-un joc adevărat, ar trebui să ai o infrastructură bună înainte s-o construiești."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:62
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:65
 msgid "To see evade training in action, build a battle arena."
-msgstr ""
+msgstr "Pentru a vedea antrenamentul la eschivă în acțiune, construiește o arenă de luptă."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:63
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:66
 msgid ""
 "While we’re waiting for the battle arena, you’ll probably notice some "
 "soldiers walking around. They are automatically exchanged from time to time."
 " I’ll teach you about that later."
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:69
-msgid "Battle Arena"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:71
-msgid "Build a battle arena"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:72
-msgid "Build a battle arena. It is a big building."
-msgstr ""
+msgstr "Cât așteptăm arena de luptă, probabil vei observa niște soldați care se plimbă de colo-colo. Ei sunt schimbați automat din când în când. Îți voi explica asta mai târziu."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:73
+msgid "Battle Arena"
+msgstr "Arena de luptă"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:75
+msgid "Build a battle arena"
+msgstr "Construiește o arenă de luptă"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:76
+msgid "Build a battle arena. It is a big building."
+msgstr "Construiește o arenă de luptă. Este o clădire mare."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:77
 msgid ""
 "Since the construction will take some time, you can change the game speed "
 "using %1$s and %2$s."
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:81
-msgid "The Battle Arena Has Been Constructed"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:82
-msgid ""
-"Very good. Our battle arena has been finished, and the soldiers are already "
-"walking towards it."
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:84
-msgid ""
-"The needed wares are also delivered there. For successful training, you need"
-" pitta bread and strong beer, as well as either fish or meat."
-msgstr ""
+msgstr "Pentru că construcția va dura ceva timp, poți schimba viteza jocului folosind %1$s și %2$s."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:85
-msgid ""
-"For more information, you can have a look at the building’s help window, "
-"accessible via the question mark in every building’s window."
-msgstr ""
+msgid "The Battle Arena Has Been Constructed"
+msgstr "Arena de luptă a fost construită"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:86
 msgid ""
-"To learn how far your soldiers have progressed in their training, you can "
-"have a look at their icons. They are modified by red dots:"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:87
-msgid ""
-"No red dots means that the soldier is not trained, so he has level 0. All "
-"your new recruits have this."
-msgstr ""
+"Very good. Our battle arena has been finished, and the soldiers are already "
+"walking towards it."
+msgstr "Foarte bine. Arena noastră de luptă este gata, iar soldații se îndreaptă deja spre ea."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:88
 msgid ""
-"With every successful training step, your soldier becomes stronger. This is "
-"indicated by a red dot. This soldier is on level 1 in evade training."
-msgstr ""
+"The needed wares are also delivered there. For successful training, you need"
+" pitta bread and strong beer, as well as either fish or meat."
+msgstr "Tot acolo sunt livrate și bunurile necesare. Pentru un antrenament reușit ai nevoie de pâine și bere tare, precum și de pește sau carne."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:89
 msgid ""
+"For more information, you can have a look at the building’s help window, "
+"accessible via the question mark in every building’s window."
+msgstr "Pentru mai multe informații, poți consulta fereastra de ajutor a clădirii, accesibilă prin semnul întrebării din fereastra fiecărei clădiri."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:90
+msgid ""
+"To learn how far your soldiers have progressed in their training, you can "
+"have a look at their icons. They are modified by red dots:"
+msgstr "Pentru a afla cât de mult au progresat soldații tăi la antrenament, te poți uita la pictogramele lor. Acestea sunt marcate cu puncte roșii:"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:91
+msgid ""
+"No red dots means that the soldier is not trained, so he has level 0. All "
+"your new recruits have this."
+msgstr "Lipsa punctelor roșii înseamnă că soldatul nu este antrenat, deci are nivelul 0. Toți recruții tăi noi arată așa."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:92
+msgid ""
+"With every successful training step, your soldier becomes stronger. This is "
+"indicated by a red dot. This soldier is on level 1 in evade training."
+msgstr "Cu fiecare etapă de antrenament reușită, soldatul tău devine mai puternic. Acest lucru este indicat printr-un punct roșu. Acest soldat are nivelul 1 la antrenamentul de eschivă."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:93
+msgid ""
 "When your soldier has reached the highest possible level (in this case level"
 " 2), this is indicated by a white background color."
-msgstr ""
+msgstr "Când soldatul tău a atins cel mai înalt nivel posibil (în acest caz, nivelul 2), acest lucru este indicat printr-un fundal alb."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:95
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:97
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:115
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:99
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:101
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:119
 msgid "The Training Camp"
-msgstr ""
+msgstr "Tabăra de antrenament"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:98
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:102
 msgid ""
 "There is a second training site: the training camp. It is a big building "
 "too, and to complement the battle arena, it trains attack and health "
 "(remember, the Barbarian soldiers cannot be trained in defense)."
-msgstr ""
+msgstr "Există un al doilea centru de antrenament: tabăra de antrenament. Este tot o clădire mare și, ca să completeze arena de luptă, antrenează atacul și sănătatea (ține minte, soldații barbari nu pot fi antrenați la apărare)."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:99
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:109
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:103
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:113
 msgid "Build a training camp."
-msgstr ""
+msgstr "Construiește o tabără de antrenament."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:105
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:109
 msgid "Training Camp"
-msgstr ""
+msgstr "Tabăra de antrenament"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:107
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:111
 msgid "Build a training camp"
-msgstr ""
+msgstr "Construiește o tabără de antrenament"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:108
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:112
 msgid ""
 "The battle arena only trains the soldiers in evade. To get the strongest "
 "possible soldier, you also need to build a training camp, which trains them "
 "in attack and health."
-msgstr ""
+msgstr "Arena de luptă îi antrenează pe soldați doar la eschivă. Pentru a obține cel mai puternic soldat posibil, trebuie să construiești și o tabără de antrenament, care îi antrenează la atac și sănătate."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:117
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:121
 msgid ""
 "Great, our training camp has now been finished, too. Now nothing will hinder"
 " us from getting the strongest warriors the world has ever seen."
-msgstr ""
+msgstr "Grozav, și tabăra noastră de antrenament este gata. Acum nimic nu ne mai poate împiedica să obținem cei mai puternici războinici pe care i-a văzut lumea vreodată."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:118
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:122
 msgid ""
 "To train in the training camp, our soldiers need food like in the battle "
 "arena, but no strong beer. Instead, they need different axes for attack "
 "training and helmets for health training."
-msgstr ""
+msgstr "Pentru a se antrena în tabăra de antrenament, soldații noștri au nevoie de mâncare, ca în arena de luptă, dar nu și de bere tare. În schimb, au nevoie de diferite topoare pentru antrenamentul la atac și de căști pentru antrenamentul la sănătate."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:119
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:123
 msgid ""
 "This equipment is produced in smithies out of coal, iron, and sometimes "
 "gold. You will learn more about this in the second scenario of the Barbarian"
 " campaign."
-msgstr ""
+msgstr "Acest echipament este produs în fierării, din cărbune, fier și uneori aur. Vei afla mai multe despre asta în al doilea scenariu al campaniei barbarilor."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:120
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:124
 msgid ""
 "You should also keep in mind that each of the tribes in Widelands has its "
 "own way of training, so the buildings and wares are different. Also, the "
 "ability levels cannot be compared: an Imperial soldier has a base attack of "
 "%1% at level 0, while a Barbarian soldier at the same level only has a base "
 "attack of %2%."
-msgstr ""
+msgstr "Ar trebui să ții minte și că fiecare trib din Widelands are propriul mod de antrenament, așa că și clădirile și bunurile diferă. De asemenea, nivelurile abilităților nu pot fi comparate: un soldat imperial are un atac de bază de %1% la nivelul 0, în timp ce un soldat barbar de același nivel are un atac de bază de doar %2%."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:126
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:138
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:131
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:144
 msgid "Scout’s Hut"
-msgstr ""
+msgstr "Coliba cercetașului"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:128
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:133
 msgid "Explore Your Surroundings"
-msgstr ""
+msgstr "Explorează împrejurimile"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:129
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:134
 msgid ""
 "Large parts of the map haven’t been explored yet. It might be a good idea to"
 " know which direction is best for expanding our empire."
-msgstr ""
+msgstr "Părți mari ale hărții nu au fost încă explorate. Ar fi o idee bună să știm în ce direcție e cel mai bine să ne extindem imperiul."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:130
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:135
 msgid ""
 "You can try your luck and expand randomly, but this is risky. A safer way is"
 " to use a scout to explore unseen parts of the map. What if he finds "
 "mountains overflowing with gold?"
-msgstr ""
+msgstr "Poți să-ți încerci norocul și să te extinzi la întâmplare, dar e riscant. O cale mai sigură este să folosești un cercetaș care să exploreze părțile nevăzute ale hărții. Ce-ar fi dacă ar găsi munți plini de aur?"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:131
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:136
 msgid "We will need a scout’s hut to start exploring. It is a small building."
-msgstr ""
+msgstr "Avem nevoie de o colibă a cercetașului ca să începem explorarea. Este o clădire mică."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:132
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:137
 msgid "Build a scout’s hut."
-msgstr ""
+msgstr "Construiește o colibă a cercetașului."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:140
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:146
 msgid "Build a scout’s hut"
-msgstr ""
+msgstr "Construiește o colibă a cercetașului"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:141
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:147
 msgid ""
 "It’s good to know your surroundings. A scout will explore unseen parts of "
 "the map for you."
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:142
-msgid "Build a Scout’s Hut."
-msgstr ""
+msgstr "E bine să-ți cunoști împrejurimile. Un cercetaș va explora pentru tine părțile nevăzute ale hărții."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:148
+msgid "Build a Scout’s Hut."
+msgstr "Construiește o colibă a cercetașului."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:154
 msgid "Scout is ready"
-msgstr ""
+msgstr "Cercetașul este pregătit"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:150
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:156
 msgid "Ready to go!"
-msgstr ""
+msgstr "Gata de drum!"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:151
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:157
 msgid ""
 "Well done! Your scout’s hut has been built. While our scout is moving in, "
 "let’s learn a little bit more about him."
-msgstr ""
+msgstr "Bravo! Coliba cercetașului a fost construită. Cât se mută cercetașul în ea, hai să aflăm ceva mai multe despre el."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:152
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:158
 msgid ""
 "First of all, he will need to take some food with him on his scouting trips."
 " Fortunately, we have some rations in our warehouse."
-msgstr ""
+msgstr "În primul rând, va trebui să ia mâncare cu el în drumurile de cercetare. Din fericire, avem niște rații în depozit."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:153
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:159
 msgid ""
 "When provided with food, he will walk randomly around the area. You should "
 "follow his movement before fog of war hides what he saw."
-msgstr ""
+msgstr "Când are mâncare, va umbla la întâmplare prin zonă. Ar trebui să-i urmărești mișcările înainte ca ceața de război să ascundă ce a văzut."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:159
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:165
 msgid "Scout"
 msgstr "Cercetaș"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:161
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:167
 msgid "Explore the map"
-msgstr ""
+msgstr "Explorează harta"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:162
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:168
 msgid "Wait for the scout to explore unseen areas."
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:163
-msgid "Observe your scout."
-msgstr ""
+msgstr "Așteaptă ca cercetașul să exploreze zonele nevăzute."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:169
+msgid "Observe your scout."
+msgstr "Urmărește-ți cercetașul."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:175
 msgid "Scout made progress"
-msgstr ""
+msgstr "Cercetașul a făcut progrese"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:171
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:177
 msgid "New horizons?"
-msgstr ""
+msgstr "Noi orizonturi?"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:172
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:178
 msgid ""
 "As you can see, scouts can go quite far. The good news is that there are no "
 "enemies around."
-msgstr ""
+msgstr "După cum vezi, cercetașii pot ajunge destul de departe. Vestea bună este că nu sunt inamici prin preajmă."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:173
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:179
 msgid "You can use the minimap to see the exploration’s progress."
-msgstr ""
+msgstr "Poți folosi miniharta pentru a vedea progresul explorării."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:174
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:180
 msgid ""
 "Don’t forget that scouting is hard work and as such cannot be done without "
 "provision of food."
-msgstr ""
+msgstr "Nu uita că cercetarea este o muncă grea și, ca atare, nu se poate face fără provizii de mâncare."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:180
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:182
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:187
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:189
 msgid "Heroes and Rookies"
-msgstr ""
+msgstr "Eroi și recruți"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:183
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:190
 msgid ""
-"While our soldiers are training, let me tell you what we can do with them."
+"While we wait for our soldiers to start their training, let me tell you what"
+" we can do with them."
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:184
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:191
 msgid ""
 "In every military building, you can set the preference for heroes (trained "
 "soldiers) or rookies. From time to time, a soldier will walk out of the "
 "building and be replaced by a stronger/weaker one automatically – this is "
 "what you saw earlier."
-msgstr ""
+msgstr "În fiecare clădire militară poți seta preferința pentru eroi (soldați antrenați) sau pentru recruți. Din când în când, un soldat va ieși din clădire și va fi înlocuit automat cu unul mai puternic/mai slab – asta ai văzut mai devreme."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:185
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:192
 msgid ""
 "The initial setting depends on the type of the building. For the Barbarians,"
 " the sentry is the only building that prefers rookies by default. You should"
 " change this setting to fit your current needs."
-msgstr ""
+msgstr "Setarea inițială depinde de tipul clădirii. La barbari, postul de santinelă este singura clădire care preferă implicit recruții. Ar trebui să schimbi această setare după nevoile tale de moment."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:186
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:193
 msgid ""
 "When you are expanding into no man’s land, you can make your buildings "
 "prefer rookies. When you are planning to attack, send heroes into that "
 "region. Conquered buildings always prefer heroes."
-msgstr ""
+msgstr "Când te extinzi într-un teritoriu al nimănui, poți face ca clădirile tale să prefere recruții. Când plănuiești un atac, trimite eroi în acea regiune. Clădirile cucerite preferă întotdeauna eroii."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:192
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:199
 msgid "Soldier capacity"
-msgstr ""
+msgstr "Capacitatea de soldați"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:194
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:201
 msgid "Adjusting the number of soldiers"
-msgstr ""
+msgstr "Ajustarea numărului de soldați"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:195
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:202
 msgid ""
 "There is another way how you can control the strength of a military "
 "building: by the number of soldiers stationed there. Just click on the arrow"
 " buttons to decrease or increase the desired number of soldiers. Every "
 "building has a maximum capacity. In case of the barrier, it is five, for "
 "example."
-msgstr ""
+msgstr "Mai există o cale de a controla puterea unei clădiri militare: numărul de soldați staționați acolo. Fă clic pe butoanele cu săgeți pentru a scădea sau a crește numărul dorit de soldați. Fiecare clădire are o capacitate maximă. De exemplu, la barieră aceasta este de cinci."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:196
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:203
 msgid ""
 "If you wish to send a certain soldier away, you can simply click on it. It "
 "will then be replaced by another soldier."
-msgstr ""
+msgstr "Dacă vrei să trimiți un anumit soldat în altă parte, pur și simplu fă clic pe el. Va fi apoi înlocuit cu alt soldat."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:197
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:204
 msgid ""
 "Let me also describe what the numbers in the status string mean. This string"
 " can contain an arrow and up to three numbers, e.g. ‘↑ 1 (+5) soldier (+2)’."
-msgstr ""
+msgstr "Să-ți explic și ce înseamnă numerele din șirul de stare. Acest șir poate conține o săgeată și până la trei numere, de ex. „↑ 1 (+5) soldat (+2)”."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:198
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:205
 msgid ""
 "The arrow shows whether the building is set to prefer heroes (upwards arrow)"
 " or rookies (downwards arrow)."
-msgstr ""
+msgstr "Săgeata arată dacă clădirea este setată să prefere eroii (săgeată în sus) sau recruții (săgeată în jos)."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:199
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:206
 msgid ""
 "The first number describes how many soldiers are currently in this building."
 " In this example, only one soldier is left inside (each military building is"
 " always guarded by at least one soldier)."
-msgstr ""
+msgstr "Primul număr arată câți soldați se află momentan în această clădire. În acest exemplu, înăuntru a mai rămas un singur soldat (fiecare clădire militară este păzită întotdeauna de cel puțin un soldat)."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:200
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:207
 msgid ""
 "The second number tells you how many additional soldiers reside in this "
 "building, but are currently outside. The five soldiers may be attacking an "
 "enemy. They will return when they have been successful."
-msgstr ""
+msgstr "Al doilea număr îți spune câți soldați suplimentari aparțin acestei clădiri, dar se află momentan afară. Cei cinci soldați ar putea ataca un inamic. Se vor întoarce după ce vor reuși."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:201
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:208
 msgid ""
 "The third number indicates the missing soldiers. From the eight soldiers (1 "
 "+ 5 + 2) you wish to have here, two may have died. They will be replaced by "
 "new soldiers from your warehouse, if possible."
+msgstr "Al treilea număr indică soldații lipsă. Din cei opt soldați (1 + 5 + 2) pe care vrei să-i ai aici, doi s-ar putea să fi murit. Vor fi înlocuiți, dacă se poate, cu soldați noi din depozitul tău."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:215
+msgid "Send some heroes to the sentry"
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:207
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:209
-msgid "Soldiers in the headquarters"
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
+msgid "Try it for yourself"
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:210
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:225
+msgid "Reinforcements"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
+msgid "Send heroes to the south-eastern sentry"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:228
 msgid ""
-"Your headquarters has some capabilities of military sites: It conquers some "
-"land, the enemy can attack it directly, and the stored soldiers defend it "
-"and its surroundings when attacked. On the other hand, there’s a difference "
-"too: you can’t start an attack with the soldiers in your headquarters."
+"Set the preference of the south-eastern sentry to heroes and watch as the "
+"replacements arrive."
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:211
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
+msgid ""
+"You can also use this opportunity to experiment with the heroes/rookies "
+"preference and the capacity in the other military buildings too."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:237
+msgid "Soldiers in the headquarters"
+msgstr "Soldații din sediul central"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:238
+msgid ""
+"Your headquarters has some capabilities of military sites too: It conquers "
+"some land, the enemy can attack it directly, and the stored soldiers defend "
+"it and its surroundings when attacked. On the other hand, there’s a "
+"difference too: you can’t start an attack with the soldiers in your "
+"headquarters."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:239
 msgid ""
 "The military capabilities of the headquarters are a big difference from "
 "plain warehouses that don’t conquer land, and need nearby military sites for"
 " defense. Soldiers stored in plain warehouses don’t participate in any "
 "fighting, and plain warehouses can’t be attacked directly."
-msgstr ""
+msgstr "Capacitățile militare ale sediului central îl deosebesc mult de depozitele simple, care nu cuceresc teritoriu și au nevoie de clădiri militare în apropiere pentru apărare. Soldații aflați în depozitele simple nu participă la nicio luptă, iar depozitele simple nu pot fi atacate direct."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:219
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:247
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:249
 msgid "Soldier settings of the headquarters"
-msgstr ""
+msgstr "Setările de soldați ale sediului central"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:220
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:250
 msgid ""
 "While all soldiers who happen to be in your headquarters help defending it, "
 "they are not permanently assigned to the headquarters, so they can be sent "
@@ -515,9 +547,9 @@ msgid ""
 "set soldier capacity and preference for military sites. If you do so, the "
 "headquarters will only let surplus soldiers be sent to other buildings, but "
 "not soldiers from the assigned garrison."
-msgstr ""
+msgstr "Deși toți soldații care se întâmplă să fie în sediul central ajută la apărarea lui, ei nu sunt repartizați permanent sediului central, așa că pot fi trimiși oricând în altă parte, când o clădire militară are nevoie de un soldat. Din fericire, poți repartiza și câțiva soldați la apărarea sediului central, la fel cum setezi capacitatea și preferința de soldați pentru clădirile militare. Dacă faci asta, sediul central va lăsa să plece spre alte clădiri doar soldații în plus, nu și pe cei din garnizoana repartizată."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:221
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:251
 msgid ""
 "If you look at the status lines, you can see that your warehouse has nothing"
 " in it, but your headquarters has a ‘—’ sign initially. That means that "
@@ -526,25 +558,45 @@ msgid ""
 "soldiers to more than zero, then the headquarters will show the same soldier"
 " information as military sites in the status. Surplus soldiers are never "
 "shown in the status."
-msgstr ""
+msgstr "Dacă te uiți la liniile de stare, poți vedea că depozitul tău nu are nimic, dar sediul central are inițial semnul „—”. Asta înseamnă că nu există nicio garnizoană stabilită pentru protejarea sediului central, deși s-ar putea să mai fie soldați acolo. Dacă mărești numărul dorit de soldați peste zero, sediul central va afișa în stare aceleași informații despre soldați ca și clădirile militare. Soldații în plus nu sunt niciodată afișați în stare."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
-msgid "Dismantle your sentry"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
-msgid "Dismantling military buildings"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:230
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:252
 msgid ""
-"You can only reduce the number of soldiers to one. The last soldier of a "
-"building will never come out (unless this building is attacked). If you want"
-" to have your soldier elsewhere, you will have to dismantle or burn down the"
-" building."
+"You can see and change the soldier settings in the third (last) tab of the "
+"headquarters window. This tab also shows you the number of present soldiers "
+"of each possible training level combination."
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:231
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:259
+msgid "We need guards in our headquarters!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:261
+msgid "Bring some soldiers to the headquarters"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:262
+msgid ""
+"Set the soldier capacity of the headquarters to 5 and watch them arrive."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
+msgid "Dismantle your sentry"
+msgstr "Demontează postul de santinelă"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:270
+msgid "Dismantling military buildings"
+msgstr "Demontarea clădirilor militare"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:271
+msgid ""
+"In military buildings, you can only reduce the number of soldiers to one. "
+"The last soldier of a building will never come out (unless this building is "
+"attacked). If you want to have your soldier elsewhere, you will have to "
+"dismantle or burn down the building."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:272
 msgid ""
 "However, destroying a military building is always linked with a risk: the "
 "land is still yours, but it is no longer protected. Any enemy that builds "
@@ -553,173 +605,473 @@ msgid ""
 " be hidden under the fog of war. You should therefore only dismantle "
 "military buildings deep inside your territory where you are safe from "
 "enemies."
-msgstr ""
+msgstr "Totuși, distrugerea unei clădiri militare implică întotdeauna un risc: teritoriul rămâne al tău, dar nu mai este protejat. Orice inamic care își construiește propriile clădiri militare poate prelua acel teritoriu fără luptă, iar clădirile tale vor lua foc. În plus, unele părți ale teritoriului pot fi acum ascunse de ceața de război. De aceea, ar trebui să demontezi clădiri militare doar în interiorul teritoriului tău, unde ești ferit de inamici."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:232
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:273
 msgid ""
 "Have you seen your sentry? Since it cannot contain many soldiers and is next"
 " to a stronger barrier, it is rather useless."
-msgstr ""
+msgstr "Ai văzut postul tău de santinelă? Pentru că nu poate găzdui mulți soldați și se află lângă o barieră mai puternică, este destul de inutil."
 
 #. TRANSLATORS: 'it' refers to the Barbarian sentry
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:234
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:275
 msgid "Dismantle it."
-msgstr ""
+msgstr "Demontează-l."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
-msgid ""
-"You can also use this opportunity to become familiar with the other options:"
-" the heroes/rookies preference and the capacity."
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:241
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:284
 msgid "Soldiers, dismissed!"
-msgstr ""
+msgstr "Soldați, liberi!"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:243
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:286
 msgid "Dismantle your north-western sentry"
-msgstr ""
+msgstr "Demontează postul de santinelă din nord-vest"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:244
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:287
 msgid ""
 "You can control the number of soldiers stationed at a military site with the"
 " arrow buttons. If you want to get even your last soldier out, you will have"
 " to destroy it. However, it then will no longer protect your territory, "
 "which will make it vulnerable to hostile attacks."
-msgstr ""
+msgstr "Poți controla numărul de soldați staționați într-o clădire militară cu butoanele cu săgeți. Dacă vrei să scoți afară chiar și ultimul soldat, va trebui să distrugi clădirea. Totuși, atunci ea nu îți va mai proteja teritoriul, care va deveni vulnerabil la atacuri ostile."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:245
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:288
 msgid "Dismantle your sentry in the north-west, next to the barrier."
+msgstr "Demontează postul de santinelă din nord-vest, de lângă barieră."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:294
+msgid "Soldiers dismissed"
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:251
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:264
-msgid "Enhance Your Fortress"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:253
-msgid "Enhancing Buildings"
-msgstr ""
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:254
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
 msgid ""
 "Well done. Now you know how to draw back your soldiers from the places where"
-" you don’t need them. It is time to tell you how to reinforce your front "
-"line."
+" you don’t need them."
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:255
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:302
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:317
+msgid "Enhance Your Fortress"
+msgstr "Îmbunătățește-ți fortăreața"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:304
+msgid "Enhancing Buildings"
+msgstr "Îmbunătățirea clădirilor"
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:305
+msgid ""
+"Now that you have started training your soldiers, it is time to tell you how"
+" to reinforce your front line."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:306
 msgid ""
 "Your fortress is already quite strong and conquers a lot of space. But there"
 " is an even bigger building: the citadel."
-msgstr ""
+msgstr "Fortăreața ta este deja destul de puternică și cucerește mult teritoriu. Dar există o clădire și mai mare: citadela."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:256
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:307
 msgid ""
 "Citadels can’t be built directly. Instead, you’ll have to construct a "
 "fortress first and then enhance it to a citadel. To do so, click on the "
 "fortress, then choose the ‘Enhance to Citadel’ button."
-msgstr ""
+msgstr "Citadelele nu pot fi construite direct. În schimb, va trebui să construiești mai întâi o fortăreață și apoi s-o îmbunătățești într-o citadelă. Pentru asta, fă clic pe fortăreață, apoi alege butonul „Îmbunătățește în Citadelă”."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:257
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:308
 msgid ""
 "Your soldiers will leave the fortress while the construction is going on. "
 "This means that your fortress will lose its military influence, as I "
 "described above."
-msgstr ""
+msgstr "Soldații tăi vor părăsi fortăreața cât timp durează construcția. Asta înseamnă că fortăreața își va pierde influența militară, așa cum am descris mai sus."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:258
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:309
 msgid "Enhance your fortress to a citadel now."
-msgstr ""
+msgstr "Îmbunătățește acum fortăreața într-o citadelă."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:266
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:319
 msgid "Enhance your fortress to a citadel"
-msgstr ""
+msgstr "Îmbunătățește-ți fortăreața într-o citadelă"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:267
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:320
 msgid "Enhance your fortress to a mighty citadel."
-msgstr ""
+msgstr "Îmbunătățește-ți fortăreața într-o citadelă puternică."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:321
 msgid ""
 "The citadel can house 12 soldiers, and it is the biggest military building "
 "the Barbarians can build. It also costs a lot of resources and takes a long "
 "time to build. It is most suited to guard strategically important points "
 "like constricted points or mountains."
+msgstr "Citadela poate găzdui 12 soldați și este cea mai mare clădire militară pe care o pot construi barbarii. De asemenea, costă multe resurse și durează mult până e construită. Este cea mai potrivită pentru apărarea punctelor importante din punct de vedere strategic, precum trecătorile înguste sau munții."
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:327
+msgid "Training preferences: Introduction"
 msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:275
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:329
+msgid "Training site preferences"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:330
+msgid ""
+"While the citadel is getting built, let me tell you about the soldier "
+"preference setting of trainingsites."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:331
+msgid ""
+"Just like in military buildings, you can control the soldiers in the "
+"training sites too, but the soldier settings are in the third (last) tab of "
+"the training site windows. The preference works a little differently though:"
+" When there are empty positions, stronger or weaker soldiers will fill them "
+"according to the preference, just like in military buildings, but training "
+"sites will not replace soldiers automatically as long as they can be "
+"trained. Soldiers will be sent away either when they have reached the "
+"maximum levels the site can train, or when the site has not had the required"
+" wares to train any of the present soldiers for a while, but it has wares to"
+" train some other soldiers who are in a warehouse. You can also send "
+"soldiers away by clicking on them."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:332
+msgid ""
+"The other difference is that the soldier preference controls the training "
+"sequence too: If set to heroes or rookies, then the strongest or weakest "
+"soldier, who has all required wares present in the building for his next "
+"level, will be trained next. If no preference is selected, then each "
+"training level will be tried in turn, and the first soldier who needs it "
+"will be trained, regardless of his relative strength."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:339
+msgid "Training preferences: Watch the effect"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:341
+msgid "A little demonstration"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:342
+msgid "Let me show you what this means."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:343
+msgid ""
+"First of all, please open the windows of both the battle arena and the "
+"training camp, and select the soldiers tab in both. The preference should be"
+" heroes in both if you haven’t changed it earlier. If you did, please set it"
+" back to heroes."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:344
+#, lua-format
+msgid ""
+"It may be easier to see the changes in the Soldier Statistics window. You "
+"can open it by pressing %s."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:345
+msgid ""
+"Also, please set the number of soldiers to four in both. That will be enough"
+" to see the difference between the preference settings, but few enough to "
+"finish their training in the time we have."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:346
+msgid ""
+"Each training step needs more than half a minute, so you may want to "
+"increase the game speed too."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:354
+msgid "Watch the training"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:356
+msgid "Watch your soldiers getting trained"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:357
+msgid ""
+"Open the windows of both the battle arena and the training camp, and select "
+"the soldiers tab in both."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:358
+msgid "Set the number of soldiers to four in both."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:359
+msgid "Increase the game speed."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:360
+msgid "Open the Soldier Statistics window."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:361
+msgid ""
+"Sit back and watch the little red dots accumulate and fully trained soldiers"
+" get replaced."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:362
+msgid "Try to guess which soldier will be the next."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:363
+msgid ""
+"You can also experiment with sending some soldiers away to see who they will"
+" be replaced with."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:364
+msgid ""
+"Whenever there are three soldiers of the same strength, send one or two of "
+"them away to have a good mix. Otherwise it will be harder to see the effect "
+"of the different preferences."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:370
+msgid "Training preferences: Heroes"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:372
+msgid "Strongest first"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:373
+msgid ""
+"The simplest case is the default: always train the strongest soldier. If the"
+" site has all wares and you start with all rookies, then a single soldier "
+"will go through all training steps. All others will wait patiently until he "
+"reaches the highest level of the site and leaves."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:374
+msgid ""
+"In this tutorial, we started with some soldiers with partial training. You "
+"will see that the training of the strongest will always be finished first, "
+"then the next strongest and so on."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:381
+msgid "Training the strongest soldiers"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:383
+msgid "Watch the strongest soldiers getting trained first"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:384
+msgid ""
+"Make sure the soldier preference is heroes in both the battle arena and the "
+"training camp."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:390
+msgid "Training preferences: Rookies"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:392
+msgid "It’s time for a change"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:393
+msgid "OK, that will be enough of the heroes setting. Now let’s see rookies."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:394
+msgid ""
+"Always training the weakest soldier will bring all soldiers in the building "
+"up to the same level. There’s a catch though: When the first soldier becomes"
+" a hero, he will leave and a new rookie will come. When he arrives, he will "
+"get all the training, and all the others who only need the final step keep "
+"waiting. This is not a very good use of all the costly equipment they needed"
+" for their training."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:395
+msgid ""
+"In real games, you will seldom have this good supply of wares, so you will "
+"usually have a more mixed selection of soldiers, but even then, with the "
+"rookies preference, you should regularly check your training sites and "
+"manage soldier replacement manually."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:402
+msgid "Training the weakest soldiers"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:404
+msgid "Watch the weakest soldiers getting trained first"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:405
+msgid ""
+"Set the soldier preference of both the battle arena and the training camp to"
+" rookies."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:411
+msgid "Training preferences: No preference"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:413
+msgid "... and the last one"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:414
+msgid ""
+"Just a little more patience, please. Now we can switch to no preference."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:415
+msgid ""
+"As I said before, this setting tries each possible training step in turn. "
+"With a good supply, this will also usually train the same soldier through "
+"all levels, though it may switch soldiers any time when there are multiple "
+"candidates for the next training step. So if you start with all rookies, you"
+" won’t be able to tell the difference from the heroes setting."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:416
+msgid ""
+"Your soldiers are likely at similar levels at the trainingsites now, as the "
+"result of the rookies setting. If so, I suggest you send away one of them "
+"before changing the setting to get replaced by a rookie, then another after "
+"changing it to be replaced by some random soldier. This way you will have "
+"soldiers of different levels available for a better demonstration of this "
+"setting. Then, when a soldier finishes his training, any other soldier may "
+"get picked who is at level 0 of the first training category of the site."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:423
+msgid "Training with no preference"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:425
+msgid "Watch training with no preference"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:426
+msgid ""
+"Set the soldier preference of both the battle arena and the training camp to"
+" “No preference”."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:427
+msgid "Try to make sure that there is a varied mix of soldiers at both sites."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:434
+msgid "Please watch the training sequence!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:442
+msgid "Please keep both training site windows open at the soldiers tabs!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:445
+msgid ""
+"Please set both training site capacities to four! Otherwise you won’t be "
+"able to see the differences."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:450
+msgid "Please set both training site preferences to heroes!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:452
+msgid "Please set both training site preferences to rookies!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:454
+msgid "Please set both training site preferences to no preference!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:466
+msgid "End of demonstration"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:467
+msgid ""
+"Thank you for your patience. You may close the training site windows now. I "
+"hope I helped you better understand the effect of the different training "
+"preference options."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:475
 msgid "Defeat your Enemy"
-msgstr ""
+msgstr "Învinge-ți inamicul"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:277
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:477
 msgid "Defeat the Enemy"
-msgstr ""
+msgstr "Învinge inamicul"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:278
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:478
 msgid ""
 "Great work, the citadel is finished. But what’s that? A hostile tribe has "
 "settled next to us while the citadel was under construction! Do you see how "
 "they took away a part of our land? And our lumberjack has now lost his place"
 " of work. This is what I was talking about. Let’s take our land back and "
 "defeat the enemy!"
-msgstr ""
+msgstr "Excelentă treabă, citadela este gata. Dar ce e asta? Un trib ostil s-a așezat lângă noi cât timp citadela era în construcție! Vezi cum ne-au luat o parte din teritoriu? Iar tăietorul nostru de lemne și-a pierdut locul de muncă. Despre asta vorbeam. Hai să ne luăm teritoriul înapoi și să învingem inamicul!"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:279
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:290
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:479
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:491
 msgid ""
 "To attack a building, click on its doors, choose the number of soldiers that"
 " you wish to send and click on the ‘Attack’ button."
-msgstr ""
+msgstr "Pentru a ataca o clădire, fă clic pe ușile ei, alege numărul de soldați pe care vrei să-i trimiți și fă clic pe butonul „Atac”."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:279
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:479
 msgid ""
 "Your soldiers will come from all nearby military buildings. Likewise, the "
 "defenders will come from all nearby military buildings of the enemy and "
 "intercept your forces."
-msgstr ""
+msgstr "Soldații tăi vor veni din toate clădirile militare din apropiere. La fel, apărătorii vor veni din toate clădirile militare apropiate ale inamicului și îți vor intercepta forțele."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:280
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:480
 msgid ""
 "Attack and conquer all military buildings of the enemy and destroy their "
 "headquarters."
-msgstr ""
+msgstr "Atacă și cucerește toate clădirile militare ale inamicului și distruge-i sediul central."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:286
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:487
 msgid "Defeat Your Enemy"
-msgstr ""
+msgstr "Învinge-ți inamicul"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:288
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:489
 msgid "Defeat the enemy tribe"
-msgstr ""
+msgstr "Învinge tribul inamic"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:289
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:490
 msgid "Defeat the nearby enemy."
-msgstr ""
+msgstr "Învinge inamicul din apropiere."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:297
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:496
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:498
 msgid "Conclusion"
-msgstr ""
+msgstr "Încheiere"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:298
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:499
 msgid ""
 "Thank you for playing this tutorial. I hope you enjoyed it and you learned "
 "how to create and train soldiers, how to control where they go and how to "
 "defeat an enemy. Did you see how easily you could overwhelm your enemy? "
 "Having trained soldiers is a huge advantage."
-msgstr ""
+msgstr "Îți mulțumesc că ai jucat acest tutorial. Sper că ți-a plăcut și că ai învățat cum să creezi și să antrenezi soldați, cum să controlezi unde merg și cum să învingi un inamic. Ai văzut cât de ușor ți-ai putut copleși inamicul? Să ai soldați antrenați este un avantaj uriaș."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:299
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:500
 msgid ""
 "But a war is expensive, and not always the path leading to the goal. When "
 "setting up a new game, you can also choose peaceful win conditions. You "
 "should definitely try them out, they’re worth it."
-msgstr ""
+msgstr "Dar un război este scump și nu este întotdeauna calea spre țintă. Când configurezi un joc nou, poți alege și condiții de victorie pașnice. Ar trebui neapărat să le încerci, merită."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:300
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:501
 msgid ""
 "You are now ready to play the campaigns. They will teach you about the "
 "different economies of the tribes. You can also play the remaining "
 "tutorials, but they are not crucial for succeeding in the campaigns."
-msgstr ""
+msgstr "Acum ești pregătit să joci campaniile. Ele te vor învăța despre economiile diferite ale triburilor. Poți juca și tutorialele rămase, dar ele nu sunt esențiale pentru a reuși în campanii."

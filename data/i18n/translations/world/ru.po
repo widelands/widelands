@@ -5,7 +5,7 @@
 # Aleksandr Gladkov <djanticisco@gmail.com>, 2016
 # Alexander Bikmeyev <bikmeyev@freemail.ru>, 2006
 # nskdmitry, 2021
-# Максим Дронь <dronmax@gmail.com>, 2015
+# Максим Дронь, 2015
 # Viktor Skachkov <awsswa59@gmail.com>, 2020
 # Yuriy Sokolov <lention@mail.ru>, 2015,2022
 # Zme Zzzz <zmey1207@gmail.com>, 2021
