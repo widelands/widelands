@@ -21,6 +21,8 @@
 
 #include "base/i18n.h"
 #include "graphic/image_cache.h"
+#include "graphic/style_manager.h"
+#include "graphic/text_layout.h"
 #include "io/filesystem/filesystem.h"
 #include "io/filesystem/layered_filesystem.h"
 #include "map_io/widelands_map_loader.h"
@@ -31,10 +33,19 @@ MapTable::MapTable(
    : UI::Table<uintptr_t>(parent, "maps_table", x, y, w, h, style) {
 
 	/** TRANSLATORS: Column title for number of players in map list */
-	add_column(35, _("Pl."), _("Number of players"), UI::Align::kCenter);
+	const std::string column_header = _("Pl.");
+	const UI::FontStyleInfo& font_style =
+	   g_style_manager->button_style(button_style()).enabled().font();
+	const int column_width = default_padding() + std::max(text_width(column_header, font_style),
+	                                                      text_width("(99)", font_style));
+
+	add_column(column_width, column_header,
+	           /** TRANSLATORS: Column title for number of players in map list */
+	           _("Number of players"), UI::Align::kCenter);
 	add_column(0, _("Filename"), _("The name of the map or scenario"), UI::Align::kLeft,
 	           UI::TableColumnType::kFlexible);
-	add_column(90, _("Size"), _("The size of the map (Width x Height)"));
+	add_column(
+	   default_panel_dimension_narrow(), _("Size"), _("The size of the map (Width x Height)"));
 
 	set_column_compare(0, [this](uint32_t a, uint32_t b) { return compare_players(a, b); });
 	set_column_compare(1, [this](uint32_t a, uint32_t b) { return compare_mapnames(a, b); });

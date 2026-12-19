@@ -25,6 +25,19 @@
 #include "graphic/text_layout.h"
 #include "logic/filesystem_constants.h"
 
+// Uses unlocalized representative strings to estimate a reasonable column width.
+// The columns should be only just wide enough to fit the content,
+// without taking up more space than necessary, so there's enough left for the game name.
+int SavegameTable::default_column_width_mode() {
+	return default_padding() +
+	       text_width("MP (99)", g_style_manager->button_style(button_style()).enabled().font());
+}
+int SavegameTable::default_column_width_date() {
+	return default_padding() +
+	       text_width(
+	          "Yesterday, 99:99", g_style_manager->button_style(button_style()).enabled().font());
+}
+
 SavegameTable::SavegameTable(UI::Panel* parent, UI::PanelStyle style, bool localize_autosave)
    : UI::Table<uintptr_t>(
         parent, "savegame_table", 0, 0, 0, 0, style, UI::TableRows::kMultiDescending),
@@ -144,7 +157,8 @@ SavegameTableSinglePlayer::SavegameTableSinglePlayer(UI::Panel* parent,
 }
 
 void SavegameTableSinglePlayer::add_columns() {
-	add_column(130, _("Save Date"), _("The date this game was saved"), UI::Align::kLeft);
+	add_column(default_column_width_date(), _("Save Date"), _("The date this game was saved"),
+	           UI::Align::kLeft);
 	add_column(0, _("Description"),
 	           _("The filename that the game was saved under followed by the map’s name, "
 	             "or the map’s name followed by the last objective achieved."),
@@ -172,7 +186,8 @@ SavegameTableReplay::SavegameTableReplay(UI::Panel* parent,
 }
 
 void SavegameTableReplay::add_columns() {
-	add_column(130, _("Save Date"), _("The date this game was saved"), UI::Align::kLeft);
+	add_column(default_column_width_date(), _("Save Date"), _("The date this game was saved"),
+	           UI::Align::kLeft);
 	std::string game_mode_tooltip =
 	   /** TRANSLATORS: Tooltip header for the "Mode" column when choosing a game/replay to
 	       load. */
@@ -192,7 +207,7 @@ void SavegameTableReplay::add_columns() {
 	game_mode_tooltip += g_style_manager->font_style(tooltip_style_)
 	                        .as_font_tag(_("Numbers are the number of players."));
 
-	add_column(65,
+	add_column(default_column_width_mode(),
 	           /** TRANSLATORS: Game Mode table column when choosing a game/replay to load. */
 	           /** TRANSLATORS: Keep this to 5 letters maximum. */
 	           /** TRANSLATORS: A tooltip will explain if you need to use an abbreviation. */
@@ -235,7 +250,8 @@ SavegameTableMultiplayer::SavegameTableMultiplayer(UI::Panel* parent,
 }
 
 void SavegameTableMultiplayer::add_columns() {
-	add_column(130, _("Save Date"), _("The date this game was saved"), UI::Align::kLeft);
+	add_column(default_column_width_date(), _("Save Date"), _("The date this game was saved"),
+	           UI::Align::kLeft);
 	std::string game_mode_tooltip =
 	   /** TRANSLATORS: Tooltip header for the "Mode" column when choosing a game/replay to
 	       load. */
@@ -251,7 +267,7 @@ void SavegameTableMultiplayer::add_columns() {
 	game_mode_tooltip += g_style_manager->font_style(tooltip_style_)
 	                        .as_font_tag(_("Numbers are the number of players."));
 
-	add_column(65,
+	add_column(default_column_width_mode(),
 	           /** TRANSLATORS: Game Mode table column when choosing a game/replay to load. */
 	           /** TRANSLATORS: Keep this to 5 letters maximum. */
 	           /** TRANSLATORS: A tooltip will explain if you need to use an abbreviation. */
