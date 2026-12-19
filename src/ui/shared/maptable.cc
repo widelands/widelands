@@ -32,13 +32,12 @@ MapTable::MapTable(
    UI::Panel* parent, int32_t x, int32_t y, uint32_t w, uint32_t h, UI::PanelStyle style)
    : UI::Table<uintptr_t>(parent, "maps_table", x, y, w, h, style) {
 
-	           /** TRANSLATORS: Column title for number of players in map list */
+	/** TRANSLATORS: Column title for number of players in map list */
 	const std::string column_header = _("Pl.");
-	const UI::FontStyleInfo& font_style = g_style_manager->button_style(button_style()).enabled().font();
-	const int column_width = default_padding() + std::max(
-		text_width(column_header, font_style),
-		text_width("(99)", font_style)
-	);
+	const UI::FontStyleInfo& font_style =
+	   g_style_manager->button_style(button_style()).enabled().font();
+	const int column_width = default_padding() + std::max(text_width(column_header, font_style),
+	                                                      text_width("(99)", font_style));
 
 	add_column(column_width, column_header,
 	           /** TRANSLATORS: Column title for number of players in map list */

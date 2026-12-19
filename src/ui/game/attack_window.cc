@@ -372,7 +372,8 @@ void AttackPanel::init_slider(const std::vector<Widelands::OPtr<Widelands::Bob>>
 	   columnbox_, slider_heading(max_attackers > 0 ? 1 : 0, attack_type_ == AttackType::kShip),
 	   UI::Align::kCenter, UI::FontStyle::kWuiAttackBoxSliderLabel));
 	soldiers_slider_ = add_slider(
-	   columnbox_, default_slider_length(), default_slider_breadth_small(), 0, max_attackers, max_attackers > 0 ? 1 : 0,
+	   columnbox_, default_slider_length(), default_slider_breadth_small(), 0, max_attackers,
+	   max_attackers > 0 ? 1 : 0,
 	   attack_type_ == AttackType::kShip ? _("Number of ships") : _("Number of soldiers"));
 	soldiers_slider_->changed.connect([this]() { update(false); });
 
