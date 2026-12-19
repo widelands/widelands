@@ -112,7 +112,7 @@ asio_not_packaged() {
 }
 
 sudo_or_su() {
-   if hash sudo 2>/dev/null ; then
+   if command -v sudo >/dev/null 2>&1 ; then
       # sudo wants it split
       sudo "$@"
    else
