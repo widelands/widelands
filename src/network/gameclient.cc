@@ -808,7 +808,8 @@ void GameClient::handle_hello(RecvPacket& packet) {
 	std::vector<AddOns::AddOnState> new_g_addons;
 	std::map<std::string, std::shared_ptr<AddOns::AddOnInfo>> disabled_installed_addons;
 	for (const auto& pair : AddOns::g_addons) {
-		if (pair.second && !pair.first->has_category_flag(AddOns::AddOnCategoryInfo::kNetworkRelevant)) {
+		if (pair.second &&
+		    !pair.first->has_category_flag(AddOns::AddOnCategoryInfo::kNetworkRelevant)) {
 			new_g_addons.emplace_back(pair);  // Always keep network-irrelevant add-ons active
 		} else {
 			disabled_installed_addons[pair.first->internal_name] = pair.first;
@@ -1178,7 +1179,8 @@ void GameClient::handle_system_message(RecvPacket& packet) {
 	if (code == "CLIENT_HAS_JOINED_GAME") {
 		std::string enabled_non_network_relevant_addons;
 		for (const auto& pair : AddOns::g_addons) {
-			if (pair.second && !pair.first->has_category_flag(AddOns::AddOnCategoryInfo::kNetworkRelevant)) {
+			if (pair.second &&
+			    !pair.first->has_category_flag(AddOns::AddOnCategoryInfo::kNetworkRelevant)) {
 				if (!enabled_non_network_relevant_addons.empty()) {
 					// Unlocalized list
 					// TODO(Nordfriese): If we make this its own NETCMD code,
