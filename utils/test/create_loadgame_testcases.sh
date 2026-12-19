@@ -49,15 +49,15 @@ if [ -z "$WIDELANDS" ] ; then
       WIDELANDS="$WL_DIR/widelands"
    elif [ -x "${WL_DIR}/widelands.exe" ] ; then
       WIDELANDS="$WL_DIR/widelands.exe"
-   elif hash widelands ; then
+   elif command -v widelands >/dev/null 2>&1 ; then
       WIDELANDS=widelands
    else
       echo "ERROR: The Widelands binary was not found."
       echo "       You can specify it by setting the WIDELANDS environment variable."
       exit 1
    fi
-elif ! hash "$WIDELANDS" ; then
-   if hash "${WL_DIR}/${WIDELANDS}" ; then
+elif ! command -v "$WIDELANDS" >/dev/null 2>&1 ; then
+   if command -v "${WL_DIR}/${WIDELANDS}" >/dev/null 2>&1 ; then
       WIDELANDS="${WL_DIR}/${WIDELANDS}"
    else
       echo "ERROR: The Widelands binary was not found at '$WIDELANDS'"

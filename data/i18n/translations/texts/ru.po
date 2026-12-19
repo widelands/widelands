@@ -6,7 +6,7 @@
 # Alexander Bikmeyev <bikmeyev@freemail.ru>, 2006
 # Anton Khabarov <2233009@gmail.com>, 2015-2016,2018
 # nskdmitry, 2021
-# Максим Дронь <dronmax@gmail.com>, 2015
+# Максим Дронь, 2015
 # CupIvan <mail@cupivan.ru>, 2015
 # Viktor Skachkov <awsswa59@gmail.com>, 2018-2020
 # Viktor Skachkov <awsswa59@gmail.com>, 2023

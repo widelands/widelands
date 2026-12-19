@@ -244,7 +244,7 @@ void Box::update_positions() {
 	int32_t totaldepth = 0;
 	uint32_t totalbreadth = orientation_ == Horizontal ? get_inner_h() : get_inner_w();
 	if (scrollbar_ && scrollbar_->is_enabled()) {
-		totalbreadth -= Scrollbar::default_size();
+		totalbreadth = std::max(0, static_cast<int>(totalbreadth) - Scrollbar::default_size());
 	}
 
 	for (uint32_t idx = 0; idx < items_.size(); ++idx) {
