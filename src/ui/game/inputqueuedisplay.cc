@@ -236,7 +236,7 @@ InputQueueDisplay::InputQueueDisplay(UI::Panel* parent,
      priority_(&hbox_,
                0,
                0,
-               default_slider_length(),
+               5 * kButtonSize,  // 5 colored sections, one per ware priority
                default_slider_breadth_large(),
                0,
                4,
