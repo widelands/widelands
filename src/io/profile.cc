@@ -650,7 +650,7 @@ Section& Profile::create_section_duplicate(char const* const name) {
 }
 
 inline char* skipwhite(char* p) {
-	while ((*p != 0) && (isspace(*p) != 0)) {
+	while ((*p != 0) && (isspace(static_cast<unsigned char>(*p)) != 0)) {
 		++p;
 	}
 	return p;
@@ -658,7 +658,7 @@ inline char* skipwhite(char* p) {
 
 inline void rtrim(char* const str) {
 	for (char* p = strchr(str, '\0'); str < p; --p) {
-		if (isspace(p[-1]) == 0) {
+		if (isspace(static_cast<unsigned char>(p[-1])) == 0) {
 			*p = 0;
 			break;
 		}
