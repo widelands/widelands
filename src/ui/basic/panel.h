@@ -447,6 +447,15 @@ public:
 	[[nodiscard]] static inline int default_button_size_large() {
 		return g_style_manager->styled_size(StyledSize::kUIDefaultButtonSizeLarge);
 	}
+	[[nodiscard]] static inline int default_slider_length() {
+		return g_style_manager->styled_size(StyledSize::kUIDefaultSliderLength);
+	}
+	[[nodiscard]] static inline int default_slider_breadth_small() {
+		return g_style_manager->styled_size(StyledSize::kUIDefaultSliderBreadthSmall);
+	}
+	[[nodiscard]] static inline int default_slider_breadth_large() {
+		return g_style_manager->styled_size(StyledSize::kUIDefaultSliderBreadthLarge);
+	}
 	[[nodiscard]] static inline int default_panel_dimension_narrow() {
 		return g_style_manager->styled_size(StyledSize::kUIDefaultPanelDimensionNarrow);
 	}

@@ -25,11 +25,14 @@
 #include "graphic/text_layout.h"
 #include "logic/filesystem_constants.h"
 
+// Uses unlocalized representative strings to estimate a reasonable column width.
+// The columns should be only just wide enough to fit the content,
+// without taking up more space than necessary, so there's enough left for the game name.
 int SavegameTable::default_column_width_mode() {
-	return default_panel_dimension_narrow() * 3 / 4;
+	return default_padding() + text_width("MP (99)", g_style_manager->button_style(button_style()).enabled().font());
 }
 int SavegameTable::default_column_width_date() {
-	return default_panel_dimension_narrow() * 3 / 2;
+	return default_padding() + text_width("Yesterday, 99:99", g_style_manager->button_style(button_style()).enabled().font());
 }
 
 SavegameTable::SavegameTable(UI::Panel* parent, UI::PanelStyle style, bool localize_autosave)

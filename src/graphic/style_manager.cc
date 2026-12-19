@@ -591,6 +591,9 @@ StyleManager::StyleManager() {
 	   UI::StyledSize::kUIDefaultButtonSizeLarge, *element_table, "ui_default_button_size_large");
 	add_styled_size(
 	   UI::StyledSize::kUIDefaultProgressBarWidth, *element_table, "ui_default_progress_bar_width");
+	add_styled_size(UI::StyledSize::kUIDefaultSliderLength, *element_table, "ui_default_slider_length");
+	add_styled_size(UI::StyledSize::kUIDefaultSliderBreadthSmall, *element_table, "ui_default_slider_breadth_small");
+	add_styled_size(UI::StyledSize::kUIDefaultSliderBreadthLarge, *element_table, "ui_default_slider_breadth_large");
 	add_styled_size(UI::StyledSize::kUIDefaultPanelDimensionNarrow, *element_table,
 	                "ui_default_panel_dimension_narrow");
 	add_styled_size(UI::StyledSize::kUIDefaultPanelDimensionMedium, *element_table,

@@ -32,6 +32,8 @@
 UI::EditBoxHistory g_chat_sent_history(32);
 UI::EditBoxHistory g_script_console_history(64);
 
+constexpr int kChatPanelMaxListItems = 16;
+
 /**
  * Create a game chat panel
  */
@@ -64,7 +66,7 @@ GameChatPanel::GameChatPanel(UI::Panel* parent,
                          0,
                          h - default_button_size_small(),
                          default_button_size_small(),
-                         16,  // max list items
+                         kChatPanelMaxListItems,
                          default_button_size_small(),
                          _("Recipient"),
                          UI::DropdownType::kPictorial,

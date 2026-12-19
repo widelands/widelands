@@ -443,6 +443,9 @@ The ``styled_sizes`` table contains integer values to be used for paddings and U
 * **ui_default_button_size_small** (*since version 1.4*): default size for smaller common button-like UI elements
 * **ui_default_button_size_large** (*since version 1.4*): default size for extra-large common button-like UI elements
 * **ui_default_progress_bar_width** (*since version 1.4*): default width for progress bars
+* **ui_default_slider_length** (*since version 1.4*): default length for common sliders
+* **ui_default_slider_breadth_small** (*since version 1.4*): default breadth for common narrow sliders
+* **ui_default_slider_breadth_large** (*since version 1.4*): default breadth for common broad sliders
 * **ui_default_panel_dimension_narrow** (*since version 1.4*): default width or height for common narrow panes
 * **ui_default_panel_dimension_medium** (*since version 1.4*): default width or height for common medium panes
 * **ui_default_panel_dimension_large** (*since version 1.4*): default width or height for common large panes
