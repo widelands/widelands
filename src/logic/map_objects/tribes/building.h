@@ -418,7 +418,7 @@ protected:
 	void
 	draw_info(InfoToDraw info_to_draw, const Vector2f& point_on_dst, float scale, RenderTarget* dst);
 
-	[[nodiscard]] std::string named_building_census_string(const std::string& icon_fmt,
+	[[nodiscard]] std::string named_building_census_string(const std::string& icon,
 	                                                       std::string name) const;
 
 	void set_seeing(bool see);
