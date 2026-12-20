@@ -7,3 +7,5 @@ For the terms of the GNU General Public License, see the file COPYING.
 Downloaded from:
 
 http://bombay.indology.info/software/fonts/devanagari/
+
+This font was modified for use in Widelands: All glyphs that were only placeholders were removed to allow fallbacks.

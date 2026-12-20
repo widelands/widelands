@@ -59,7 +59,7 @@ return {
    },
 
    devanagari = {
-      sans = "Nakula/nakula.ttf",
+      sans = "Nakula/nakula_cleaned.ttf",
       representative_character = "ह",
       direction = "rtl",
       size_offset = 2
