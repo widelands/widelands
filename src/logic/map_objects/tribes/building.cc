@@ -597,13 +597,7 @@ std::string Building::named_building_census_string(const std::string& icon,
 	}
 
 	const std::string icon_tag = format("<symbol>%s</symbol>", icon);
-	std::string census_string = format("%s %s %s", icon_tag, richtext_escape(name), icon_tag);
-
-	// Line breaks mess up the type icons in the census strings and push the status strings
-	// down where they're covered by the flag, so we replace spaces with non-breaking ones.
-	replace_all(census_string, " ", "&nbsp;");
-
-	return census_string;
+	return format("%s %s %s", icon_tag, richtext_escape(name), icon_tag);
 }
 
 InputQueue& Building::inputqueue(DescriptionIndex const wi,

@@ -475,48 +475,56 @@ void MapObject::cleanup(EditorGameBase& egbase) {
 
 void MapObject::do_draw_info(const InfoToDraw& info_to_draw,
                              const std::string& census,
-                             const std::string& statictics,
+                             const std::string& status,
                              const Vector2f& field_on_dst,
-                             float scale,
+                             const float scale,
                              RenderTarget* dst) const {
 	if ((info_to_draw & (InfoToDraw::kCensus | InfoToDraw::kStatistics)) == 0) {
 		return;
 	}
 
 	// Rendering text is expensive, so let's just do it for only a few sizes.
-	const float granularity = 4.f;
-	float text_scale = scale;
-	// The formula is a bit fancy to avoid too much text overlap.
-	text_scale = std::round(granularity *
-	                        (text_scale > 1.f ? std::sqrt(text_scale) : std::pow(text_scale, 2.f))) /
-	             granularity;
+	static constexpr float kGranularity = 8.f;
 
-	// Skip tiny text for performance reasons
-	if (text_scale < 0.5f) {
+	// Scale the text slower
+	static constexpr float kSteepness = 0.6f;
+
+	float text_scale = std::round(kGranularity * (1.f + (scale - 1.f) * kSteepness)) / kGranularity;
+
+	UI::FontStyleInfo census_font(g_style_manager->building_statistics_style().census_font());
+	census_font.set_size(text_scale * census_font.size());
+	UI::FontStyleInfo status_font(
+	   g_style_manager->building_statistics_style().statistics_font());
+	status_font.set_size(text_scale * status_font.size());
+
+	// Skip unreadable tiny text
+	static constexpr int kMinimumSize = 9;
+	const bool draw_census = census_font.size() >= kMinimumSize &&
+	                         (info_to_draw & InfoToDraw::kCensus) != 0;
+	const bool draw_status = status_font.size() >= kMinimumSize &&
+	                         (info_to_draw & InfoToDraw::kStatistics) != 0 &&
+	                         !status.empty();
+	if (!draw_census && !draw_status) {
 		return;
 	}
 
-	UI::FontStyleInfo census_font(g_style_manager->building_statistics_style().census_font());
-	census_font.set_size(scale * census_font.size());
-
-	// We always render this so we can have a stable position for the statistics string.
+	// We always render this so we can have a stable position for the status string.
 	std::shared_ptr<const UI::RenderedText> rendered_census =
-	   UI::g_fh->render(as_richtext_paragraph(census, census_font, UI::Align::kCenter), 120 * scale);
+	   UI::g_fh->render(as_richtext_paragraph(census, census_font, UI::Align::kCenter));
+
+	// The text position uses the map scale to decrease the jumping due to the rounding and
+	// to hide the difference
 	Vector2i position = field_on_dst.cast<int>() - Vector2i(0, 48) * scale;
-	if ((info_to_draw & InfoToDraw::kCensus) != 0) {
+
+	if (draw_census) {
 		rendered_census->draw(*dst, position, UI::Align::kCenter);
 	}
 
-	// Draw statistics if we want them, they are available and they fill fit
-	if (((info_to_draw & InfoToDraw::kStatistics) != 0) && !statictics.empty() && scale >= 0.5f) {
-		UI::FontStyleInfo statistics_font(
-		   g_style_manager->building_statistics_style().statistics_font());
-		statistics_font.set_size(scale * statistics_font.size());
-
-		std::shared_ptr<const UI::RenderedText> rendered_statistics =
-		   UI::g_fh->render(as_richtext_paragraph(statictics, statistics_font, UI::Align::kCenter));
-		position.y += rendered_census->height() + text_height(statistics_font) / 4;
-		rendered_statistics->draw(*dst, position, UI::Align::kCenter);
+	if (draw_status) {
+		std::shared_ptr<const UI::RenderedText> rendered_status =
+		   UI::g_fh->render(as_richtext_paragraph(status, status_font, UI::Align::kCenter));
+		position.y += rendered_census->height() + text_height(status_font) / 4;
+		rendered_status->draw(*dst, position, UI::Align::kCenter);
 	}
 }
 
