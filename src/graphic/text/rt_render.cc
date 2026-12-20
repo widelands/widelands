@@ -1311,7 +1311,7 @@ public:
 		}
 
 		icu::UnicodeString unicode_text(text.c_str(), "UTF-8");
-		if (unicode_text.isEmpty()) {
+		if (unicode_text.isEmpty() != 0) {
 			return;
 		}
 		if (unicode_text.length() > 1) {

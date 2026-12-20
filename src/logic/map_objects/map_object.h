@@ -358,10 +358,10 @@ protected:
 
 	virtual void cleanup(EditorGameBase&);
 
-	/// Draws census and statistics on screen
+	/// Draws census and status on screen
 	void do_draw_info(const InfoToDraw& info_to_draw,
 	                  const std::string& census,
-	                  const std::string& statictics,
+	                  const std::string& status,
 	                  const Vector2f& field_on_dst,
 	                  float scale,
 	                  RenderTarget* dst) const;
