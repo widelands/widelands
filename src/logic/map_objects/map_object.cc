@@ -493,17 +493,15 @@ void MapObject::do_draw_info(const InfoToDraw& info_to_draw,
 
 	UI::FontStyleInfo census_font(g_style_manager->building_statistics_style().census_font());
 	census_font.set_size(text_scale * census_font.size());
-	UI::FontStyleInfo status_font(
-	   g_style_manager->building_statistics_style().statistics_font());
+	UI::FontStyleInfo status_font(g_style_manager->building_statistics_style().statistics_font());
 	status_font.set_size(text_scale * status_font.size());
 
 	// Skip unreadable tiny text
 	static constexpr int kMinimumSize = 9;
-	const bool draw_census = census_font.size() >= kMinimumSize &&
-	                         (info_to_draw & InfoToDraw::kCensus) != 0;
+	const bool draw_census =
+	   census_font.size() >= kMinimumSize && (info_to_draw & InfoToDraw::kCensus) != 0;
 	const bool draw_status = status_font.size() >= kMinimumSize &&
-	                         (info_to_draw & InfoToDraw::kStatistics) != 0 &&
-	                         !status.empty();
+	                         (info_to_draw & InfoToDraw::kStatistics) != 0 && !status.empty();
 	if (!draw_census && !draw_status) {
 		return;
 	}

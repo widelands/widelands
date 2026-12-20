@@ -1293,12 +1293,12 @@ public:
 class SymbolTagHandler : public TagHandler {
 public:
 	SymbolTagHandler(const TagHandler* p,
-	               Tag& tag,
-	               FontCache& fc,
-	               const NodeStyle& ns,
-	               ImageCache* image_cache,
-	               RendererStyle& init_renderer_style,
-	               const UI::FontSets* fontsets)
+	                 Tag& tag,
+	                 FontCache& fc,
+	                 const NodeStyle& ns,
+	                 ImageCache* image_cache,
+	                 RendererStyle& init_renderer_style,
+	                 const UI::FontSets* fontsets)
 	   : TagHandler(p, tag, fc, ns, image_cache, init_renderer_style, fontsets) {
 	}
 
@@ -1327,18 +1327,21 @@ public:
 			UChar32 codepoint = unicode_text.char32At(i);
 			if (TTF_GlyphIsProvided32(font, codepoint) == 0) {
 				if (TTF_GlyphIsProvided32(fallback_font, codepoint) == 0) {
-					log_warn("Unicode character %s at position %d in '%s' not provided by the fallback font (%s)",
+					log_warn("Unicode character %s at position %d in '%s' not provided by the fallback "
+					         "font (%s)",
 					         format("U%+X", codepoint).c_str(), i, text.c_str(),
 					         fallback_style.font_face.c_str());
 					continue;
 				}
 
 				if (i < unicode_text.length() - 1) {
-					log_warn("Using fallback font for unicode character %s at position %d, not checking the rest of '%s'",
+					log_warn("Using fallback font for unicode character %s at position %d, not checking "
+					         "the rest of '%s'",
 					         format("U%+X", codepoint).c_str(), i, text.c_str());
 				} else {
-					verb_log_dbg("Using fallback font for unicode character %s (%s), original font was %s",
-					             format("U%+X", codepoint).c_str(), text.c_str(), nodestyle_.font_face.c_str());
+					verb_log_dbg(
+					   "Using fallback font for unicode character %s (%s), original font was %s",
+					   format("U%+X", codepoint).c_str(), text.c_str(), nodestyle_.font_face.c_str());
 				}
 				nodestyle_.font_face = "fallback";
 				return;

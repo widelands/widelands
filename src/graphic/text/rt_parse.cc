@@ -185,10 +185,12 @@ void Tag::parse_content(TextStream& ts, TagConstraints& tcs, const TagSet& allow
 		size_t cpos = ts.pos();
 		child->parse(ts, tcs, allowed_tags);
 		if (tc.allowed_children.count(child->name()) == 0u) {
-			throw SyntaxErrorImpl(line, col, format("an allowed tag inside '%s' tag", name_), child->name(), ts.peek(100, cpos));
+			throw SyntaxErrorImpl(line, col, format("an allowed tag inside '%s' tag", name_),
+			                      child->name(), ts.peek(100, cpos));
 		}
 		if (!allowed_tags.empty() && (allowed_tags.count(child->name()) == 0u)) {
-			throw SyntaxErrorImpl(line, col, format("an allowed tag inside '%s' tag", name_), child->name(), ts.peek(100, cpos));
+			throw SyntaxErrorImpl(line, col, format("an allowed tag inside '%s' tag", name_),
+			                      child->name(), ts.peek(100, cpos));
 		}
 
 		children_.push_back(new Child(child));
