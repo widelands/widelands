@@ -461,6 +461,20 @@ function u(text)
    return font("underline=1", text)
 end
 
+-- RST
+-- .. function:: symbol(text)
+--
+--    This makes sure the symbol is displayed properly. If it is not present in the current
+--    font, then the global default font is used, which has very good coverage.
+--
+--    It is only recommended for single unicode character symbols.
+--
+--    :arg text: the symbol to display
+--
+--    :returns: a symbol tag enclosing the text
+function symbol(text)
+   return("<symbol>" .. text .. "</symbol>")
+end
 
 -- RST
 -- :ref:`Return to index<richtext.lua>`
