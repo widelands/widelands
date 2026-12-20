@@ -793,9 +793,9 @@ void InputQueueDisplay::draw(RenderTarget& r) {
 	if (has_priority_ && !is_collapsed()) {
 		const int x = hbox_.get_x() + priority_.get_x();
 		for (size_t i = 0; i < 5; ++i) {
-			r.fill_rect(Recti(x + i * kButtonSize, hbox_.get_y() + hbox_.get_h() / 2 - 2, kButtonSize,
-			                  4),
-			            kPriorityColors[i], BlendMode::Default);
+			r.fill_rect(
+			   Recti(x + i * kButtonSize, hbox_.get_y() + hbox_.get_h() / 2 - 2, kButtonSize, 4),
+			   kPriorityColors[i], BlendMode::Default);
 		}
 	}
 
