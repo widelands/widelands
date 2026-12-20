@@ -68,7 +68,7 @@ std::string SoldierControl::get_status_string(const TribeDescr& tribe,
 	}
 
 	return StyleManager::color_tag(
-	   format("%s %s", soldier_preference_icon(pref), rv), style.medium_color());
+	   format("<symbol>%s</symbol> %s", soldier_preference_icon(pref), rv), style.medium_color());
 }
 
 }  // namespace Widelands

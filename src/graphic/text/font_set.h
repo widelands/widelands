@@ -31,6 +31,9 @@ namespace UI {
 struct FontSet {
 
 	static constexpr const char* kFallbackFont = "DejaVu/DejaVuSans.ttf";
+	static constexpr const char* kFallbackBoldFont = "DejaVu/DejaVuSans-Bold.ttf";
+	static constexpr const char* kFallbackItalicFont = "DejaVu/DejaVuSans-Oblique.ttf";
+	static constexpr const char* kFallbackBoldItalicFont = "DejaVu/DejaVuSans-BoldOblique.ttf";
 
 	/// Create a fontset from i18n/fonts.lua
 	explicit FontSet(const std::string& fontset_name);
@@ -52,6 +55,10 @@ struct FontSet {
 	[[nodiscard]] const std::string& condensed_bold() const;
 	[[nodiscard]] const std::string& condensed_italic() const;
 	[[nodiscard]] const std::string& condensed_bold_italic() const;
+	[[nodiscard]] const std::string& fallback() const;
+	[[nodiscard]] const std::string& fallback_bold() const;
+	[[nodiscard]] const std::string& fallback_italic() const;
+	[[nodiscard]] const std::string& fallback_bold_italic() const;
 	[[nodiscard]] const std::string& representative_character() const;
 	// Some scripts need more vertical space than the default font, e.g. Arabic
 	[[nodiscard]] uint16_t size_offset() const;
@@ -88,6 +95,10 @@ private:
 	std::string condensed_bold_;
 	std::string condensed_italic_;
 	std::string condensed_bold_italic_;
+	std::string fallback_;
+	std::string fallback_bold_;
+	std::string fallback_italic_;
+	std::string fallback_bold_italic_;
 	std::string representative_character_;
 	uint16_t size_offset_;
 	bool is_rtl_;

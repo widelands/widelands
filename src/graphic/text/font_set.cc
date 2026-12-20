@@ -41,6 +41,10 @@ FontSet::FontSet(const std::string& fontset_name) {
 	assert(!condensed_bold_.empty());
 	assert(!condensed_italic_.empty());
 	assert(!condensed_bold_italic_.empty());
+	assert(!fallback_.empty());
+	assert(!fallback_bold_.empty());
+	assert(!fallback_italic_.empty());
+	assert(!fallback_bold_italic_.empty());
 }
 
 const std::string& FontSet::name() const {
@@ -82,6 +86,18 @@ const std::string& FontSet::condensed_italic() const {
 const std::string& FontSet::condensed_bold_italic() const {
 	return condensed_bold_italic_;
 }
+const std::string& FontSet::fallback() const {
+	return fallback_;
+}
+const std::string& FontSet::fallback_bold() const {
+	return fallback_bold_;
+}
+const std::string& FontSet::fallback_italic() const {
+	return fallback_italic_;
+}
+const std::string& FontSet::fallback_bold_italic() const {
+	return fallback_bold_italic_;
+}
 const std::string& FontSet::representative_character() const {
 	return representative_character_;
 }
@@ -110,6 +126,11 @@ void FontSet::parse_fontset(const std::string& fontset_name) {
 	direction_string = default_font_table->get_string("direction");
 	representative_character_ = default_font_table->get_string("representative_character");
 	size_offset_ = default_font_table->get_int("size_offset");
+
+	fallback_ = kFallbackFont;
+	fallback_bold_ = kFallbackBoldFont;
+	fallback_italic_ = kFallbackItalicFont;
+	fallback_bold_italic_ = kFallbackBoldItalicFont;
 
 	// Read the actual fontset.
 	try {

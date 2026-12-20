@@ -143,6 +143,8 @@ FontCache::~FontCache() {
 IFont& FontCache::get_font(NodeStyle* ns) {
 	if (ns->font_face == "condensed") {
 		ns->font_face = ns->fontset->condensed();
+	} else if (ns->font_face == "fallback") {
+		ns->font_face = ns->fontset->fallback();
 	} else if (ns->font_face == "serif") {
 		ns->font_face = ns->fontset->serif();
 	} else if (ns->font_face == "sans") {
@@ -155,6 +157,10 @@ IFont& FontCache::get_font(NodeStyle* ns) {
 		    ns->font_face == ns->fontset->condensed_bold() ||
 		    ns->font_face == ns->fontset->condensed_italic()) {
 			ns->font_face = ns->fontset->condensed_bold_italic();
+		} else if (ns->font_face == ns->fontset->fallback() ||
+		           ns->font_face == ns->fontset->fallback_bold() ||
+		           ns->font_face == ns->fontset->fallback_italic()) {
+			ns->font_face = ns->fontset->fallback_bold_italic();
 		} else if (ns->font_face == ns->fontset->serif() ||
 		           ns->font_face == ns->fontset->serif_bold() ||
 		           ns->font_face == ns->fontset->serif_italic()) {
@@ -167,6 +173,8 @@ IFont& FontCache::get_font(NodeStyle* ns) {
 	} else if (is_bold) {
 		if (ns->font_face == ns->fontset->condensed()) {
 			ns->font_face = ns->fontset->condensed_bold();
+		} else if (ns->font_face == ns->fontset->fallback()) {
+			ns->font_face = ns->fontset->fallback_bold();
 		} else if (ns->font_face == ns->fontset->serif()) {
 			ns->font_face = ns->fontset->serif_bold();
 		} else {
@@ -176,6 +184,8 @@ IFont& FontCache::get_font(NodeStyle* ns) {
 	} else if (is_italic) {
 		if (ns->font_face == ns->fontset->condensed()) {
 			ns->font_face = ns->fontset->condensed_italic();
+		} else if (ns->font_face == ns->fontset->fallback()) {
+			ns->font_face = ns->fontset->fallback_italic();
 		} else if (ns->font_face == ns->fontset->serif()) {
 			ns->font_face = ns->fontset->serif_italic();
 		} else {
@@ -669,12 +679,10 @@ uint16_t TextNode::hotspot_y() const {
 	int shadow_offset = font_.ascent(nodestyle_.font_style) - ascent;
 
 	for (int i = 0; i < unicode_txt.length(); ++i) {
-		// TODO(Niektory): Use the 32-bit functions when we can use SDL_ttf 2.0.16
-		// (UChar32, char32At, TTF_GlyphIsProvided32, TTF_GlyphMetrics32)
-		UChar codepoint = unicode_txt.charAt(i);
+		UChar32 codepoint = unicode_txt.char32At(i);
 		int maxy;
-		if ((TTF_GlyphIsProvided(font_.get_ttf_font(), codepoint) != 0) &&
-		    TTF_GlyphMetrics(
+		if ((TTF_GlyphIsProvided32(font_.get_ttf_font(), codepoint) != 0) &&
+		    TTF_GlyphMetrics32(
 		       font_.get_ttf_font(), codepoint, nullptr, nullptr, nullptr, &maxy, nullptr) == 0) {
 			ascent = std::max(ascent, maxy);
 		}
@@ -1282,6 +1290,65 @@ public:
 	}
 };
 
+class SymbolTagHandler : public TagHandler {
+public:
+	SymbolTagHandler(const TagHandler* p,
+	               Tag& tag,
+	               FontCache& fc,
+	               const NodeStyle& ns,
+	               ImageCache* image_cache,
+	               RendererStyle& init_renderer_style,
+	               const UI::FontSets* fontsets)
+	   : TagHandler(p, tag, fc, ns, image_cache, init_renderer_style, fontsets) {
+	}
+
+	void enter() override {
+		std::string text;
+		if (Child* child = tag_.children().front(); child != nullptr && !child->text.empty()) {
+			text = child->text;
+		} else {
+			return;
+		}
+
+		icu::UnicodeString unicode_text(text.c_str(), "UTF-8");
+		if (unicode_text.isEmpty()) {
+			return;
+		}
+		if (unicode_text.length() > 1) {
+			log_warn("text of <symbol> tag has multiple unicode characters: %s", text.c_str());
+		}
+
+		TTF_Font* font = font_cache_.get_font(&nodestyle_).get_ttf_font();
+		NodeStyle fallback_style = nodestyle_;
+		fallback_style.font_face = "fallback";
+		TTF_Font* fallback_font = font_cache_.get_font(&fallback_style).get_ttf_font();
+
+		for (int i = 0; i < unicode_text.length(); ++i) {
+			UChar32 codepoint = unicode_text.char32At(i);
+			if (TTF_GlyphIsProvided32(font, codepoint) == 0) {
+				if (TTF_GlyphIsProvided32(fallback_font, codepoint) == 0) {
+					log_warn("Unicode character %s at position %d in '%s' not provided by the fallback font (%s)",
+					         format("U%+X", codepoint).c_str(), i, text.c_str(),
+					         fallback_style.font_face.c_str());
+					continue;
+				}
+
+				if (i < unicode_text.length() - 1) {
+					log_warn("Using fallback font for unicode character %s at position %d, not checking the rest of '%s'",
+					         format("U%+X", codepoint).c_str(), i, text.c_str());
+				} else {
+					verb_log_dbg("Using fallback font for unicode character %s (%s), original font was %s",
+					             format("U%+X", codepoint).c_str(), text.c_str(), nodestyle_.font_face.c_str());
+				}
+				nodestyle_.font_face = "fallback";
+				return;
+			}
+		}
+		verb_log_dbg("Fallback is not required for symbol tag '%s' with %s", text.c_str(),
+		             nodestyle_.font_face.c_str());
+	}
+};
+
 class PTagHandler : public TagHandler {
 public:
 	PTagHandler(const TagHandler* p,
@@ -1870,6 +1937,7 @@ TagHandler* create_taghandler(const TagHandler* p,
 	if (map.empty()) {
 		map["br"] = &create_taghandler<BrTagHandler>;
 		map["font"] = &create_taghandler<FontTagHandler>;
+		map["symbol"] = &create_taghandler<SymbolTagHandler>;
 		map["div"] = &create_taghandler<DivTagHandler>;
 		map["p"] = &create_taghandler<PTagHandler>;
 		map["link"] = &create_taghandler<LinkTagHandler>;

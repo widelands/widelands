@@ -1683,30 +1683,26 @@ void Warehouse::request_soldier_callback(Game& game,
 }
 
 std::string Warehouse::warehouse_census_string() const {
-	std::string icon_format;
+	// U+2654 white chess king character
+	// "👑" U+1F451 crown character is missing from our font
+	static const std::string hq_icon = "♔";
 
+	static const std::string port_icon = "⚓";  // U+2693 anchor character
+
+	// U+27F0 upwards quadruple arrow character (similar to a house)
+	// "📦" U+1F4E6 package character is missing from our font
+	static const std::string wh_icon = "⟰";
+
+	std::string icon;
 	if (descr().get_isport()) {
-		/** TRANSLATORS: If the icons are missing from your font, you may translate to the equivalent
-		 *               of "Port %s" (but abbreviate if possible), or just "%s" to only show the
-		 *               name */
-		icon_format = _("⚓ %s ⚓");  // U+2693 anchor character
+		icon = port_icon;
 	} else if (descr().get_conquers() > 0) {
-		// U+2654 white chess king character
-		// "👑" U+1F451 crown character is missing from our font
-		/** TRANSLATORS: If the icons are missing from your font, you may translate to the equivalent
-		 *               of "Headquarters %s" (but abbreviate if possible, or just "%s" to only show
-		 *               the name */
-		icon_format = _("♔ %s ♔");
+		icon = hq_icon;
 	} else {
-		// U+27F0 upwards quadruple arrow character (similar to a house)
-		// "📦" U+1F4E6 package character is missing from our font
-		/** TRANSLATORS: If the icons are missing from your font, you may translate to the equivalent
-		 *               of "Warehouse %s" (but abbreviate if possible), or just "%s" to only show
-		 *               the name */
-		icon_format = _("⟰ %s ⟰");
+		icon = wh_icon;
 	}
 
-	return named_building_census_string(icon_format, get_warehouse_name());
+	return named_building_census_string(icon, get_warehouse_name());
 }
 
 void Warehouse::update_statistics_string(std::string* str) {

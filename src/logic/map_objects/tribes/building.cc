@@ -589,14 +589,15 @@ std::string Building::info_string(const InfoStringFormat& format) {
 	return result;
 }
 
-std::string Building::named_building_census_string(const std::string& icon_fmt,
+std::string Building::named_building_census_string(const std::string& icon,
                                                    std::string name) const {
 	if (name.empty()) {
 		// Needed because of e.g. Temple of Vesta in emp04
 		name = descr().descname();
 	}
 
-	std::string census_string = richtext_escape(format(icon_fmt, name));
+	const std::string icon_tag = format("<symbol>%s</symbol>", icon);
+	std::string census_string = format("%s %s %s", icon_tag, richtext_escape(name), icon_tag);
 
 	// Line breaks mess up the type icons in the census strings and push the status strings
 	// down where they're covered by the flag, so we replace spaces with non-breaking ones.
