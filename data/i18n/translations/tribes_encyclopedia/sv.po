@@ -3560,7 +3560,7 @@ msgctxt "ware"
 msgid ""
 "Picks are used by stonecutters and miners. They are produced by the "
 "toolsmith."
-msgstr "Hackor används av stenhuggare och gruvarbetare. Dom tillverkas av verktygssmeden."
+msgstr "Hackor används av stenhuggare och gruvarbetare. De tillverkas av verktygssmeden."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Saw
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:682
@@ -5128,7 +5128,7 @@ msgstr "Hemligheten bakom atlantidernas hälsa och styrka ligger gömd i dessa r
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1852
 msgctxt "atlanteans_building"
 msgid "Blackroot farmer asked by a foreigner"
-msgstr "Svartrotsbonde tillfrågad av en utlänning"
+msgstr "Utlänning frågar en svartrotsbonde"
 
 #. TRANSLATORS: Performance helptext for an Atlantean production site:
 #. Blackroot Farm, part 1
@@ -11178,7 +11178,7 @@ msgstr "Non relinquetur hic lapis super lapidem qui non destruatur."
 msgid ""
 "There shall not be left here a stone upon a stone that shall not be "
 "destroyed."
-msgstr "Här skall inte en sten lämnas kvar på en sten som inte skall förstöras."
+msgstr "Här ska inte en sten lämnas kvar på en annan utan att förstöras."
 
 #. TRANSLATORS: Lore author helptext for an Empire production site: Quarry
 #: ../../../../data/tribes/initialization/empire/units.lua:1263
@@ -15066,7 +15066,7 @@ msgctxt "frisians_building"
 msgid ""
 "Chieftain Arldor’s retort when he was asked why his tribe can’t drink salt "
 "water"
-msgstr "Hövdingen Arldors svar när han blev tillfrågad varför hans stam inte kan dricka saltvatten"
+msgstr "Hövding Arldors svar när någon frågar varför hans stam inte kan dricka saltvatten"
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Well, part
 #. 1
