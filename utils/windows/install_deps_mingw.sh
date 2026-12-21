@@ -1,23 +1,19 @@
 #!/bin/bash
 # Usage: install_deps_mingw.sh <arch> [<pacman-args...>]
-ARCH=${1:-i686}
+ARCH=${1:-ucrt-x86_64}
 shift 1
 PACMAN_ARGS=$@
 
-if [ "$ARCH" == "i686" ]
+if [ "$ARCH" == "ucrt-x86_64" ]
 then
-  MINGWURL="mingw32"
-  MSYSURL="i686"
-elif [ "$ARCH" == "x86_64" ]
-then
-  MINGWURL="mingw64"
+  MINGWURL="ucrt64"
   MSYSURL="x86_64"
 elif [ "$ARCH" == "clang-aarch64" ]
 then
   MINGWURL="clangarm64"
   MSYSURL="x86_64"
 else 
-  echo "Unsupported mingw Architecture. Valid values are: i686, x86_64 and clang-aarch64."
+  echo "Unsupported mingw Architecture. Valid values are: x86_64 and clang-aarch64."
 fi
 
 URL_MINGW="https://mirror.msys2.org/mingw/$MINGWURL"

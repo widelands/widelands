@@ -166,14 +166,9 @@ elif [ "$DISTRO" = "openbsd" ]; then
     sdl2-image sdl2-mixer sdl2-ttf minizip
    asio_not_packaged "OpenBSD" "doas" || exit 1
 
-elif [ "$DISTRO" = "msys32" ]; then
-   echo "WARNING: Some msys packages are no longer updated for 32-bit, consider switching to 64-bit!"
-   echo "Installing dependencies for 32-bit Windows..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh i686 $@
-
 elif [ "$DISTRO" = "msys64" ]; then
    echo "Installing dependencies for 64-bit Windows..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh x86_64 $@
+   "${WL_DIR}"/utils/windows/install_deps_mingw.sh ucrt-x86_64 $@
 
 elif [ "$DISTRO" = "msysarm" ]; then
    echo "Installing dependencies for 64-bit ARM Windows..."
