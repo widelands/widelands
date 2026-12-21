@@ -5354,7 +5354,7 @@ msgstr "Fel lösenord"
 msgid ""
 "The entered username or password is invalid:\n"
 "%s"
-msgstr "Det angivna användarnamnet eller lösenordet är felaktigt: %s"
+msgstr "Det angivna användarnamnet eller lösenordet är felaktigt:\n%s"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1382
 #, c-format
@@ -12288,7 +12288,7 @@ msgstr "Insert"
 #: ../../../../src/wlapplication_options.cc:1457
 msgctxt "hotkey"
 msgid "Delete"
-msgstr "Delete"
+msgstr "Ta bort"
 
 #: ../../../../src/wlapplication_options.cc:1459
 msgctxt "hotkey"

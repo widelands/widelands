@@ -280,7 +280,7 @@ msgstr "De senaste dagarna har vi kommit allt närmare vår huvudstad. Många ha
 msgid ""
 "For now, we are resting at the borders of the old forest and preparing for "
 "the coming days."
-msgstr "Nu får vi vila vid kanten av den gamla skogen och förbereda oss för vad som komma skall."
+msgstr "Nu vilar vi vid kanten av den gamla skogen och förbereder oss för det som väntar."
 
 #: ../../../../data/campaigns/bar02.wmf/scripting/texts.lua:167
 #: ../../../../data/campaigns/bar02.wmf/scripting/texts.lua:191
