@@ -79,8 +79,7 @@ wl.Descriptions():new_trainingsite_type {
    programs = {
       -- Calculation of complete training of one soldier:
       -- each partial training takes additional 6 sec - see TrainingSite::TrainingSite()
-      -- according to measurements, additional 4*6 seconds are spent for 4 events "no_soldier_for_level"
-      -- time total: 4 * 6 + 3 * 28.8 + 36 + 32.4 = 178.8 sec
+      -- time total: 3 * 28.8 + 36 + 32.4 = 154.8 sec
       sleep = {
          -- TRANSLATORS: Completed/Skipped/Did not start sleeping because ...
          descname = _("sleeping"),

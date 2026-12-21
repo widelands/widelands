@@ -2184,7 +2184,7 @@ wl.Descriptions():new_tribe {
                -- TRANSLATORS: Performance helptext for a Frisian training site: Training Camp, part 1
                pgettext("frisians_building", "If all needed wares are delivered in time, a training camp can train one soldier one level in attack, defense or health in %s on average."):bformat(format_seconds(36)),
                -- TRANSLATORS: Performance helptext for a Frisian training site: Training Camp, part 2
-               pgettext("frisians_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes_seconds(3, 24))
+               pgettext("frisians_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes(3))
             }
          }
       },
@@ -2203,7 +2203,7 @@ wl.Descriptions():new_tribe {
                -- TRANSLATORS: Performance helptext for a Frisian training site: Training Arena, part 1
                pgettext("frisians_building", "If all needed wares are delivered in time, a training arena can train one soldier one level in attack in %1$s, one level in defense in %2$s and one level in health in %3$s on average."):bformat(format_seconds(29), format_seconds(36), format_seconds(32)),
                -- TRANSLATORS: Performance helptext for a Frisian training site: Training Arena, part 2
-               pgettext("frisians_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes_seconds(2, 59))
+               pgettext("frisians_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes_seconds(2, 35))
             }
          }
       },
