@@ -4,10 +4,10 @@
 #   Appveyor build configuration  #
 ###################################
 
-image: Visual Studio 2022
+image: Visual Studio 2026
 
 init:
-  - cmd: "set MINGWPATH=C:\\msys64\\mingw64\\bin& set MINGWSUFFIX=x86_64& set MINGWINCLUDE=C:\\msys64\\mingw64\\include& set BITS=64"
+  - cmd: "set UCRTPATH=C:\\msys64\\ucrt64\\bin&"
 
 install:
   # Installing various utilities
@@ -15,19 +15,19 @@ install:
   # Otherwise installing 'InnoSetup' will fail.
   - choco install -y chocolatey-core.extension
   - choco install -y InnoSetup
-  - cmd: "set PATH=%MINGWPATH%;C:\\msys64\\usr\\bin;C:\\Program Files (x86)\\Inno Setup 5;%PATH%"
-  - cmd: "set CC=%MINGWPATH%\\gcc.exe"
-  - cmd: "set CXX=%MINGWPATH%\\g++.exe"
+  - cmd: "set PATH=%UCRTPATH%;C:\\msys64\\usr\\bin;C:\\Program Files (x86)\\Inno Setup 5;%PATH%"
+  - cmd: "set CC=%UCRTPATH%\\gcc.exe"
+  - cmd: "set CXX=%UCRTPATH%\\g++.exe"
   # deleting broken repo from mirrorlist (needs to be repeated after first update if needed)
   # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.msys\""
-  # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.mingw64\""
+  # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.ucrt64\""
   # Update msys2 system (twice, first run does system packages)
   - cmd: "bash --login -c \"pacman -Suuyy --noconfirm\""
   - cmd: "bash --login -c \"pacman -Suuyy --noconfirm\""
   # Installed required libs
-  - cmd: "bash --login -c \"%APPVEYOR_BUILD_FOLDER:\\=/%/install-dependencies.sh msys%BITS% --noconfirm\""
+  - cmd: "bash --login -c \"%APPVEYOR_BUILD_FOLDER:\\=/%/install-dependencies.sh msys64 --noconfirm\""
   # Downgrade incompatible packages to working version
-  # - cmd: "bash --login -c \"pacman --noconfirm -U https://repo.msys2.org/mingw/mingw%BITS%/mingw-w64-%MINGWSUFFIX%-SDL2_image-2.8.0-1-any.pkg.tar.zst\""
+  # - cmd: "bash --login -c \"pacman --noconfirm -U https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-SDL2_image-2.8.0-1-any.pkg.tar.zst\""
 
 shallow_clone: false
 
