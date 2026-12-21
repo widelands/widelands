@@ -7,7 +7,7 @@
 image: Visual Studio 2022
 
 init:
-  - cmd: "set MINGWPATH=C:\\msys64\\mingw64\\bin& set MINGWSUFFIX=x86_64& set MINGWINCLUDE=C:\\msys64\\mingw64\\include& set BITS=64"
+  - cmd: "set MINGWPATH=C:\\msys64\\clang64\\bin& set MINGWSUFFIX=clang-x86_64& set MINGWINCLUDE=C:\\msys64\\clang64\\include& set MSYSTEM_NAME=clang64"
 
 install:
   # Installing various utilities
@@ -16,18 +16,18 @@ install:
   - choco install -y chocolatey-core.extension
   - choco install -y InnoSetup
   - cmd: "set PATH=%MINGWPATH%;C:\\msys64\\usr\\bin;C:\\Program Files (x86)\\Inno Setup 5;%PATH%"
-  - cmd: "set CC=%MINGWPATH%\\gcc.exe"
-  - cmd: "set CXX=%MINGWPATH%\\g++.exe"
+  - cmd: "set CC=%MINGWPATH%\\clang.exe"
+  - cmd: "set CXX=%MINGWPATH%\\clang++.exe"
   # deleting broken repo from mirrorlist (needs to be repeated after first update if needed)
   # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.msys\""
-  # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.mingw64\""
+  # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.mingw\""
   # Update msys2 system (twice, first run does system packages)
   - cmd: "bash --login -c \"pacman -Suuyy --noconfirm\""
   - cmd: "bash --login -c \"pacman -Suuyy --noconfirm\""
   # Installed required libs
-  - cmd: "bash --login -c \"%APPVEYOR_BUILD_FOLDER:\\=/%/install-dependencies.sh msys%BITS% --noconfirm\""
+  - cmd: "bash --login -c \"%APPVEYOR_BUILD_FOLDER:\\=/%/install-dependencies.sh msys%MSYSTEM_NAME% --noconfirm\""
   # Downgrade incompatible packages to working version
-  # - cmd: "bash --login -c \"pacman --noconfirm -U https://repo.msys2.org/mingw/mingw%BITS%/mingw-w64-%MINGWSUFFIX%-SDL2_image-2.8.0-1-any.pkg.tar.zst\""
+  # - cmd: "bash --login -c \"pacman --noconfirm -U https://repo.msys2.org/mingw/%MSYSTEM_NAME%/mingw-w64-%MINGWSUFFIX%-SDL2_image-2.8.0-1-any.pkg.tar.zst\""
 
 shallow_clone: false
 
@@ -49,7 +49,7 @@ build_script:
   - cmd: "cmake -G \"Ninja\" -DCMAKE_BUILD_TYPE=%CONFIGURATION% -DOPTION_BUILD_WINSTATIC=ON -DOPTION_BUILD_WEBSITE_TOOLS=OFF -DOPTION_ASAN=OFF -DOPTION_BUILD_CODECHECK=OFF -DCMAKE_JOB_POOLS=\"linking=1\" -DCMAKE_JOB_POOL_LINK=linking %APPVEYOR_BUILD_FOLDER%"
   - cmd: "cmake --build ."
 on_success:
-  - cmd: strip -sv %APPVEYOR_BUILD_FOLDER%\build\src\widelands.exe
+  - cmd: strip -s %APPVEYOR_BUILD_FOLDER%\build\src\widelands.exe
   - cmd: ISCC /q /o%APPVEYOR_BUILD_FOLDER% /f%WIDELANDS_SETUP_NAME% c:\projects\widelands\utils\windows\innosetup\Widelands.iss
   - appveyor PushArtifact %APPVEYOR_BUILD_FOLDER%\%WIDELANDS_SETUP_NAME%.exe
 
