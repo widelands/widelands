@@ -2,13 +2,15 @@
 # Copyright (C) 2005-2026 Widelands Development Team
 # 
 # Translators:
+# 杨光明, 2026
+# 杨光明, 2026
 msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
 "POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-03 14:47+0000\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Last-Translator: 杨光明, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/widelands/widelands/language/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -400,7 +402,7 @@ msgstr "英雄与新兵"
 msgid ""
 "While we wait for our soldiers to start their training, let me tell you what"
 " we can do with them."
-msgstr ""
+msgstr "在我们等待士兵开始训练的这段时间里，我先来告诉您能用他们做些什么。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:191
 msgid ""
@@ -482,31 +484,31 @@ msgstr "第三个数字表示缺少的士兵。从您希望在此处的八名士
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:215
 msgid "Send some heroes to the sentry"
-msgstr ""
+msgstr "派几名英雄去哨岗。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
 msgid "Try it for yourself"
-msgstr ""
+msgstr "您自己试试看。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:225
 msgid "Reinforcements"
-msgstr ""
+msgstr "增援部队"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
 msgid "Send heroes to the south-eastern sentry"
-msgstr ""
+msgstr "把英雄派往东南方的哨岗。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:228
 msgid ""
 "Set the preference of the south-eastern sentry to heroes and watch as the "
 "replacements arrive."
-msgstr ""
+msgstr "把东南岗哨的士兵偏好设为英雄，然后看着替补士兵陆续到来。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
 msgid ""
 "You can also use this opportunity to experiment with the heroes/rookies "
 "preference and the capacity in the other military buildings too."
-msgstr ""
+msgstr "您还可以借此机会试一试英雄/新兵偏好，以及其他军事建筑的容量。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:237
@@ -520,7 +522,7 @@ msgid ""
 "it and its surroundings when attacked. On the other hand, there’s a "
 "difference too: you can’t start an attack with the soldiers in your "
 "headquarters."
-msgstr ""
+msgstr "您的总部也具有一些军事建筑的功能：它占领一些土地，敌人可以直接攻击它，驻扎其中的士兵会在遭到攻击时保卫它及其周边地区。不过也有一点区别：您无法用总部里的士兵发起进攻。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:239
 msgid ""
@@ -562,20 +564,20 @@ msgid ""
 "You can see and change the soldier settings in the third (last) tab of the "
 "headquarters window. This tab also shows you the number of present soldiers "
 "of each possible training level combination."
-msgstr ""
+msgstr "您可以在总部窗口的第三个（最后一个）选项卡中查看和更改士兵设置。这个选项卡还会显示每种可能的训练等级组合下现有的士兵数量。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:259
 msgid "We need guards in our headquarters!"
-msgstr ""
+msgstr "我们的总部需要守卫！"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:261
 msgid "Bring some soldiers to the headquarters"
-msgstr ""
+msgstr "带一些士兵到总部来。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:262
 msgid ""
 "Set the soldier capacity of the headquarters to 5 and watch them arrive."
-msgstr ""
+msgstr "把总部的士兵容量设为 5，然后看着他们到来。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
 msgid "Dismantle your sentry"
@@ -591,7 +593,7 @@ msgid ""
 "The last soldier of a building will never come out (unless this building is "
 "attacked). If you want to have your soldier elsewhere, you will have to "
 "dismantle or burn down the building."
-msgstr ""
+msgstr "在军事建筑中，你只能把士兵数量减到一名。建筑里的最后一名士兵永远不会撤出（除非这座建筑遭到攻击）。如果你想让这名士兵去别处，就必须拆除或烧毁这座建筑。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:272
 msgid ""
@@ -637,13 +639,13 @@ msgstr "拆除您在西北部、哨所旁边的哨所。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:294
 msgid "Soldiers dismissed"
-msgstr ""
+msgstr "士兵已遣散"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
 msgid ""
 "Well done. Now you know how to draw back your soldiers from the places where"
 " you don’t need them."
-msgstr ""
+msgstr "做得好。现在你知道如何从不需要士兵的地方撤回他们了。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:302
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:317
@@ -658,7 +660,7 @@ msgstr "增强建筑"
 msgid ""
 "Now that you have started training your soldiers, it is time to tell you how"
 " to reinforce your front line."
-msgstr ""
+msgstr "既然你已经开始训练士兵，是时候告诉你如何增援前线了。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:306
 msgid ""
@@ -702,17 +704,17 @@ msgstr "城堡可以容纳 12 名士兵，它是野蛮人能够建造的最大�
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:327
 msgid "Training preferences: Introduction"
-msgstr ""
+msgstr "训练偏好：简介"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:329
 msgid "Training site preferences"
-msgstr ""
+msgstr "训练场偏好"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:330
 msgid ""
 "While the citadel is getting built, let me tell you about the soldier "
 "preference setting of trainingsites."
-msgstr ""
+msgstr "在要塞建造期间，我来讲讲训练场的士兵偏好设置。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:331
 msgid ""
@@ -727,7 +729,7 @@ msgid ""
 " wares to train any of the present soldiers for a while, but it has wares to"
 " train some other soldiers who are in a warehouse. You can also send "
 "soldiers away by clicking on them."
-msgstr ""
+msgstr "和军事建筑中一样，你也可以控制训练场里的士兵，不过士兵设置在训练场窗口的第三个（最后一个）选项卡中。但偏好的作用稍有不同：当出现空位时，较强或较弱的士兵会按偏好来填补，这一点和军事建筑相同；不过只要士兵还能接受训练，训练场就不会自动替换他们。士兵会在以下情况被送走：要么已达到该训练场能训练的最高等级，要么该训练场已有一段时间缺少训练现有任一士兵所需的物资，但仓库里却有物资可以训练其他士兵。你也可以通过点击士兵把他们送走。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:332
 msgid ""
@@ -737,19 +739,19 @@ msgid ""
 "level, will be trained next. If no preference is selected, then each "
 "training level will be tried in turn, and the first soldier who needs it "
 "will be trained, regardless of his relative strength."
-msgstr ""
+msgstr "另一个区别是，士兵偏好还会控制训练顺序：如果设为英雄或新兵，那么下一个接受训练的将是最强或最弱、且其升下一级所需的全部物资都已备齐在建筑内的那名士兵。如果没有选择偏好，则会依次尝试各个训练等级，第一个需要该等级的士兵将被训练，而不考虑他的相对强弱。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:339
 msgid "Training preferences: Watch the effect"
-msgstr ""
+msgstr "训练偏好：观察效果"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:341
 msgid "A little demonstration"
-msgstr ""
+msgstr "一个小演示"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:342
 msgid "Let me show you what this means."
-msgstr ""
+msgstr "我来演示一下这是什么意思。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:343
 msgid ""
@@ -757,84 +759,84 @@ msgid ""
 "training camp, and select the soldiers tab in both. The preference should be"
 " heroes in both if you haven’t changed it earlier. If you did, please set it"
 " back to heroes."
-msgstr ""
+msgstr "首先，请打开竞技场和训练营的窗口，并在这两个窗口中都选中\"士兵\"选项卡。如果你之前没有改动过，两处的偏好都应是英雄。如果改过，请把它们重新设为英雄。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:344
 #, lua-format
 msgid ""
 "It may be easier to see the changes in the Soldier Statistics window. You "
 "can open it by pressing %s."
-msgstr ""
+msgstr "在\"士兵统计\"窗口中更容易看到变化。按 %s 即可打开它。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:345
 msgid ""
 "Also, please set the number of soldiers to four in both. That will be enough"
 " to see the difference between the preference settings, but few enough to "
 "finish their training in the time we have."
-msgstr ""
+msgstr "另外，请把两处的士兵数量都设为 4。这样足以看出不同偏好设置之间的差别，同时人数也不多，能在我们现有的时间内完成训练。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:346
 msgid ""
 "Each training step needs more than half a minute, so you may want to "
 "increase the game speed too."
-msgstr ""
+msgstr "每一个训练步骤都需要半分钟以上，所以你不妨也把游戏速度调高一些。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:354
 msgid "Watch the training"
-msgstr ""
+msgstr "观察训练"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:356
 msgid "Watch your soldiers getting trained"
-msgstr ""
+msgstr "观察你的士兵接受训练"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:357
 msgid ""
 "Open the windows of both the battle arena and the training camp, and select "
 "the soldiers tab in both."
-msgstr ""
+msgstr "打开竞技场和训练营的窗口，并在这两个窗口中都选中\"士兵\"选项卡。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:358
 msgid "Set the number of soldiers to four in both."
-msgstr ""
+msgstr "把两处的士兵数量都设为 4。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:359
 msgid "Increase the game speed."
-msgstr ""
+msgstr "调高游戏速度。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:360
 msgid "Open the Soldier Statistics window."
-msgstr ""
+msgstr "打开\"士兵统计\"窗口。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:361
 msgid ""
 "Sit back and watch the little red dots accumulate and fully trained soldiers"
 " get replaced."
-msgstr ""
+msgstr "静下心来观察：红色小点不断累积，训练完成的士兵被替换。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:362
 msgid "Try to guess which soldier will be the next."
-msgstr ""
+msgstr "试着猜一猜下一个会是哪名士兵。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:363
 msgid ""
 "You can also experiment with sending some soldiers away to see who they will"
 " be replaced with."
-msgstr ""
+msgstr "你也可以试着送走一些士兵，看看谁会被补充进来。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:364
 msgid ""
 "Whenever there are three soldiers of the same strength, send one or two of "
 "them away to have a good mix. Otherwise it will be harder to see the effect "
 "of the different preferences."
-msgstr ""
+msgstr "每当出现三名实力相同的士兵时，就送走其中一两名，好让阵容混合一些。否则就更难看出不同偏好设置的效果了。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:370
 msgid "Training preferences: Heroes"
-msgstr ""
+msgstr "训练偏好：英雄"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:372
 msgid "Strongest first"
-msgstr ""
+msgstr "优先训练最强者"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:373
 msgid ""
@@ -842,40 +844,40 @@ msgid ""
 " site has all wares and you start with all rookies, then a single soldier "
 "will go through all training steps. All others will wait patiently until he "
 "reaches the highest level of the site and leaves."
-msgstr ""
+msgstr "最简单的情况就是默认设置：始终训练最强的士兵。如果训练场物资齐全，且你一开始全是新兵，那么一名士兵就会走完所有训练步骤，其余士兵都会耐心等待，直到他达到该训练场的最高等级并离开。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:374
 msgid ""
 "In this tutorial, we started with some soldiers with partial training. You "
 "will see that the training of the strongest will always be finished first, "
 "then the next strongest and so on."
-msgstr ""
+msgstr "在本教程中，我们一开始有一些经过部分训练的士兵。你会看到，最强的士兵总是最先完成训练，然后是次强的，以此类推。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:381
 msgid "Training the strongest soldiers"
-msgstr ""
+msgstr "训练最强的士兵"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:383
 msgid "Watch the strongest soldiers getting trained first"
-msgstr ""
+msgstr "观察最强的士兵优先接受训练"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:384
 msgid ""
 "Make sure the soldier preference is heroes in both the battle arena and the "
 "training camp."
-msgstr ""
+msgstr "确保竞技场和训练营的士兵偏好都为英雄。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:390
 msgid "Training preferences: Rookies"
-msgstr ""
+msgstr "训练偏好：新兵"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:392
 msgid "It’s time for a change"
-msgstr ""
+msgstr "该换一换了"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:393
 msgid "OK, that will be enough of the heroes setting. Now let’s see rookies."
-msgstr ""
+msgstr "好了，英雄设置就看这么多。现在来看看新兵。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:394
 msgid ""
@@ -885,7 +887,7 @@ msgid ""
 "get all the training, and all the others who only need the final step keep "
 "waiting. This is not a very good use of all the costly equipment they needed"
 " for their training."
-msgstr ""
+msgstr "始终训练最弱的士兵，会让建筑里的所有士兵都提升到同一水平。不过有个问题：当第一名士兵成为英雄后，他就会离开，补进来一名新兵。这名新兵到来后会占用全部训练，而其余只差最后一步的士兵只能继续等待。这样一来，他们训练所需的那些昂贵装备就没能得到很好的利用。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:395
 msgid ""
@@ -893,34 +895,34 @@ msgid ""
 "usually have a more mixed selection of soldiers, but even then, with the "
 "rookies preference, you should regularly check your training sites and "
 "manage soldier replacement manually."
-msgstr ""
+msgstr "在实战中，你很少能有这么充足的物资供应，所以士兵的水平通常更参差不齐。但即便如此，使用新兵偏好时，你也应该定期查看训练场，手动管理士兵的替换。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:402
 msgid "Training the weakest soldiers"
-msgstr ""
+msgstr "训练最弱的士兵"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:404
 msgid "Watch the weakest soldiers getting trained first"
-msgstr ""
+msgstr "观察最弱的士兵优先接受训练"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:405
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " rookies."
-msgstr ""
+msgstr "把竞技场和训练营的士兵偏好都设为新兵。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:411
 msgid "Training preferences: No preference"
-msgstr ""
+msgstr "训练偏好：无偏好"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:413
 msgid "... and the last one"
-msgstr ""
+msgstr "……以及最后一种"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:414
 msgid ""
 "Just a little more patience, please. Now we can switch to no preference."
-msgstr ""
+msgstr "请再耐心一点。现在我们可以切换到无偏好设置了。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:415
 msgid ""
@@ -929,7 +931,7 @@ msgid ""
 "all levels, though it may switch soldiers any time when there are multiple "
 "candidates for the next training step. So if you start with all rookies, you"
 " won’t be able to tell the difference from the heroes setting."
-msgstr ""
+msgstr "正如我之前所说，这个设置会依次尝试每一个可能的训练步骤。在物资充足的情况下，它通常也会让同一名士兵完成所有等级的训练，不过当下一步训练有多个候选士兵时，它随时可能换人。所以如果你一开始全是新兵，就分辨不出它和英雄设置的区别。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:416
 msgid ""
@@ -940,62 +942,62 @@ msgid ""
 "soldiers of different levels available for a better demonstration of this "
 "setting. Then, when a soldier finishes his training, any other soldier may "
 "get picked who is at level 0 of the first training category of the site."
-msgstr ""
+msgstr "由于新兵设置的结果，你训练场里的士兵现在很可能处于相近的等级。如果是这样，我建议你在更改设置前先送走其中一名，让一名新兵补进来；更改之后再送走一名，让某个随机士兵补进来。这样你就会有不同等级的士兵，能更好地演示这个设置。之后，当一名士兵完成训练时，任何处于该训练场第一个训练类别 0 级的其他士兵都有可能被选中。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:423
 msgid "Training with no preference"
-msgstr ""
+msgstr "无偏好下的训练"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:425
 msgid "Watch training with no preference"
-msgstr ""
+msgstr "观察无偏好设置下的训练"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:426
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " “No preference”."
-msgstr ""
+msgstr "把竞技场和训练营的士兵偏好都设为“无偏好”。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:427
 msgid "Try to make sure that there is a varied mix of soldiers at both sites."
-msgstr ""
+msgstr "尽量确保两座训练场里都有等级各异的士兵。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:434
 msgid "Please watch the training sequence!"
-msgstr ""
+msgstr "请注意观察训练顺序！"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:442
 msgid "Please keep both training site windows open at the soldiers tabs!"
-msgstr ""
+msgstr "请让两个训练场窗口都保持在\"士兵\"选项卡上！"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:445
 msgid ""
 "Please set both training site capacities to four! Otherwise you won’t be "
 "able to see the differences."
-msgstr ""
+msgstr "请把两座训练场的容量都设为 4！否则你就看不出差别了。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:450
 msgid "Please set both training site preferences to heroes!"
-msgstr ""
+msgstr "请把两座训练场的偏好都设为英雄！"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:452
 msgid "Please set both training site preferences to rookies!"
-msgstr ""
+msgstr "请把两座训练场的偏好都设为新兵！"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:454
 msgid "Please set both training site preferences to no preference!"
-msgstr ""
+msgstr "请把两座训练场的偏好都设为无偏好！"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:466
 msgid "End of demonstration"
-msgstr ""
+msgstr "演示结束"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:467
 msgid ""
 "Thank you for your patience. You may close the training site windows now. I "
 "hope I helped you better understand the effect of the different training "
 "preference options."
-msgstr ""
+msgstr "感谢你的耐心。现在你可以关闭训练场窗口了。希望我帮助你更好地理解了不同训练偏好选项的作用。"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:475
 msgid "Defeat your Enemy"

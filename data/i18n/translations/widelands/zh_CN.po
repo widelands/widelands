@@ -14,13 +14,14 @@
 # liu lizhi <xingzuo88@qq.com>, 2021
 # Roy Luo <1598359376@qq.com>, 2020-2021
 # liu lizhi <xingzuo88@qq.com>, 2021
+# 杨光明, 2026
 msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
 "POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
-"Last-Translator: liu lizhi <xingzuo88@qq.com>, 2021\n"
+"Last-Translator: 杨光明, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/widelands/widelands/language/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1981,7 +1982,7 @@ msgstr "你的船只已到达目的地。"
 
 #: ../../../../src/logic/map_objects/tribes/trainingsite.cc:736
 msgid "All training levels are missing some wares, no training is possible!"
-msgstr ""
+msgstr "所有训练等级都缺少某些物资，无法进行训练！"
 
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
 #: ../../../../src/logic/map_objects/tribes/tribe_descr.cc:160
