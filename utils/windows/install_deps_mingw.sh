@@ -4,11 +4,7 @@ ARCH=${1:-ucrt-x86_64}
 shift 1
 PACMAN_ARGS=$@
 
-if [ "$ARCH" == "x86_64" ]
-then
-  MINGWURL="mingw64"
-  MSYSURL="x86_64"
-elif [ "$ARCH" == "clang-aarch64" ]
+if [ "$ARCH" == "clang-aarch64" ]
 then
   MINGWURL="clangarm64"
   MSYSURL="x86_64"
@@ -16,12 +12,16 @@ elif [ "$ARCH" == "clang-x86_64" ]
 then
   MINGWURL="clang64"
   MSYSURL="x86_64"
+elif [ "$ARCH" == "x86_64" ]
+then
+  MINGWURL="mingw64"
+  MSYSURL="x86_64"
 elif [ "$ARCH" == "ucrt-x86_64" ]
 then
   MINGWURL="ucrt64"
   MSYSURL="x86_64"
 else 
-  echo "Unsupported mingw Architecture. Valid values are: x86_64, clang-aarch64, clang-x86_64 and ucrt-x86_64."
+  echo "Unsupported mingw Architecture. Valid values are: clang-aarch64, clang-x86_64, x86_64 and ucrt-x86_64."
 fi
 
 URL_MINGW="https://mirror.msys2.org/mingw/$MINGWURL"

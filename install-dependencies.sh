@@ -37,11 +37,11 @@ echo "* freebsd   FreeBSD"
 echo "* openbsd   OpenBSD"
 echo " "
 echo "Windows:"
-echo "* msys64      MSYS2 MINGW64 (deprecated)"
-echo "* msysarm     MSYS2 CLANGARM64"
-echo "* msysclang64 MSYS2 CLANG64"
-echo "* msysucrt64  MSYS2 UCRT64"
-echo "* vcpkg       MSVC"
+echo "* msysarm      MSYS2 CLANGARM64"
+echo "* msysclang64  MSYS2 CLANG64"
+echo "* msysmingw64  MSYS2 MINGW64 (deprecated)"
+echo "* msysucrt64   MSYS2 UCRT64"
+echo "* vcpkg        MSVC"
 echo " "
 echo "Mac:"
 echo "*homebrew   Homebrew"
@@ -167,11 +167,6 @@ elif [ "$DISTRO" = "openbsd" ]; then
     sdl2-image sdl2-mixer sdl2-ttf minizip
    asio_not_packaged "OpenBSD" "doas" || exit 1
 
-elif [ "$DISTRO" = "msys64" ]; then
-   echo "WARNING: MSYS2 no longer updates all packages for MINGW64, consider switching to msysucrt64 or msysclang64!"
-   echo "Installing dependencies for 64-bit Windows (MINGW64)..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh x86_64 $@
-
 elif [ "$DISTRO" = "msysarm" ]; then
    echo "Installing dependencies for 64-bit ARM Windows (CLANGARM64)..."
    "${WL_DIR}"/utils/windows/install_deps_mingw.sh clang-aarch64 $@
@@ -179,6 +174,11 @@ elif [ "$DISTRO" = "msysarm" ]; then
 elif [ "$DISTRO" = "msysclang64" ]; then
    echo "Installing dependencies for 64-bit Windows (CLANG64)..."
    "${WL_DIR}"/utils/windows/install_deps_mingw.sh clang-x86_64 $@
+
+elif [ "$DISTRO" = "msysmingw64" ]; then
+   echo "WARNING: MSYS2 no longer updates all packages for MINGW64, consider switching to msysucrt64 or msysclang64!"
+   echo "Installing dependencies for 64-bit Windows (MINGW64)..."
+   "${WL_DIR}"/utils/windows/install_deps_mingw.sh x86_64 $@
 
 elif [ "$DISTRO" = "msysucrt64" ]; then
    echo "Installing dependencies for 64-bit Windows (UCRT64)..."
