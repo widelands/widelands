@@ -1,4 +1,4 @@
-name: build - windows (mingw)
+name: build - windows msys2
 on:
   workflow_call:
 
@@ -12,10 +12,10 @@ jobs:
         include:
           - arch: x64
             msystem: ucrt64
-    name: Windows ${{ matrix.config }} ${{ matrix.arch }} Build (MinGW)
+    name: Windows ${{ matrix.config }} ${{ matrix.arch }} Build (${{ matrix.msystem }})
     runs-on: windows-2025
     env:
-      ARTIFACT_NAME: Widelands-${{ github.sha }}-mingw-${{ matrix.config }}-${{ matrix.arch }}
+      ARTIFACT_NAME: Widelands-${{ github.sha }}-${{ matrix.msystem }}-${{ matrix.config }}-${{ matrix.arch }}
     steps:
     - name: Checkout
       uses: actions/checkout@v6
@@ -44,7 +44,7 @@ jobs:
     - name: Uploading executable
       uses: actions/upload-artifact@v7
       with:
-        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Binary Only (MinGW)
+        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Binary Only (${{ matrix.msystem }})
         path: ${{ github.workspace }}\${{ env.ARTIFACT_NAME }}.zip
     - name: InnoSetup
       if: matrix.config == 'Release'
@@ -59,6 +59,6 @@ jobs:
     - name: Uploading installer
       uses: actions/upload-artifact@v7
       with:
-        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Installer (MinGW)
+        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Installer (${{ matrix.msystem }})
         path: ${{ github.workspace }}\${{ env.ARTIFACT_NAME }}.exe
         if-no-files-found: ignore
