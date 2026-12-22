@@ -31,8 +31,6 @@ jobs:
     - name: Compiler
       run: |
         $env:Path = "C:/msys64/${{ matrix.msystem }}/include;C:/msys64/${{ matrix.msystem }}/lib;C:/msys64/${{ matrix.msystem }}/bin;C:/msys64/usr/bin;$env:Path"
-        $env:CC = "C:/msys64/${{ matrix.msystem }}/bin/gcc.exe"
-        $env:CXX = "C:/msys64/${{ matrix.msystem }}/bin/g++.exe"
         mkdir $env:GITHUB_WORKSPACE\build
         cd $env:GITHUB_WORKSPACE\build
         cmake.exe -G Ninja .. -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DOPTION_BUILD_WEBSITE_TOOLS=OFF -DOPTION_BUILD_TESTS=ON -DOPTION_ASAN=OFF -DUSE_XDG=OFF -DOPTION_BUILD_CODECHECK=OFF -DCMAKE_JOB_POOLS="linking=1" -DCMAKE_JOB_POOL_LINK=linking -DOPTION_BUILD_WINSTATIC=ON -DOPTION_FORCE_EMBEDDED_MINIZIP=ON

@@ -16,8 +16,8 @@ install:
   - choco install -y chocolatey-core.extension
   - choco install -y InnoSetup
   - cmd: "set PATH=%MINGWPATH%;C:\\msys64\\usr\\bin;C:\\Program Files (x86)\\Inno Setup 5;%PATH%"
-  - cmd: "set CC=%MINGWPATH%\\clang.exe"
-  - cmd: "set CXX=%MINGWPATH%\\clang++.exe"
+  #- cmd: "set CC=%MINGWPATH%\\clang.exe"
+  #- cmd: "set CXX=%MINGWPATH%\\clang++.exe"
   # deleting broken repo from mirrorlist (needs to be repeated after first update if needed)
   # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.msys\""
   # - cmd: "bash --login -c \"sed -i 7,8d C:/msys64/etc/pacman.d/mirrorlist.mingw\""
