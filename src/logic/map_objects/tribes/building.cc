@@ -589,15 +589,15 @@ std::string Building::info_string(const InfoStringFormat& format) {
 	return result;
 }
 
-std::string Building::named_building_census_string(const std::string& icon_fmt,
+std::string Building::named_building_census_string(const std::string& icon,
                                                    std::string name) const {
 	if (name.empty()) {
-		name = descr().descname();
-		// See explanation in set_warehouse_name().
 		// Needed because of e.g. Temple of Vesta in emp04
-		replace_all(name, " ", " ");
+		name = descr().descname();
 	}
-	return format(icon_fmt, richtext_escape(name));
+
+	const std::string icon_tag = format("<symbol>%s</symbol>", icon);
+	return format("%s %s %s", icon_tag, richtext_escape(name), icon_tag);
 }
 
 InputQueue& Building::inputqueue(DescriptionIndex const wi,

@@ -140,7 +140,7 @@ void Tag::parse_content(TextStream& ts, TagConstraints& tcs, const TagSet& allow
 		if (!text.empty()) {
 			if (!tc.text_allowed) {
 				throw SyntaxErrorImpl(
-				   line, col, "no text, as only tags are allowed here", text, ts.peek(100));
+				   line, col, format("no text for '%s' tag", name_), text, ts.peek(100));
 			}
 
 			// Regex taken from https://stackoverflow.com/a/3809435
@@ -185,10 +185,12 @@ void Tag::parse_content(TextStream& ts, TagConstraints& tcs, const TagSet& allow
 		size_t cpos = ts.pos();
 		child->parse(ts, tcs, allowed_tags);
 		if (tc.allowed_children.count(child->name()) == 0u) {
-			throw SyntaxErrorImpl(line, col, "an allowed tag", child->name(), ts.peek(100, cpos));
+			throw SyntaxErrorImpl(line, col, format("an allowed tag inside '%s' tag", name_),
+			                      child->name(), ts.peek(100, cpos));
 		}
 		if (!allowed_tags.empty() && (allowed_tags.count(child->name()) == 0u)) {
-			throw SyntaxErrorImpl(line, col, "an allowed tag", child->name(), ts.peek(100, cpos));
+			throw SyntaxErrorImpl(line, col, format("an allowed tag inside '%s' tag", name_),
+			                      child->name(), ts.peek(100, cpos));
 		}
 
 		children_.push_back(new Child(child));
@@ -444,6 +446,7 @@ Sub-tags
 		tc.allowed_attrs.insert("spacing");
 
 		tc.allowed_children.insert("font");
+		tc.allowed_children.insert("symbol");
 		tc.allowed_children.insert("space");
 		tc.allowed_children.insert("vspace");
 		tc.allowed_children.insert("br");
@@ -467,7 +470,8 @@ Attributes
 ^^^^^^^^^^
 
 * **size**: The font size as a pixel value
-* **face**: The font face. Allowed values are ``sans`` (default), ``serif``  and ``condensed``.
+* **face**: The font face. Allowed values are ``sans`` (default), ``serif``, ``condensed`` and
+  ``fallback`` (to force the default DejaVuSans font regardless of the locale).
 * **color**: The font color as a hex value
 * **bold**: Make the text bold
 * **italic**: Make the text italic
@@ -504,12 +508,32 @@ Sub-tags
 		tc.allowed_children.insert("vspace");
 		tc.allowed_children.insert("p");
 		tc.allowed_children.insert("font");
+		tc.allowed_children.insert("symbol");
 		tc.allowed_children.insert("div");
 		tc.allowed_children.insert("link");
 		tc.allowed_children.insert("img");
 		tc.text_allowed = true;
 		tc.has_closing_tag = true;
 		tag_constraints_["font"] = tc;
+	}
+	{
+		/* RST
+.. _rt_tags_symbol:
+
+Symbol -- <symbol>
+------------------
+
+This tag defines text that has characters that may not be available in all fonts, so it may have
+to be rendered with the default DejaVuSans font as a fallback.
+
+Use sparingly, preferably only for single character icons.
+
+:ref:`Return to tag index<rt_tags>`
+		*/
+		TagConstraint tc;
+		tc.text_allowed = true;
+		tc.has_closing_tag = true;
+		tag_constraints_["symbol"] = tc;
 	}
 	{
 		/* RST
@@ -553,6 +577,7 @@ Sub-tags
 		tc.allowed_children.insert("vspace");
 		tc.allowed_children.insert("p");
 		tc.allowed_children.insert("font");
+		tc.allowed_children.insert("symbol");
 		tc.allowed_children.insert("div");
 		tc.allowed_children.insert("link");
 		tc.allowed_children.insert("img");

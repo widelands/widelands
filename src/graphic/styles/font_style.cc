@@ -55,6 +55,8 @@ const std::string FontStyleInfo::face_to_string() const {
 		return "serif";
 	case Face::kCondensed:
 		return "condensed";
+	case Face::kFallBack:
+		return "fallback";
 	case Face::kSans:
 	default:
 		return "sans";
@@ -69,9 +71,12 @@ FontStyleInfo::Face FontStyleInfo::string_to_face(const std::string& init_face) 
 		result = Face::kSerif;
 	} else if (init_face == "condensed") {
 		result = Face::kCondensed;
+	} else if (init_face == "fallback") {
+		result = Face::kFallBack;
 	} else {
 		throw wexception(
-		   "Unknown font face '%s', expected 'sans', 'serif' or 'condensed'", init_face.c_str());
+		   "Unknown font face '%s', expected 'sans', 'serif', 'condensed' or 'fallback'",
+		   init_face.c_str());
 	}
 	return result;
 }

@@ -70,7 +70,7 @@ enum class FontStyle {
 };
 
 struct FontStyleInfo {
-	enum class Face { kSans, kSerif, kCondensed };
+	enum class Face { kSans, kSerif, kCondensed, kFallBack };
 
 	explicit FontStyleInfo(const std::string& init_face,
 	                       const RGBColor& init_color,

@@ -144,8 +144,7 @@ void Market::kickout_worker_from_queue(Game& game, Worker& worker) {
 }
 
 std::string Market::market_census_string() const {
-	static const std::string fmt = "⇵&nbsp;%s&nbsp;⇵";
-	return named_building_census_string(fmt, get_market_name());
+	return named_building_census_string("⇵", get_market_name());
 }
 
 void Market::update_statistics_string(std::string* str) {
