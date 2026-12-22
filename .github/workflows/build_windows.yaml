@@ -52,7 +52,6 @@ jobs:
         cd $env:GITHUB_WORKSPACE
         # Environment variables needed by our InnoSetup script
         $env:PLATFORM = "${{ matrix.arch }}"
-        $env:MINGWPATH = "C:\msys64\${{ matrix.msystem }}\bin"
         $env:CONFIGURATION = "${{ matrix.config }}"
         $env:APPVEYOR_BUILD_FOLDER = $env:GITHUB_WORKSPACE
         $env:APPVEYOR_BUILD_VERSION = "Widelands-${{ github.sha }}-${{ matrix.config }}-${{ matrix.arch }}"
