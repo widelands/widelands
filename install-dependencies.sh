@@ -39,7 +39,6 @@ echo " "
 echo "Windows:"
 echo "* msysarm      MSYS2 CLANGARM64"
 echo "* msysclang64  MSYS2 CLANG64"
-echo "* msysmingw64  MSYS2 MINGW64 (deprecated)"
 echo "* msysucrt64   MSYS2 UCRT64"
 echo "* vcpkg        MSVC"
 echo " "
@@ -174,11 +173,6 @@ elif [ "$DISTRO" = "msysarm" ]; then
 elif [ "$DISTRO" = "msysclang64" ]; then
    echo "Installing dependencies for 64-bit Windows (CLANG64)..."
    "${WL_DIR}"/utils/windows/install_deps_mingw.sh clang-x86_64 $@
-
-elif [ "$DISTRO" = "msysmingw64" ]; then
-   echo "WARNING: MSYS2 no longer updates all packages for MINGW64, consider switching to msysucrt64 or msysclang64!"
-   echo "Installing dependencies for 64-bit Windows (MINGW64)..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh x86_64 $@
 
 elif [ "$DISTRO" = "msysucrt64" ]; then
    echo "Installing dependencies for 64-bit Windows (UCRT64)..."
