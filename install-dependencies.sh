@@ -37,11 +37,10 @@ echo "* freebsd   FreeBSD"
 echo "* openbsd   OpenBSD"
 echo " "
 echo "Windows:"
-echo "* msys32      MSys 32bit MINGW32 (deprecated)"
-echo "* msys64      MSys 64bit MINGW64 (deprecated)"
-echo "* msysarm     MSys 64bit CLANGARM64"
-echo "* msysclang64 MSys 64bit CLANG64"
-echo "* msysucrt64  MSys 64bit UCRT64"
+echo "* msys64      MSYS2 MINGW64 (deprecated)"
+echo "* msysarm     MSYS2 CLANGARM64"
+echo "* msysclang64 MSYS2 CLANG64"
+echo "* msysucrt64  MSYS2 UCRT64"
 echo "* vcpkg       MSVC"
 echo " "
 echo "Mac:"
@@ -167,11 +166,6 @@ elif [ "$DISTRO" = "openbsd" ]; then
    doas pkg_add $@ git cmake gcc g++ glew icu4c libexecinfo png \
     sdl2-image sdl2-mixer sdl2-ttf minizip
    asio_not_packaged "OpenBSD" "doas" || exit 1
-
-elif [ "$DISTRO" = "msys32" ]; then
-   echo "WARNING: Some msys packages are no longer updated for 32-bit, consider switching to 64-bit!"
-   echo "Installing dependencies for 32-bit Windows..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh i686 $@
 
 elif [ "$DISTRO" = "msys64" ]; then
    echo "WARNING: MSYS2 no longer updates all packages for MINGW64, consider switching to msysucrt64 or msysclang64!"
