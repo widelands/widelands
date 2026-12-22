@@ -18,6 +18,7 @@ then
   MSYSURL="x86_64"
 else 
   echo "Unsupported mingw Architecture. Valid values are: clang-aarch64, clang-x86_64 and ucrt-x86_64."
+  exit 1
 fi
 
 URL_MINGW="https://mirror.msys2.org/mingw/$MINGWURL"
