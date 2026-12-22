@@ -298,10 +298,17 @@ bool Game::run_splayer_scenario_direct(const std::list<std::string>& list_of_sce
 		// If tribe name is empty, pick a random tribe
 		std::string tribe = map().get_scenario_player_tribe(p);
 		if (tribe.empty()) {
-			verb_log_info_time(
-			   get_gametime(), "Setting random tribe for Player %u\n", static_cast<unsigned int>(p));
-			const DescriptionIndex random = RNG::static_rand(descriptions().nr_tribes());
-			tribe = descriptions().get_tribe_descr(random)->name();
+			log_warn_time(get_gametime(),
+			              "Empty tribe for Player %u in scenario, setting random tribe\n",
+			              static_cast<unsigned int>(p));
+			const AllTribes& all_tribes = descriptions().all_tribes();
+			if (all_tribes.empty()) {
+				throw wexception(
+				   "No tribes available to pick a random tribe for Player %u",
+				   static_cast<unsigned int>(p));
+			}
+			const size_t random = RNG::static_rand(all_tribes.size());
+			tribe = all_tribes.at(random).name;
 		}
 		add_player(p, 0, kPlayerColors[p - 1], tribe, map().get_scenario_player_name(p));
 		get_player(p)->set_ai(map().get_scenario_player_ai(p));
