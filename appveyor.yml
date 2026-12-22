@@ -7,7 +7,7 @@
 image: Visual Studio 2026
 
 init:
-  - cmd: "set MINGWPATH=C:\\msys64\\clang64\\bin& set MINGWSUFFIX=clang-x86_64& set MINGWINCLUDE=C:\\msys64\\clang64\\include& set MSYSTEM_NAME=clang64"
+  - cmd: "set MINGWPATH=C:\\msys64\\clang64\\bin& set MINGWSUFFIX=clang-x86_64& set MSYSTEM_NAME=clang64"
 
 install:
   # Installing various utilities
