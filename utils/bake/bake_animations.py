@@ -14,11 +14,16 @@ rectangles. So a building becomes one static picture plus small patches, and a
 ship, where everything moves, becomes tightly cut frames.
 
 Guarantees the engine relies on:
-- The rectangles of a frame never overlap: drawing one over another could not
-  remove what is below it.
+- The rectangles of a frame are drawn in order. Where one covers another one it
+  is opaque, so it replaces what is below. This way the static picture needs no
+  holes for the patches.
 - Every stored rectangle has a border of 1 pixel with its real neighbours, and
   cells are only shared if their neighbours agree too. So bilinear filtering
-  shows no seams at any zoom.
+  shows no seams at any zoom. The bake fails if a border is off by more than
+  twice the tolerance.
+
+The mean of all frames that share a cell is stored. It is never further from any
+of them than the tolerance.
 
 For each atlas and scale this writes <atlas>_<scale>.png, a paletted image, and
 <atlas>_<scale>.lua with the player color strength of each palette entry and
@@ -53,6 +58,8 @@ SCALES = ("0.5", "1", "2", "4")
 MASK_COLORS = (16, 96)
 # Index of the static picture that all frames of an atlas are compared with.
 BASE = 0
+# How many frames are tried as the start of a group
+SEEDS = 6
 
 
 @dataclass
@@ -170,39 +177,90 @@ def most_frequent(frames):
     return winner
 
 
-def find_sources(windows, tolerance):
-    """For each picture and cell, the first picture that shows the same, -1 if it is empty.
+def group(windows, weights, limit):
+    """Splits the windows into few groups in which no value varies by more than the limit.
 
-    windows: pictures, cells, values. Picture BASE is the static picture.
+    Greedy: the group with the biggest weight first. Returns arrays of indices.
+    """
+    flat = windows.astype(np.int16)
+    if (flat.max(0) - flat.min(0)).max() <= limit:
+        return [np.arange(len(flat))]
+    distance = np.stack([np.abs(flat - w).max(1) for w in flat])
+    near = distance <= limit
+    left = np.ones(len(flat), bool)
+    groups = []
+    while left.any():
+        degree = np.where(left, (near & left) @ weights, -1)
+        best = 0, None
+        for seed in np.argsort(-degree, kind="stable")[:SEEDS]:
+            if degree[seed] <= best[0]:
+                break
+            candidates = np.flatnonzero(near[seed] & left)
+            candidates = candidates[np.argsort(distance[seed, candidates], kind="stable")]
+            low, high, members = flat[seed], flat[seed], []
+            for c in candidates:
+                new_low, new_high = np.minimum(low, flat[c]), np.maximum(high, flat[c])
+                if (new_high - new_low).max() <= limit:
+                    low, high = new_low, new_high
+                    members.append(c)
+            if weights[members].sum() > best[0]:
+                best = weights[members].sum(), np.array(members)
+        groups.append(best[1])
+        left[best[1]] = False
+    return groups
+
+
+def find_sources(windows, columns, tolerance):
+    """For each picture and cell the picture that is shown there, -1 if it is empty.
+
+    windows: pictures, cells, values. Picture BASE is the static picture, it gets the biggest group
+    of each cell that fits to its neighbours. Also returns the frames of each group that has several,
+    as (cell, source, frames).
     """
     count, cells = windows.shape[:2]
     source = np.full((count, cells), -1, np.int32)
     empty = windows.max(-1) <= tolerance
-    means = windows.mean(-1, dtype=np.float32)
+    empty[BASE] = True
+    # Two values that are both this far from their middle can be twice as far apart. A bit less,
+    # because the middle is rounded several times.
+    limit = max(2 * tolerance - 3, 0)
+    groups_of = {}
     for cell in range(cells):
-        leaders = []
-        for i in range(count):
-            if empty[i, cell]:
+        frames = np.flatnonzero(~empty[:, cell])
+        if len(frames) == 0:
+            continue
+        unique = {}
+        for i in frames:
+            unique.setdefault(windows[i, cell].tobytes(), []).append(i)
+        members = list(unique.values())
+        weights = np.array([len(m) for m in members])
+        groups = group(windows[[m[0] for m in members], cell], weights, limit)
+        groups = [sorted(i for k in g for i in members[k]) for g in groups]
+        groups_of[cell] = sorted(groups, key=len, reverse=True)
+
+    shared = []
+    static = {}
+    for cell in sorted(groups_of, key=lambda c: -len(groups_of[c][0])):
+        y, x = divmod(cell, columns)
+        around = [
+            static[ny * columns + nx]
+            for ny in range(y - 1, y + 2)
+            for nx in range(max(x - 1, 0), min(x + 2, columns))
+            if ny * columns + nx in static
+        ]
+        for frames in groups_of[cell]:
+            if len(frames) == 1:
+                source[frames, cell] = frames
                 continue
-            window = windows[i, cell]
-            for leader in leaders:
-                if (
-                    abs(means[leader, cell] - means[i, cell]) <= tolerance
-                    and np.abs(windows[leader, cell] - window).max() <= tolerance
-                ):
-                    source[i, cell] = leader
-                    break
-            else:
-                source[i, cell] = i
-                leaders.append(i)
-        # Not worth it if only one frame shows this part of the static picture.
-        users = np.flatnonzero(source[1:, cell] == BASE) + 1
-        if len(users) == 0:
-            source[BASE, cell] = -1
-        elif len(users) == 1:
-            source[users, cell] = users[0]
-            source[BASE, cell] = -1
-    return source
+            leader = frames[0]
+            # If a frame shows both a cell and its neighbour, then their pixels fit together.
+            if cell not in static and all(not near.isdisjoint(frames) for near in around):
+                static[cell] = set(frames)
+                leader = BASE
+            source[frames, cell] = leader
+            source[leader, cell] = leader
+            shared.append((cell, leader, frames))
+    return source, shared
 
 
 def partition(cells):
@@ -284,51 +342,130 @@ def join(rects, cell, quad_cost):
         rects = [r for k, r in enumerate(rects) if k not in (i, j)] + [joined]
 
 
-def make_layout(pictures, cell, tolerance, quad_cost):
-    """pictures: static picture and frames, premultiplied, padded by 1, size a multiple of cell."""
+def grow(area):
+    """Adds the four neighbours of each pixel."""
+    result = area.copy()
+    result[1:] |= area[:-1]
+    result[:-1] |= area[1:]
+    result[:, 1:] |= area[:, :-1]
+    result[:, :-1] |= area[:, 1:]
+    return result
+
+
+def average_groups(shared, pixels, mask, pictures, columns, cell, tolerance):
+    """Stores the mean of each group in its source, so that it is close to all of its frames."""
+
+    def store(index, source, frames, border):
+        y, x = divmod(index, columns)
+        region = np.s_[
+            y * cell + 1 - border : (y + 1) * cell + 1 + border,
+            x * cell + 1 - border : (x + 1) * cell + 1 + border,
+        ]
+        values = original[np.array(frames)][:, *region]
+        margin = max(tolerance - 1, 0)
+        mean = values.mean(0).round().astype(np.int32)
+        mean = np.clip(mean, values.max(0) - margin, values.min(0) + margin).clip(0, 255)
+        alpha = mean[..., 3:4]
+        color = np.where(alpha > 0, (mean[..., :3] * 255 + alpha // 2) // np.maximum(alpha, 1), 0)
+        pixels[source][region] = np.concatenate([color.clip(0, 255), alpha], -1).astype(np.uint8)
+        mask[source][region] = np.where(alpha[..., 0] > 0, mean[..., 4], 0)
+        pictures[source][region] = premultiplied(pixels[source][region], mask[source][region])
+
+    original = pictures.copy()
+    # The static picture is no real frame. Where a neighbour is not part of it, it still needs the
+    # border that the frames have there.
+    for index, source, frames in shared:
+        if source == BASE:
+            store(index, source, frames, 1)
+    for index, source, frames in shared:
+        store(index, source, frames, 0)
+    return original
+
+
+def make_layout(pixels, mask, cell, tolerance, quad_cost):
+    """pixels: static picture and frames, padded by 1, size a multiple of cell. Changes them."""
+    pictures = premultiplied(pixels, mask)
     count, height, width = pictures.shape[:3]
     rows, columns = (height - 2) // cell, (width - 2) // cell
-    windows = np.empty((count, rows * columns, (cell + 2) ** 2 * 5), np.int16)
+    windows = np.empty((count, rows * columns, (cell + 2) ** 2 * 5), np.uint8)
     for y in range(rows):
         for x in range(columns):
             window = pictures[:, y * cell : (y + 1) * cell + 2, x * cell : (x + 1) * cell + 2]
             windows[:, y * columns + x] = window.reshape(count, -1)
-    source = find_sources(windows, tolerance).reshape(count, rows, columns)
+    source, shared = find_sources(windows, columns, tolerance)
     transparent = (windows.max(-1) == 0).reshape(count, rows, columns)
+    del windows
+    original = average_groups(shared, pixels, mask, pictures, columns, cell, tolerance)
+    source = source.reshape(count, rows, columns)
+    for i in np.unique(source[source >= 0]):
+        transparent[i] &= source[i] != i
 
     # Reusing scraps of other frames costs rectangles in every draw, an own copy only pixels.
     for i in range(1, count):
         for leader in np.unique(source[i]):
             if leader in (-1, BASE, i):
                 continue
-            shared = source[i] == leader
-            for r in partition(shared):
+            for r in partition(source[i] == leader):
                 if (r[1] - r[0]) * (r[3] - r[2]) * cell**2 < quad_cost:
                     source[i, r[0] : r[1], r[2] : r[3]] = i
 
     layout = Layout()
     # For each picture its rectangles in cells and their index in layout.stored
     rects_of = []
+    static = source[BASE] == BASE
+    below = np.zeros((height, width), bool)  # Where the static picture shows something
+
+    def store(i, x0, y0, x1, y1):
+        layout.stored.append(Stored(i, int(x0), int(y0), int(x1 - x0), int(y1 - y0)))
+        return len(layout.stored) - 1
+
+    # Cells of each picture that can be drawn over the static picture
+    overlays = np.zeros((count, rows, columns), bool)
     for i in range(count):
         rects = []
         for r in join(partition(source[i] == i), cell, quad_cost):
-            content = pictures[i, r[0] * cell : r[1] * cell + 2, r[2] * cell : r[3] * cell + 2, :, 3]
-            ys, xs = np.flatnonzero(content.any(1)), np.flatnonzero(content.any(0))
+            top, left = r[0] * cell, r[2] * cell
+            region = np.s_[top : r[1] * cell + 2, left : r[3] * cell + 2]
+            content = pictures[i][region]
+            inner = np.s_[top + 1 : r[1] * cell + 1, left + 1 : r[3] * cell + 1]
+            if i != BASE and (
+                static[r[0] : r[1], r[2] : r[3]].any()
+                and ((content[..., 3] == 255) | ~below[region]).all()
+            ):
+                # Opaque, or nothing is below: draw it over the static picture. So it only needs
+                # the part that differs from it, in any of the frames that show it.
+                users = np.flatnonzero((source[:, r[0] : r[1], r[2] : r[3]] == i).any((1, 2)))
+                # Padded by 1 like the region
+                changed = np.zeros(content.shape[:2], bool)
+                for j in users:
+                    where = (source[j, r[0] : r[1], r[2] : r[3]] == i) | (j == i)
+                    where = grow(np.pad(where.repeat(cell, 0).repeat(cell, 1), 1))
+                    differs = (
+                        np.abs(original[j][region] - pictures[BASE][region]).max(-1) > tolerance
+                    )
+                    changed |= where & differs
+                unknown = ~static[r[0] : r[1], r[2] : r[3]]
+                unknown = np.pad(unknown.repeat(cell, 0).repeat(cell, 1), 1)
+                changed |= unknown & (content[..., 3] > 0)
+                # The pixels next to a change belong to the patch too, so that filtering gives the
+                # same on both sides of its edge.
+                changed = grow(changed)[1:-1, 1:-1]
+                ys, xs = np.flatnonzero(changed.any(1)), np.flatnonzero(changed.any(0))
+                if len(ys):
+                    index = store(i, left + xs[0], top + ys[0], left + xs[-1] + 1, top + ys[-1] + 1)
+                    rects.append((r, index))
+                overlays[i, r[0] : r[1], r[2] : r[3]] = True
+                continue
+            ys = np.flatnonzero(content[..., 3].any(1))
+            xs = np.flatnonzero(content[..., 3].any(0))
             if len(ys) == 0:
                 continue
             # One transparent pixel around the content, for smooth edges.
             y0, y1 = max(ys[0] - 2, 0), min(ys[-1] + 1, (r[1] - r[0]) * cell)
             x0, x1 = max(xs[0] - 2, 0), min(xs[-1] + 1, (r[3] - r[2]) * cell)
-            rects.append((r, len(layout.stored)))
-            layout.stored.append(
-                Stored(
-                    i,
-                    r[2] * cell + int(x0),
-                    r[0] * cell + int(y0),
-                    int(x1 - x0),
-                    int(y1 - y0),
-                )
-            )
+            rects.append((r, store(i, left + x0, top + y0, left + x1, top + y1)))
+            if i == BASE:
+                below[region] |= content[..., 3] > 0
         rects_of.append(rects)
 
     def add_quad(quads, rect, index):
@@ -339,23 +476,46 @@ def make_layout(pictures, cell, tolerance, quad_cost):
             quads.append((index, x0, y0, x1 - x0, y1 - y0))
 
     for i in range(1, count):
-        quads = []
+        patches = []
         todo = source[i] >= 0
         free = transparent[i].copy()
+        over = np.zeros_like(todo)
         for r, index in rects_of[i]:
-            add_quad(quads, r, index)
-            todo[r[0] : r[1], r[2] : r[3]] = False
-            free[r[0] : r[1], r[2] : r[3]] = False
+            add_quad(patches, r, index)
+        # They cover all their cells, also those that belong to others, if they are not trimmed.
+        own = overlays[i].copy()
+        for r, _ in rects_of[i]:
+            own[r[0] : r[1], r[2] : r[3]] = True
+        todo &= ~own
+        free &= ~own
+        over |= overlays[i]
         for leader in np.unique(source[i][todo]):
+            if leader == BASE:
+                continue
             wanted = todo & (source[i] == leader)
+            over |= wanted & overlays[leader]
             for r, index in rects_of[leader]:
                 inside = np.zeros_like(wanted)
                 inside[r[0] : r[1], r[2] : r[3]] = True
                 allowed = free & transparent[leader] & inside
                 for piece in cover(wanted & inside, allowed):
-                    add_quad(quads, piece, index)
+                    add_quad(patches, piece, index)
                     free[piece[0] : piece[1], piece[2] : piece[3]] = False
-        layout.quads.append(quads)
+            todo &= ~wanted
+        # What is drawn over the static picture hides it completely. So it needs no holes there.
+        hidden = np.zeros((rows * cell, columns * cell), bool)
+        for index, x, y, w, h in patches:
+            hidden[y : y + h, x : x + w] = True
+        hidden = hidden.reshape(rows, cell, columns, cell).all((1, 3))
+        wanted = (todo & (source[i] == BASE)) | (over & static & ~hidden)
+        quads = []
+        for r, index in rects_of[BASE]:
+            inside = np.zeros_like(wanted)
+            inside[r[0] : r[1], r[2] : r[3]] = True
+            allowed = inside & (over & (static | hidden) | free & transparent[BASE])
+            for piece in cover(wanted & inside, allowed):
+                add_quad(quads, piece, index)
+        layout.quads.append(quads + patches)
 
     # The trimmed frames drop rectangles nobody uses.
     used = sorted({q[0] for quads in layout.quads for q in quads})
@@ -494,6 +654,7 @@ def quantize(pixels, mask, visible_often, dithering):
         indices[where] = len(palette) + part
         palette = np.concatenate([palette, colors])
         strength = np.concatenate([strength, strengths])
+    palette[palette[:, 3] >= 250, 3] = 255
     return indices, palette, strength
 
 
@@ -523,11 +684,10 @@ def write_lua(path, strength, animations, layout):
     path.write_text("\n".join(lines))
 
 
-def rebuild(indices, palette, strength, layout, dx, dy, first, shape):
+def rebuild(indices, palette, strength, layout, dx, dy, first, shape, exact):
     """The frames of one animation, the way the engine draws them."""
     pixels = np.zeros(shape + (4,), np.uint8)
     mask = np.zeros(shape, np.uint8)
-    drawn = np.zeros(shape, np.uint8)
     for i in range(shape[0]):
         for index, x, y, w, h in layout.quads[first + i]:
             s = layout.stored[index]
@@ -537,17 +697,94 @@ def rebuild(indices, palette, strength, layout, dx, dy, first, shape):
             y0, x0 = max(y - dy, 0), max(x - dx, 0)
             y1, x1 = min(y - dy + h, shape[1]), min(x - dx + w, shape[2])
             part = part[y0 - y + dy : y1 - y + dy, x0 - x + dx : x1 - x + dx]
-            pixels[i, y0:y1, x0:x1] = palette[part]
+            new, below = palette[part], pixels[i, y0:y1, x0:x1]
+            covers = (new[..., 3] < 255) & (below[..., 3] > 0)
+            if exact and covers.any():
+                raise AssertionError("A transparent rectangle covers another one")
+            # Only the palette can make opaque pixels slightly transparent. What is below shines
+            # through, it is opaque.
+            alpha = new[..., 3:].astype(np.uint16)
+            blended = (new * alpha + below * (255 - alpha) + 127) // 255
+            blended[..., 3] = np.maximum(new[..., 3], below[..., 3])
+            pixels[i, y0:y1, x0:x1] = np.where(covers[..., None], blended, new)
             mask[i, y0:y1, x0:x1] = strength[part]
-            drawn[i, y0:y1, x0:x1] += 1
-    if drawn.max(initial=0) > 1:
-        raise AssertionError("Rectangles of a frame overlap")
     return pixels, mask
+
+
+def worst_seam(atlas, atlas_mask, original, layout, dx, dy, first):
+    """How far the pixels around each rectangle in the atlas are from the real neighbours."""
+    worst = 0
+    count, height, width = original.shape[:3]
+    for i in range(count):
+        frame = np.zeros((height + 2, width + 2, 5), np.int16)
+        frame[1:-1, 1:-1] = original[i]
+        quads = layout.quads[first + i]
+        owner = np.full((height + 2, width + 2), -1, np.int32)
+        for number, (_, x, y, w, h) in enumerate(quads):
+            x0, y0 = max(x - dx + 1, 0), max(y - dy + 1, 0)
+            owner[y0 : max(y - dy + 1 + h, 0), x0 : max(x - dx + 1 + w, 0)] = number
+        for number, (index, x, y, w, h) in enumerate(quads):
+            s = layout.stored[index]
+            ax, ay = s.atlas_x + x - s.x, s.atlas_y + y - s.y
+            fx, fy = x - dx + 1, y - dy + 1  # In the frame that is padded by 1
+            for along_x, inner, outer in (
+                (True, 0, -1),
+                (True, h - 1, h),
+                (False, 0, -1),
+                (False, w - 1, w),
+            ):
+                along = np.arange(w if along_x else h)
+                ix, iy = (along, np.full_like(along, inner))[:: 1 if along_x else -1]
+                ox, oy = (along, np.full_like(along, outer))[:: 1 if along_x else -1]
+                inside = (fx + ox >= 0) & (fx + ox < width + 2) & (fy + oy >= 0)
+                inside &= (fy + oy < height + 2) & (fx + ix >= 0) & (fx + ix < width + 2)
+                inside &= (fy + iy >= 0) & (fy + iy < height + 2)
+                ix, iy, ox, oy = ix[inside], iy[inside], ox[inside], oy[inside]
+                visible = owner[fy + iy, fx + ix] == number
+                ix, iy, ox, oy = ix[visible], iy[visible], ox[visible], oy[visible]
+                if len(ix):
+                    there = premultiplied(atlas[ay + oy, ax + ox], atlas_mask[ay + oy, ax + ox])
+                    worst = max(worst, int(np.abs(there - frame[fy + oy, fx + ox]).max()))
+    return worst
 
 
 def psnr(a, b, visible):
     error = ((a.astype(np.float32) - b)[visible] ** 2).mean() if visible.any() else 0
     return 10 * math.log10(255**2 / max(error, 1e-6))
+
+
+def align(animations, positions, tolerance, reach):
+    """Shifts animations by some pixels to where most of their pixels agree with another one.
+
+    Hotspots are whole pixels of scale 1, so the same building can be at slightly different places.
+    """
+    order = sorted(range(len(animations)), key=lambda i: -len(animations[i].mask))
+    pictures = [premultiplied(a.pixels[0], a.mask[0]) for a in animations]
+    result = list(positions)
+    random = np.random.default_rng(0)
+    for number, i in enumerate(order[1:], 1):
+        ys, xs = np.nonzero(pictures[i][..., 3] > tolerance)
+        if len(ys) == 0:
+            continue
+        chosen = random.choice(len(ys), min(len(ys), 4000), replace=False)
+        ys, xs = ys[chosen], xs[chosen]
+        values = pictures[i][ys, xs]
+        best = 0, positions[i]
+        for j in order[:number]:
+            other = pictures[j]
+            for dy in range(-reach, reach + 1):
+                for dx in range(-reach, reach + 1):
+                    x, y = positions[i][0] + dx, positions[i][1] + dy
+                    oy, ox = ys + y - result[j][1], xs + x - result[j][0]
+                    valid = (oy >= 0) & (oy < other.shape[0]) & (ox >= 0) & (ox < other.shape[1])
+                    same = np.abs(other[oy[valid], ox[valid]] - values[valid]).max(-1) <= tolerance
+                    # No shift without a clear reason.
+                    score = np.count_nonzero(same) - (abs(dx) + abs(dy)) * 0.01
+                    if score > best[0]:
+                        best = score, (x, y)
+        result[i] = best[1]
+    left, top = min(x for x, _ in result), min(y for _, y in result)
+    return [(x - left, y - top) for x, y in result]
 
 
 def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
@@ -558,15 +795,17 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
         raise ValueError(f"{name}: some animations have no images for scale {scale}")
     quad_cost = quad_cost * float(scale) ** 2
 
-    # One canvas for all, with the hotspots on top of each other.
+    # One canvas for all, with the hotspots on top of each other, or close to that.
     left = max(a.hotspot[0] for a in animations)
     top = max(a.hotspot[1] for a in animations)
-    placed = [(a, left - a.hotspot[0], top - a.hotspot[1]) for a in animations]
+    positions = [(left - a.hotspot[0], top - a.hotspot[1]) for a in animations]
+    positions = align(animations, positions, tolerance, math.ceil(4 * float(scale)))
+    placed = [(a, *position) for a, position in zip(animations, positions)]
     width = max(dx + a.mask.shape[2] for a, dx, _ in placed)
     height = max(dy + a.mask.shape[1] for a, _, dy in placed)
     count = sum(len(a.mask) for a in animations)
     best = None
-    for cell in {"0.5": (8,), "1": (8, 16), "2": (8, 16, 32), "4": (16, 32)}[scale]:
+    for cell in {"0.5": (4, 8), "1": (4, 8, 16), "2": (8, 16, 32), "4": (8, 16, 32)}[scale]:
         # Padded by 1, a multiple of the cell inside of it.
         size = tuple(math.ceil(v / cell) * cell + 2 for v in (height, width))
         pixels = np.zeros((count + 1, *size, 4), np.uint8)
@@ -577,12 +816,10 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
             region = np.s_[frame : frame + n, dy + 1 : dy + 1 + h, dx + 1 : dx + 1 + w]
             pixels[region], mask[region] = a.pixels, a.mask
             frame += n
-        pictures = premultiplied(pixels, mask)
-        winner = most_frequent(pictures[1:])[None]
+        winner = most_frequent(premultiplied(pixels[1:], mask[1:]))[None]
         pixels[BASE] = np.take_along_axis(pixels[1:], winner[..., None], 0)[0]
         mask[BASE] = np.take_along_axis(mask[1:], winner, 0)[0]
-        pictures[BASE] = premultiplied(pixels[BASE], mask[BASE])
-        layout = make_layout(pictures[..., None, :], cell, tolerance, quad_cost)
+        layout = make_layout(pixels, mask, cell, tolerance, quad_cost)
         # A quad per frame may cost at most 1% more pixels.
         score = layout.area() * (1 + 0.01 * layout.mean_quads())
         if best is None or score < best[0]:
@@ -612,7 +849,7 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
     write_lua(target.with_suffix(".lua"), strength, placed, layout)
 
     # How far is the result from the original, with and without the palette?
-    exact, final = [], []
+    exact, final, seams = [], [], []
     frame = 0
     numbers = np.arange(atlas_h * atlas_w).reshape(atlas_h, atlas_w)
     for a, dx, dy in placed:
@@ -621,14 +858,28 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
         original = premultiplied(a.pixels, a.mask)
         baked = premultiplied(
             *rebuild(
-                numbers, atlas.reshape(-1, 4), atlas_mask.reshape(-1), layout, dx, dy, frame, shape
+                numbers,
+                atlas.reshape(-1, 4),
+                atlas_mask.reshape(-1),
+                layout,
+                dx,
+                dy,
+                frame,
+                shape,
+                True,
             )
         )
         worst = int(np.abs(baked - original).max())
         if worst > tolerance:
             raise AssertionError(f"{a.name}: baked frames differ by {worst}")
+        seam = worst_seam(atlas, atlas_mask, original, layout, dx, dy, frame)
+        if seam > 2 * tolerance:
+            raise AssertionError(f"{a.name}: seams differ by {seam}")
+        seams.append(seam)
         exact.append((psnr(baked[..., :4], original[..., :4], visible), worst))
-        shown = premultiplied(*rebuild(indices, palette, strength, layout, dx, dy, frame, shape))
+        shown = premultiplied(
+            *rebuild(indices, palette, strength, layout, dx, dy, frame, shape, False)
+        )
         final.append(psnr(shown[..., :4], original[..., :4], visible))
         frame += len(a.mask)
     original_area = sum(a.mask.size for a in animations)
@@ -644,6 +895,7 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
         most_quads=max(map(len, layout.quads)),
         baked=min(e[0] for e in exact),
         worst=max(e[1] for e in exact),
+        seam=max(seams),
         final=min(final),
         bytes=target.stat().st_size + target.with_suffix(".lua").stat().st_size,
     )
@@ -663,7 +915,7 @@ def main():
     parser.add_argument(
         "--quad-cost",
         type=float,
-        default=256,
+        default=64,
         help="pixels at scale 1 worth storing to draw one rectangle less",
     )
     args = parser.parse_args()
@@ -692,14 +944,14 @@ def main():
 
     print(
         f"{'atlas':10} {'scale':>5} {'cell':>4} {'frames':>6} {'size':>10} {'area':>5} "
-        f"{'rects/frame':>11} {'max':>3} {'baked dB':>8} {'worst':>5} {'palette dB':>10} "
+        f"{'rects/frame':>11} {'max':>3} {'baked dB':>8} {'worst':>5} {'seam':>4} {'palette dB':>10} "
         f"{'today MB':>8} {'baked MB':>8} {'disk kB':>7}"
     )
     for r in results:
         print(
             f"{r['atlas']:10} {r['scale']:>5} {r['cell']:4} {r['frames']:6} {r['size']:>10} "
             f"{r['area'] / r['original']:5.0%} {r['quads']:11.1f} {r['most_quads']:3} "
-            f"{r['baked']:8.1f} {r['worst']:5} {r['final']:10.1f} "
+            f"{r['baked']:8.1f} {r['worst']:5} {r['seam']:4} {r['final']:10.1f} "
             f"{r['original'] * 8 / 1e6:8.1f} {r['area'] / 1e6:8.2f} {r['bytes'] / 1e3:7.0f}"
         )
 

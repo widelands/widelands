@@ -45,6 +45,41 @@ BakedAtlas IMPLEMENTATION
 ==============================================================================
 */
 
+namespace {
+// The parts of the quads that are not covered by a later one.
+std::vector<BlitQuad> without_overlaps(const std::vector<BlitQuad>& quads) {
+	std::vector<BlitQuad> result;
+	for (const BlitQuad& top : quads) {
+		std::vector<BlitQuad> visible;
+		for (const BlitQuad& quad : result) {
+			const Recti& r = quad.rect;
+			const int left = std::max(r.x, top.rect.x);
+			const int right = std::min(r.x + r.w, top.rect.x + top.rect.w);
+			const int upper = std::max(r.y, top.rect.y);
+			const int lower = std::min(r.y + r.h, top.rect.y + top.rect.h);
+			if (left >= right || upper >= lower) {
+				visible.push_back(quad);
+				continue;
+			}
+			const auto keep = [&visible, &quad, &r](int x0, int y0, int x1, int y1) {
+				if (x0 < x1 && y0 < y1) {
+					visible.push_back(
+					   BlitQuad{Recti(x0, y0, x1 - x0, y1 - y0),
+					            Vector2i(quad.source.x + x0 - r.x, quad.source.y + y0 - r.y)});
+				}
+			};
+			keep(r.x, r.y, r.x + r.w, upper);
+			keep(r.x, upper, left, lower);
+			keep(right, upper, r.x + r.w, lower);
+			keep(r.x, lower, r.x + r.w, r.y + r.h);
+		}
+		visible.push_back(top);
+		result = std::move(visible);
+	}
+	return result;
+}
+}  // namespace
+
 BakedAtlas::BakedAtlas(const std::string& path)
    : path_(path), use_palette_(get_config_bool("baked_palettes", true)) {
 }
@@ -177,9 +212,17 @@ void BakedAtlas::blit(const std::vector<BlitQuad>& frame,
 	const BlitMode blit_mode = use_palette_ ?
 	                              (blended ? BlitMode::kPalettedBlended : BlitMode::kPaletted) :
 	                              (blended ? BlitMode::kBlendedWithMask : BlitMode::kDirect);
-	target->blit_quads(destination_rect, source_rect, frame, *texture_,
-	                   use_palette_ || blended ? palette_or_mask_.get() : nullptr, blend, blit_mode,
-	                   blend_mode);
+	const auto draw = [&](const std::vector<BlitQuad>& quads) {
+		target->blit_quads(destination_rect, source_rect, quads, *texture_,
+		                   use_palette_ || blended ? palette_or_mask_.get() : nullptr, blend,
+		                   blit_mode, blend_mode);
+	};
+	if (blended || opacity >= 1.f) {
+		draw(frame);
+	} else {
+		// What a quad covers would shine through.
+		draw(without_overlaps(frame));
+	}
 }
 
 std::unique_ptr<const Texture> BakedAtlas::frame_texture(const Layout& layout,
