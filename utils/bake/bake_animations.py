@@ -20,7 +20,7 @@ Guarantees the engine relies on:
 - Every stored rectangle has a border of 1 pixel with its real neighbours, and
   cells are only shared if their neighbours agree too. So bilinear filtering
   shows no seams at any zoom. The bake fails if a border is off by more than
-  twice the tolerance.
+  three times the tolerance.
 
 The mean of all frames that share a cell is stored. It is never further from any
 of them than the tolerance.
@@ -873,7 +873,8 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
         if worst > tolerance:
             raise AssertionError(f"{a.name}: baked frames differ by {worst}")
         seam = worst_seam(atlas, atlas_mask, original, layout, dx, dy, frame)
-        if seam > 2 * tolerance:
+        # A mean is this far from its frames at most, and they are twice as far from each other.
+        if seam > 3 * tolerance:
             raise AssertionError(f"{a.name}: seams differ by {seam}")
         seams.append(seam)
         exact.append((psnr(baked[..., :4], original[..., :4], visible), worst))
