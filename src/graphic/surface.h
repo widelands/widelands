@@ -50,8 +50,9 @@ public:
 	                  const Rectf& src_rect,
 	                  const RGBColor& blend);
 
-	/// Draws the part 'src_rect' of a picture that is composed of 'quads', which must not overlap.
-	/// They are drawn as one object and without seams, no matter how 'dst' scales the picture.
+	/// Draws the part 'src_rect' of a picture that is composed of 'quads'. Later quads are drawn
+	/// over earlier ones. They are drawn as one object and without seams, no matter how 'dst' scales
+	/// the picture.
 	/// 'image' contains the pixels. 'mask' is the player color mask or, for the paletted modes, the
 	/// palette. It can be nullptr for BlitMode::kDirect.
 	void blit_quads(const Rectf& dst,

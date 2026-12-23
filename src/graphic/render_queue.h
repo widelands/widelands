@@ -101,7 +101,7 @@ public:
 		BlitData mask;
 		RGBAColor blend;
 		Rectf destination_rect;
-		// If not empty, these are drawn instead of 'destination_rect'. They must not overlap.
+		// If not empty, these are drawn in this order instead of 'destination_rect'.
 		std::vector<GlQuad> quads;
 	};
 
