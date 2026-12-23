@@ -236,8 +236,8 @@ InputQueueDisplay::InputQueueDisplay(UI::Panel* parent,
      priority_(&hbox_,
                0,
                0,
-               5 * kButtonSize,
-               kButtonSize,
+               5 * kButtonSize,  // 5 colored sections, one per ware priority
+               default_slider_breadth_large(),
                0,
                4,
                has_priority_ ?
@@ -793,9 +793,9 @@ void InputQueueDisplay::draw(RenderTarget& r) {
 	if (has_priority_ && !is_collapsed()) {
 		const int x = hbox_.get_x() + priority_.get_x();
 		for (size_t i = 0; i < 5; ++i) {
-			r.fill_rect(Recti(x + i * kButtonSize, hbox_.get_y() + kButtonSize * 2 / 5, kButtonSize,
-			                  kButtonSize / 5),
-			            kPriorityColors[i], BlendMode::Default);
+			r.fill_rect(
+			   Recti(x + i * kButtonSize, hbox_.get_y() + hbox_.get_h() / 2 - 2, kButtonSize, 4),
+			   kPriorityColors[i], BlendMode::Default);
 		}
 	}
 

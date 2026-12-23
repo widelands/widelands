@@ -284,6 +284,10 @@ public:
 	}
 	uint32_t get_eff_w() const;
 
+	[[nodiscard]] UI::ButtonStyle button_style() const {
+		return button_style_;
+	}
+
 	/// Adjust the desired size to fit the height needed for the number of entries.
 	/// If entries == 0, the current entries are used.
 	void fit_height(uint32_t entries = 0);
