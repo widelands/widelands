@@ -232,7 +232,8 @@ void fill_parameter_vector() {
 	    false},
 	   {"", "maximized", "", _("Start the game in a maximized window."), false},
 	   {"", "baked_palettes", _("[true*|false]"),
-	    _("Whether baked animations keep their colors as palette indices in graphics memory."), true},
+	    _("Whether baked animations keep their colors as palette indices in graphics memory."),
+	    true},
 	   {"", "xres",
 	    /** TRANSLATORS: A placeholder for window width */
 	    _("x"),

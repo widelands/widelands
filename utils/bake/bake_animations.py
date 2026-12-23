@@ -37,6 +37,7 @@ Spec:
     columns = 8                       # For sprite sheets
     frames = 60
     hotspot = [48, 70]
+
 """
 
 import argparse
@@ -53,7 +54,7 @@ from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = None
 
-SCALES = ("0.5", "1", "2", "4")
+SCALES = ('0.5', '1', '2', '4')
 # Palette entries for the pixels that show the player color, fewest and most.
 MASK_COLORS = (16, 96)
 # Index of the static picture that all frames of an atlas are compared with.
@@ -100,7 +101,7 @@ class Layout:
 
 
 def load_rgba(path):
-    pixels = np.asarray(Image.open(path).convert("RGBA")).copy()
+    pixels = np.asarray(Image.open(path).convert('RGBA')).copy()
     pixels[pixels[..., 3] == 0] = 0
     return pixels
 
@@ -109,28 +110,28 @@ def load_mask(path, shape):
     """The strength as the shader sees it, red * alpha."""
     if not Path(path).exists():
         return np.zeros(shape, np.uint8)
-    pixels = np.asarray(Image.open(path).convert("RGBA")).astype(np.uint16)
+    pixels = np.asarray(Image.open(path).convert('RGBA')).astype(np.uint16)
     return ((pixels[..., 0] * pixels[..., 3] + 127) // 255).astype(np.uint8)
 
 
 def load_animation(name, spec, scale, root):
-    pattern = spec.get(f"images_{scale}", spec["images"]).replace("{scale}", scale)
+    pattern = spec.get(f"images_{scale}", spec['images']).replace('{scale}', scale)
     path = str(root / pattern)
-    count = spec["frames"]
-    if "*" in path:
-        files = sorted(f for f in glob.glob(path) if not f.endswith("_pc.png"))
+    count = spec['frames']
+    if '*' in path:
+        files = sorted(f for f in glob.glob(path) if not f.endswith('_pc.png'))
         if not files:
             return None
         if len(files) != count:
             raise ValueError(f"{path}: expected {count} frames, found {len(files)}")
         pixels = np.stack([load_rgba(f) for f in files])
-        mask = np.stack([load_mask(f[:-4] + "_pc.png", pixels.shape[1:3]) for f in files])
+        mask = np.stack([load_mask(f[:-4] + '_pc.png', pixels.shape[1:3]) for f in files])
     else:
         if not Path(path).exists():
             return None
         sheet = load_rgba(path)
-        sheet_mask = load_mask(path[:-4] + "_pc.png", sheet.shape[:2])
-        columns = spec.get("columns", 1)
+        sheet_mask = load_mask(path[:-4] + '_pc.png', sheet.shape[:2])
+        columns = spec.get('columns', 1)
         rows = math.ceil(count / columns)
         h, w = sheet.shape[0] // rows, sheet.shape[1] // columns
         if (h * rows, w * columns) != sheet.shape[:2]:
@@ -142,7 +143,7 @@ def load_animation(name, spec, scale, root):
 
         pixels, mask = cut(sheet), cut(sheet_mask)
     mask[pixels[..., 3] == 0] = 0
-    hotspot = tuple(math.floor(v * float(scale)) for v in spec["hotspot"])
+    hotspot = tuple(math.floor(v * float(scale)) for v in spec['hotspot'])
     return Animation(name, pixels, mask, hotspot)
 
 
@@ -178,9 +179,11 @@ def most_frequent(frames):
 
 
 def group(windows, weights, limit):
-    """Splits the windows into few groups in which no value varies by more than the limit.
+    """Splits the windows into few groups in which no value varies by more than
+    the limit.
 
     Greedy: the group with the biggest weight first. Returns arrays of indices.
+
     """
     flat = windows.astype(np.int16)
     if (flat.max(0) - flat.min(0)).max() <= limit:
@@ -192,11 +195,11 @@ def group(windows, weights, limit):
     while left.any():
         degree = np.where(left, (near & left) @ weights, -1)
         best = 0, None
-        for seed in np.argsort(-degree, kind="stable")[:SEEDS]:
+        for seed in np.argsort(-degree, kind='stable')[:SEEDS]:
             if degree[seed] <= best[0]:
                 break
             candidates = np.flatnonzero(near[seed] & left)
-            candidates = candidates[np.argsort(distance[seed, candidates], kind="stable")]
+            candidates = candidates[np.argsort(distance[seed, candidates], kind='stable')]
             low, high, members = flat[seed], flat[seed], []
             for c in candidates:
                 new_low, new_high = np.minimum(low, flat[c]), np.maximum(high, flat[c])
@@ -264,7 +267,8 @@ def find_sources(windows, columns, tolerance):
 
 
 def partition(cells):
-    """Splits a set of cells, a 2D bool array, into rectangles (y0, y1, x0, x1)."""
+    """Splits a set of cells, a 2D bool array, into rectangles (y0, y1, x0,
+    x1)."""
 
     def by_rows(grid):
         result, active = [], {}
@@ -286,7 +290,8 @@ def partition(cells):
 
 
 def cover(wanted, allowed):
-    """Few rectangles (y0, y1, x0, x1) that cover all wanted cells and no cell that is not allowed."""
+    """Few rectangles (y0, y1, x0, x1) that cover all wanted cells and no cell
+    that is not allowed."""
     wanted, allowed = wanted.copy(), allowed | wanted
     result = []
     while wanted.any():
@@ -315,7 +320,8 @@ def cover(wanted, allowed):
 
 
 def join(rects, cell, quad_cost):
-    """Joins rectangles where storing more pixels is cheaper than one more rectangle."""
+    """Joins rectangles where storing more pixels is cheaper than one more
+    rectangle."""
 
     def cost(r):
         return ((r[1] - r[0]) * cell + 2) * ((r[3] - r[2]) * cell + 2) + quad_cost
@@ -353,7 +359,8 @@ def grow(area):
 
 
 def average_groups(shared, pixels, mask, pictures, columns, cell, tolerance):
-    """Stores the mean of each group in its source, so that it is close to all of its frames."""
+    """Stores the mean of each group in its source, so that it is close to all
+    of its frames."""
 
     def store(index, source, frames, border):
         y, x = divmod(index, columns)
@@ -529,7 +536,8 @@ def make_layout(pixels, mask, cell, tolerance, quad_cost):
 
 
 def pack(sizes):
-    """Places rectangles, returns their positions and the size of the smallest atlas found."""
+    """Places rectangles, returns their positions and the size of the smallest
+    atlas found."""
     order = sorted(range(len(sizes)), key=lambda i: (-sizes[i][1], -sizes[i][0]))
     total = sum(w * h for w, h in sizes)
     widest = max(w for w, _ in sizes)
@@ -603,7 +611,11 @@ def cluster(values, weights, count):
 
 
 def quantize_part(pixels, wanted, visible_often, colors, dithering):
-    """Quantizes only the wanted pixels. Returns indices for the whole picture and the palette."""
+    """Quantizes only the wanted pixels.
+
+    Returns indices for the whole picture and the palette.
+
+    """
     height, width = wanted.shape
     part = np.where(wanted[..., None], pixels, 0).astype(np.uint8)
     # What more frames show counts more for the choice of the colors.
@@ -625,7 +637,8 @@ def quantize_part(pixels, wanted, visible_often, colors, dithering):
 
 
 def quantize(pixels, mask, visible_often, dithering):
-    """Returns indices, palette (n x RGBA) and the player color strength of each entry."""
+    """Returns indices, palette (n x RGBA) and the player color strength of
+    each entry."""
     masked = mask > 0
     # imagequant knows nothing about strengths, so it only gets the pixels that have the full one.
     full = (mask == 255) & (pixels[..., 3] == 255)
@@ -659,10 +672,10 @@ def quantize(pixels, mask, visible_often, dithering):
 
 
 def write_lua(path, strength, animations, layout):
-    lines = ["-- Generated by utils/bake/bake_animations.py, do not edit.", "return {"]
+    lines = ['-- Generated by utils/bake/bake_animations.py, do not edit.', 'return {']
     if strength.any():
         lines.append(f"   playercolor = {{ {', '.join(map(str, strength))} }},")
-    lines.append("   animations = {")
+    lines.append('   animations = {')
     frame = 0
     for animation, dx, dy in animations:
         count, height, width = animation.mask.shape
@@ -670,7 +683,7 @@ def write_lua(path, strength, animations, layout):
             f"      {animation.name} = {{",
             f"         width = {width},",
             f"         height = {height},",
-            "         frames = {",
+            '         frames = {',
         ]
         for quads in layout.quads[frame : frame + count]:
             numbers = []
@@ -679,9 +692,9 @@ def write_lua(path, strength, animations, layout):
                 numbers += [s.atlas_x + x - s.x, s.atlas_y + y - s.y, w, h, x - dx, y - dy]
             lines.append(f"            {{ {', '.join(map(str, numbers))} }},")
         frame += count
-        lines += ["         },", "      },"]
-    lines += ["   },", "}", ""]
-    path.write_text("\n".join(lines))
+        lines += ['         },', '      },']
+    lines += ['   },', '}', '']
+    path.write_text('\n'.join(lines))
 
 
 def rebuild(indices, palette, strength, layout, dx, dy, first, shape, exact):
@@ -700,7 +713,7 @@ def rebuild(indices, palette, strength, layout, dx, dy, first, shape, exact):
             new, below = palette[part], pixels[i, y0:y1, x0:x1]
             covers = (new[..., 3] < 255) & (below[..., 3] > 0)
             if exact and covers.any():
-                raise AssertionError("A transparent rectangle covers another one")
+                raise AssertionError('A transparent rectangle covers another one')
             # Only the palette can make opaque pixels slightly transparent. What is below shines
             # through, it is opaque.
             alpha = new[..., 3:].astype(np.uint16)
@@ -712,7 +725,8 @@ def rebuild(indices, palette, strength, layout, dx, dy, first, shape, exact):
 
 
 def worst_seam(atlas, atlas_mask, original, layout, dx, dy, first):
-    """How far the pixels around each rectangle in the atlas are from the real neighbours."""
+    """How far the pixels around each rectangle in the atlas are from the real
+    neighbours."""
     worst = 0
     count, height, width = original.shape[:3]
     for i in range(count):
@@ -754,9 +768,12 @@ def psnr(a, b, visible):
 
 
 def align(animations, positions, tolerance, reach):
-    """Shifts animations by some pixels to where most of their pixels agree with another one.
+    """Shifts animations by some pixels to where most of their pixels agree
+    with another one.
 
-    Hotspots are whole pixels of scale 1, so the same building can be at slightly different places.
+    Hotspots are whole pixels of scale 1, so the same building can be at
+    slightly different places.
+
     """
     order = sorted(range(len(animations)), key=lambda i: -len(animations[i].mask))
     pictures = [premultiplied(a.pixels[0], a.mask[0]) for a in animations]
@@ -805,7 +822,7 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
     height = max(dy + a.mask.shape[1] for a, _, dy in placed)
     count = sum(len(a.mask) for a in animations)
     best = None
-    for cell in {"0.5": (4, 8), "1": (4, 8, 16), "2": (8, 16, 32), "4": (8, 16, 32)}[scale]:
+    for cell in {'0.5': (4, 8), '1': (4, 8, 16), '2': (8, 16, 32), '4': (8, 16, 32)}[scale]:
         # Padded by 1, a multiple of the cell inside of it.
         size = tuple(math.ceil(v / cell) * cell + 2 for v in (height, width))
         pixels = np.zeros((count + 1, *size, 4), np.uint8)
@@ -842,11 +859,11 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
         visible_often[y : y + s.h + 2, x : x + s.w + 2] = np.clip(round(total / (s.w * s.h)), 1, 8)
     indices, palette, strength = quantize(atlas, atlas_mask, visible_often, dithering)
 
-    image = Image.fromarray(indices, "P")
+    image = Image.fromarray(indices, 'P')
     image.putpalette(palette[:, :3].tobytes())
     target = out / f"{name}_{scale}.png"
     image.save(target, optimize=True, transparency=palette[:, 3].tobytes())
-    write_lua(target.with_suffix(".lua"), strength, placed, layout)
+    write_lua(target.with_suffix('.lua'), strength, placed, layout)
 
     # How far is the result from the original, with and without the palette?
     exact, final, seams = [], [], []
@@ -898,7 +915,7 @@ def bake(name, specs, scale, root, out, tolerance, dithering, quad_cost):
         worst=max(e[1] for e in exact),
         seam=max(seams),
         final=min(final),
-        bytes=target.stat().st_size + target.with_suffix(".lua").stat().st_size,
+        bytes=target.stat().st_size + target.with_suffix('.lua').stat().st_size,
     )
 
 
@@ -906,24 +923,24 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("spec", type=Path)
-    parser.add_argument("--out", type=Path, help="instead of the directory in the spec")
-    parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument('spec', type=Path)
+    parser.add_argument('--out', type=Path, help='instead of the directory in the spec')
+    parser.add_argument('--jobs', type=int, default=6)
     parser.add_argument(
-        "--tolerance", type=int, default=6, help="difference (of 255) that counts as the same"
+        '--tolerance', type=int, default=6, help='difference (of 255) that counts as the same'
     )
-    parser.add_argument("--dithering", type=float, default=1.0)
+    parser.add_argument('--dithering', type=float, default=1.0)
     parser.add_argument(
-        "--quad-cost",
+        '--quad-cost',
         type=float,
         default=64,
-        help="pixels at scale 1 worth storing to draw one rectangle less",
+        help='pixels at scale 1 worth storing to draw one rectangle less',
     )
     args = parser.parse_args()
 
     spec = tomllib.loads(args.spec.read_text())
     root = args.spec.resolve().parent
-    out = args.out or root / spec["directory"]
+    out = args.out or root / spec['directory']
     out.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(args.jobs) as pool:
         jobs = [
@@ -939,7 +956,7 @@ def main():
                 args.quad_cost,
             )
             for scale in reversed(SCALES)
-            for name, specs in spec["atlas"].items()
+            for name, specs in spec['atlas'].items()
         ]
         results = [r for r in (job.result() for job in jobs) if r]
 
@@ -957,5 +974,5 @@ def main():
         )
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
