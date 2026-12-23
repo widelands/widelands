@@ -18,19 +18,15 @@ wl.Descriptions():new_ship_type {
    attack_accuracy = 60,
    heal_per_second = 100,
 
-   spritesheets = {
+   baked_animations = {
       idle = {
          fps = 10,
          frames = 40,
-         rows = 4,
-         columns = 10,
          hotspot = { 83, 95 }
       },
       sail = {
          fps = 10,
          frames = 40,
-         rows = 4,
-         columns = 10,
          directional = true,
          hotspot = { 107, 99 }
       },
