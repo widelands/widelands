@@ -93,9 +93,7 @@ void NonPackedAnimation::NonPackedMipMapEntry::load_graphics() {
 	}
 
 	for (const std::string& filename : playercolor_mask_image_files) {
-		// TODO(unknown): Do not load playercolor mask as opengl texture or use it as
-		//     opengl texture.
-		const Image* pc_image = g_image_cache->get(filename);
+		const Image* pc_image = g_image_cache->get_playercolor_mask(filename);
 		if (frames.front()->width() != pc_image->width() ||
 		    frames.front()->height() != pc_image->height()) {
 			throw Widelands::GameDataError("playercolor mask %s has wrong size: (%d, %d), should "

@@ -19,6 +19,7 @@
 #define WL_GRAPHIC_TEXTURE_H
 
 #include <memory>
+#include <vector>
 
 #include "base/rect.h"
 #include "graphic/gl/system_headers.h"
@@ -35,6 +36,21 @@ public:
 	// Create a new empty (that is randomly filled) Surface with the given
 	// dimensions.
 	Texture(int w, int h);
+
+	enum class Format {
+		// 1 byte per pixel, a brightness.
+		kLuminance,
+		// 1 byte per pixel. Like kLuminance, but never interpolated between pixels.
+		kIndex,
+		// 4 bytes per pixel: red, green, blue, alpha.
+		kColor,
+		// Like kColor, but never interpolated between pixels.
+		kPalette,
+	};
+
+	// Create a new texture from 'pixels', which starts with the top row. Drawing onto it is not
+	// supported.
+	Texture(int w, int h, Format format, std::vector<uint8_t> pixels);
 
 	// Create a logical texture that is a 'subrect' (in Pixel) in
 	// another texture. Ownership of 'texture' is not taken.
@@ -90,6 +106,12 @@ private:
 	                     const BlitData& texture,
 	                     const BlitData& mask,
 	                     const RGBColor& blend) override;
+	void do_blit_quads(std::vector<GlQuad> quads,
+	                   const BlitData& texture,
+	                   const BlitData& mask,
+	                   const RGBAColor& blend,
+	                   BlitMode blit_mode,
+	                   BlendMode blend_mode) override;
 	void do_blit_monochrome(const Rectf& dst_rect,
 	                        const BlitData& texture,
 	                        const RGBAColor& blend) override;

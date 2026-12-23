@@ -81,6 +81,23 @@ void Screen::do_blit_blended(const Rectf& dst_rect,
 	RenderQueue::instance().enqueue(i);
 }
 
+void Screen::do_blit_quads(std::vector<GlQuad> quads,
+                           const BlitData& texture,
+                           const BlitData& mask,
+                           const RGBAColor& blend,
+                           BlitMode blit_mode,
+                           BlendMode blend_mode) {
+	RenderQueue::Item i;
+	i.program_id = RenderQueue::Program::kBlit;
+	i.blend_mode = blend_mode;
+	i.blit_arguments.blend = blend;
+	i.blit_arguments.mask = mask;
+	i.blit_arguments.mode = blit_mode;
+	i.blit_arguments.texture = texture;
+	i.blit_arguments.quads = std::move(quads);
+	RenderQueue::instance().enqueue(i);
+}
+
 void Screen::do_blit_monochrome(const Rectf& dst_rect,
                                 const BlitData& texture,
                                 const RGBAColor& blend) {

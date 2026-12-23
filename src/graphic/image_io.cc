@@ -80,6 +80,63 @@ SDL_Surface* load_image_as_sdl_surface(const std::string& fname, FileSystem* fs)
 	return sdlsurf;
 }
 
+std::unique_ptr<Texture> load_playercolor_mask(const std::string& fname) {
+	SDL_Surface* loaded = load_image_as_sdl_surface(fname);
+	SDL_Surface* surface = SDL_ConvertSurfaceFormat(loaded, SDL_PIXELFORMAT_RGBA32, 0);
+	SDL_FreeSurface(loaded);
+	if (surface == nullptr) {
+		throw ImageLoadingError(fname, SDL_GetError());
+	}
+
+	const int width = surface->w;
+	const int height = surface->h;
+	std::vector<uint8_t> strengths(static_cast<size_t>(width) * height);
+	SDL_LockSurface(surface);
+	size_t i = 0;
+	for (int y = 0; y < height; ++y) {
+		const uint8_t* row =
+		   static_cast<const uint8_t*>(surface->pixels) + static_cast<ptrdiff_t>(y) * surface->pitch;
+		for (int x = 0; x < width; ++x) {
+			// The blit shader uses red * alpha.
+			strengths[i++] = (row[4 * x] * row[4 * x + 3] + 127) / 255;
+		}
+	}
+	SDL_UnlockSurface(surface);
+	SDL_FreeSurface(surface);
+	return std::unique_ptr<Texture>(
+	   new Texture(width, height, Texture::Format::kLuminance, std::move(strengths)));
+}
+
+PalettedImage load_paletted_image(const std::string& fname) {
+	FileRead fr;
+	if (!fr.try_open(*g_fs, fname)) {
+		throw ImageNotFound(fname);
+	}
+
+	png_image png;
+	memset(&png, 0, sizeof(png));
+	png.version = PNG_IMAGE_VERSION;
+	if (png_image_begin_read_from_memory(&png, fr.data(0), fr.get_size()) == 0) {
+		throw ImageLoadingError(fname, png.message);
+	}
+	if ((png.format & PNG_FORMAT_FLAG_COLORMAP) == 0) {
+		png_image_free(&png);
+		throw ImageLoadingError(fname, "The image has no palette");
+	}
+	png.format = PNG_FORMAT_RGBA_COLORMAP;
+
+	PalettedImage result;
+	result.width = png.width;
+	result.height = png.height;
+	result.indices.resize(PNG_IMAGE_SIZE(png));
+	result.palette.resize(static_cast<size_t>(256) * 4);
+	if (png_image_finish_read(
+	       &png, nullptr, result.indices.data(), png.width, result.palette.data()) == 0) {
+		throw ImageLoadingError(fname, png.message);
+	}
+	return result;
+}
+
 bool save_to_png(Texture* texture, StreamWrite* sw, ColorType color_type) {
 	png_structp png_ptr = png_create_write_struct(
 	   PNG_LIBPNG_VER_STRING, static_cast<png_voidp>(nullptr), nullptr, nullptr);

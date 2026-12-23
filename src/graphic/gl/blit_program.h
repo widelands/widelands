@@ -23,6 +23,7 @@
 #include "base/rect.h"
 #include "graphic/blend_mode.h"
 #include "graphic/blit_mode.h"
+#include "graphic/blit_quad.h"
 #include "graphic/color.h"
 #include "graphic/gl/blit_data.h"
 #include "graphic/gl/system_headers.h"
@@ -67,6 +68,12 @@ public:
 
 	// Draws a bunch of items at once.
 	void draw(const std::vector<Arguments>& arguments);
+
+	// Appends arguments for each of the 'quads' to 'arguments'. Everything but the rectangles comes
+	// from 'common'.
+	static void append_quads(const Arguments& common,
+	                         const std::vector<GlQuad>& quads,
+	                         std::vector<Arguments>* arguments);
 
 private:
 	BlitProgram();

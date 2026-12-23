@@ -19,7 +19,9 @@
 #ifndef WL_GRAPHIC_IMAGE_IO_H
 #define WL_GRAPHIC_IMAGE_IO_H
 
+#include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "base/wexception.h"
 
@@ -47,6 +49,22 @@ std::unique_ptr<Texture> load_image(const std::string& fn, FileSystem* fs = null
 /// Loads the image 'fn' from 'fs' into an SDL_Surface. Caller must SDL_FreeSurface() the returned
 /// value.
 SDL_Surface* load_image_as_sdl_surface(const std::string& fn, FileSystem* fs = nullptr);
+
+/// Loads the player color mask 'fn' from 'g_fs'. The texture only contains how strong the player
+/// color is, so it needs a quarter of the memory of an image.
+std::unique_ptr<Texture> load_playercolor_mask(const std::string& fn);
+
+struct PalettedImage {
+	int width{0};
+	int height{0};
+	/// One byte per pixel, starting with the top row.
+	std::vector<uint8_t> indices;
+	/// 256 entries with 4 bytes each: red, green, blue, alpha.
+	std::vector<uint8_t> palette;
+};
+
+/// Loads the PNG 'fn' from 'g_fs', which must have a palette. The indices are those in the file.
+PalettedImage load_paletted_image(const std::string& fn);
 
 /// Saves the 'texture' to 'sw' as a PNG.
 enum class ColorType { RGB, RGBA };

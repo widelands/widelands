@@ -1,0 +1,50 @@
+directory = "../../data/tribes/ships/empire"
+
+[atlas.idle.idle]
+images = "../../../git_repo/data/tribes/ships/empire/idle_{scale}.png"
+images_4 = "../../../media_experiments/widelands-media/graphics/scripted/target/empire_ship_4x/idle/*.png"
+columns = 10
+frames = 40
+hotspot = [83, 95]
+
+[atlas.sail_ne.sail_ne]
+images = "../../../git_repo/data/tribes/ships/empire/sail_ne_{scale}.png"
+images_4 = "../../../media_experiments/widelands-media/graphics/scripted/target/empire_ship_4x/sail_ne/*.png"
+columns = 10
+frames = 40
+hotspot = [107, 99]
+
+[atlas.sail_e.sail_e]
+images = "../../../git_repo/data/tribes/ships/empire/sail_e_{scale}.png"
+images_4 = "../../../media_experiments/widelands-media/graphics/scripted/target/empire_ship_4x/sail_e/*.png"
+columns = 10
+frames = 40
+hotspot = [107, 99]
+
+[atlas.sail_se.sail_se]
+images = "../../../git_repo/data/tribes/ships/empire/sail_se_{scale}.png"
+images_4 = "../../../media_experiments/widelands-media/graphics/scripted/target/empire_ship_4x/sail_se/*.png"
+columns = 10
+frames = 40
+hotspot = [107, 99]
+
+[atlas.sail_sw.sail_sw]
+images = "../../../git_repo/data/tribes/ships/empire/sail_sw_{scale}.png"
+images_4 = "../../../media_experiments/widelands-media/graphics/scripted/target/empire_ship_4x/sail_sw/*.png"
+columns = 10
+frames = 40
+hotspot = [107, 99]
+
+[atlas.sail_w.sail_w]
+images = "../../../git_repo/data/tribes/ships/empire/sail_w_{scale}.png"
+images_4 = "../../../media_experiments/widelands-media/graphics/scripted/target/empire_ship_4x/sail_w/*.png"
+columns = 10
+frames = 40
+hotspot = [107, 99]
+
+[atlas.sail_nw.sail_nw]
+images = "../../../git_repo/data/tribes/ships/empire/sail_nw_{scale}.png"
+images_4 = "../../../media_experiments/widelands-media/graphics/scripted/target/empire_ship_4x/sail_nw/*.png"
+columns = 10
+frames = 40
+hotspot = [107, 99]

@@ -1,0 +1,23 @@
+directory = "../../data/tribes/buildings/productionsites/barbarians/bakery"
+
+[atlas.bakery.idle]
+images = "../../../media_experiments/widelands-media/graphics/scripted/target/barbarians/bakery/idle_{scale}.png"
+frames = 1
+hotspot = [48, 70]
+
+[atlas.bakery.unoccupied]
+images = "../../../media_experiments/widelands-media/graphics/scripted/target/barbarians/bakery/unoccupied_{scale}.png"
+frames = 1
+hotspot = [48, 70]
+
+[atlas.bakery.working]
+images = "../../../media_experiments/widelands-media/graphics/scripted/target/barbarians/bakery/working_{scale}.png"
+columns = 8
+frames = 60
+hotspot = [48, 70]
+
+[atlas.bakery.build]
+images = "../../../media_experiments/widelands-media/graphics/scripted/target/barbarians/bakery/build_{scale}.png"
+columns = 2
+frames = 4
+hotspot = [48, 70]

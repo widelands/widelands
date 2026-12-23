@@ -55,6 +55,9 @@ public:
 	// at the requested size, or nullptr if the image has no mipmap at this scale.
 	const Image* get(std::string hash, bool theme_lookup = true, uint8_t scale_index = kNoScale);
 
+	// Like get(), but for player color masks, which need less memory than images.
+	const Image* get_playercolor_mask(const std::string& hash);
+
 	// Returns true if the 'hash' is stored in the cache.
 	[[nodiscard]] bool has(const std::string& hash) const;
 

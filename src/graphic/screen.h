@@ -50,6 +50,12 @@ private:
 	                     const BlitData& texture,
 	                     const BlitData& mask,
 	                     const RGBColor& blend) override;
+	void do_blit_quads(std::vector<GlQuad> quads,
+	                   const BlitData& texture,
+	                   const BlitData& mask,
+	                   const RGBAColor& blend,
+	                   BlitMode blit_mode,
+	                   BlendMode blend_mode) override;
 	void do_blit_monochrome(const Rectf& dst_rect,
 	                        const BlitData& texture,
 	                        const RGBAColor& blend) override;
