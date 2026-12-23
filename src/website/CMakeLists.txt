@@ -33,11 +33,11 @@ wl_binary(wl_create_spritesheet
 wl_binary(wl_render_animation
   SRCS
     render_animation.cc
-  USES_OPENGL
   DEPENDS
     base
     graphic
     graphic_animation
+    graphic_gl_utils
     graphic_image_io
     graphic_surface
     io_filesystem

@@ -19,6 +19,7 @@ wl_library(graphic_animation
     base_math
     graphic
     graphic_color
+    graphic_draw_programs
     graphic_image_io
     graphic_playercolor
     graphic_surface

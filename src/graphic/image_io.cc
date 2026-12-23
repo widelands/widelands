@@ -94,11 +94,11 @@ std::unique_ptr<Texture> load_playercolor_mask(const std::string& fname) {
 	SDL_LockSurface(surface);
 	size_t i = 0;
 	for (int y = 0; y < height; ++y) {
-		const uint8_t* row =
+		const uint8_t* pixel =
 		   static_cast<const uint8_t*>(surface->pixels) + static_cast<ptrdiff_t>(y) * surface->pitch;
-		for (int x = 0; x < width; ++x) {
+		for (int x = 0; x < width; ++x, pixel += 4) {
 			// The blit shader uses red * alpha.
-			strengths[i++] = (row[4 * x] * row[4 * x + 3] + 127) / 255;
+			strengths[i++] = (pixel[0] * pixel[3] + 127) / 255;
 		}
 	}
 	SDL_UnlockSurface(surface);
