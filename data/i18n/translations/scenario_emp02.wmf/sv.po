@@ -105,17 +105,17 @@ msgstr "Givetvis innebär detta att du kommer att behöva mer resurser för att 
 msgid ""
 "To provide these foodstuffs, you can build a fisher’s house, a hunter’s "
 "house, a farm, a mill and a bakery."
-msgstr "För försörjning av dessa matresurser kan du bygga en fiskarstuga, en jägarstuga, en bondgård, en väderkvarn och ett bageri."
+msgstr "För att förse gruvarbetarna med dessa livsmedel kan du bygga en fiskarstuga, en jägarstuga, en bondgård, en kvarn och ett bageri."
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:76
 msgid ""
 "Build a brewery and a winery to supply the miners with some good and strong "
 "drinks."
-msgstr "Bygg ett bryggeri och en vinjäsningsanläggning för att förse gruvarbetarna med starka och goda drycker."
+msgstr "Bygg ett bryggeri och ett vineri för att förse gruvarbetarna med goda och starka drycker."
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:77
 msgid "Maybe you will also need a piggery, a vineyard and some wells."
-msgstr "Kanske du även behöver en grisuppfödning, en vingård och några brunnar."
+msgstr "Kanske behöver du också ett svinhus, en vingård och några brunnar."
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:78
 msgid ""
@@ -158,7 +158,7 @@ msgstr "Bygg en militärförläggning för att börja träna soldater."
 msgid ""
 "Attack and completely destroy the Barbarian buildings as soon as you have "
 "enough soldiers."
-msgstr "Attackera och totalförstör barbarernas byggnader så snart som du har nog med soldater."
+msgstr "Anfall och förstör barbarernas byggnader helt så snart du har tillräckligt med soldater."
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:99
 msgid ""
@@ -225,7 +225,7 @@ msgstr "Men innan den dagen kommer kan det gå många år! För stunden måste v
 msgid ""
 "But we mustn’t forget to preserve this natural bounty. These forests should "
 "last forever, so we really have to build a forester’s house too."
-msgstr "Men vi får heller inte glömma att bevara denna naturs gåva. Dessa skogar ska vara för evigt så vi måste absolut bygga ett skogsvaktarboställe också."
+msgstr "Men vi får heller inte glömma att bevara denna naturens gåva. Dessa skogar ska bestå för evigt, så vi måste absolut bygga ett skogsvaktarboställe också."
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:133
 msgid "The Rocks"
@@ -322,7 +322,7 @@ msgid ""
 "It would be a good source for bolstering our supply of quality marble, "
 "beyond the meager quantities available from the quarry. Perhaps you were "
 "right when you said that this island was like paradise."
-msgstr "Det skulle vara en bra källa för att stärka vår tillgång till marmor av god kvalitet, utöver de ynkliga mängder vi får från stenbrottet. Kanske hade du rätt när du sa att den här ön är som ett paradis."
+msgstr "Det skulle vara en bra källa till marmor av hög kvalitet och öka vårt förråd utöver de små mängder vi får från stenbrottet. Kanske hade du rätt när du sa att den här ön är som ett paradis."
 
 #. TRANSLATORS: Saledus
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:188
@@ -335,7 +335,7 @@ msgstr "Fler berg"
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:196
 msgid "Saledus is excited"
-msgstr "Saledus är exalterad"
+msgstr "Saledus är ivrig"
 
 #. TRANSLATORS: Saledus
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:198
@@ -380,7 +380,7 @@ msgid ""
 "more comfortable life, but the people working in the mines are unhappy with "
 "the current situation. They have to do hard work and have no time for making"
 " their own food."
-msgstr "Det är trevligt, och förstås en bra idé, att bygga gruvor som kommer att ge oss ett bekvämare liv, men människorna som arbetar i gruvorna är missnöjda med den nuvarande situationen. De måste arbeta hårt och har ingen tid för att laga sin egen mat."
+msgstr "Det är förstås en bra idé att bygga gruvor, som kommer att ge oss ett bekvämare liv, men de som arbetar där är missnöjda med situationen. De måste arbeta hårt och har ingen tid att laga sin egen mat."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:218
@@ -402,7 +402,7 @@ msgstr "Amalea ler"
 msgid ""
 "I just visited our new tavern ‘At the palms’. The beer they serve is really "
 "tasty. You really should have a drink there, too."
-msgstr "Jag besökte just vår nya krog 'Vattenhålet vid palmerna'. Ölen de serverar är verkligen god. Du borde också ta dig ett glas där."
+msgstr "Jag besökte just vår nya krog ”Vid palmerna”. Ölen de serverar är verkligen god. Du borde också ta dig ett glas där."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:229
@@ -474,7 +474,7 @@ msgid ""
 "There are still a few Barbarians hiding on our island, but I am sure that we"
 " will find them soon. Every Barbarian who doesn’t attack us will be put in a"
 " boat with the other peaceful ones, and sent back to their country."
-msgstr "Det finns fortfarande ett fåtal barbarer som gömmer sig på vår ö, men jag är säker på att vi hittar dem snart. Varje barbar som inte attackerar oss kommer att sättas i en båt tillsammans med de andra fredliga och skickas tillbaka till sitt land."
+msgstr "Det finns fortfarande några barbarer som gömmer sig på vår ö, men jag är säker på att vi hittar dem snart. Varje barbar som inte angriper oss kommer att sättas i en båt tillsammans med de andra fredliga och skickas tillbaka till sitt land."
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:269
 msgid ""
@@ -508,7 +508,7 @@ msgid ""
 "that the Empire is at war with the Barbarians. They were attacked from the "
 "north by the tribe that I was forbidden to attack. It is clear to me what I "
 "must do…"
-msgstr "Meddelandet var adresserat till mig, med en vädjan att komma tillbaka till Fremil. Det säger att Imperiet är i krig med barbarerna. De attackerades från norr av stammen som jag inte fick anfalla. Det står klart för mig vad jag måste göra…"
+msgstr "Meddelandet var riktat till mig och vädjade till mig att komma tillbaka till Fremil. Där står att imperiet är i krig med barbarerna. De angreps från norr av stammen som jag inte fick anfalla. Det står klart för mig vad jag måste göra…"
 
 #: ../../../../data/campaigns/emp02.wmf/scripting/texts.lua:290
 msgid ""

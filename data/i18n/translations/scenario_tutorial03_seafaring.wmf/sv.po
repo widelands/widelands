@@ -205,7 +205,7 @@ msgid ""
 "The shipwright will take the ware he needs to a free spot at the shoreline "
 "and build a ship there. When the first ship is finished, it will launch onto"
 " the sea, and the shipwright will construct another one."
-msgstr "Skeppsbyggaren tar med sig varorna han behöver till en tom plats längs stranden och bygger ett skepp där. När det första skeppet är klart sjösätts det, sedan fortsätter skeppsbyggaren med nästa skepp."
+msgstr "Skeppsbyggaren tar med sig varorna han behöver till en ledig plats längs stranden och bygger ett skepp där. När det första skeppet är klart sjösätts det, och sedan fortsätter skeppsbyggaren med nästa."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:98
 msgid "We should wait until we have two ships. That should be enough for now."
@@ -307,7 +307,7 @@ msgid ""
 "build a port (your goal is to build a port far away from home, so this is "
 "not surprising), and of course you need a builder, too. When everything is "
 "prepared, a ship will come and pick it up."
-msgstr "Du kan starta expeditioner från vilken hamn som helst. Då transporteras alla nödvändiga varor dit. Det är just de varor som din klan behöver för att bygga en hamn. Eftersom målet är att bygga en hamn långt hemifrån är det inte så förvånande. Du behöver förstås också en byggare. När allt är förberett kommer ett skepp och hämtar varorna."
+msgstr "Du kan starta expeditioner från vilken hamn som helst. Då transporteras alla nödvändiga varor dit. Det är just de varor som din klan behöver för att bygga en hamn. Eftersom målet är att bygga en hamn långt hemifrån är det inte så förvånande. Du behöver förstås också en byggare. När allt är förberett kommer ett skepp och hämtar varorna och byggaren."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:151
 msgid ""
@@ -330,7 +330,7 @@ msgstr "Jag packade min väska och lade i den …"
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:162
 msgid "Additional Items"
-msgstr "Ytterligare enheter"
+msgstr "Ytterligare innehåll"
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:163
 msgid ""
@@ -350,7 +350,7 @@ msgstr "Du kan ta med ytterligare varor, soldater eller arbetare på en expediti
 msgid ""
 "Just click on the empty slots and then scroll through the list to choose the"
 " additional item."
-msgstr "Klicka på de tomma fälten och bläddra sedan i listan för att välja en ytterligare enhet."
+msgstr "Klicka på de tomma fälten och bläddra sedan i listan för att välja vad du vill lägga till."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:167
 msgid ""
@@ -404,7 +404,7 @@ msgid ""
 "The wares will then be unloaded, and the ship will take up the task of "
 "transporting wares once again. The builder will start his work and build a "
 "port."
-msgstr "Varorna i skeppet förs då iland och skeppet återgår till att transportera varor igen. Byggaren påbörjar sitt jobb med att bygga en hamn."
+msgstr "Varorna lastas då av, och skeppet återgår till att transportera varor. Byggaren börjar arbeta med att bygga en hamn."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:190
 msgid ""
@@ -464,7 +464,7 @@ msgid ""
 " be attacked by a nearby enemy. While your headquarters has soldiers to "
 "defend it, your newly built port won’t. You should therefore avoid settling "
 "next to an enemy."
-msgstr "Men jag vill ge ett varningens ord. Hamnar är som högkvarter, de kan attackeras av nära belägna fiender. Medan ditt högkvarter har soldater som försvarar det är situationen inte densamma för din nybyggda hamn. Undvik därför att bosätta dig just intill en fiende."
+msgstr "Men jag vill ge dig en varning. Hamnar är som högkvarter och kan anfallas av fiender i närheten. Ditt högkvarter har soldater som försvarar det, men din nybyggda hamn saknar sådana. Undvik därför att bosätta dig alldeles intill en fiende."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:215
 msgid ""
@@ -703,7 +703,7 @@ msgid ""
 "of waterways becoming severe bottlenecks in your economy. Try to build "
 "several of them in parallel to distribute the strain. If this is not "
 "possible, it is in some cases even more efficient not to use waterways."
-msgstr "Om dina vattenvägar utgör en betydande genväg mellan dina vägnätverk kommer din ekonomi att tendera att skicka många varor via vattenvägen. Eftersom en vattenväg endast kan hantera en färja – till skillnad från vägar, som kan hantera en andra transportör om de är mycket trafikerade – och eftersom de ofta tenderar att vara längre än de två eller tre fält som rekommenderas för vägar, finns det alltid en risk att vattenvägarna blir allvarliga flaskhalsar i din ekonomi. Försök att bygga flera av dem parallellt för att fördela belastningen. Om detta inte är möjligt är det i vissa fall ännu effektivare att inte använda vattenvägar."
+msgstr "Om dina vattenvägar ger en betydande genväg mellan vägnäten kommer många varor att transporteras den vägen. En vattenväg rymmer bara en färja, till skillnad från vägar som får en andra bärare när trafiken är tät. Vattenvägar tenderar dessutom att vara längre än de två eller tre fält som rekommenderas för vägar. Därför riskerar de att bli allvarliga flaskhalsar i ekonomin. Försök bygga flera parallellt för att fördela belastningen. Om det inte går kan det ibland vara effektivare att avstå från vattenvägar."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:336
 msgid "Ferry yard production"
@@ -724,7 +724,7 @@ msgstr "Som du ser kan färjor byggas ganska snabbt, men du behöver inte oroa d
 msgid ""
 "As long as a ferry services a waterway, its lifetime is unlimited, but "
 "unemployed ferries will rot away and eventually sink."
-msgstr "Så länge en färja trafikerar en vattenväg är dess livslängd obegränsad, men oanvända färjor ruttnar bort och sjunker så småningom."
+msgstr "Så länge en färja trafikerar en vattenväg är dess livslängd obegränsad, men färjor som står oanvända ruttnar bort och sjunker så småningom."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:347
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/scripting/texts.lua:349

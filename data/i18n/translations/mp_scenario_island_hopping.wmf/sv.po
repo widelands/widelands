@@ -46,7 +46,7 @@ msgstr "Regler"
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/scripting/texts.lua:5
 msgid "Welcome to Island Hopping"
-msgstr "Välkommen till Ö-hoppningen"
+msgstr "Välkommen till öhoppningen"
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/scripting/texts.lua:9
 msgid ""
@@ -56,7 +56,7 @@ msgid ""
 "headquarters on a second island, which will get all wares, workers and "
 "soldiers transferred from your headquarters and warehouses on the first "
 "island."
-msgstr "Ö-hoppning är en traditionell tävling i den atlantiska kulturen. Reglerna är enkla: du börjar med ett högkvarter på en ö. När du färdigställer ett slott längst ut på den första ön får du ett andra högkvarter på en andra ö. Dit flyttas alla varor, arbetare och soldater från högkvarteret och lagerbyggnaderna på den första ön."
+msgstr "Öhoppning är en traditionell tävling i den atlantiska kulturen. Reglerna är enkla: du börjar med ett högkvarter på en ö. När du färdigställer ett slott längst ut på den första ön får du ett andra högkvarter på en andra ö. Dit flyttas alla varor, arbetare och soldater från högkvarteret och lagerbyggnaderna på den första ön."
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/scripting/texts.lua:16
 msgid ""
@@ -80,7 +80,7 @@ msgid ""
 " only meadows and resources. The economies you leave behind will continue to"
 " work for you, but you will only reap the benefits at the moment you reach a"
 " new island."
-msgstr "Tanken är att den första ön bara ger klippor och träd, medan den andra bara ger ängar och resurser. Ekonomierna som du lämnar bakom dig fortsätter att arbeta för dig, men du får nytta av dem först när du når en ny ö."
+msgstr "Tanken är att den första ön bara erbjuder klippor och träd, medan den andra bara erbjuder ängar och resurser. Ekonomierna som du lämnar bakom dig fortsätter att arbeta för dig, men du får nytta av dem först när du når en ny ö."
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/scripting/texts.lua:29
 msgid "Finally, be careful not to waste your quartz and diamonds."
@@ -88,7 +88,7 @@ msgstr "Se till att inte slösa bort din kvarts och dina diamanter."
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/scripting/texts.lua:31
 msgid "Finish Rewards"
-msgstr "Målgångsbelöningar"
+msgstr "Belöningar vid målgång"
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/scripting/texts.lua:32
 msgid "First Island"

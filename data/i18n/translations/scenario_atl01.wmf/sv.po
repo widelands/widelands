@@ -30,11 +30,11 @@ msgstr "Säkerställ tillgång till byggnadsmaterial"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:31
 msgid "Supply Building Wares"
-msgstr "Förse med byggnadsmaterial"
+msgstr "Leverera byggnadsmaterial"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:32
 msgid "Supply basic building material for your economy:"
-msgstr "Förse med grundläggande byggnadsmaterial för din ekonomi:"
+msgstr "Leverera grundläggande byggnadsmaterial till din ekonomi:"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:33
 msgid "Build a quarry"
@@ -94,7 +94,7 @@ msgid ""
 "fish breeder makes sure that a school of fish does not go extinct by "
 "breeding more. The smoking happens in a smokery, you will need at least two "
 "of those."
-msgstr "De andra två viktiga matvarorna är rökt fisk och rökt kött. Rått kött levereras av en jägare. En fiskare får fisken ur vattnet medan en fiskodlare ser till att fiskstimmen inte utrotas genom att odla fler fiskar. Se till att alltid ha fisk över, annars kommer inte fiskodlaren kunna odla nya. Rökningen sker i ett rökeri, och du behöver minst två av dem."
+msgstr "De andra två viktiga matvarorna är rökt fisk och rökt kött. Rått kött levereras av en jägare. En fiskare hämtar fisk ur havet medan en fiskodlare ser till att fiskstimmen inte försvinner genom att föda upp fler fiskar. Rökningen sker i ett rökeri, och du behöver minst två rökerier."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:57
 msgid "Build a farm and a blackroot farm"
@@ -124,7 +124,7 @@ msgstr "Bygg en fiskestuga nära vattnet för att få rå fisk"
 msgid ""
 "Build a fish breeder’s house close to the fisher to make sure the fish do "
 "not die out"
-msgstr "Bygg en fiskodling nära fiskaren för att se till att fisken inte utrotas"
+msgstr "Bygg en fiskodling nära fiskaren för att se till att fisken inte försvinner."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:64
 msgid "Build two smokeries to smoke raw meat and fish"
@@ -173,7 +173,7 @@ msgid ""
 "mine will dig for quartz and diamonds – all of them are precious materials "
 "and very rarely found. It will produce a lot of granite while searching for "
 "them."
-msgstr "Järnmalm, guldmalm och kol bryts i respektive gruvor. I kristallgruvan gräver man efter kvarts och diamanter, som alla är värdefulla och sällsynta material. Mycket granit kommer att produceras medan man söker efter dem."
+msgstr "Järnmalm, guldmalm och kol bryts i respektive gruva. I kristallgruvan gräver man efter kvarts och diamanter, som båda är värdefulla och mycket sällsynta. Mycket granit produceras medan man söker efter dem."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:86
 msgid ""
@@ -231,7 +231,7 @@ msgid ""
 "dungeon trains attack – the major attribute of the Atlanteans – and the "
 "labyrinth trains evasion, health and defense. The items produced by the "
 "industry are used to train better soldiers in the two training sites."
-msgstr "Precis som alla andra stammar så kan även Atlanterna träna sina soldater. Fängelsehålan tränar attack – den viktigaste egenskapen hos Atlanterna – och labyrinten tränar flykt, hälsa och försvar. Varor som produceras av industrin används för att träna bättre soldater i de två typerna av träningsplatser."
+msgstr "Precis som alla andra stammar kan även atlanterna träna sina soldater. Fängelsehålan tränar attack, atlanternas viktigaste egenskap, och labyrinten tränar undvikande, hälsa och försvar. Varor från industrin används för att träna soldaterna på de två träningsplatserna."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:110
 msgid "Build a dungeon and a labyrinth"
@@ -239,11 +239,11 @@ msgstr "Bygg en fängelsehåla och en labyrint"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:116
 msgid "Build a warehouse and a horse farm"
-msgstr "Bygg ett magasin och en hästgård"
+msgstr "Bygg en lagerbyggnad och en hästgård"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:118
 msgid "Warehouse and Horse Farm"
-msgstr "Magasin och hästgård"
+msgstr "Lagerbyggnad och hästgård"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:119
 msgid ""
@@ -251,11 +251,11 @@ msgid ""
 "horses to help out your carriers. Horses are bred at horse farms using water"
 " and corn. A warehouse will also help to ensure that your transportation "
 "system does not collapse."
-msgstr "Allt eftersom ditt vägnät blir längre och mer komplicerat bör du sända ut hästar för att hjälpa dina bärare. Hästar avlas på hästgårdar med hjälp av vatten och majs. Ett magasin hjälper också till att säkerställa att transportsystemet inte faller samman."
+msgstr "Allteftersom ditt vägnät blir längre och mer komplicerat bör du använda hästar för att hjälpa bärarna. Hästar föds upp på hästgårdar med hjälp av vatten och majs. En lagerbyggnad hjälper också till att säkerställa att transportsystemet inte faller samman."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:120
 msgid "Build a warehouse"
-msgstr "Bygg ett magasin"
+msgstr "Bygg en lagerbyggnad"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:121
 msgid "Build a horse farm"
@@ -311,7 +311,7 @@ msgstr "Den här berättelsen äger rum under Kung Askandors styre, den 43:e tro
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:152
 msgid "Disgraced Before the God"
-msgstr "Utskämd inför guden"
+msgstr "Vanärad inför guden"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:154
 msgid "The God’s Punishment"
@@ -373,7 +373,7 @@ msgid ""
 "she set the temple on fire and stole a ship to flee from the god’s influence"
 " over Atlantis. This small group started praying to Satul, the fire god and "
 "the worst enemy of Lutas."
-msgstr "Men inte ens det fick guden att ändra sig. Vattnet fortsatte att stiga. Nära på galen av samvetskval, smärta, och vrede blev Jundlina en kättare. I hemlighet samlade hon allmogen som inte drog jämnt med prästerskapets beslut att acceptera gudens vilja. Tillsammans med dem satte hon templet i brand och stal ett skepp för att fly från gudens inflytande på Atlantis. Denna lilla grupp började tillbe Satul, eldguden och Lutas ärkefiende."
+msgstr "Men inte ens det fick guden att ändra sig. Vattnet fortsatte att stiga. Nära att drivas till vansinne av samvetskval, smärta och vrede blev Jundlina en kättare. I hemlighet samlade hon de av folket som inte höll med prästerskapet om att acceptera gudens vilja. Tillsammans satte de templet i brand och stal ett skepp för att fly från gudens inflytande på Atlantis. Den lilla gruppen började tillbe Satul, eldguden och Lutas ärkefiende."
 
 #. TRANSLATORS: Foreword
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:172
@@ -409,7 +409,7 @@ msgid ""
 " on Atlantis. I hope they will withstand the next rain. At least, the towers"
 " will warn us if a ship from Atlantis follows us and if the island is "
 "inhabited, we will see attackers a long time before they arrive."
-msgstr "Vi tillbringade förra veckan med att bygga två vakttorn på bergen nära där vi steg i land och, förstås, en stor sal till oss alla. Vi har mycket talangfulla byggare i vår grupp –  och ändå går inte byggnaderna upp mot de konstverk vi hade på Atlantis. Jag hoppas att de håller nästa gång det regnar. Tornen kommer i alla fall varna oss om ett skepp från Atlantis förföljer oss, och om ön är bebodd så kommer vi kunna se anfallare långt innan de når fram."
+msgstr "Vi tillbringade förra veckan med att bygga två vakttorn på bergen nära där vi steg i land och förstås en stor sal åt oss alla. Vi har mycket talangfulla byggare i vår grupp, och ändå motsvarar byggnaderna inte de konstverk vi hade på Atlantis. Jag hoppas att de håller nästa gång det regnar. Tornen kommer i alla fall att varna oss om ett skepp från Atlantis förföljer oss, och om ön är bebodd kommer vi att se anfallare långt innan de når fram."
 
 #. TRANSLATORS: Jundlina - Diary
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:188
@@ -464,7 +464,7 @@ msgid ""
 " most buildings can’t be made out of logs alone. Stronger buildings also "
 "need granite, but there is plenty to the north-east of here; we just need to"
 " build a quarry, and my stonemasons will go to work promptly."
-msgstr "Må Satul värma dig, Jundlina! Det viktigaste när man ska bygga en bosättning är byggnadsmaterial. Det finns en del träd här, så vi borde bygga stugor åt några skogshuggare och förstås också för skogsvaktare, så att inte träden tar slut. Visst ja, vi får inte glömma ett sågverk, för de flesta byggnader kan inte byggas av enbart stockar. Kraftigare byggnader behöver även granit, men det finns det gott om åt nordost härifrån sett. Vi behöver bara bygga ett stenbrott, och  så kommer mina stenhuggare börja arbeta omgående."
+msgstr "Må Satul värma dig, Jundlina! Det viktigaste när man bygger en bosättning är byggnadsmaterialet. Det finns en del träd här, så vi borde bygga stugor åt några skogshuggare och förstås också åt skogsvaktare, så att inte träden tar slut. Vi får inte heller glömma sågverket, för de flesta byggnader kan inte byggas av enbart stockar. Kraftigare byggnader behöver även granit, men det finns det gott om åt nordost härifrån. Vi behöver bara bygga ett stenbrott, så kommer mina stenhuggare att börja arbeta omgående."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:204
 msgid "Sidolus Speaks"
@@ -540,7 +540,7 @@ msgid ""
 "food is something deeply ingrained in us Atlanteans – it is a ceremony that "
 "we just need for our well-being. So I guess we cannot take this away from "
 "the individuals completely."
-msgstr "Aha, jag förstår, men jag tror inte att det går att ändra på. Att tillaga och äta mat är någonting som är djupt inpräntat hos oss Atlanter – det är helt enkelt en ceremoni som vi behöver för vårt välbefinnande. Så vi kan nog inte ta det här ifrån alla helt och hållet."
+msgstr "Aha, jag förstår, men jag tror inte att det går att ändra på. Att tillaga och äta mat är något som är djupt inpräntat hos oss atlanter. Det är helt enkelt en ceremoni som vi behöver för vårt välbefinnande. Så vi kan nog inte helt och hållet ta det här ifrån enskilda personer."
 
 #. TRANSLATORS: Colionder
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:238
@@ -550,7 +550,7 @@ msgid ""
 "the bread is tedious and boring; I feel a more industrial approach would be "
 "helpful here. I for one would love to just have fresh bread delivered to my "
 "house every day."
-msgstr "Men kanske skulle vi kunna hitta en kompromiss mitt emellan. För mig är det besvärligt att baka bröd. Jag tycker att det är drygt och tråkigt att mala svartrötter och majs till mjöl och sen baka brödet. Jag tror att ett mer industriellt närmande till saken skulle kunna vara till hjälp här. Jag skulle verkligen älska att få nybakat bröd levererat till mitt hus varje dag."
+msgstr "Men kanske skulle vi kunna hitta en kompromiss. För mig är det besvärligt att baka bröd. Jag tycker att det är drygt och tråkigt att mala svartrötter och majs till mjöl och sedan baka brödet. Jag tror att ett mer industriellt arbetssätt skulle vara till hjälp här. Jag skulle verkligen vilja få nybakat bröd levererat till mitt hus varje dag."
 
 #. TRANSLATORS: Colionder
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:241
@@ -561,7 +561,7 @@ msgid ""
 "building where the side effects do not matter? I think those two things "
 "would be accepted by the people and would reduce the cooking time without "
 "taking away the ritual."
-msgstr "Och ännu viktigare: att röka fisk och kött. Det är hemskt att rensa dem och förbättra smaken. Mitt hus är fullt av rök och stinker i veckor efteråt. Tror du inte detta skulle kunna göras i en speciell byggnad där röken och stanken inte spelar någon roll? Jag tror att de här två förändringarna skulle accepteras av folket och skulle minska tiden som tas i anspråk för matlagning utan att det rituella går förlorat."
+msgstr "Och ännu viktigare är rökningen av fisk och kött för att rena dem och förbättra smaken. Det är hemskt. Mitt hus är fullt av rök och stinker i veckor efteråt. Tror du inte att detta skulle kunna göras i en särskild byggnad där röken och lukten inte spelar någon roll? Jag tror att folket skulle godta de här två förändringarna. De skulle minska tiden för matlagning utan att ritualen gick förlorad."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:244
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:245
@@ -634,7 +634,7 @@ msgstr "Må Satul värma dig, Jundlina! Väveriet, guldspinneriet och spindelodl
 msgid ""
 "This is good news indeed, Opol. Our economy is developing very well. Go back"
 " to your work now, Opol, and may Satul warm you and all your guild members!"
-msgstr "Det här är verkligen goda nyheter, Opol. Vår ekonomi går starkt framåt. Tillbaka till arbetet nu, Opol, och må Satul värma dig och alla vävare!"
+msgstr "Det här är verkligen goda nyheter, Opol. Vår ekonomi utvecklas väl. Tillbaka till arbetet nu, Opol, och må Satul värma dig och alla dina skråmedlemmar!"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:298
 msgid "Sidolus Seeks Out Jundlina"
@@ -660,7 +660,7 @@ msgstr "Jundlina nickar"
 msgid ""
 "I have considered this, Sidolus. I think it is about time. We will make this"
 " a priority for now. You shall get your industry soon!"
-msgstr "Jag har övervägt detta, Sidolus. Jag tror det är dags. Vi kommer att prioritera detta nu. Du kommer snart att få din industri!"
+msgstr "Jag har övervägt detta, Sidolus. Jag tror att det är dags. Vi kommer att prioritera detta nu. Du ska snart få din industri!"
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:314
 msgid "Loftomor Reports"
@@ -735,7 +735,7 @@ msgid ""
 "would keep them occupied and focused on their duties. I would need a dungeon"
 " and a labyrinth for them. I have the plans ready, but I guess they won’t "
 "come cheap."
-msgstr "Jag håller med dig, och jag har straffat bråkmakarna hårt. Men det är väldigt svårt att hålla mina män lugna, för de är uttråkade och har inget att göra. Jag skulle vilja träna dem oftare. Jag tror att mer rutin i deras vardag skulle hålla dem upptagna och fokusera på sina plikter. Jag skulle behöva en fängelsehåla och en labyrint åt dem. Jag har ritningar färdiga, men jag antar att det här inte kommer bli billigt."
+msgstr "Jag håller med dig, och jag har straffat bråkmakarna hårt. Men det är mycket svårt att hålla mina män lugna. De är uttråkade och har inget att göra. Jag skulle vilja öka deras träning. Jag tror att mer rutin i deras vardag skulle hålla dem sysselsatta och få dem att koncentrera sig på sina plikter. Jag skulle behöva en fängelsehåla och en labyrint åt dem. Jag har ritningarna färdiga, men jag antar att det inte blir billigt."
 
 #. TRANSLATORS: Jundlina
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:363
@@ -758,7 +758,7 @@ msgid ""
 "will start its work soon. I am looking forward to tomorrow; I am very "
 "interested in how our soldiers are trained, and I wonder if the additional "
 "workload will keep them from bullying the civilian population."
-msgstr "Jag fick en inbjudan från Sidolus. Imorgon blir första dagen med träning i den färdigbyggda labyrinten. Fängelsehålan är också klar och kommer att börja användas snart. Jag ser fram emot morgondagen. Jag är mycket intresserad av hur våra soldater tränas, och jag undrar om den ökade arbetsbelastningen kommer få dem att sluta trakassera civilbefolkningen."
+msgstr "Jag fick en inbjudan från Sidolus. I morgon blir första dagen med träning i den färdigbyggda labyrinten. Fängelsehålan är också klar och kommer att börja användas snart. Jag ser fram emot morgondagen. Jag är mycket intresserad av hur våra soldater tränas och undrar om den ökade arbetsbelastningen kommer att få dem att sluta trakassera civilbefolkningen."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:379
 msgid "Jundlina Considers the Economy"
@@ -778,7 +778,7 @@ msgid ""
 "Another way to take load from our roads is to build warehouses. We have "
 "claimed the mountain now, it seems a good idea to have a warehouse on the "
 "plateau to avoid having to transport everything up and down the slopes."
-msgstr "Ett annat sätt att lätta på belastningen av vägarna är att bygga lagerbyggnader. Vi har tagit berget i anspråk nu, så det verkar som en bra idé att bygga ett magasin på platån för att slippa behöva transportera allt upp och ner för sluttningarna."
+msgstr "Ett annat sätt att lätta på belastningen på vägarna är att bygga lagerbyggnader. Vi har tagit berget i anspråk nu, så det verkar vara en bra idé att bygga en lagerbyggnad på platån för att slippa transportera allt upp och ner för sluttningarna."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:397
 msgid "A Dangerous Discovery"
@@ -833,7 +833,7 @@ msgid ""
 "before and obviously it was militarized. I have to check on our military "
 "status with my generals. I will not allow that a potential enemy will find "
 "us unprepared."
-msgstr "Vi fann ännu en byggnad av samma konstiga slag. Vi har fortfarande inte sett röken av byggnadsarbetarna, men det har uppenbarligen funnits ett samhälle på ön förut, och den har uppenbarligen varit militariserad. Jag måste kontrollera vårt militära tillstånd tillsammans med mina generaler. Jag tänker inte låta en potentiell fiende hitta oss oförberedda."
+msgstr "Vi fann ännu en byggnad av samma märkliga slag. Vi har fortfarande inte sett till byggarna, men det har uppenbarligen funnits ett samhälle på ön förut, och det var uppenbarligen militariserat. Jag måste kontrollera vårt militära tillstånd tillsammans med mina generaler. Jag tänker inte låta en potentiell fiende hitta oss oförberedda."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:425
 msgid "One More Building"
@@ -911,7 +911,7 @@ msgid ""
 "logs and spidercloth for the construction there. Forget about everything "
 "else, we need those wares on top of the mountain before our warehouses are "
 "all swallowed by the sea."
-msgstr "Snabba ryck, vi behöver ett hus åt Ostur precis vid sjön, och vi behöver brädor, trädstammar och spindeltyg för byggandet. Glöm allt annat, vi måste ta upp de där sakerna till bergets topp innan alla våra magasin slukas av havet."
+msgstr "Snabba ryck, vi behöver ett hus åt Ostur precis vid sjön, och vi behöver brädor, stockar och spindeltyg för bygget där. Glöm allt annat, vi måste ta upp de varorna till bergets topp innan alla våra lagerbyggnader slukas av havet."
 
 #: ../../../../data/campaigns/atl01.wmf/scripting/texts.lua:485
 msgid "Jundlina is Relieved"
@@ -942,7 +942,7 @@ msgstr "Gratulerar"
 msgid ""
 "You have completed this mission. You may continue playing if you wish, "
 "otherwise move on to the next mission."
-msgstr "Du har slutfört det här uppdraget. Du kan fortsätta att spela om du vill, gå annars vidare till nästa uppdrag."
+msgstr "Du har slutfört det här uppdraget. Du kan fortsätta spela om du vill, annars kan du gå vidare till nästa uppdrag."
 
 #. TRANSLATORS: Short message title. Translate as "Lost!" if you don't have
 #. enough space.

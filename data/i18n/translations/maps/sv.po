@@ -165,7 +165,7 @@ msgstr "Från vatten till is"
 #. TRANSLATORS: A short description of a campaign
 #: ../../../../data/campaigns/campaigns.lua:111
 msgid "Introduces the Frisians."
-msgstr "Introducerar Friserna."
+msgstr "Introducerar friserna."
 
 #. TRANSLATORS: A campaign difficulty (easiest of three options)
 #: ../../../../data/campaigns/campaigns.lua:116
@@ -195,7 +195,7 @@ msgstr "Att leva av vad havet ger är en ständig kamp, än mer för de frisiska
 
 #: ../../../../data/campaigns/dummy.wmf/elemental:8
 msgid "Not yet implemented"
-msgstr "Inte implementerad ännu"
+msgstr "Ännu inte implementerat"
 
 #: ../../../../data/campaigns/dummy.wmf/elemental:10
 msgid "Nobody"
@@ -220,7 +220,7 @@ msgstr "Efter att ha förlorat en viktig strid mot barbarerna, som ledde till at
 
 #: ../../../../data/campaigns/emp02.wmf/elemental:9
 msgid "An Outpost for Exile"
-msgstr "En utpost för exil"
+msgstr "En utpost för de landsförvisade"
 
 #: ../../../../data/campaigns/emp02.wmf/elemental:11
 msgid ""
@@ -228,7 +228,7 @@ msgid ""
 "quest to find a good place for a new beginning. Only a few days later, they "
 "land on a green, Mediterranean island, looking like paradise. Overjoyed, "
 "they set out to explore this new living space."
-msgstr "Till sist reparerades skeppet, så Lutius och hans folk fortsatte sitt sökande efter en lovande plats att börja om. Bara ett par dagar senare landsteg de på en grön paradisisk medelhavsö. Överlyckliga satte de av för att utforska sitt nya livsrum."
+msgstr "Till sist reparerades skeppet, så Lutius och hans folk fortsatte sitt sökande efter en lovande plats att börja om på. Bara ett par dagar senare landsteg de på en grön, paradisisk ö i Medelhavet. Överlyckliga gav de sig av för att utforska sitt nya hem."
 
 #: ../../../../data/campaigns/emp03.wmf/elemental:8
 msgid "Neptune’s Revenge"
@@ -278,7 +278,7 @@ msgstr "Ett kylslaget välkomnande"
 msgid ""
 "Reebaud and his tribe have arrived in the North. But their arrival between "
 "the frozen steppes and the snow-covered mountains is less than welcome…"
-msgstr "Reebaud och hans stam har anlänt till Norden. Men deras ankomst mellan den frusna tundran och de snötäckta bergen är allt annat än välkommen…"
+msgstr "Reebaud och hans stam har anlänt till norr. Men deras ankomst till området mellan de frusna stäpperna och de snötäckta bergen är allt annat än välkommen…"
 
 #: ../../../../data/campaigns/fri03.wmf/elemental:8
 msgid "Friends in Need"
@@ -331,7 +331,7 @@ msgid ""
 "In this tutorial, you will be taught the secrets of warfare: how to create "
 "soldiers, how to train them and how to lead them in battle. Scouting will be"
 " also covered."
-msgstr "I den här handledningen får du lära dig krigets hemligheter: hur du framställer soldater, tränar dem och leder dem i strid. Även spaning ingår."
+msgstr "I den här handledningen lär du dig att skapa soldater, träna dem och leda dem i strid. Även spaning ingår."
 
 #: ../../../../data/campaigns/tutorial03_seafaring.wmf/elemental:8
 msgid "Seafaring"
@@ -395,7 +395,7 @@ msgstr "Var medveten om att du är omgiven av fiender. Inaktivera diplomati för
 
 #: ../../../../data/maps/Archipelago_Sea.wmf/elemental:8
 msgid "Archipelago Sea"
-msgstr "Skärgården"
+msgstr "Skärgårdshavet"
 
 #: ../../../../data/maps/Archipelago_Sea.wmf/elemental:10
 msgid ""
@@ -406,7 +406,7 @@ msgid ""
 "latitude; farming thrives, berries are abundant, and fish plentiful. The "
 "small human population of this place never knew famine. You warlording "
 "bastards just couldn’t leave this little paradise in peace, could you?"
-msgstr "Mellan Sverige och Finland ligger en skärgård. Denna mycket vackra plats är varken land eller hav, den är både och. Inom några hundra kilometer finns det inte mindre än 50 000 öar och holmar, de flesta av dem inte större än några hektar. Klimatet är relativt milt för denna latitud; växterna frodas, det finns bär i överflöd och gott om fisk. Den lilla mänskliga populationen på denna plats har aldrig drabbats av svält. Ni krigande bastarder kunde inte lämna detta lilla paradis ifred, kunde ni?"
+msgstr "Mellan Sverige och Finland ligger Skärgårdshavet. Denna otroligt vackra plats är både land och hav. Inom några hundra kilometer finns det inte mindre än 50 000 öar och holmar, de flesta bara några hektar stora. Klimatet är relativt milt för denna latitud. Jordbruket blomstrar, det finns bär i överflöd och gott om fisk. Den lilla befolkningen här har aldrig drabbats av svält. Ni krigiska uslingar kunde inte lämna detta lilla paradis i fred, eller hur?"
 
 #: ../../../../data/maps/Archipelago_Sea.wmf/elemental:11
 msgid ""
@@ -455,7 +455,7 @@ msgid ""
 "Whether just one of nature’s strangest features or the creation of a mad "
 "(and game-hungry) god, this weird battleground awaits two opponents for "
 "another confrontation."
-msgstr "Oavsett om det är ett av naturens märkligaste fenomen eller en galen (och spelhungrig) guds skapelse väntar detta märkliga slagfält på två motståndare inför ännu en drabbning."
+msgstr "Oavsett om det är ett av naturens märkligaste fenomen eller en galen och spelhungrig guds skapelse väntar detta märkliga slagfält på två motståndare inför ännu en drabbning."
 
 #: ../../../../data/maps/Comet_Island.wmf/elemental:8
 msgid "Comet Island"
@@ -545,7 +545,7 @@ msgstr "Escher_gås_fisk"
 
 #: ../../../../data/maps/Escher_Goose_Fish.wmf/elemental:10
 msgid "Equal starting conditions for three players."
-msgstr "Jämlika startvillkor för tre spelare."
+msgstr "Lika startvillkor för tre spelare."
 
 #: ../../../../data/maps/Escher_Goose_Fish.wmf/elemental:11
 msgid "v0.2"
@@ -576,7 +576,7 @@ msgstr "Finska sjöar"
 msgid ""
 "These are the beautiful Finnish lands of lakes, rivers, ancient forests and "
 "mountains. It is up to you to find a way through these lands."
-msgstr "Detta är de vackra finska markerna med sina sjöar, älvar, urskogar och berg. Det är upp till dig att hitta en väg genom landet."
+msgstr "Detta är Finlands vackra landskap med sina sjöar, älvar, urskogar och berg. Det är upp till dig att hitta en väg genom landet."
 
 #: ../../../../data/maps/Finnish_Lakes.wmf/elemental:11
 msgid ""
@@ -640,7 +640,7 @@ msgstr "Fullmåne"
 msgid ""
 "Whether it is the latest solstice, or lunar illness, something moves these "
 "tribes towards their final ordeal."
-msgstr "Oavsett om det är det senaste solståndet eller månens illvilja, driver något dessa stammar mot deras sista prövning."
+msgstr "Oavsett om det är det senaste solståndet eller månens illvilja driver något dessa stammar mot deras sista prövning."
 
 #: ../../../../data/maps/Glacier_Lake.wmf/elemental:8
 msgid "Glacier Lake"
@@ -695,7 +695,7 @@ msgid ""
 "An old legend tells that these seven kingdoms, that have flourished for ages"
 " in prosperity, will someday collapse into a devastating war. Has your "
 "latest betrayal been one too many and will the prophecy come true?"
-msgstr "En gammal legend säger att dessa sju kungariken, som har frodats i välstånd i århundraden, en dag kommer att störta samman i ett förödande krig. Har ditt senaste svek blivit ett för mycket, och kommer profetian att gå i uppfyllelse?"
+msgstr "En gammal legend säger att dessa sju kungariken, som har blomstrat i välstånd i århundraden, en dag kommer att störtas ner i ett förödande krig. Har ditt senaste svek varit ett för mycket, och kommer profetian att gå i uppfyllelse?"
 
 #: ../../../../data/maps/Lake_of_Tranquility.wmf/elemental:8
 msgid "Lake of Tranquility"
@@ -714,7 +714,7 @@ msgstr "Sista fästet"
 
 #: ../../../../data/maps/Last_Bastion.wmf/elemental:9
 msgid "Another Barbarian – edited by king_of_nowhere"
-msgstr "En annan Barbar – redigerad av king_of_nowhere"
+msgstr "En annan barbar – redigerad av king_of_nowhere"
 
 #: ../../../../data/maps/Last_Bastion.wmf/elemental:10
 msgid ""
@@ -731,7 +731,7 @@ msgstr "De nyckfulla gudarna besvarade inte dina böner. Istället värmde det �
 
 #: ../../../../data/maps/Last_Bastion.wmf/elemental:11
 msgid "Don’t forget to take care of your timber supplies, you’ll need them."
-msgstr "Glöm inte ditt timmerförråd, du kommer att behöva det."
+msgstr "Glöm inte att ta hand om timmerförrådet. Du kommer att behöva det."
 
 #: ../../../../data/maps/Last_Survivors.wmf/elemental:8
 msgid "Last Survivors"
@@ -741,7 +741,7 @@ msgstr "De sista överlevarna"
 msgid ""
 "Four tribes fighting for dominance in a stark area. Resources are scattered "
 "all over the map."
-msgstr "Fyra stammar kämpar för dominans i ett kalt område. Resurser är utspridda över hela kartan."
+msgstr "Fyra stammar kämpar om herraväldet i ett kalt område. Resurser är utspridda över hela kartan."
 
 #: ../../../../data/maps/Lesser_Ring.wmf/elemental:8
 msgid "Lesser Ring 1.2"
@@ -768,7 +768,7 @@ msgstr ">Vart då? Tusentals mil härifrån.<[Porgy och Bess] Du måste färdas 
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/elemental:8
 msgid "Island Hopping"
-msgstr "Ö-hoppning"
+msgstr "Öhoppning"
 
 #: ../../../../data/maps/MP_Scenarios/Island_Hopping.wmf/elemental:10
 msgid ""
@@ -776,7 +776,7 @@ msgid ""
 " where two or more groups try to reach the center island as fast as "
 "possible, to be the first erecting a castle on the top of the central "
 "mountain."
-msgstr "En särskild tävling i den atlantiska kulturen är den så kallade ”ö-hoppningen”, där två eller fler grupper försöker nå centralön så snabbt som möjligt för att först uppföra ett slott på toppen av det centrala berget."
+msgstr "En särskild tävling i den atlantiska kulturen är den så kallade ”öhoppningen”, där två eller fler grupper försöker nå centralön så snabbt som möjligt för att bli först med att uppföra ett slott på toppen av det centrala berget."
 
 #: ../../../../data/maps/MP_Scenarios/Smugglers.wmf/elemental:9
 msgid "Smugglers"
@@ -809,7 +809,7 @@ msgstr "Mystisk labyrint"
 msgid ""
 "There are two big questions in the air: Who created this unbelievably big "
 "maze, and what can be found inside?"
-msgstr "Två stora frågor kretsar kring platsen: Vem skapade denna otroligt stora labyrint och vad finns inuti?"
+msgstr "Två stora frågor kretsar kring platsen. Vem skapade denna otroligt stora labyrint, och vad finns inuti?"
 
 #: ../../../../data/maps/No_metal_challenge.wmf/elemental:8
 msgid "No metal challenge v2"
@@ -862,7 +862,7 @@ msgstr "Flodlandet"
 msgid ""
 "A mystical land, full of different landscapes, which are all crossed by a "
 "handful of big rivers."
-msgstr "Ett mystiskt land, fullt av olika landskap, som genomskärs av en handfull stora floder."
+msgstr "Ett mystiskt land med många olika landskap som genomkorsas av en handfull stora floder."
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/elemental:8
 msgid "Along The River"
@@ -1026,7 +1026,7 @@ msgstr "Använd floden klokt. Dina motståndare kommer att göra samma sak. Du k
 
 #: ../../../../data/maps/The_Oasis_Triangle.wmf/elemental:8
 msgid "The Oasis Triangle"
-msgstr "Triangel-oasen"
+msgstr "Oasernas triangel"
 
 #: ../../../../data/maps/The_Oasis_Triangle.wmf/elemental:10
 msgid ""
@@ -1043,7 +1043,7 @@ msgstr "Bergspasset"
 msgid ""
 "In this mountainous area two princes have settled. Now they are expanding "
 "their territories, unaware of the fact that they are not alone!"
-msgstr "Två prinsar har slagit sig ner i detta bergsområde. Nu utökar de sina territorier omedvetna om det faktum att de inte är ensamma!"
+msgstr "Två prinsar har slagit sig ner i detta bergsområde. Nu utökar de sina territorier, omedvetna om att de inte är ensamma!"
 
 #: ../../../../data/maps/The_Thaw.wmf/elemental:8
 msgid "The Thaw"
@@ -1114,7 +1114,7 @@ msgstr "Gränslandet"
 
 #: ../../../../data/maps/Two_Frontiers.wmf/elemental:10
 msgid "A multiplayer battle map on a small circle-shaped island."
-msgstr "En bana för slag mellan flera spelare på en liten cirkelformad ö."
+msgstr "En karta för strider mellan flera spelare på en liten cirkelformad ö."
 
 #: ../../../../data/maps/Wideworld.wmf/elemental:8
 msgid "Wide World"

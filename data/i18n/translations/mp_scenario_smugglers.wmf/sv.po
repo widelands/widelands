@@ -113,7 +113,7 @@ msgstr "En ny smugglingsrutt från %1$s till %2$s har etablerats! Varje vara som
 msgid ""
 "Your team has established a new smuggling route. You have the sending "
 "warehouse. Every ware smuggled here is worth %s."
-msgstr "Ditt lag har etablerat en ny smugglingsrutt. Du har den avsändande lagerbyggnaden. Varje vara som smugglas här är värd %s."
+msgstr "Ditt lag har etablerat en ny smugglingsrutt. Din lagerbyggnad är avsändare. Varje vara som smugglas här är värd %s."
 
 #. TRANSLATORS: %s = '<number> points'
 #: ../../../../data/maps/MP_Scenarios/Smugglers.wmf/scripting/texts.lua:30

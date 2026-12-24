@@ -134,7 +134,7 @@ msgstr "%1$s och %2$s"
 #: ../../../../data/scripting/richtext_scenarios.lua:52
 #, lua-format
 msgid "“%s”"
-msgstr "\"%s\""
+msgstr "”%s”"
 
 #. * TRANSLATORS: This is the name of an AI used in the game setup screens
 #: ../../../../src/ai/computer_player.cc:41
@@ -388,7 +388,7 @@ msgstr "%1$s har lämnat lag %2$u och ingår nu inte i något lag."
 
 #: ../../../../src/commands/cmd_diplomacy.cc:101
 msgid "Team Joining Request"
-msgstr "Förfrågan att gå med i lag"
+msgstr "Förfrågan om att gå med i laget"
 
 #: ../../../../src/commands/cmd_diplomacy.cc:102
 msgid "Team Joining Invitation"
@@ -478,7 +478,7 @@ msgstr "Slumpmässig spelare"
 #: ../../../../src/editor/tools/increase_height_tool.cc:62
 #, c-format
 msgid "Height: inc./dec. %1$d, set to %2$d"
-msgstr "Höjd öka/minska %1$d, inställt på %2$d"
+msgstr "Höjd: öka eller minska med %1$d, ställ in på %2$d"
 
 #. * TRANSLATORS: An entry in the tool history list. Inc. and dec. stand for
 #. increase and
@@ -486,7 +486,7 @@ msgstr "Höjd öka/minska %1$d, inställt på %2$d"
 #: ../../../../src/editor/tools/increase_resources_tool.cc:85
 #, c-format
 msgid "%1$s: inc./dec. %2$d, set to %3$d"
-msgstr "%1$s: öka/minska %2$d, inställt på %3$d"
+msgstr "%1$s: öka eller minska med %2$d, ställ in på %3$d"
 
 #. * TRANSLATORS: An entry in the tool history list.
 #: ../../../../src/editor/tools/noise_height_tool.cc:78
@@ -584,7 +584,7 @@ msgstr "Interaktiv spelare"
 msgid ""
 "Widelands won't work because we were unable to detect the shading language "
 "version."
-msgstr "Widelands fungerar inte eftersom vi inte kunde hitta versionen av OpenGL Shading Language."
+msgstr "Widelands fungerar inte eftersom versionen av skuggningsspråket inte kunde identifieras."
 
 #. * TRANSLATORS: Basic error message when we can't handle the graphics
 #. driver. Font
@@ -634,7 +634,7 @@ msgstr "OpenGL"
 
 #: ../../../../src/graphic/gl/initialize.cc:308
 msgid "Shading Language"
-msgstr "OpenGL Shading Language"
+msgstr "Skuggningsspråk"
 
 #: ../../../../src/graphic/text/rt_render.cc:1421
 msgid "Copy link to clipboard"
@@ -771,7 +771,7 @@ msgstr "Segervillkor"
 
 #: ../../../../src/logic/addons.cc:72
 msgid "Starting Condition"
-msgstr "Ursprungligt förhållande"
+msgstr "Startvillkor"
 
 #: ../../../../src/logic/addons.cc:74
 #: ../../../../src/ui/editor/main_menu_map_options.cc:327
@@ -780,7 +780,7 @@ msgstr "Tema"
 
 #: ../../../../src/logic/addons.cc:76
 msgid "UI Plugin"
-msgstr "Gränssnittsinstick"
+msgstr "Gränssnittsinsticksmodul"
 
 #: ../../../../src/logic/addons.cc:120
 #, c-format
@@ -856,7 +856,7 @@ msgstr "%1$s<br>• %2$s (version %3$s)"
 
 #: ../../../../src/logic/addons.cc:314
 msgid "No game-relevant add-ons in use."
-msgstr "Inga tillägg relevanta för spelet används."
+msgstr "Inga spelrelaterade tillägg används."
 
 #: ../../../../src/logic/addons.cc:319
 #, c-format
@@ -908,7 +908,7 @@ msgstr "öster"
 #: ../../../../src/logic/detected_port_space.cc:83
 #, c-format
 msgid "Unowned port space discovered at %1$s by %2$s"
-msgstr "Hamnplats utan ägare upptäckt vid %1$s av %2$s"
+msgstr "Ledig hamnplats upptäcktes vid %1$s av %2$s"
 
 #. * TRANSLATORS: "Unowned port space discovered at 1:11 by Ship2 33 steps
 #. north of
@@ -918,8 +918,8 @@ msgstr "Hamnplats utan ägare upptäckt vid %1$s av %2$s"
 msgid "Unowned port space discovered at %1$s by %2$s %3$u step %4$s of %5$s"
 msgid_plural ""
 "Unowned port space discovered at %1$s by %2$s %3$u steps %4$s of %5$s"
-msgstr[0] "Tillgänglig hamnyta upptäcktes vid %1$s av %2$s %3$u steg %4$s av %5$s"
-msgstr[1] "Tillgänglig hamnyta upptäcktes vid %1$s av %2$s %3$u steg %4$s av %5$s"
+msgstr[0] "Ledig hamnplats upptäcktes vid %1$s av %2$s %3$u steg %4$s av %5$s"
+msgstr[1] "Ledig hamnplats upptäcktes vid %1$s av %2$s %3$u steg %4$s av %5$s"
 
 #: ../../../../src/logic/detected_port_space.cc:96
 #, c-format
@@ -934,8 +934,8 @@ msgstr "Hamnplats som tillhör %1$s upptäckt vid %2$s av %3$s"
 msgid "Port space of %1$s discovered at %2$s by %3$s %4$u step %5$s of %6$s"
 msgid_plural ""
 "Port space of %1$s discovered at %2$s by %3$s %4$u steps %5$s of %6$s"
-msgstr[0] "Hamnyta på %1$s upptäcktes vid %2$s av %3$s %4$u steg %5$s av %6$s"
-msgstr[1] "Hamnyta på %1$s upptäcktes vid %2$s av %3$s %4$u steg %5$s av %6$s"
+msgstr[0] "Hamnplats som tillhör %1$s upptäcktes vid %2$s av %3$s %4$u steg %5$s av %6$s"
+msgstr[1] "Hamnplats som tillhör %1$s upptäcktes vid %2$s av %3$s %4$u steg %5$s av %6$s"
 
 #. * TRANSLATORS: This is an abbreviated direction: Northwest.
 #: ../../../../src/logic/detected_port_space.cc:115
@@ -1025,7 +1025,7 @@ msgstr "Skapar spelare %d…"
 
 #: ../../../../src/logic/editor_game_base.cc:306
 msgid "Postloading world and tribes…"
-msgstr "Avslutar inläsning av värld och stammar…"
+msgstr "Slutför inläsningen av värld och stammar…"
 
 #: ../../../../src/logic/editor_game_base.cc:564
 msgid "Cleaning up for loading: Map objects (1/3)"
@@ -1191,17 +1191,17 @@ msgstr "Filen sparades!"
 #: ../../../../src/logic/generic_save_handler.cc:228
 #, c-format
 msgid "Backup file ‘%s’ could not be deleted."
-msgstr "Säkerhetskopia \"%s\" kunde inte tas bort."
+msgstr "Säkerhetskopian ”%s” kunde inte tas bort."
 
 #: ../../../../src/logic/generic_save_handler.cc:232
 #, c-format
 msgid "Directory ‘%s’ could not be created!"
-msgstr "Katalog \"%s\" kunde inte skapas!"
+msgstr "Katalogen ”%s” kunde inte skapas!"
 
 #: ../../../../src/logic/generic_save_handler.cc:236
 #, c-format
 msgid "File ‘%s’ could not be removed!"
-msgstr "Filen \"%s\" kunde inte tas bort!"
+msgstr "Filen ”%s” kunde inte tas bort!"
 
 #: ../../../../src/logic/generic_save_handler.cc:237
 msgid "Try saving under a different name!"
@@ -1210,7 +1210,7 @@ msgstr "Prova att spara under ett annat namn!"
 #: ../../../../src/logic/generic_save_handler.cc:242
 #, c-format
 msgid "Error writing data to file ‘%s’!"
-msgstr "Fel vid skrivning av data till filen \"%s\"!"
+msgstr "Fel vid skrivning till filen ”%s”!"
 
 #: ../../../../src/logic/generic_save_handler.cc:249
 msgid "Saved file may be corrupt!"
@@ -1219,17 +1219,17 @@ msgstr "Den sparade filen kan vara skadad!"
 #: ../../../../src/logic/generic_save_handler.cc:256
 #, c-format
 msgid "File ‘%s’ could not be restored!"
-msgstr "Filen \"%s\" kunde inte återställas!"
+msgstr "Filen ”%s” kunde inte återställas!"
 
 #: ../../../../src/logic/generic_save_handler.cc:257
 #, c-format
 msgid "Backup file ‘%s’ will be available for some time."
-msgstr "Säkerhetskopian \"%s\" kommer att finnas tillgänglig under en period."
+msgstr "Säkerhetskopian ”%s” kommer att finnas tillgänglig en tid."
 
 #: ../../../../src/logic/generic_save_handler.cc:266
 #, c-format
 msgid "File ‘%s’ was restored from backup."
-msgstr "Filen \"%s\" återställdes från säkerhetskopian."
+msgstr "Filen ”%s” återställdes från säkerhetskopian."
 
 #: ../../../../src/logic/generic_save_handler.cc:273
 msgid "An unexpected error occurred:"
@@ -1326,7 +1326,7 @@ msgstr "Ditt handelsavtal vid %s har slutförts."
 #: ../../../../src/logic/map_objects/tribes/market.cc:279
 #, c-format
 msgid "Your trade agreement at %s has been cancelled."
-msgstr "Ditt handelsavtal på %s har annullerats."
+msgstr "Ditt handelsavtal vid %s har annullerats."
 
 #: ../../../../src/logic/map_objects/tribes/market.cc:547
 msgid "Trade Paused"
@@ -1422,7 +1422,7 @@ msgstr "Spelare skickar:"
 
 #: ../../../../src/logic/map_objects/tribes/market.cc:838
 msgid "You send:"
-msgstr "Du skickade:"
+msgstr "Du skickar:"
 
 #. * TRANSLATORS: This is an item in a list of wares, e.g. "Produced 2x Coal":
 #. * TRANSLATORS:    %1$i = "2"
@@ -1586,19 +1586,19 @@ msgstr "flottan behöver inga skepp"
 #: ../../../../src/logic/map_objects/tribes/production_program.cc:1324
 #, c-format
 msgid "Did not start %1$s because %2$s"
-msgstr "Började inte %1$s för att %2$s"
+msgstr "Startade inte %1$s eftersom %2$s"
 
 #. * TRANSLATORS: "Completed working because the economy needs the ware '%s'"
 #: ../../../../src/logic/map_objects/tribes/production_program.cc:777
 #, c-format
 msgid "Completed %1$s because %2$s"
-msgstr "Valde att %1$s för att %2$s"
+msgstr "Slutförde %1$s eftersom %2$s"
 
 #. * TRANSLATORS: "Skipped working because the economy needs the ware '%s'"
 #: ../../../../src/logic/map_objects/tribes/production_program.cc:784
 #, c-format
 msgid "Skipped %1$s because %2$s"
-msgstr "Hoppade över att %1$s för att %2$s"
+msgstr "Hoppade över %1$s eftersom %2$s"
 
 #. * TRANSLATORS: e.g. 'Did not start working because 3x water and 3x wheat
 #. are missing'
@@ -1670,17 +1670,17 @@ msgstr "Skeppsvarv utan kust"
 msgid ""
 "Your shipyard has not been built close enough to a shore. It will not be "
 "able to build ships."
-msgstr "Ditt skeppsvarv har inte byggts tillräckligt nära kusten. Det kommer inte kunna bygga skepp."
+msgstr "Ditt skeppsvarv har inte byggts tillräckligt nära kusten. Det kommer inte att kunna bygga skepp."
 
 #: ../../../../src/logic/map_objects/tribes/productionsite.cc:1286
 msgid "Ferry Yard Without Shore"
-msgstr "Båtsnickeri utan kust"
+msgstr "Färjevarv utan kust"
 
 #: ../../../../src/logic/map_objects/tribes/productionsite.cc:1287
 msgid ""
 "Your ferry yard has not been built close enough to a shore. It will not be "
 "able to build ferries."
-msgstr "Ditt båtsnickeri har inte byggts tillräckligt nära kusten. Det kommer inte kunna bygga transportbåtar."
+msgstr "Ditt färjevarv har inte byggts tillräckligt nära kusten. Det kommer inte att kunna bygga färjor."
 
 #: ../../../../src/logic/map_objects/tribes/ship/battle.cc:97
 #: ../../../../src/logic/map_objects/tribes/ship/battle.cc:364
@@ -1841,7 +1841,7 @@ msgstr "Hamnytan förlorades!"
 #: ../../../../src/logic/map_objects/tribes/ship/expedition.cc:305
 msgid ""
 "A discovered port build space is not available for building a port anymore."
-msgstr "En upptäckt hamnplats är inte längre tillgänglig för byggnation av en hamn."
+msgstr "En upptäckt hamnbyggnadsplats är inte längre tillgänglig för att bygga en hamn."
 
 #: ../../../../src/logic/map_objects/tribes/ship/ship.cc:90
 msgid "A new ship has been built."
@@ -1949,7 +1949,7 @@ msgstr "Hamn förlorad!"
 
 #: ../../../../src/logic/map_objects/tribes/ship/task_idle.cc:265
 msgid "Unloading of wares failed, expedition is cancelled now."
-msgstr "Avlastning av varor misslyckades, expeditionen är avbruten."
+msgstr "Avlastningen av varor misslyckades. Expeditionen avbryts."
 
 #. * TRANSLATORS: Ship fleets had to be split
 #: ../../../../src/logic/map_objects/tribes/ship/task_movement.cc:86
@@ -2109,7 +2109,7 @@ msgstr "Vattenväg förstörd"
 
 #: ../../../../src/logic/map_objects/tribes/warehouse.cc:703
 msgid "A waterway had to be destroyed to make room for your new port dock."
-msgstr "En vattenväg behövde förstöras för att ge plats åt din nya hamn."
+msgstr "En vattenväg behövde förstöras för att ge plats åt din nya hamnkaj."
 
 #: ../../../../src/logic/map_objects/tribes/worker_programs/findresources.cc:58
 msgid "A geologist found resources."
@@ -2237,13 +2237,13 @@ msgstr "Spelare %u"
 
 #: ../../../../src/map_io/map_buildingdata_packet.cc:987
 msgid "Building’s inputs changed!"
-msgstr "Byggnadens ingång har ändrats!"
+msgstr "Byggnadens inmatningar har ändrats!"
 
 #. * TRANSLATORS: The argument is the buiding name
 #: ../../../../src/map_io/map_buildingdata_packet.cc:998
 #, c-format
 msgid "%s: the building’s inputs have changed."
-msgstr "%s: byggnadens ingångar har ändrats."
+msgstr "%s: byggnadens inmatningar har ändrats."
 
 #: ../../../../src/map_io/map_buildingdata_packet.cc:1001
 msgid "The following wares have been deleted:"
@@ -2396,7 +2396,7 @@ msgstr "Läser in karta…"
 
 #: ../../../../src/map_io/s2map.cc:460
 msgid "Bluebyte Settlers II Map. No comment defined!"
-msgstr "Bluebyte Settlers II karta. Ingen kommentar angiven!"
+msgstr "Bluebyte Settlers II-karta. Ingen kommentar angiven!"
 
 #: ../../../../src/map_io/widelands_map_loader.cc:209
 #, c-format
@@ -2455,8 +2455,8 @@ msgstr "Widelands kunde inte etablera en anslutning till den angivna adressen. A
 #, c-format
 msgid "%u add-on mismatch detected:\n"
 msgid_plural "%u add-on mismatches detected:\n"
-msgstr[0] "%u felaktighet i tillägg upptäckt:\n"
-msgstr[1] "%u felaktigheter i tillägg upptäckta:\n"
+msgstr[0] "%u avvikelse i tillägg upptäckt:\n"
+msgstr[1] "%u avvikelser i tillägg upptäckta:\n"
 
 #: ../../../../src/network/gameclient.cc:844
 #, c-format
@@ -2470,7 +2470,7 @@ msgstr "%1$s\n• ‘%2$s’ som krävs av värden kunde inte hittas"
 msgid ""
 "%1$s\n"
 "• ‘%2$s’ installed at version %3$s but host uses version %4$s"
-msgstr "%1$s\n• ‘%2$s’ installerad med version %3$s men värden använder version %4$s"
+msgstr "%1$s\n• ‘%2$s’ är installerat i version %3$s men värden använder version %4$s"
 
 #: ../../../../src/network/gameclient.cc:1014
 msgid "/me ’s file failed md5 checksumming."
@@ -2525,15 +2525,15 @@ msgstr "/forcePause - Tvinga spelet att pausas."
 #. * TRANSLATORS: Available host command
 #: ../../../../src/network/gamehost.cc:130
 msgid "/endForcedPause        -  Return game to normal speed."
-msgstr "/endForcedPause - Sätter tillbaka spelet i normal hastighet."
+msgstr "/endForcedPause - Återställ spelet till normal hastighet."
 
 #: ../../../../src/network/gamehost.cc:136
 msgid "Wrong use, should be: /announce <message>"
-msgstr "Fel användning, bör vara: /announce <meddelande>"
+msgstr "Felaktig användning, skriv: /announce <message>"
 
 #: ../../../../src/network/gamehost.cc:148
 msgid "Wrong use, should be: /warn <name> <reason>"
-msgstr "Fel användning, bör vara: /warn <namn> <anledning>"
+msgstr "Felaktig användning, skriv: /warn <name> <reason>"
 
 #: ../../../../src/network/gamehost.cc:152
 #: ../../../../src/network/gamehost.cc:176
@@ -2543,7 +2543,7 @@ msgstr "Klienten %s hittades inte."
 
 #: ../../../../src/network/gamehost.cc:163
 msgid "Wrong use, should be: /kick <name> <reason>"
-msgstr "Fel användning, bör vara: /kick <namn> <anledning>"
+msgstr "Felaktig användning, skriv: /kick <name> <reason>"
 
 #: ../../../../src/network/gamehost.cc:174
 msgid "You can not kick yourself!"
@@ -2570,7 +2570,7 @@ msgstr "Utsparkningsbekräftelse återtagen: Inget namn angivet!"
 
 #: ../../../../src/network/gamehost.cc:191
 msgid "Wrong use, should be: /ack_kick <name>"
-msgstr "Fel användning, bör vara: /ack_kick <namn>"
+msgstr "Felaktig användning, skriv: /ack_kick <name>"
 
 #: ../../../../src/network/gamehost.cc:197
 msgid "Kick acknowledgement cancelled: Wrong name given!"
@@ -2578,7 +2578,7 @@ msgstr "Utsparkningsbekräftelse avbruten: Fel namn angivet!"
 
 #: ../../../../src/network/gamehost.cc:206
 msgid "Pause was already forced - game should be paused."
-msgstr "Pausning har redan tvingats - spelet bör vara pausat."
+msgstr "Paus har redan tvingats fram – spelet bör vara pausat."
 
 #: ../../../../src/network/gamehost.cc:216
 msgid "There is no forced pause - nothing to end."
@@ -2630,7 +2630,7 @@ msgstr "Widelands kunde inte etablera en anslutning till den givna adressen.\nAn
 
 #: ../../../../src/network/internet_gaming.cc:168
 msgid "Users marked with IRC will possibly not react to messages."
-msgstr "Användare markerade med IRC kommer rimligen inte att reagera på meddelanden."
+msgstr "Användare markerade med IRC kanske inte reagerar på meddelanden."
 
 #: ../../../../src/network/internet_gaming.cc:206
 msgid "Successfully reconnected to the metaserver!"
@@ -2651,11 +2651,11 @@ msgstr "Välkommen till Widelands metaserver!"
 msgid ""
 "You have been logged in as ‘%s’ since your requested name is already in use "
 "or reserved."
-msgstr "Du har loggats in som \"%s\" eftersom ditt efterfrågade namn redan används eller är reserverat."
+msgstr "Du har loggats in som ”%s” eftersom namnet du angav redan används eller är reserverat."
 
 #: ../../../../src/network/internet_gaming.cc:437
 msgid "Our forums can be found at:"
-msgstr "Vårt forum kan hittas här:"
+msgstr "Vårt forum finns här:"
 
 #: ../../../../src/network/internet_gaming.cc:439
 msgid "For reporting bugs, visit:"
@@ -2684,7 +2684,7 @@ msgstr "Mottog ett oväntat nätverkspaket från metaservern. Metaservern kanske
 #, c-format
 msgid ""
 "WARNING: Received a %s command although we are not in CONNECTING state."
-msgstr "VARNING: Fick ett %s kommando fast vi inte är i anslutningsstatus."
+msgstr "VARNING: Fick ett %s-kommando trots att vi inte är i anslutningsstatus."
 
 #: ../../../../src/network/internet_gaming.cc:495
 #, c-format
@@ -2742,11 +2742,11 @@ msgstr "Ett oväntat felmeddelande har mottagits angående kommandot %1%: %2%"
 #: ../../../../src/network/internet_gaming.cc:706
 #, c-format
 msgid "Received an unknown command from the metaserver: %s"
-msgstr "Mottog okänt kommando från metaserver: %s"
+msgstr "Mottog ett okänt kommando från metaservern: %s"
 
 #: ../../../../src/network/internet_gaming.cc:859
 msgid "Message could not be sent: You are not connected to the metaserver!"
-msgstr "Meddelande kunde inte skickas: Du är inte ansluten till metaservern!"
+msgstr "Meddelandet kunde inte skickas: Du är inte ansluten till metaservern!"
 
 #: ../../../../src/network/internet_gaming.cc:879
 #: ../../../../src/network/internet_gaming.cc:887
@@ -2763,11 +2763,11 @@ msgstr "/motd <msg> - Ställ in ett permanent välkomstmeddelande"
 
 #: ../../../../src/network/internet_gaming.cc:904
 msgid "/announce <msg> - Send a one time system message"
-msgstr "/announce <msg> - Sänd ett engångs systemmeddelande"
+msgstr "/announce <msg> - Skicka ett systemmeddelande en gång"
 
 #: ../../../../src/network/internet_gaming.cc:907
 msgid "/warn <user> <msg> - Send a private system message to the given user"
-msgstr "/warn <user> <msg> - Sänd ett privat systemmeddelande till den angivna användaren"
+msgstr "/warn <user> <msg> - Skicka ett privat systemmeddelande till den angivna användaren"
 
 #: ../../../../src/network/internet_gaming.cc:910
 msgid "/kick <user|game> - Remove the given user or game from the metaserver"
@@ -2779,14 +2779,14 @@ msgstr "/ban <user> - Utestäng en spelare från metaservern i 24 timmar"
 
 #: ../../../../src/network/internet_gaming.cc:991
 msgid "Conversion error"
-msgstr "Samtalsfel"
+msgstr "Konverteringsfel"
 
 #. * TRANSLATORS: Geeky message from the metaserver
 #. * TRANSLATORS: This message is shown if %s isn't "true" or "false"
 #: ../../../../src/network/internet_gaming.cc:994
 #, c-format
 msgid "Unable to determine truth value for \"%s\""
-msgstr "Omöjligt att avgöra sant värde för \"%s\""
+msgstr "Det går inte att avgöra sanningsvärdet för \"%s\""
 
 #: ../../../../src/network/internet_gaming.cc:1018
 msgctxt "chat_sender"
@@ -2807,7 +2807,7 @@ msgstr "Fel lösenord, försök igen."
 
 #: ../../../../src/network/internet_gaming_messages.cc:31
 msgid "You have been temporarily banned from online gaming."
-msgstr "Du har blivit temporärt utelåst från nätspel."
+msgstr "Du har tillfälligt stängts av från nätspel."
 
 #: ../../../../src/network/internet_gaming_messages.cc:32
 msgid "The protocol version you are using is not supported!"
@@ -2821,7 +2821,7 @@ msgstr "Du är redan inloggad!"
 msgid ""
 "You got disconnected, as you sent a superuser command without superuser "
 "permission. This incident will be logged and reported to the administrator."
-msgstr "Du blev frånkopplad eftersom du sände ett superanvändarkommando utan rätt rättigheter. Denna incident kommer att loggas och rapporteras till administratören."
+msgstr "Du kopplades från eftersom du skickade ett superanvändarkommando utan tillräcklig behörighet. Händelsen loggas och rapporteras till administratören."
 
 #: ../../../../src/network/internet_gaming_messages.cc:40
 msgid "Connection was closed by the client normally."
@@ -2829,7 +2829,7 @@ msgstr "Anslutningen stängdes av klienten på normalt sätt."
 
 #: ../../../../src/network/internet_gaming_messages.cc:41
 msgid "The connection to the metaserver was lost."
-msgstr "Anslutningen till metaservern tappades."
+msgstr "Anslutningen till metaservern bröts."
 
 #: ../../../../src/network/internet_gaming_messages.cc:42
 msgid "Metaserver did not answer"
@@ -2869,7 +2869,7 @@ msgstr "Servern har lämnat spelet."
 
 #: ../../../../src/network/network_gaming_messages.cc:35
 msgid "The game has started just after you tried to connect."
-msgstr "Spelet påbörjades alldeles efter att du försökte ansluta."
+msgstr "Spelet startade strax efter att du försökte ansluta."
 
 #: ../../../../src/network/network_gaming_messages.cc:36
 msgid "Server has crashed and performed an emergency save."
@@ -2877,7 +2877,7 @@ msgstr "Servern har kraschat och nödsparat."
 
 #: ../../../../src/network/network_gaming_messages.cc:37
 msgid "Client and host have become desynchronized."
-msgstr "Klienten och värden tappande synkroniseringen."
+msgstr "Klienten och värden har tappat synkroniseringen."
 
 #: ../../../../src/network/network_gaming_messages.cc:38
 #, c-format
@@ -2910,7 +2910,7 @@ msgstr "Servern skickade ett SYNCREQUEST trots att inget spel pågår."
 
 #: ../../../../src/network/network_gaming_messages.cc:46
 msgid "Received a PLAYERCOMMAND even though no game is running."
-msgstr "Mottog ett SPELARKOMMANDO trots att inget spel pågår."
+msgstr "Mottog ett PLAYERCOMMAND trots att inget spel pågår."
 
 #: ../../../../src/network/network_gaming_messages.cc:47
 msgid "Unexpectedly received LAUNCH command from server."
@@ -2935,7 +2935,7 @@ msgstr "Mottog kommando nr %s, vilket inte är tillåtet i detta tillstånd."
 
 #: ../../../../src/network/network_gaming_messages.cc:56
 msgid "Client reports time to host that is running backwards."
-msgstr "Klienten rapporterar bakåtgående tid till värden."
+msgstr "Klienten rapporterar till värden att tiden går bakåt."
 
 #: ../../../../src/network/network_gaming_messages.cc:58
 msgid "Client simulates beyond the game time allowed by the host."
@@ -3057,7 +3057,7 @@ msgstr "%1% (%2%)"
 #: ../../../../src/scripting/ui/lua_panel_create_child.cc:85
 #: ../../../../src/ui/shared/plugins.cc:42
 msgid "Plugin Error"
-msgstr "Fel i insticksmodul"
+msgstr "Fel i insticksmodulen"
 
 #: ../../../../src/scripting/ui/lua_panel_create_child.cc:64
 #: ../../../../src/scripting/ui/lua_panel_create_child.cc:86
@@ -3237,7 +3237,7 @@ msgstr "Vänta…"
 
 #: ../../../../src/ui/basic/panel.cc:467
 msgid "Game ending – please wait…"
-msgstr "Spel avslutas – vänta…"
+msgstr "Spelet avslutas – vänta…"
 
 #: ../../../../src/ui/basic/progresswindow.cc:80
 #: ../../../../src/wlapplication.cc:490
@@ -3452,16 +3452,16 @@ msgstr "Klipp ut"
 
 #: ../../../../src/ui/basic/textinput.cc:376
 msgid "Cut the selected text to the clipboard"
-msgstr "Klipp ut den valda texten till urklippshanteraren"
+msgstr "Klipp ut den markerade texten till urklipp"
 
 #: ../../../../src/ui/basic/textinput.cc:379
 #: ../../../../src/ui/fsmenu/tech_info.cc:238
 msgid "Copy"
-msgstr "Kopia"
+msgstr "Kopiera"
 
 #: ../../../../src/ui/basic/textinput.cc:379
 msgid "Copy the selected text to the clipboard"
-msgstr "Kopiera den valda texten till urklippshanteraren"
+msgstr "Kopiera den markerade texten till urklipp"
 
 #: ../../../../src/ui/basic/textinput.cc:382
 msgid "Paste"
@@ -3469,7 +3469,7 @@ msgstr "Klistra in"
 
 #: ../../../../src/ui/basic/textinput.cc:382
 msgid "Paste the clipboard content"
-msgstr "Klistra in från urklippshanteraren"
+msgstr "Klistra in innehållet i urklipp"
 
 #: ../../../../src/ui/basic/textinput.cc:385
 #: ../../../../src/ui/editor/main_menu_map_options.cc:61
@@ -3519,12 +3519,12 @@ msgstr "Återställ"
 #: ../../../../src/ui/basic/window.cc:855
 #: ../../../../src/ui/wui/info_panel.cc:209
 msgid "Pin"
-msgstr "Nåla"
+msgstr "Fäst"
 
 #: ../../../../src/ui/basic/window.cc:152
 #: ../../../../src/ui/basic/window.cc:855
 msgid "Unpin"
-msgstr "Avnåla"
+msgstr "Lossa"
 
 #: ../../../../src/ui/basic/window.cc:846
 msgid "Minimize the window"
@@ -3536,11 +3536,11 @@ msgstr "Återställ fönstret"
 
 #: ../../../../src/ui/basic/window.cc:856
 msgid "Pin the window"
-msgstr "Nåla fönstret"
+msgstr "Fäst fönstret"
 
 #: ../../../../src/ui/basic/window.cc:856
 msgid "Unpin the window"
-msgstr "Avnåla fönstret"
+msgstr "Lossa fönstret"
 
 #: ../../../../src/ui/basic/window.cc:861
 msgid "Close the window"
@@ -3555,7 +3555,7 @@ msgstr "Nuvarande: %s …"
 #. * TRANSLATORS: Help text in an editor tool
 #: ../../../../src/ui/editor/categorized_item_selection_menu.h:211
 msgid "Click to select an item. Use the Ctrl key to select multiple items."
-msgstr "Klicka för att välja ett föremål. Använd ctrl-tangenten för att välja flera föremål."
+msgstr "Klicka för att välja ett objekt. Använd Ctrl-tangenten för att välja flera objekt."
 
 #. * TRANSLATORS: %s are the currently selected items in an editor tool
 #: ../../../../src/ui/editor/categorized_item_selection_menu.h:214
@@ -3596,7 +3596,7 @@ msgstr "Verktyg"
 #: ../../../../src/ui/editor/editorinteractive.cc:133
 #: ../../../../src/ui/wui/interactive_gamebase.cc:83
 msgid "Show / Hide"
-msgstr "Visa / Dölj"
+msgstr "Visa / dölj"
 
 #: ../../../../src/ui/editor/editorinteractive.cc:146
 msgid "Tool size"
@@ -3670,7 +3670,7 @@ msgstr "Inställningar för karta"
 #: ../../../../src/ui/editor/editorinteractive.cc:256
 #: ../../../../src/wlapplication_options.cc:872
 msgid "Exit Editor"
-msgstr "Stäng kartbyggare"
+msgstr "Avsluta redigeraren"
 
 #. * TRANSLATORS: An entry in the editor's tool menu
 #: ../../../../src/ui/editor/editorinteractive.cc:300
@@ -3759,7 +3759,7 @@ msgstr "Kartans origo"
 msgid ""
 "Set the position that will have the coordinates (0, 0). This will be the "
 "top-left corner of a generated minimap."
-msgstr "Välj vilken position som ska ha koordinaterna (0, 0). Detta kommer vara det övre vänstra hörnet på en genererad minikarta."
+msgstr "Välj vilken position som ska ha koordinaterna (0, 0). Den blir det övre vänstra hörnet på en genererad minikarta."
 
 #. * TRANSLATORS: An entry in the editor's tool menu
 #: ../../../../src/ui/editor/editorinteractive.cc:388
@@ -3937,7 +3937,7 @@ msgstr "Ett fel har uppstått. Felmeddelandet är:\n\n%1$s\n\nRapportera detta p
 #: ../../../../src/ui/editor/editorinteractive.cc:1317
 #, c-format
 msgid "Loading map “%s”…"
-msgstr "Läser in karta “%s”…"
+msgstr "Läser in karta ”%s”…"
 
 #: ../../../../src/ui/editor/editorinteractive.cc:1366
 msgid "Loading world…"
@@ -4267,7 +4267,7 @@ msgstr "Kartnamn:"
 #: ../../../../src/ui/editor/main_menu_map_options.cc:368
 #: ../../../../src/ui/fsmenu/addons/packager.cc:163
 msgid "Author:"
-msgstr "Upphovsman:"
+msgstr "Upphovsperson:"
 
 #: ../../../../src/ui/editor/main_menu_map_options.cc:374
 #: ../../../../src/ui/fsmenu/addons/packager.cc:186
@@ -4302,7 +4302,7 @@ msgstr "Ange om startpositionerna ger likvärdiga villkor för alla spelare"
 
 #: ../../../../src/ui/editor/main_menu_map_options.cc:422
 msgid "Set the theme for the game loadscreens"
-msgstr "Ställ in skärmbildens tema vid inläsning"
+msgstr "Ställ in temat för spelets inläsningsskärmar"
 
 #: ../../../../src/ui/editor/main_menu_map_options.cc:423
 msgctxt "map_theme"
@@ -4317,7 +4317,7 @@ msgstr "Transportbåtarnas räckvidd:"
 msgid ""
 "Enable ferries, waterways, and ferry yards on this map by setting the "
 "maximum length of waterways for ferries"
-msgstr "Möjliggör färjor, vattenvägar och båtsnickerier på denna karta genom att ställa in maximal längd för båttransporter"
+msgstr "Aktivera färjor, vattenvägar och färjevarv på kartan genom att ange den maximala längden på färjornas vattenvägar."
 
 #. * TRANSLATORS: Map Options: Waterways are disabled
 #. * TRANSLATORS: Placeholder for scroll direction when function should not
@@ -4354,7 +4354,7 @@ msgstr "Lag"
 #: ../../../../src/ui/editor/main_menu_map_options.cc:540
 #, c-format
 msgid "It is not recommended to permit waterway lengths greater than %u"
-msgstr "Det är inte rekommenderat att tillåta vattenvägar som är längre än %u"
+msgstr "Vattenvägar längre än %u rekommenderas inte."
 
 #: ../../../../src/ui/editor/main_menu_map_options.cc:556
 msgid "Size: %1% x %2%"
@@ -4422,7 +4422,7 @@ msgstr "Berg:"
 
 #: ../../../../src/ui/editor/main_menu_random_map.cc:187
 msgid "Island mode"
-msgstr "Ö-läge"
+msgstr "Öläge"
 
 #: ../../../../src/ui/editor/main_menu_random_map.cc:212
 msgid "Random number:"
@@ -4508,12 +4508,12 @@ msgstr "Kartgenereraren kunde inte skapa en tillräckligt bra karta med de givna
 
 #: ../../../../src/ui/editor/main_menu_random_map.cc:729
 msgid "The Widelands Random Map Generator"
-msgstr "Widelands slumpmässiga kartgenerator"
+msgstr "Widelands slumpkartsgenerator"
 
 #: ../../../../src/ui/editor/main_menu_random_map.cc:731
 msgid ""
 "This map was generated automatically by the Widelands Random Map Generator."
-msgstr "Kartan skapades automatiskt av Widelands slumpmässiga kartgenerator."
+msgstr "Kartan skapades automatiskt av Widelands slumpkartsgenerator."
 
 #: ../../../../src/ui/editor/main_menu_random_map.cc:739
 #: ../../../../src/ui/game/marketwindow.cc:68
@@ -4568,7 +4568,7 @@ msgstr "Sparar kartan…"
 
 #: ../../../../src/ui/editor/main_menu_save_map.cc:362
 msgid "Map saved"
-msgstr "Kartan sparad"
+msgstr "Kartan har sparats"
 
 #: ../../../../src/ui/editor/main_menu_save_map_make_directory.cc:53
 msgid "Enter Directory Name:"
@@ -4654,7 +4654,7 @@ msgstr "Ställ in denna spelares startposition"
 
 #: ../../../../src/ui/editor/tool_change_height_options_menu.cc:32
 msgid "Height Tools Options"
-msgstr "Höjdverktygsalternativ"
+msgstr "Alternativ för höjdverktyg"
 
 #: ../../../../src/ui/editor/tool_change_height_options_menu.cc:51
 msgid "Increase/Decrease height by:"
@@ -4667,7 +4667,7 @@ msgstr "Ställ in höjden på:"
 
 #: ../../../../src/ui/editor/tool_change_height_options_menu.cc:74
 msgid "Pick height from map …"
-msgstr "Välj höjd från karta ..."
+msgstr "Välj höjd från kartan …"
 
 #: ../../../../src/ui/editor/tool_change_height_options_menu.cc:75
 #: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:114
@@ -4679,13 +4679,13 @@ msgstr "Välj höjden på ett fält genom att klicka på det på kartan"
 msgid ""
 "Click on the map to increase, Shift + Click on the map to decrease terrain "
 "height"
-msgstr "Klicka på kartan för att öka och shift + klicka för att minska terränghöjd"
+msgstr "Klicka på kartan för att höja terrängen. Håll ned Skift och klicka för att sänka den."
 
 #. * TRANSLATORS: Editor set height access key. *
 #: ../../../../src/ui/editor/tool_change_height_options_menu.cc:83
 #: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:82
 msgid "Ctrl + Click on the map to set terrain height"
-msgstr "Ctrl + klicka på kartan för att ställa in terränghöjden"
+msgstr "Håll ned Ctrl och klicka på kartan för att ställa in terränghöjden"
 
 #: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:60
 msgid "Increase/Decrease amount by:"
@@ -4697,7 +4697,7 @@ msgstr "Ställ in antal till:"
 
 #: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:94
 msgid "Pick resource from map …"
-msgstr "Välj resurs från karta ..."
+msgstr "Välj resurs från kartan …"
 
 #: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:95
 msgid "Select a resource type by clicking on it on the map"
@@ -4708,18 +4708,18 @@ msgstr "Välj en resurstyp genom att klicka på den på kartan"
 msgid ""
 "Click on the map to increase, Shift + Click on the map to decrease the "
 "amount of the selected resource"
-msgstr "Klicka på kartan för att öka och shift + klicka för att minska antalet av vald resurs"
+msgstr "Klicka på kartan för att öka mängden av den valda resursen. Håll ned Skift och klicka för att minska den."
 
 #. * TRANSLATORS: Editor set rseources access key. *
 #: ../../../../src/ui/editor/tool_change_resources_options_menu.cc:105
 msgid ""
 "Ctrl + Click on the map to set the amount of the selected resource. This "
 "will replace already set resources."
-msgstr "Håll inne ctrl-tangenten och klicka på kartan för att ställa in antalet av vald resurs. Detta kommer att ersätta redan inställda värden."
+msgstr "Håll ned Ctrl och klicka på kartan för att ställa in mängden av den valda resursen. Detta ersätter tidigare angivna resurser."
 
 #: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:33
 msgid "Random Height Options"
-msgstr "Slumpmässiga höjdval"
+msgstr "Alternativ för slumpmässig höjd"
 
 #: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:46
 msgid "Minimum height:"
@@ -4743,11 +4743,11 @@ msgstr "Fast höjd"
 
 #: ../../../../src/ui/editor/tool_noise_height_options_menu.cc:122
 msgid "Pick …"
-msgstr "Välj ..."
+msgstr "Välj …"
 
 #: ../../../../src/ui/editor/tool_place_critter_options_menu.cc:58
 msgid "Pick animal from map …"
-msgstr "Välj djur från karta ..."
+msgstr "Välj djur från kartan …"
 
 #: ../../../../src/ui/editor/tool_place_critter_options_menu.cc:59
 msgid ""
@@ -4769,7 +4769,7 @@ msgstr "%1$s %2$s"
 #: ../../../../src/ui/editor/tool_place_immovable_options_menu.cc:52
 #, c-format
 msgid "%1$s (removable by e.g. placing roads)"
-msgstr "%1$s (kan tas bort genom t. ex. vägkonstruktion)"
+msgstr "%1$s (kan tas bort genom att till exempel bygga vägar)"
 
 #: ../../../../src/ui/editor/tool_place_immovable_options_menu.cc:55
 #, c-format
@@ -4788,7 +4788,7 @@ msgstr "%1$s (behöver en stor byggplats)"
 
 #: ../../../../src/ui/editor/tool_place_immovable_options_menu.cc:91
 msgid "Pick immovable from map …"
-msgstr "Välj fast föremål från karta ..."
+msgstr "Välj fast föremål från kartan …"
 
 #: ../../../../src/ui/editor/tool_place_immovable_options_menu.cc:92
 msgid ""
@@ -4798,7 +4798,7 @@ msgstr "Välj en typ av fast föremål genom att klicka på den på kartan. Hål
 
 #: ../../../../src/ui/editor/tool_place_immovable_options_menu.cc:116
 msgid "Automatically place the trees which grow best on the terrain"
-msgstr "Lägg automatiskt ut de träd som växer bäst i denna mark"
+msgstr "Placera automatiskt ut de träd som växer bäst i terrängen"
 
 #: ../../../../src/ui/editor/tool_place_immovable_options_menu.cc:132
 msgid "Automatic Immovable Placement"
@@ -4819,19 +4819,19 @@ msgstr "Välj den nya storleken på kartan, och klicka sedan på kartan för att
 
 #: ../../../../src/ui/editor/tool_set_terrain_options_menu.cc:103
 msgid "Pick terrain from map …"
-msgstr "Välj terräng från karta ..."
+msgstr "Välj terräng från kartan …"
 
 #: ../../../../src/ui/editor/tool_set_terrain_options_menu.cc:104
 msgid ""
 "Select a terrain type by clicking on it on the map. Hold down Ctrl to select"
 " multiple terrains."
-msgstr "Välj en terrängtyp genom att klicka på den på kartan. Håll ner Ctrl för att välja flera terränger."
+msgstr "Välj en terrängtyp genom att klicka på den på kartan. Håll ned Ctrl för att välja flera terrängtyper."
 
 #. * TRANSLATORS: Help tooltip in tool history window
 #: ../../../../src/ui/editor/tool_toolhistory_options_menu.cc:121
 msgid ""
 "Click to restore, Shift + Click to delete, and Ctrl + Click to pin an item."
-msgstr "Klicka för att återskapa, 'Shift' + klicka för borttagning och 'Ctrl' + klicka för att fästa ett föremål."
+msgstr "Klicka för att återställa ett objekt, håll ned Skift och klicka för att ta bort det eller håll ned Ctrl och klicka för att fästa det."
 
 #: ../../../../src/ui/editor/toolsize_menu.cc:37
 msgid "Tool Size"
@@ -4847,7 +4847,7 @@ msgstr "Mellanrum:"
 
 #: ../../../../src/ui/editor/toolsize_menu.cc:61
 msgid "Radius of the active tool"
-msgstr "Aktiva verktygets radius"
+msgstr "Det aktiva verktygets radie"
 
 #: ../../../../src/ui/editor/toolsize_menu.cc:62
 msgid "Amount of random gaps in the tool’s area"
@@ -4899,7 +4899,7 @@ msgid ""
 "Your message has been sent to the Widelands Development Team, and we will "
 "respond as soon as we can. Don’t forget to check your website inbox "
 "frequently."
-msgstr "Ditt meddelande har skickats till Widelands utvecklingsteam och vi kommer att svara så snart vi kan. Glöm inte att kolla din inkommande e-post regelbundet."
+msgstr "Ditt meddelande har skickats till Widelands utvecklingsteam och vi svarar så snart vi kan. Kom ihåg att regelbundet kontrollera din inkorg på webbplatsen."
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:62
 #, c-format
@@ -4929,7 +4929,7 @@ msgstr "Alla"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:129
 msgid "Quality not yet evaluated"
-msgstr "Kvalitet ännu inte testad"
+msgstr "Kvaliteten har ännu inte bedömts"
 
 #. * TRANSLATORS: This is an add-on code quality rating
 #: ../../../../src/ui/fsmenu/addons/manager.cc:135
@@ -4959,7 +4959,7 @@ msgstr "Utmärkt"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:148
 msgid "This add-on has been decorated for its remarkably high quality."
-msgstr "Detta tillägg har prisats för sin anmärkningsvärt höga kvalitet."
+msgstr "Detta tillägg har fått en utmärkelse för sin mycket höga kvalitet."
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:160
 msgid "Add-On Manager"
@@ -5098,7 +5098,7 @@ msgid ""
 "ons. You can bundle maps designed with the Widelands Map Editor as an add-on"
 " using the graphical interface and share them with other players, without "
 "having to write a single line of code."
-msgstr "Den interaktiva tilläggsförpackaren tillåter dig att skapa, redigera och ta bort tillägg. Du kan bunta ihop kartor designade med Widelands kartredigerare som ett tillägg genom att använda det grafiska gränssnittet och dela dem med andra spelare, utan att behöva skriva en enda rad kod."
+msgstr "Den interaktiva tilläggspaketeraren låter dig skapa, redigera och ta bort tillägg. Med det grafiska gränssnittet kan du paketera kartor som skapats i Widelands kartredigerare som ett tillägg och dela dem med andra spelare utan att skriva en enda rad kod."
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:607
 #, c-format
@@ -5140,7 +5140,7 @@ msgid ""
 " In case they have further inquiries, they will contact you via a PM on the "
 "Widelands website; therefore please check the inbox of your online user "
 "profile page frequently."
-msgstr "Widelands utvecklingsteam kommer att granska ditt tillägg efter uppladdning. Om de undrar över någonting kommer de kontakta dig via ett PM på Widelands webbsida. Kolla därför regelbundet inkorgen till din nätanvändarprofil."
+msgstr "Widelands utvecklingsteam granskar ditt tillägg kort efter uppladdningen. Om de har fler frågor kontaktar de dig via ett privat meddelande på Widelands webbplats. Kontrollera därför regelbundet inkorgen på din profilsida."
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:674
 #, c-format
@@ -5149,7 +5149,7 @@ msgid ""
 "of an add-on or collaborating with another add-on designer? Please visit our"
 " forums at %s, explain your needs, and the Widelands Development Team will "
 "be happy to help."
-msgstr "Tekniska problem? Otydlig dokumentation? Avancerade behov som borttagande av ett tillägg eller samarbete med andra tilläggsdesigners? Besök då vårt diskussionsforum på %s. Förklara vad du behöver och Widelands utvecklingsteam kommer vara glada att kunna hjälpa dig."
+msgstr "Tekniska problem? Otydlig dokumentation? Behöver du ta bort ett tillägg eller samarbeta med en annan tilläggsutvecklare? Besök forumet på %s och beskriv vad du behöver hjälp med så hjälper Widelands utvecklingsteam gärna till."
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:691
 msgid ""
@@ -5237,7 +5237,7 @@ msgstr "Filtrera kartor efter namn"
 #: ../../../../src/ui/fsmenu/addons/manager.cc:783
 #, c-format
 msgid "Toggle category ‘%s’"
-msgstr "Växla kategori \"%s\""
+msgstr "Växla kategori ”%s”"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:799
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:712
@@ -5247,7 +5247,7 @@ msgstr "En värld"
 #: ../../../../src/ui/fsmenu/addons/manager.cc:807
 #, c-format
 msgid "Toggle world ‘%s’"
-msgstr "Växla värld '%s'"
+msgstr "Växla värld ”%s”"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:902
 msgctxt "nr_players"
@@ -5389,7 +5389,7 @@ msgstr "Installerade (%u)"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1619
 msgid "Translations for website maps"
-msgstr "Översättningar för webbplatskartor"
+msgstr "Översättningar för kartor från webbplatsen"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1622
 #, c-format
@@ -5443,14 +5443,14 @@ msgstr "• ‘%1$s’ kräver ‘%2$s’ som är inaktiverad"
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1789
 #, c-format
 msgid "• ‘%1$s’ requires ‘%2$s’ which is listed below the requiring add-on"
-msgstr "• ’%1$s’ kräver ’%2$s’, som listas nedanför det nödvändiga tillägget"
+msgstr "• ”%1” kräver ”%2”, som listas nedanför det tillägg som kräver det"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1817
 #, c-format
 msgid ""
 "• ‘%1$s’ requires first ‘%2$s’ and then ‘%3$s’, but they are listed in the "
 "wrong order"
-msgstr "• ’%1$s’ kräver först ’%2$s’ och sedan ’%3$s’, men de är listade i fel ordning"
+msgstr "• ”%1” kräver först ”%2” och sedan ”%3”, men de listas i fel ordning"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1833
 #, c-format
@@ -5584,7 +5584,7 @@ msgstr "Det nödvändiga tillägget \"%s\" kunde inte hittas på servern."
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:46
 msgid "Add-Ons Packager"
-msgstr "Tillägsförpackare"
+msgstr "Tilläggspaketerare"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:98
 msgid "New add-on"
@@ -5624,11 +5624,11 @@ msgstr "Version:"
 #: ../../../../src/ui/shared/mapdetails.cc:199
 #: ../../../../src/ui/shared/mapdetails.cc:204
 msgid "Minimum Widelands Version:"
-msgstr "Lägsta Widelands-versionen:"
+msgstr "Lägsta Widelands-version:"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:180
 msgid "Maximum Widelands Version:"
-msgstr "Maximal Widelands-version:"
+msgstr "Högsta Widelands-version:"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:353
 msgid "New Add-On"
@@ -5668,7 +5668,7 @@ msgstr "Ett tillägg med detta interna namn existerar redan."
 msgid ""
 "An add-on with this internal name was deleted recently. Please commit your "
 "changes before using this name again."
-msgstr "Ett tillägg med detta interna namn var nyligen borttaget. Gör dina ändringar innan du använder detta namn igen."
+msgstr "Ett tillägg med detta interna namn togs nyligen bort. Spara dina ändringar innan du använder namnet igen."
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:424
 msgid "Delete Add-on"
@@ -5695,8 +5695,8 @@ msgid ""
 msgid_plural ""
 "If you quit the packager now, all changes to the following %u add-ons will "
 "be discarded."
-msgstr[0] "Om du lämnar packeteraren nu kommer alla ändringar som berör följande %u tillägg att avbrytas."
-msgstr[1] "Om du lämnar packeteraren nu kommer alla ändringar som berör följande %u tillägg att avbrytas."
+msgstr[0] "Om du lämnar paketeraren nu förkastas alla ändringar av följande %u tillägg."
+msgstr[1] "Om du lämnar paketeraren nu förkastas alla ändringar av följande %u tillägg."
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:457
 #: ../../../../src/ui/fsmenu/addons/packager.cc:484
@@ -5709,7 +5709,7 @@ msgstr "%1$s\n• %2$s"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:460
 msgid "Quit Packager"
-msgstr "Lämna paketeraren"
+msgstr "Avsluta paketeraren"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:475
 #, c-format
@@ -5747,11 +5747,11 @@ msgstr[1] "Vill du verkligen spara alla ändringar av följande %u tillägg på 
 msgid ""
 "Warning: If you manually edited any files in this add-on, your changes may "
 "be overwritten!"
-msgstr "Varning! Om du har gjort manuella förändringar i några filer i detta tillägg kan dina förändringar bli överskrivna!"
+msgstr "Varning! Om du har redigerat några filer i tillägget manuellt kan dina ändringar skrivas över!"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:516
 msgid "Confirm Saving"
-msgstr "Bekräfta att spelet sparas"
+msgstr "Bekräfta sparandet"
 
 #: ../../../../src/ui/fsmenu/addons/packager.cc:587
 msgid "Invalid Version Requirement"
@@ -5843,7 +5843,7 @@ msgstr "Tag bort vald karta eller katalog"
 msgid ""
 "The selected internal directory name is used multiple times. All directories"
 " with the same internal name will also share the same display name."
-msgstr "Det valda interna katalognamnet används flera gånger. Alla kataloger mad samma interna namn kommer också att dela samma visade namn."
+msgstr "Det valda interna katalognamnet används flera gånger. Alla kataloger med samma interna namn får också samma visningsnamn."
 
 #: ../../../../src/ui/fsmenu/addons/packager_box.cc:197
 msgid "Directory Display Name"
@@ -5884,7 +5884,7 @@ msgstr "Spelare: %s"
 #: ../../../../src/ui/fsmenu/addons/packager_box.cc:288
 #, c-format
 msgid "Minimum Widelands Version: %s"
-msgstr "Minimal Widelands-version: %s"
+msgstr "Lägsta Widelands-version: %s"
 
 #. * TRANSLATORS: No minimum required version
 #: ../../../../src/ui/fsmenu/addons/packager_box.cc:292
@@ -5894,7 +5894,7 @@ msgstr "(ingen)"
 
 #: ../../../../src/ui/fsmenu/addons/packager_box.cc:322
 msgid "Top-level directory"
-msgstr "Toppnivå-katalog"
+msgstr "Katalog på översta nivån"
 
 #: ../../../../src/ui/fsmenu/addons/packager_box.cc:387
 msgid "New Directory"
@@ -6082,7 +6082,7 @@ msgstr "Förhandsgranskning:"
 
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:360
 msgid "The comment contains invalid richtext markup:"
-msgstr "Kommentaren innehåller ogiltig richtext markup:"
+msgstr "Kommentaren innehåller ogiltig formateringskod:"
 
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:405
 msgctxt "tx"
@@ -6098,11 +6098,11 @@ msgstr "Resursnamn:"
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:421
 msgctxt "tx"
 msgid "Categories (whitespace-separated; characters only):"
-msgstr "Kategorier (enbart bokstäver, separerade med blanksteg):"
+msgstr "Kategorier (endast tecken, åtskilda med blanksteg):"
 
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:429
 msgid "This may take several minutes. Please be patient."
-msgstr "Detta kan ta flera minuter, vänta tålmodigt."
+msgstr "Detta kan ta flera minuter. Ha tålamod."
 
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:434
 msgctxt "priority"
@@ -6236,7 +6236,7 @@ msgstr[1] "%u kommentarer:"
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:936
 #, c-format
 msgid "%1$s (edited on %2$s)"
-msgstr "%1$s (redigerad %2$s)"
+msgstr "%1$s (redigerad den %2$s)"
 
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:942
 #, c-format
@@ -6328,7 +6328,7 @@ msgstr "Är du säker på att du vill avinstallera detta tillägg?\n\n%1$s\nav %
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:131
 msgid ""
 "This add-on is known to cause desyncs in multiplayer games and replays."
-msgstr "Detta tillägg är känt för att göra så att spel med flera spelare och repriser kommer ur fas."
+msgstr "Detta tillägg är känt för att orsaka synkroniseringsproblem i flerspelarspel och repriser."
 
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:137
 #, c-format
@@ -6557,7 +6557,7 @@ msgstr "Spela detta fälttåg"
 #. * TRANSLATORS: Campaign difficulty table header
 #: ../../../../src/ui/fsmenu/campaign_select.cc:47
 msgid "Diff."
-msgstr "Svår."
+msgstr "Svårighetsgrad"
 
 #: ../../../../src/ui/fsmenu/campaign_select.cc:48
 msgid "Tribe Name"
@@ -6653,7 +6653,7 @@ msgstr "Namn på din server:"
 
 #: ../../../../src/ui/fsmenu/internet_lobby.cc:119
 msgid "Open a new game"
-msgstr "Öppna ett nytt spel"
+msgstr "Skapa ett nytt spel"
 
 #: ../../../../src/ui/fsmenu/internet_lobby.cc:128
 msgid "Leave Lobby"
@@ -6727,7 +6727,7 @@ msgstr "Återställ till standard"
 
 #: ../../../../src/ui/fsmenu/keyboard_options.cc:74
 msgid "Press the new shortcut or close this window to cancel."
-msgstr "Tryck in det nya snabbkommandot eller stäng detta fönster för att avbryta."
+msgstr "Tryck på den nya tangentkombinationen eller stäng fönstret för att avbryta."
 
 #: ../../../../src/ui/fsmenu/keyboard_options.cc:133
 msgid "(unused)"
@@ -6810,7 +6810,7 @@ msgstr "Speltid"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:102
 msgid "Show or hide additional game configuration options"
-msgstr "Visa eller dölj ytterligare spelkonfigureringsdetaljer"
+msgstr "Visa eller dölj fler spelinställningar"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:115
 msgid "Peaceful mode"
@@ -6858,11 +6858,11 @@ msgstr "Visa fler alternativ"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:302
 msgid "The relations between players are set by the scenario"
-msgstr "Relationen mellan spelarna avgörs av scenariot"
+msgstr "Relationerna mellan spelarna bestäms av scenariot"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:304
 msgid "The relations between players are set by the saved game"
-msgstr "Relationen mellan spelarna avgörs av det sparade spelet"
+msgstr "Relationerna mellan spelarna bestäms av det sparade spelet"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:306
 msgid "The selected win condition does not allow peaceful matches"
@@ -6919,11 +6919,11 @@ msgstr "Aktivera kustinvasioner och sjöstrider. Denna funktion är experimentel
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:422
 msgid "Player relations are set by the scenario"
-msgstr "Relationen mellan spelarna avgörs av scenariot"
+msgstr "Relationerna mellan spelarna bestäms av scenariot"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:424
 msgid "Player relations are set by the saved game"
-msgstr "Relationen mellan spelarna avgörs av det sparade spelet"
+msgstr "Relationerna mellan spelarna bestäms av det sparade spelet"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:426
 msgid "Disallow players to change their alliances during the game"
@@ -6941,7 +6941,7 @@ msgstr "Scenario"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:436
 msgid "Win condition is set through the scenario"
-msgstr "Vinstvillkor väljs genom scenariot"
+msgstr "Segervillkoret anges i scenariot"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:442
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:510
@@ -6951,7 +6951,7 @@ msgstr "Sparat spel"
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:444
 msgid "The game is a saved game – the win condition was set before."
-msgstr "Spelet är ett sparat spel - vinstvillkoret valdes förut."
+msgstr "Spelet är sparat och segervillkoret har redan angetts."
 
 #: ../../../../src/ui/fsmenu/launch_game.cc:519
 #, c-format
@@ -6975,7 +6975,7 @@ msgstr "Värden har ännu inte valt en karta eller ett sparat spel."
 #: ../../../../src/ui/fsmenu/launch_mpg.cc:226
 #: ../../../../src/ui/fsmenu/launch_spg.cc:134
 msgid "File not found"
-msgstr "Fil ej funnen"
+msgstr "Filen hittades inte"
 
 #: ../../../../src/ui/fsmenu/launch_mpg.cc:227
 #: ../../../../src/ui/fsmenu/launch_spg.cc:135
@@ -6995,7 +6995,7 @@ msgstr "Vald fil kan inte hittas. Om den inte automatiskt överförs till dig, s
 #: ../../../../src/ui/fsmenu/launch_mpg.cc:317
 #, c-format
 msgid "Unable to load the win condition script file ‘%s’."
-msgstr "Kunde inte läsa in skriptfil för segervillkor \"%s\"."
+msgstr "Kunde inte läsa in skriptfilen för segervillkoret ”%s”."
 
 #. * TRANSLATORS: This is a heading for a help window
 #: ../../../../src/ui/fsmenu/launch_mpg.cc:444
@@ -7062,7 +7062,7 @@ msgstr "Spara"
 
 #: ../../../../src/ui/fsmenu/login_box.cc:53
 msgid "Log in to a registered account."
-msgstr "Inloggning till ett registrerat konto."
+msgstr "Logga in på ett registrerat konto."
 
 #: ../../../../src/ui/fsmenu/login_box.cc:58
 msgid "Nickname:"
@@ -7093,7 +7093,7 @@ msgstr "ingen"
 
 #: ../../../../src/ui/fsmenu/login_box.cc:218
 msgid "Please enter a nickname!"
-msgstr "Fyll i ett smeknamn!"
+msgstr "Ange ett användarnamn!"
 
 #: ../../../../src/ui/fsmenu/login_box.cc:222
 msgid ""
@@ -7197,7 +7197,7 @@ msgstr "Nätspel"
 
 #: ../../../../src/ui/fsmenu/main.cc:429
 msgid "Join the Widelands lobby"
-msgstr "Anslut dig till Widelands lobby"
+msgstr "Anslut till Widelands lobby"
 
 #: ../../../../src/ui/fsmenu/main.cc:432
 msgid "Log in as a registered user"
@@ -7222,7 +7222,7 @@ msgstr "Skapa en ny slumpgenererad karta"
 
 #: ../../../../src/ui/fsmenu/main.cc:443
 msgid "Edit an existing map"
-msgstr "Redigera en existerande karta"
+msgstr "Redigera en befintlig karta"
 
 #: ../../../../src/ui/fsmenu/main.cc:452
 #: ../../../../src/wlapplication_options.cc:296
@@ -7275,7 +7275,7 @@ msgstr "Starta kartredigeraren"
 
 #: ../../../../src/ui/fsmenu/main.cc:523
 msgid "Watch again a recorded earlier game"
-msgstr "Se ett tidigare inspelat spel igen"
+msgstr "Se en inspelning av ett tidigare spel"
 
 #: ../../../../src/ui/fsmenu/main.cc:528
 msgid "Install and manage add-ons"
@@ -7293,7 +7293,7 @@ msgstr "Tekniska och spelrelaterade inställningar"
 
 #: ../../../../src/ui/fsmenu/main.cc:536
 msgid "Readme, License, and Credits"
-msgstr "Läs mig, licens och lista över dem som har bidragit till spelet"
+msgstr "Läs mig, licens och medverkande"
 
 #: ../../../../src/ui/fsmenu/main.cc:538
 #: ../../../../src/wlapplication_options.cc:305
@@ -7513,7 +7513,7 @@ msgstr "%1%:"
 
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:292
 msgid "Scroll Setting Conflict"
-msgstr "Rullningsinställningskonflikt"
+msgstr "Konflikt mellan rullningsinställningar"
 
 #. * TRANSLATORS: %1 is a modifier key combination, e.g. "Ctrl+", or
 #. empty if none is used. %2 is scrolling direction.
@@ -7586,7 +7586,7 @@ msgstr "Ändra kartredigerarens verktygsstorlek"
 #. The ':' will be added by another format string.
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:457
 msgid "Change Editor Tool Gap"
-msgstr "Ändra kartredigerarens verktygsmellanrum"
+msgstr "Ändra mellanrummet i kartredigerarens verktyg"
 
 #. * TRANSLATORS: Used as e.g. "Invert scroll direction for map zooming:
 #. Vertical"
@@ -7608,14 +7608,14 @@ msgstr "Inverterad rullningsriktning för öka/minska:"
 
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:490
 msgid "Fix inverted horizontal scrolling"
-msgstr "Lås inverterad horisontell rullning"
+msgstr "Åtgärda inverterad horisontell rullning"
 
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:491
 msgid ""
 "An SDL bug in some configurations causes horizontal scroll to be inverted. "
 "We try to detect them, but if we got it wrong, you can fix it here. Please "
 "report if you need to turn this on, so that we can improve the detection."
-msgstr "En SDL-bugg i några konfigurationer orsakar att den horisontella rullningen inverteras. Vi försöker hitta dem men om vi inte har lyckats kan du fixa det här. Rapportera om du måste aktivera denna så vi kan förbättra detekteringen."
+msgstr "En bugg i SDL gör att horisontell rullning blir omvänd i vissa konfigurationer. Vi försöker upptäcka dem, men om vi har missbedömt din konfiguration kan du rätta till det här. Rapportera om du behöver aktivera detta så att vi kan förbättra identifieringen."
 
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:502
 msgid "Send feedback"
@@ -7643,7 +7643,7 @@ msgid ""
 "Please help us improve the detection of inverted horizontal scrolling. To do"
 " so, please report at %s that horizontal scroll direction is wrong with your"
 " configuration. Please include the below technical information."
-msgstr "Hjälp oss gärna att förbättra upptäckten av inverterad horisontell rullning. För att göra det, rapportera om horisontell rullningsriktning är felaktig med din konfiguration på %s. Inkludera nedanstående teknisk information."
+msgstr "Hjälp oss att förbättra identifieringen av inverterad horisontell rullning. Rapportera på %s om rullningsriktningen är fel med din konfiguration. Bifoga den tekniska informationen nedan."
 
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:64
 msgid "Role"
@@ -7790,7 +7790,7 @@ msgstr "Felaktig adress"
 
 #: ../../../../src/ui/fsmenu/netsetup_lan.cc:328
 msgid "The entered hostname or address is invalid and can’t be connected to."
-msgstr "Det angivna värdnamnet eller adressen är ogiltigt och kan inte anslutas till."
+msgstr "Det går inte att ansluta till det angivna värdnamnet eller den angivna adressen eftersom uppgifterna är ogiltiga."
 
 #. * TRANSLATORS: This is a UI scaling integer value of the form "2×"
 #: ../../../../src/ui/fsmenu/options.cc:85
@@ -7860,7 +7860,7 @@ msgstr "Avstånd för att fönster ska fästa vid andra paneler:"
 
 #: ../../../../src/ui/fsmenu/options.cc:233
 msgid "Distance for windows to snap to borders:"
-msgstr "Avstånd för fönster att snappa till kanter:"
+msgstr "Avstånd för fönster att fästa vid kanter:"
 
 #: ../../../../src/ui/fsmenu/options.cc:246
 msgid "User interface scaling factor"
@@ -7928,7 +7928,7 @@ msgstr "Pausa spelet vid inaktivitet längre än:"
 
 #: ../../../../src/ui/fsmenu/options.cc:367
 msgid "Start building road after placing a flag"
-msgstr "Börja vägbygge efter placering av flagga"
+msgstr "Börja bygga en väg efter att en flagga har placerats"
 
 #: ../../../../src/ui/fsmenu/options.cc:372
 msgid "Show in-game chat with transparent background"
@@ -7939,7 +7939,7 @@ msgstr "Visa spelchatt med genomskinlig bakgrund"
 #. * TRANSLATORS: and it also lets you jump to it on the map.
 #: ../../../../src/ui/fsmenu/options.cc:383
 msgid "Use single watchwindow mode"
-msgstr "Betraktningsfönster i enkelläge"
+msgstr "Använd ett enda observationsfönster"
 
 #: ../../../../src/ui/fsmenu/options.cc:388
 msgid "Display system time in the info panel"
@@ -7955,7 +7955,7 @@ msgstr "Flytta kartan när pekaren är nära skärmkanten"
 
 #: ../../../../src/ui/fsmenu/options.cc:403
 msgid "Invert click-and-drag map movement direction"
-msgstr "Invertera riktningen vid klicka och drag förflyttning av kartan"
+msgstr "Invertera kartans rörelseriktning när du klickar och drar"
 
 #: ../../../../src/ui/fsmenu/options.cc:408
 msgid "Animate automatic map movements"
@@ -8047,7 +8047,7 @@ msgstr "Översättningen till %s är klar."
 #. * TRANSLATORS: %1% = language name, %2% = percentage
 #: ../../../../src/ui/fsmenu/options.cc:833
 msgid "The translation into %1% is %2%%% complete."
-msgstr "Översättningen till %1% är %2% %% komplett."
+msgstr "Översättningen till %1% är %2%%% klar."
 
 #: ../../../../src/ui/fsmenu/options.cc:845
 #, c-format
@@ -8060,7 +8060,7 @@ msgid ""
 "usually – but not always – well playable. Seafaring and artifacts are not "
 "supported. Add-ons of the Tribes and Script categories are disabled in "
 "random matches."
-msgstr "Den slumpmässiga kartgeneratorn är fortfarande under utveckling. Kartorna som genereras är oftast, men inte alltid, väl spelbara. Sjöfarande och artefakter stöds inte. Tillägg i kategorierna stammar och skript är inaktiverade i slumpmässiga matcher."
+msgstr "Slumpkartsgeneratorn är fortfarande i betastadiet. Kartorna den genererar är oftast, men inte alltid, väl spelbara. Sjöfart och artefakter stöds inte. Tillägg i kategorierna stammar och skript är inaktiverade i slumpmässiga matcher."
 
 #: ../../../../src/ui/fsmenu/random_game.cc:127
 msgid "Map Generation Error"
@@ -8071,7 +8071,7 @@ msgid ""
 "The random map generator was unable to generate a suitable map. This happens"
 " occasionally because the generator is still in beta stage. Please try again"
 " with slightly different settings."
-msgstr "Den slumpmässiga kartgeneratorn kunde inte generera en passande karta. Detta kan hända emellanåt eftersom generatorn fortfarande är under utveckling. Försök igen med en aning justerade inställningar."
+msgstr "Slumpkartsgeneratorn kunde inte skapa en lämplig karta. Det händer ibland eftersom generatorn fortfarande är i betastadiet. Försök igen med något ändrade inställningar."
 
 #: ../../../../src/ui/fsmenu/scenario_select.cc:47
 msgid "Choose Scenario"
@@ -8241,13 +8241,13 @@ msgstr "Inaktiva installerade tillägg:"
 
 #: ../../../../src/ui/fsmenu/tech_info.cc:239
 msgid "Copy the technical report to the clipboard"
-msgstr "Kopiera den tekniska rapporten till urklippshanteraren"
+msgstr "Kopiera den tekniska rapporten till urklipp"
 
 #. * TRANSLATORS: Window Title in Options
 #: ../../../../src/ui/fsmenu/training_wheel_options.cc:42
 msgctxt "teaching_progress"
 msgid "Edit Teaching Progress"
-msgstr "Redigera läroprocess"
+msgstr "Redigera undervisningsförlopp"
 
 #. * TRANSLATORS: Title above a list
 #: ../../../../src/ui/fsmenu/training_wheel_options.cc:65
@@ -8290,7 +8290,7 @@ msgstr "Spara varor"
 msgid ""
 "Any wares left in the building will be dropped out by the builder, "
 "increasing the dismantling time"
-msgstr "Alla varor som finns kvar i byggnaden kommer att bäras ut av byggaren, vilket ökar demonteringstiden"
+msgstr "Byggaren bär ut alla varor som finns kvar i byggnaden, vilket förlänger demonteringstiden."
 
 #: ../../../../src/ui/game/actionconfirm.cc:391
 msgid "Enhance building?"
@@ -8311,7 +8311,7 @@ msgstr "Var försiktig om fienden finns i närheten!"
 msgid ""
 "Any wares left in the building will be dropped out by the builder, "
 "increasing the enhancing time"
-msgstr "Alla varor som finns kvar i byggnaden kommer att bäras ut av byggnaden, vilket ökar utbyggnadstiden"
+msgstr "Byggaren bär ut alla varor som finns kvar i byggnaden, vilket förlänger utbyggnadstiden."
 
 #: ../../../../src/ui/game/actionconfirm.cc:461
 msgid "Sink the ship?"
@@ -8353,12 +8353,12 @@ msgstr "Förläng handel"
 
 #: ../../../../src/ui/game/actionconfirm.cc:597
 msgid "Select by how many batches you want to extend this trade:"
-msgstr "Välj hur många sändningar du vill förlänga denna handel med:"
+msgstr "Välj hur många sändningar du vill förlänga handeln med:"
 
 #: ../../../../src/ui/game/actionconfirm.cc:603
 #: ../../../../src/ui/game/marketwindow.cc:75
 msgid "Toggle indefinite trade"
-msgstr "Växla obegränsad handel"
+msgstr "Växla handel på obestämd tid"
 
 #: ../../../../src/ui/game/actionconfirm.cc:604
 #: ../../../../src/ui/game/marketwindow.cc:76
@@ -8552,7 +8552,7 @@ msgstr "Visa nästa byggnad"
 msgid ""
 "Buildings will be considered unproductive if their productivity falls below "
 "this percentage"
-msgstr "Byggnader kommer att anses som improduktiva om deras produktivitet sjunker till under denna procentnivå"
+msgstr "Byggnader anses vara improduktiva om deras produktivitet sjunker under denna procentsats"
 
 #: ../../../../src/ui/game/building_statistics_menu.cc:363
 msgid "Small buildings"
@@ -8622,12 +8622,12 @@ msgstr "Stoppa"
 #. * TRANSLATORS: Infinite Production toggle button for production sites.
 #: ../../../../src/ui/game/buildingwindow.cc:308
 msgid "Stop producing indefinitely"
-msgstr "Sluta producera obegränsat"
+msgstr "Sluta producera på obestämd tid"
 
 #. * TRANSLATORS: Infinite Production toggle button for production sites.
 #: ../../../../src/ui/game/buildingwindow.cc:310
 msgid "Produce indefinitely regardless of the economy’s needs"
-msgstr "Producera obegränsat oberoende av ekonomins behov"
+msgstr "Producera på obestämd tid oavsett ekonomins behov"
 
 #: ../../../../src/ui/game/buildingwindow.cc:334
 #, c-format
@@ -8649,7 +8649,7 @@ msgstr "Demontera"
 
 #: ../../../../src/ui/game/buildingwindow.cc:373
 msgid "Returns:"
-msgstr "Återvänder:"
+msgstr "Återlämnar:"
 
 #: ../../../../src/ui/game/buildingwindow.cc:435
 msgid "Watch the scout"
@@ -8693,7 +8693,7 @@ msgstr "Klient kopplades ifrån"
 msgid ""
 "A player disconnected from the game. An automatic save game has been "
 "created. Do you want to continue playing?"
-msgstr "En spelare kopplade ifrån spelet. Spelet har sparats automatiskt. Vill du fortsätta spela?"
+msgstr "En spelare kopplades från spelet. Spelet har sparats automatiskt. Vill du fortsätta spela?"
 
 #. * TRANSLATORS: Button text
 #: ../../../../src/ui/game/client_disconnected.cc:87
@@ -8728,7 +8728,7 @@ msgstr "Avsluta spel"
 #: ../../../../src/ui/game/client_disconnected.cc:132
 #, c-format
 msgid "Replace player with %s"
-msgstr "Ersätt spelare med%s"
+msgstr "Ersätt spelare med %s"
 
 #: ../../../../src/ui/game/constructionsitewindow.cc:163
 #: ../../../../src/ui/game/dismantlesitewindow.cc:79
@@ -8824,7 +8824,7 @@ msgstr "Gå med"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:129
 msgid "Request to join this player’s team"
-msgstr "Förfrågan om anslutning till denna spelares lag"
+msgstr "Be om att få gå med i den här spelarens lag"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:131
 msgid "Invite"
@@ -8948,7 +8948,7 @@ msgstr "Det finns inga väntande handelsförslag för tillfället. Du kan föres
 #: ../../../../src/ui/game/diplomacy_menu.cc:533
 #: ../../../../src/ui/game/diplomacy_menu.cc:642
 msgid "Center view on this market"
-msgstr "Centrera vy på denna marknad"
+msgstr "Centrera vyn på denna marknad"
 
 #: ../../../../src/ui/game/diplomacy_menu.cc:536
 #: ../../../../src/ui/game/marketwindow.cc:340
@@ -9130,7 +9130,7 @@ msgstr "Skriva över?"
 
 #: ../../../../src/ui/game/economy_options_window.cc:625
 msgid "A profile with this name already exists. Do you wish to replace it?"
-msgstr "En profil med detta namn existerar redan. Vill du ersätta den?"
+msgstr "En profil med detta namn finns redan. Vill du ersätta den?"
 
 #: ../../../../src/ui/game/economy_options_window.cc:675
 msgid "Save Profile"
@@ -9138,7 +9138,7 @@ msgstr "Spara profil"
 
 #: ../../../../src/ui/game/economy_options_window.cc:685
 msgid "Existing Profiles"
-msgstr "Existerande profiler"
+msgstr "Befintliga profiler"
 
 #. * TRANSLATORS: Window label when "Exit game" has been pressed
 #: ../../../../src/ui/game/exit_confirm_box.cc:27
@@ -9180,7 +9180,7 @@ msgstr "Åtgärder med fasta föremål"
 
 #: ../../../../src/ui/game/fieldaction.cc:419
 msgid "Mark this immovable for timely removal by a suited worker"
-msgstr "Markera detta fasta föremål för långsam borttagning av lämplig arbetare"
+msgstr "Markera detta fasta föremål för borttagning i sinom tid av en lämplig arbetare"
 
 #: ../../../../src/ui/game/fieldaction.cc:444
 #: ../../../../src/ui/game/fieldaction.cc:577
@@ -9214,7 +9214,7 @@ msgstr "Skicka spejare för att utforska omgivningarna"
 msgid ""
 "You need to connect this flag to a scouting building before you can send a "
 "scout here."
-msgstr "Du måste ansluta denna flagga till en byggnad för utforskare innan du kan skicka en utforskare hit."
+msgstr "Du måste ansluta denna flagga till en byggnad för spejare innan du kan skicka en spejare hit."
 
 #: ../../../../src/ui/game/fieldaction.cc:512
 msgid "Place a flag"
@@ -9252,7 +9252,7 @@ msgstr "Visa felsökningsfönster"
 #: ../../../../src/ui/game/fieldaction.cc:580
 #: ../../../../src/ui/game/watchwindow.cc:85
 msgid "Watch"
-msgstr "Iakttag"
+msgstr "Bevaka"
 
 #: ../../../../src/ui/game/fieldaction.cc:697
 msgid "Build mines"
@@ -9336,7 +9336,7 @@ msgstr "Egna skepp"
 
 #: ../../../../src/ui/game/fieldaction.cc:1339
 msgid "Attackable Ships"
-msgstr "Attackbara skepp"
+msgstr "Skepp som kan anfallas"
 
 #: ../../../../src/ui/game/fleet_options_window.cc:111
 msgid "Ferry Fleet Options"
@@ -9376,15 +9376,15 @@ msgstr "Totalt antal färjor:"
 
 #: ../../../../src/ui/game/fleet_options_window.cc:179
 msgid "Unemployed ferries:"
-msgstr "Arbetslösa färjor:"
+msgstr "Oanvända färjor"
 
 #: ../../../../src/ui/game/fleet_options_window.cc:190
 msgid "Desired number of transport ships:"
-msgstr "Mål för antal transportskepp:"
+msgstr "Önskat antal transportskepp:"
 
 #: ../../../../src/ui/game/fleet_options_window.cc:191
 msgid "Desired number of unemployed ferries:"
-msgstr "Mål för antal arbetslösa transportbåtar:"
+msgstr "Önskat antal oanvända färjor:"
 
 #: ../../../../src/ui/game/general_statistics_menu.cc:47
 #: ../../../../src/wlapplication_options.cc:642
@@ -9479,13 +9479,13 @@ msgstr "Minska antalet varor som du vill ska lagras här"
 #. option explanation
 #: ../../../../src/ui/game/inputqueuedisplay.cc:145
 msgid "Hold down Shift to increase all ware types at the same time"
-msgstr "Håll ner 'Shift' för att öka alla varutyper på en gång"
+msgstr "Håll ned Skift för att öka alla varutyper samtidigt"
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue -
 #. option explanation
 #: ../../../../src/ui/game/inputqueuedisplay.cc:148
 msgid "Hold down Shift to decrease all ware types at the same time"
-msgstr "Håll ner 'Shift' för att minska alla varutyper på en gång"
+msgstr "Håll ned Skift för att minska alla varutyper samtidigt"
 
 #. * TRANSLATORS: Button tooltip in in a building's wares input queue -
 #. option explanation
@@ -9547,19 +9547,19 @@ msgstr "Du kräver:"
 
 #: ../../../../src/ui/game/marketwindow.cc:107
 msgid "Decrease amount by 10"
-msgstr "Minska beloppet med 10"
+msgstr "Minska mängden med 10"
 
 #: ../../../../src/ui/game/marketwindow.cc:114
 msgid "Decrease amount"
-msgstr "Minska beloppet"
+msgstr "Minska mängden"
 
 #: ../../../../src/ui/game/marketwindow.cc:122
 msgid "Increase amount"
-msgstr "Öka beloppet"
+msgstr "Öka mängden"
 
 #: ../../../../src/ui/game/marketwindow.cc:129
 msgid "Increase amount by 10"
-msgstr "Öka beloppet med 10"
+msgstr "Öka mängden med 10"
 
 #: ../../../../src/ui/game/marketwindow.cc:190
 msgid "Please select the player you want to trade with."
@@ -9642,7 +9642,7 @@ msgstr "Aktiv handel"
 #: ../../../../src/ui/game/message_menu.cc:54
 #: ../../../../src/ui/game/message_menu.cc:654
 msgid "Messages: Inbox"
-msgstr "Meddelande: Inkorg"
+msgstr "Meddelanden: Inkorg"
 
 #: ../../../../src/ui/game/message_menu.cc:69
 msgid "Title"
@@ -9725,8 +9725,8 @@ msgstr "Visa inkorg"
 #, c-format
 msgid "Restore the selected %d message"
 msgid_plural "Restore the selected %d messages"
-msgstr[0] "Återställ valt %d meddelande"
-msgstr[1] "Återställ valda %d meddelanden"
+msgstr[0] "Återställ de valda %d meddelandet"
+msgstr[1] "Återställ de valda %d meddelandena"
 
 #. * TRANSLATORS: Tooltip in the messages window
 #: ../../../../src/ui/game/message_menu.cc:687
@@ -9741,8 +9741,8 @@ msgstr "Återställ valt meddelande"
 #, c-format
 msgid "Archive the selected %d message"
 msgid_plural "Archive the selected %d messages"
-msgstr[0] "Arkivera valt %d meddelande"
-msgstr[1] "Arkivera valda %d meddelanden"
+msgstr[0] "Arkivera de valda %d meddelandet"
+msgstr[1] "Arkivera de valda %d meddelandena"
 
 #. * TRANSLATORS: Tooltip in the messages window
 #: ../../../../src/ui/game/message_menu.cc:702
@@ -9795,7 +9795,7 @@ msgstr "(Tom)"
 #. * TRANSLATORS: Tooltip for a ware that is present in the building
 #: ../../../../src/ui/game/portdockwaresdisplay.cc:157
 msgid "Present"
-msgstr "Tillgänglig"
+msgstr "På plats"
 
 #. * TRANSLATORS: Tooltip for a ware that is neither present in the
 #. building nor being transported there
@@ -9843,7 +9843,7 @@ msgstr "(vakant)"
 
 #: ../../../../src/ui/game/quicknavigation.cc:161
 msgid "Quick Navigation"
-msgstr "Sbabbnavigering"
+msgstr "Snabbnavigering"
 
 #: ../../../../src/ui/game/quicknavigation.cc:174
 msgid "Go to previous location"
@@ -9868,12 +9868,12 @@ msgstr "Visa detta landmärke i ett övervakningsfönster"
 
 #: ../../../../src/ui/game/quicknavigation.cc:265
 msgid "Unset this landmark"
-msgstr "Stäng av detta landmärke"
+msgstr "Avmarkera detta landmärke"
 
 #: ../../../../src/ui/game/quicknavigation.cc:275
 #: ../../../../src/ui/game/quicknavigation.cc:278
 msgid "Set this landmark to the current map view location"
-msgstr "Ställ in detta landmärke till nuvarande kartplacering"
+msgstr "Sätt detta landmärke vid kartans nuvarande position"
 
 #: ../../../../src/ui/game/quicknavigation.cc:286
 msgid "Remove this landmark"
@@ -10138,7 +10138,7 @@ msgstr "Kapacitet"
 
 #: ../../../../src/ui/game/soldierlist.cc:519
 msgid "Click soldier to send away"
-msgstr "Klicka på en soldat för att skicka iväg"
+msgstr "Klicka på en soldat för att skicka iväg soldaten"
 
 #. * TRANSLATORS: An entry in the game's statistics menu
 #: ../../../../src/ui/game/stock_menu.cc:40
@@ -10166,7 +10166,7 @@ msgstr "Röd:"
 
 #: ../../../../src/ui/game/stock_menu.cc:59
 msgid "Stock is lower than the target"
-msgstr "Lagret är under målsättningen"
+msgstr "Lagret understiger målet"
 
 #: ../../../../src/ui/game/stock_menu.cc:62
 msgid "Yellow:"
@@ -10174,7 +10174,7 @@ msgstr "Gul:"
 
 #: ../../../../src/ui/game/stock_menu.cc:63
 msgid "Stock is equal to the target"
-msgstr "Lager i nivå med målsättningen"
+msgstr "Lagret motsvarar målet"
 
 #: ../../../../src/ui/game/stock_menu.cc:66
 msgid "Green:"
@@ -10182,7 +10182,7 @@ msgstr "Grön:"
 
 #: ../../../../src/ui/game/stock_menu.cc:67
 msgid "Stock is higher than the target"
-msgstr "Mer i lager än målsättningen"
+msgstr "Lagret överstiger målet"
 
 #: ../../../../src/ui/game/stock_menu.cc:71
 msgid "Wares (total)"
@@ -10385,7 +10385,7 @@ msgstr "Följ"
 
 #: ../../../../src/ui/game/watchwindow.cc:98
 msgid "Center the main view on this"
-msgstr "Centrera bilden på detta"
+msgstr "Centrera huvudvyn på detta"
 
 #: ../../../../src/ui/shared/addons_login_box.cc:34
 msgid "Login"
@@ -10423,7 +10423,7 @@ msgstr[1] "%d filer"
 #: ../../../../src/ui/shared/gamedetails.cc:119
 msgid "Selected %1% directory and %2%:"
 msgid_plural "Selected %1% directories and %2%:"
-msgstr[0] "%1% katalog och %2% valda:"
+msgstr[0] "%1% kataloger och %2% valda:"
 msgstr[1] "%1% kataloger och %2% valda:"
 
 #: ../../../../src/ui/shared/gamedetails.cc:137
@@ -10455,7 +10455,7 @@ msgstr "Widelands version:"
 
 #: ../../../../src/ui/shared/gamedetails.cc:177
 msgid "Win Condition:"
-msgstr "Vinstvillkor:"
+msgstr "Segervillkor:"
 
 #: ../../../../src/ui/shared/gamedetails.cc:184
 #: ../../../../src/ui/shared/mapdetails.cc:183
@@ -10482,7 +10482,7 @@ msgstr "Reprisen skapades med en annan version av Widelands. Den kan vara kompat
 #. * TRANSLATORS: Tooltip for the delete button. The user has selected 1 file
 #: ../../../../src/ui/shared/load_or_save_game.cc:182
 msgid "Delete this replay"
-msgstr "Förstör denna repris"
+msgstr "Ta bort denna repris"
 
 #. * TRANSLATORS: Tooltip for the delete button. The user has selected 1 file
 #: ../../../../src/ui/shared/load_or_save_game.cc:184
@@ -10562,7 +10562,7 @@ msgstr "Transportbåtar"
 #. * TRANSLATORS: This is a tool tip for a map tag
 #: ../../../../src/ui/shared/map_tags.cc:58
 msgid "The map allows building ferries, ferry yards and waterways"
-msgstr "Kartan tillåter byggande av transportbåtar, båtsnickerier och vattenvägar"
+msgstr "Kartan tillåter byggande av färjor, färjevarv och vattenvägar"
 
 #. * TRANSLATORS: This is a map tag
 #: ../../../../src/ui/shared/map_tags.cc:61
@@ -10639,7 +10639,7 @@ msgstr "Ingen upphovsperson"
 #: ../../../../src/ui/shared/mapdata.cc:179
 #: ../../../../src/ui/shared/savegametable.cc:127
 msgid "parent"
-msgstr "ovanstående"
+msgstr "överordnad"
 
 #. * TRANSLATORS: This label is shown when a folder is empty
 #: ../../../../src/ui/shared/mapdata.cc:185
@@ -10709,7 +10709,7 @@ msgstr "Bekräfta borttagning av fil"
 
 #: ../../../../src/ui/shared/savegamedeleter.cc:52
 msgid "Confirm Deleting Files"
-msgstr "Bekräfta att radera filer"
+msgstr "Bekräfta borttagning av filer"
 
 #: ../../../../src/ui/shared/savegamedeleter.cc:60
 msgid "Do you really want to delete this game?"
@@ -10792,7 +10792,7 @@ msgstr "Felmeddelande:"
 #. hour:minute
 #: ../../../../src/ui/shared/savegameloader.cc:160
 msgid "Today, %1%:%2%"
-msgstr "Idag, %1%:%2%"
+msgstr "I dag, %1%:%2%"
 
 #. * TRANSLATORS: Display date for choosing a savegame/replay. Placeholders
 #. are:
@@ -10806,7 +10806,7 @@ msgstr "sparad idag klockan %1%:%2%"
 #. hour:minute
 #: ../../../../src/ui/shared/savegameloader.cc:178
 msgid "Yesterday, %1%:%2%"
-msgstr "Igår, %1%:%2%"
+msgstr "I går, %1%:%2%"
 
 #. * TRANSLATORS: Display date for choosing a savegame/replay. Placeholders
 #. are:
@@ -10885,7 +10885,7 @@ msgstr "Inkompatibel: %s"
 #: ../../../../src/ui/shared/savegametable.cc:175
 #: ../../../../src/ui/shared/savegametable.cc:238
 msgid "Save Date"
-msgstr "Sparat datum"
+msgstr "Sparad den"
 
 #: ../../../../src/ui/shared/savegametable.cc:147
 #: ../../../../src/ui/shared/savegametable.cc:175
@@ -10899,7 +10899,7 @@ msgstr "Datumet när detta spel sparades"
 msgid ""
 "The filename that the game was saved under followed by the map’s name, or "
 "the map’s name followed by the last objective achieved."
-msgstr "Filnamnet som spelet sparades med följde kartnamnet eller kartnamnet följde det senaste målet som nåddes."
+msgstr "Filnamnet som spelet sparades med följt av kartans namn, eller kartans namn följt av det senast uppnådda målet."
 
 #. * TRANSLATORS: Tooltip header for the "Mode" column when choosing a
 #. game/replay to
@@ -10961,7 +10961,7 @@ msgstr "Kartnamn (start av repris)"
 #. * TRANSLATORS: Tooltip for volume slider in sound options
 #: ../../../../src/ui/shared/sound_options.cc:73
 msgid "Changes the volume. Click to hear a sample."
-msgstr "Ändrar volymen. Klicka för att höra ett prov."
+msgstr "Ändrar volymen. Klicka för att höra ett ljudprov."
 
 #: ../../../../src/ui/shared/sound_options.cc:150
 msgid "Play your own music in-game"
@@ -11015,7 +11015,7 @@ msgstr "Omgivningsljud"
 msgid ""
 "Sound is disabled either due to a problem with the sound driver, or because "
 "it was switched off at the command line."
-msgstr "Ljudet är inaktiverat antingen på grund av ett problem med ljuddrivrutinen eller för att det har stängts av med en kommandorad."
+msgstr "Ljudet är inaktiverat antingen på grund av ett problem med ljuddrivrutinen eller för att det stängts av på kommandoraden."
 
 #. * TRANSLATORS: Label for the list of suggested teams when choosing a map
 #: ../../../../src/ui/shared/suggested_teams_box.cc:85
@@ -11180,7 +11180,7 @@ msgstr "Starta om repris"
 #: ../../../../src/ui/wui/interactive_gamebase.cc:188
 #: ../../../../src/ui/wui/interactive_gamebase.cc:240
 msgid "Restart Scenario"
-msgstr "Återstarta scenario"
+msgstr "Starta om scenario"
 
 #: ../../../../src/ui/wui/interactive_gamebase.cc:241
 msgid "Are you sure you wish to restart this replay?"
@@ -11188,7 +11188,7 @@ msgstr "Är du säker på att du vill starta om denna repris?"
 
 #: ../../../../src/ui/wui/interactive_gamebase.cc:242
 msgid "Are you sure you wish to restart this scenario?"
-msgstr "Är du säker på att du vill återstarta detta scenario?"
+msgstr "Är du säker på att du vill starta om detta scenario?"
 
 #. * TRANSLATORS: An entry in the game's show/hide menu to toggle whether
 #. building names are shown
@@ -11277,7 +11277,7 @@ msgstr "Dölj överlappning mellan arbetsområden"
 msgid ""
 "Toggle whether overlapping workareas are indicated when placing a "
 "constructionsite"
-msgstr "Växla om överlappande arbetsområden ska visas eller inte när byggnadsplatser placeras ut"
+msgstr "Välj om överlappande arbetsområden ska visas när en byggarbetsplats placeras ut"
 
 #: ../../../../src/ui/wui/interactive_player.cc:484
 msgid "No current objectives"
@@ -11367,15 +11367,15 @@ msgstr "Widelands kunde inte hitta den senast redigerade kartan."
 
 #: ../../../../src/wlapplication.cc:975
 msgid "No Last Edited Map"
-msgstr "Ingen senaste redigerade karta"
+msgstr "Ingen senast redigerad karta"
 
 #: ../../../../src/wlapplication.cc:1005
 msgid "No last saved replay."
-msgstr "Inget senaste sparad repris."
+msgstr "Ingen senast sparad repris."
 
 #: ../../../../src/wlapplication.cc:1007
 msgid "No last saved game."
-msgstr "Inget senaste sparat spel."
+msgstr "Inget senast sparat spel."
 
 #: ../../../../src/wlapplication.cc:1017
 #, c-format
@@ -11389,7 +11389,7 @@ msgstr "Fel i filsystemet"
 #: ../../../../src/wlapplication.cc:1583
 #, c-format
 msgid "Command line parameter --%s can not use a value"
-msgstr "Kommandoradsparametern --%s kan inte använda ett värde"
+msgstr "Kommandoradsparametern --%s kan inte ha ett värde"
 
 #: ../../../../src/wlapplication.cc:1588
 #, c-format
@@ -11406,7 +11406,7 @@ msgstr "Kommandoradsparametrarna --%1$s och --%2$s kan inte kombineras"
 msgid ""
 "Unknown command line parameter: %s\n"
 "Maybe a '=' is missing?"
-msgstr "Okänd kommandoradparameter: %s\nKanske ett \"=\" saknas?"
+msgstr "Okänd kommandoradsparameter: %s\nKanske saknas ett ”=”?"
 
 #: ../../../../src/wlapplication.cc:1799
 #, c-format
@@ -11453,7 +11453,7 @@ msgid ""
 "Please add this information to your report.\n"
 "\n"
 "Would you like Widelands to attempt to create an emergency savegame? It is often – though not always – possible to load it and continue playing."
-msgstr "Ett fel uppstod under spelets gång. Felmeddelandet är:\n\n%1$s\n\nRapportera detta problem för att hjälpa oss att förbättra Widelands. Du hittar relaterade meddelanden i standardutdata (stdout.txt i Windows). Du använder version %2$s.\n\nBifoga denna information till din rapport.\n\nVill du att Widelands ska försöka skapa en nödlägessparning av ditt spel? Det är ofta – men inte alltid – möjligt att läsa in den och fortsätta spela."
+msgstr "Ett fel uppstod under spelets gång. Felmeddelandet är:\n\n%1$s\n\nRapportera problemet för att hjälpa oss att förbättra Widelands. Du hittar relaterade meddelanden i standardutdata (stdout.txt i Windows). Du använder version %2$s.\n\nBifoga denna information till din rapport.\n\nVill du att Widelands ska försöka skapa en nödsparning? Det går ofta, men inte alltid, att läsa in den och fortsätta spela."
 
 #: ../../../../src/wlapplication.cc:2064
 #, c-format
@@ -11467,7 +11467,7 @@ msgstr "Spelet avslutades oväntat av följande anledning:\n\n%s\n\nVill du att 
 
 #: ../../../../src/wlapplication.cc:2098
 msgid "Emergency save failed"
-msgstr "Nödlägessparning misslyckades"
+msgstr "Nödsparningen misslyckades"
 
 #: ../../../../src/wlapplication.cc:2099
 #, c-format
@@ -11475,7 +11475,7 @@ msgid ""
 "We are sorry, but Widelands was unable to create an emergency savegame for the following reason:\n"
 "\n"
 "%s"
-msgstr "Vi beklagar men Widelands kunde inte nödlägesspara ditt spel av följande anledning:\n\n%s"
+msgstr "Vi beklagar, men Widelands kunde inte nödspara ditt spel av följande anledning:\n\n%s"
 
 #: ../../../../src/wlapplication_options.cc:182
 msgid "Market"
@@ -11571,7 +11571,7 @@ msgstr "Sekundär bondgård"
 
 #: ../../../../src/wlapplication_options.cc:205
 msgid "Mill"
-msgstr "Kvarn"
+msgstr "Sekundär bondgård"
 
 #: ../../../../src/wlapplication_options.cc:206
 msgid "Bakery"
@@ -11667,11 +11667,11 @@ msgstr "Alternativ industri"
 
 #: ../../../../src/wlapplication_options.cc:229
 msgid "Industry Support"
-msgstr "Industrisupport"
+msgstr "Industristöd"
 
 #: ../../../../src/wlapplication_options.cc:230
 msgid "Terraforming"
-msgstr "Formning av landskapet"
+msgstr "Omformning av terrängen"
 
 #: ../../../../src/wlapplication_options.cc:246
 msgid "Watch Replay"
@@ -11707,7 +11707,7 @@ msgstr "Information om"
 
 #: ../../../../src/wlapplication_options.cc:325
 msgid "Internet Login"
-msgstr "Internet login"
+msgstr "Internetinloggning"
 
 #: ../../../../src/wlapplication_options.cc:335
 msgid "Toggle Building Spaces"
@@ -11743,7 +11743,7 @@ msgstr "Tag bort"
 
 #: ../../../../src/wlapplication_options.cc:374
 msgid "Tooltip Accessibility Mode Key"
-msgstr "Tangent för tillgång till verktygstips"
+msgstr "Tangent för tillgänglighetsläge för verktygstips"
 
 #: ../../../../src/wlapplication_options.cc:378
 msgid "Toggle Fullscreen"
@@ -11751,7 +11751,7 @@ msgstr "Växla fullskärmsläge"
 
 #: ../../../../src/wlapplication_options.cc:382
 msgid "Take Screenshot"
-msgstr "Gör skärmdump"
+msgstr "Ta skärmdump"
 
 #: ../../../../src/wlapplication_options.cc:386
 msgid "Change Music"
@@ -11783,7 +11783,7 @@ msgstr "Zooma ut"
 
 #: ../../../../src/wlapplication_options.cc:436
 msgid "Reset Zoom"
-msgstr "Återställ zoomningsläge"
+msgstr "Återställ zoom"
 
 #: ../../../../src/wlapplication_options.cc:441
 msgid "Jump to Next Location"
@@ -11855,11 +11855,11 @@ msgstr "Växla höjdvärmekarta"
 
 #: ../../../../src/wlapplication_options.cc:540
 msgid "Toggle Grid"
-msgstr "Visa/dölj nät"
+msgstr "Visa/dölj rutnät"
 
 #: ../../../../src/wlapplication_options.cc:544
 msgid "Toggle Oceans"
-msgstr "Växla mellan hav"
+msgstr "Visa/dölj hav"
 
 #: ../../../../src/wlapplication_options.cc:549
 msgid "Toggle Immovables"
@@ -11875,7 +11875,7 @@ msgstr "Visa/dölj resurser"
 
 #: ../../../../src/wlapplication_options.cc:565
 msgid "Toggle Maximum Build Spaces"
-msgstr "Växla maximala byggnadsstorlekar"
+msgstr "Visa/dölj maximala byggnadsytor"
 
 #: ../../../../src/wlapplication_options.cc:572
 #, c-format
@@ -11885,7 +11885,7 @@ msgstr "Ställ in verktygsstorlek %d"
 #: ../../../../src/wlapplication_options.cc:590
 #, c-format
 msgid "Set Tool Gap to %d%%"
-msgstr "Ställ in verktygsmellanrum till %d%%"
+msgstr "Ställ in verktygsgapet på %d%%"
 
 #: ../../../../src/wlapplication_options.cc:613
 msgid "Restart Scenario or Replay"
@@ -12017,7 +12017,7 @@ msgstr "Visa transportskepp"
 
 #: ../../../../src/wlapplication_options.cc:805
 msgid "Show Waiting Expeditions"
-msgstr "Visa väntande skepp"
+msgstr "Visa väntande expeditioner"
 
 #: ../../../../src/wlapplication_options.cc:810
 msgid "Show Scouting Expeditions"
@@ -12134,7 +12134,7 @@ msgstr "Klicka"
 msgid ""
 "Place new elements on the map, or increase map elements by the value "
 "selected by ‘Increase/Decrease value’"
-msgstr "Placera nya element på kartan, eller öka kartelement med värdet som väljs med 'Öka/minska värde'"
+msgstr "Placera nya element på kartan eller öka kartelement med värdet som valts med ”Öka/minska värde”"
 
 #. * TRANSLATORS: This is an access key combination.
 #: ../../../../src/wlapplication_options.cc:1073
@@ -12147,7 +12147,7 @@ msgstr "Skift + klicka"
 msgid ""
 "Remove elements from the map, or decrease map elements by the value selected"
 " by ‘Increase/Decrease value’"
-msgstr "Ta bort element från kartan, eller minska kartelement med värdet som välja med 'Öka/minska värde'"
+msgstr "Ta bort element från kartan eller minska kartelement med värdet som valts med ”Öka/minska värde”"
 
 #. * TRANSLATORS: This is an access key combination.
 #: ../../../../src/wlapplication_options.cc:1078
@@ -12158,7 +12158,7 @@ msgstr "Ctrl + klicka"
 #. * TRANSLATORS: This is the helptext for an access key combination.
 #: ../../../../src/wlapplication_options.cc:1080
 msgid "Set map elements to the value selected by ‘Set Value’"
-msgstr "Ställ in kartelement till värdet som väljs med 'Sätt värde'"
+msgstr "Ställ in kartelement på värdet som valts med ”Sätt värde”"
 
 #. * TRANSLATORS: prefix for message window shortcuts in keyboard options
 #: ../../../../src/wlapplication_options.cc:1187

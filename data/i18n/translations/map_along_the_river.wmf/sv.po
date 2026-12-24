@@ -110,9 +110,9 @@ msgid ""
 "will need it as a basis for further exploration. Furthermore we could use it"
 " to store some gold that we will mine from the surrounding hills."
 msgstr ""
-"Bygg en lagerbyggnad nära den erövrade piratvaktposten vid bäcken. Vi kommer"
-" att behöva det för att ha en bas för vidare utforskning. Vi kan också "
-"använda det till att lagra guld som vi bryter i de omkringliggande kullarna."
+"Bygg en lagerbyggnad nära den erövrade piratvaktposten vid bäcken. Vi "
+"behöver den för att ha en bas för vidare utforskning. Vi kan också använda "
+"det till att lagra guld som vi bryter i de omgivande kullarna."
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/objectives.lua:43
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/objectives.lua:52
@@ -242,7 +242,7 @@ msgid ""
 "tribes."
 msgstr ""
 "Ett stort område i nordost plågas av en vild hord av okontrollerade pirater,"
-" ledda av den galne Arvid. Deras existens blockerar vår väg till de andra "
+" ledda av den galne Arvid. Deras närvaro blockerar vår väg till de andra "
 "stammarna."
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/texts.lua:18
@@ -251,9 +251,9 @@ msgid ""
 "have been in war with him before the pirates occupied the eastern area. His "
 "strength is based on his vast industry and large armies."
 msgstr ""
-"På andra sidan floden ligger den mysteriske kungen Runars frodiga land. Vi "
-"har varit i krig med honom sedan innan piraterna ockuperade det ostliga "
-"området. Hans styrka grundas i hans väldiga industri och stora arméer."
+"På andra sidan floden ligger den mystiske kungen Runars välmående land. Vi "
+"låg i krig med honom redan innan piraterna ockuperade området i öster. Hans "
+"styrka bygger på hans väldiga industri och stora arméer."
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/texts.lua:20
 msgid ""
@@ -262,8 +262,8 @@ msgid ""
 "their deterring armies."
 msgstr ""
 "Området bortom piraterna tillhör en utvecklad stam som leds av den mäktige "
-"hövdingen Hjalmar. De har haft lång tid på sig att bygga upp sina "
-"avskräckande arméer."
+"hövdingen Hjalmar. De har haft lång tid på sig att bygga upp avskräckande "
+"arméer."
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/texts.lua:22
 msgid ""
@@ -285,7 +285,7 @@ msgid ""
 msgstr ""
 "Ers höghet, våra soldater skulle möta vilken fiende som helst utan minsta "
 "fruktan, men vår motståndare i norr är fortfarande starkare än alla våra "
-"arméer tillsammans. Vi bör undvika strid tills vi kan besegra dem."
+"arméer tillsammans. Vi bör undvika strid tills vi kan besegra honom."
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/texts.lua:30
 msgid ""
@@ -458,8 +458,8 @@ msgid ""
 "Sire, we have defeated the pirates. They have hidden some gold in their last"
 " bastion which is now being transferred to our headquarters."
 msgstr ""
-"Ers höghet, vi har besegrat piraterna. De har gömt guld i sin sista fästning"
-" vilket nu transporteras till våra högkvarter."
+"Ers höghet, vi har besegrat piraterna. De har gömt guld i sin sista "
+"fästning, och det transporteras nu till vårt högkvarter."
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/texts.lua:106
 msgid "Pirates are regrouping"
@@ -601,4 +601,4 @@ msgstr ""
 
 #: ../../../../data/maps/SP_Scenarios/Along_The_River.wmf/scripting/texts.lua:162
 msgid "Your name will be remembered forever."
-msgstr "Ditt namn kommer finnas i folkets minne i all framtid."
+msgstr "Ditt namn kommer att leva kvar i folkets minne i all framtid."

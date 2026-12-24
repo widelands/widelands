@@ -68,7 +68,7 @@ msgstr "Bygg ett skogsvaktarboställe"
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:54
 msgid "Forester’s House"
-msgstr "Skogvaktarboställe"
+msgstr "Skogsvaktarboställe"
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:55
 msgid ""
@@ -90,7 +90,7 @@ msgstr "Bygg ett stenbrott i söder för att hugga ut granit och marmor ur klipp
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:65
 msgid "These might be used for future buildings."
-msgstr "Det kan användas till framtida byggnader."
+msgstr "De kan användas till framtida byggnader."
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:75
 msgid "A Dark Night"
@@ -139,7 +139,7 @@ msgid ""
 "furious at the Barbarians, yet forbade any attack on these tribes. He "
 "believed that our army was too weak to survive in a war against the "
 "Barbarians."
-msgstr "Tre veckor senare återvände jag till Fremil för att prata med vår kung. Han var rasande på barbarerna men förbjöd ändå alla attacker mot dessa stammar. Han trodde att vår arme var för vek för att överleva ett krig mot barbarerna."
+msgstr "Tre veckor senare återvände jag till Fremil för att tala med vår kung. Han var rasande på barbarerna men förbjöd ändå alla attacker mot dessa stammar. Han trodde att vår armé var för svag för att överleva ett krig mot barbarerna."
 
 #. TRANSLATORS: Lutius - Diary. Gulf of Perl is a place name.
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:90
@@ -148,7 +148,7 @@ msgid ""
 "these Barbarians. So, I left Fremil by boat to find a new world and a new "
 "life for myself, somewhere in the south. Now I am sailing on the Gulf of "
 "Perl with my family, some of my friends and a few of my best warriors."
-msgstr "Fortfarande såg jag inget annat sätt att bli av med min skam än att slåss mot dessa barbarer, så jag lämnade Fremil med båt för att hitta en ny värld och ett nytt liv för mig själv någonstans i söder. Nu seglar jag på Pärlbukten med min familj, några av mina vänner och en handfull av mina bästa krigare."
+msgstr "Jag såg ändå inget annat sätt att bli av med min skam än att slåss mot dessa barbarer, så jag lämnade Fremil med båt för att hitta en ny värld och ett nytt liv för mig själv någonstans i söder. Nu seglar jag på Pärlbukten med min familj, några av mina vänner och en handfull av mina bästa krigare."
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:96
 msgid "The Rough Sea"
@@ -229,7 +229,7 @@ msgstr "Du borde verkligen bygga ett blockhus i östra delen av skogen. Då kan 
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:139
 msgid "Safe For Now"
-msgstr "Säkra för tillfället"
+msgstr "Säkert för tillfället"
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:140
 msgid "Saledus speaks with a sigh of relief…"
@@ -240,7 +240,7 @@ msgstr "Saledus talar med en suck av lättnad..."
 msgid ""
 "Sire, I saw that the construction of the blockhouse was completed, so I have"
 " assigned one of my best soldiers to it to keep watch on the desert."
-msgstr "Ledare, jag såg att blockhusbygget är klart så jag har givit en av mina bästa soldater i uppdrag att hålla vakt mot mot öknen."
+msgstr "Ledare, jag såg att blockhuset är färdigbyggt, så jag har gett en av mina bästa soldater i uppdrag att hålla vakt mot öknen."
 
 #. TRANSLATORS: Saledus
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:145
@@ -299,7 +299,7 @@ msgid ""
 "turn them into planks, which are needed by every ship and every bigger "
 "building too. So we should build a sawmill – as soon as we have enough space"
 " for this."
-msgstr "Olyckligtvis är stockarna oanvändbara för att reparera vårt skepp, vi behöver göra plankor av dem. Plankor behövs till alla skepp och för alla större byggnader också. Vi borde bygga ett sågverk – så snart vi får plats med det."
+msgstr "Olyckligtvis kan stockarna inte användas för att reparera vårt skepp. Vi behöver göra plankor av dem. Plankor behövs till alla skepp och alla större byggnader. Vi borde bygga ett sågverk så snart vi får plats med det."
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:178
 msgid "Amalea comes in…"
@@ -365,7 +365,7 @@ msgstr "Ett steg framåt"
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:211
 msgid "Saledus looks excited…"
-msgstr "Saledus verkar exalterad..."
+msgstr "Saledus ser ivrig ut …"
 
 #. TRANSLATORS: Saledus
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:213
@@ -397,7 +397,7 @@ msgstr "I dag fick jag besked om att vårt skepp är helt reparerat. Just nu las
 msgid ""
 "Tonight will be our last night on this island. Tomorrow morning we will "
 "leave, searching for a new place for our exile."
-msgstr "Detta kommer att bli vår sista natt på ön. I morgon bitti kommer vi att lämna den, på jakt efter en ny plats för vår landsflykt."
+msgstr "Det här blir vår sista natt på ön. I morgon bitti ger vi oss av för att söka en ny plats för vår landsflykt."
 
 #. TRANSLATORS: Lutius - Diary
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:230
@@ -412,7 +412,7 @@ msgstr "Seger"
 msgid ""
 "You have completed this mission. You may continue playing if you wish, "
 "otherwise move on to the next mission."
-msgstr "Du har slutfört detta uppdrag. Du kan fortsätta spela om du vill, gå annars vidare till nästa uppdrag."
+msgstr "Du har slutfört detta uppdrag. Du kan fortsätta spela om du vill, annars kan du gå vidare till nästa uppdrag."
 
 #: ../../../../data/campaigns/emp01.wmf/scripting/texts.lua:238
 msgid "Safe Peninsula"
