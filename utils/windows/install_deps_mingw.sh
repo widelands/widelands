@@ -1,27 +1,27 @@
 #!/bin/bash
 # Usage: install_deps_mingw.sh <arch> [<pacman-args...>]
-ARCH=${1:-i686}
+ARCH=${1:-ucrt-x86_64}
 shift 1
 PACMAN_ARGS=$@
 
-if [ "$ARCH" == "i686" ]
-then
-  MINGWURL="mingw32"
-  MSYSURL="i686"
-elif [ "$ARCH" == "x86_64" ]
-then
-  MINGWURL="mingw64"
-  MSYSURL="x86_64"
-elif [ "$ARCH" == "clang-aarch64" ]
+MSYSARCH="x86_64"
+
+if [ "$ARCH" == "clang-aarch64" ]
 then
   MINGWURL="clangarm64"
-  MSYSURL="x86_64"
+elif [ "$ARCH" == "clang-x86_64" ]
+then
+  MINGWURL="clang64"
+elif [ "$ARCH" == "ucrt-x86_64" ]
+then
+  MINGWURL="ucrt64"
 else 
-  echo "Unsupported mingw Architecture. Valid values are: i686, x86_64 and clang-aarch64."
+  echo "Unsupported mingw Architecture. Valid values are: clang-aarch64, clang-x86_64 and ucrt-x86_64."
+  exit 1
 fi
 
 URL_MINGW="https://mirror.msys2.org/mingw/$MINGWURL"
-URL_MSYS="https://mirror.msys2.org/msys/$MSYSURL"
+URL_MSYS="https://mirror.msys2.org/msys/$MSYSARCH"
 
 
 cd $(dirname "$0")
@@ -54,7 +54,7 @@ install_old_pkg()
     if [ -z "$PACKAGE" ]
     then
       URL_PKG=$URL_MSYS
-      PACKAGE=$(grep -oP "(?<=\")$DEP-$VERSION-$ARCH.pkg.tar.zst(?=\")" msys | tail -n 1)
+      PACKAGE=$(grep -oP "(?<=\")$DEP-$VERSION-$MSYSARCH.pkg.tar.zst(?=\")" msys | tail -n 1)
     fi
     if [ -z "$PACKAGE" ]
     then
