@@ -69,7 +69,7 @@ void GamePlayerEconomiesPacket::read(FileSystem& fs, Game& game, MapObjectLoader
 		fr.open(fs, "binary/player_economies");
 		uint16_t const packet_version = fr.unsigned_16();
 		if (packet_version == kCurrentPacketVersion) {
-			iterate_players_existing(p, nr_players, game, player) try {
+			iterate_players_existing_novar(p, nr_players, game) try {
 				const size_t num_economies = fr.unsigned_32();
 				for (uint32_t i = 0; i < num_economies; ++i) {
 					const WareWorker type = (fr.unsigned_8() != 0) ? wwWORKER : wwWARE;
@@ -77,7 +77,7 @@ void GamePlayerEconomiesPacket::read(FileSystem& fs, Game& game, MapObjectLoader
 					const MapObject& mo = mol->get<MapObject>(serial);
 					if (upcast(const Flag, flag, &mo)) {
 						try {
-							assert(flag->owner().player_number() == player->player_number());
+							assert(flag->owner().player_number() == p);
 							assert(flag->get_economy(type));
 							EconomyDataPacket d(flag->get_economy(type));
 							d.read(fr);
@@ -87,7 +87,7 @@ void GamePlayerEconomiesPacket::read(FileSystem& fs, Game& game, MapObjectLoader
 						}
 					} else if (upcast(const Ship, ship, &mo)) {
 						try {
-							assert(ship->owner().player_number() == player->player_number());
+							assert(ship->owner().player_number() == p);
 							assert(ship->get_economy(type));
 							EconomyDataPacket d(ship->get_economy(type));
 							d.read(fr);
