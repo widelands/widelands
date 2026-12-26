@@ -157,6 +157,14 @@ struct NetTransferFile {
 	NetTransferFile() = default;
 	~NetTransferFile() = default;
 
+	/**
+	 * Reads the payload of a \ref NETCMD_FILE_PART packet sent by the host and appends it to
+	 * \ref parts. Parts that do not continue the file are skipped.
+	 * \throws DisconnectException if the packet violates the protocol
+	 * \returns \c true if this was the last missing part
+	 */
+	[[nodiscard]] bool receive_part(StreamRead& packet);
+
 	uint32_t bytes{0U};
 	std::string filename;
 	std::string md5sum;

@@ -1,0 +1,9 @@
+wl_test(test_network
+  SRCS
+    network_test_main.cc
+    test_file_transfer.cc
+  DEPENDS
+    base_test
+    io_stream
+    network
+)

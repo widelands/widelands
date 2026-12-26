@@ -18,6 +18,8 @@
 
 #include "network/network.h"
 
+#include <algorithm>
+
 #include <SDL_timer.h>
 
 #include "base/log.h"
@@ -215,6 +217,33 @@ size_t RecvPacket::data(void* const packet_data, size_t const bufsize) {
 
 bool RecvPacket::end_of_file() const {
 	return index_ < buffer.size();
+}
+
+/*** struct NetTransferFile ***/
+
+bool NetTransferFile::receive_part(StreamRead& packet) {
+	const uint32_t part = packet.unsigned_32();
+	const uint32_t size = packet.unsigned_32();
+	if (size > NETFILEPARTSIZE) {
+		log_err("Received a file part with invalid size %u", size);
+		throw DisconnectException("INVALID_FILE_TRANSFER");
+	}
+	FilePart fp;
+	packet.data_complete(fp.part, size);
+
+	// The host sends all parts in order, but with a lower priority than other packets. If the map
+	// was changed during a transfer, the remaining parts of the old file therefore arrive after the
+	// new file was announced. This is no protocol violation, so only skip parts that do not fit.
+	if (part == 0) {
+		parts.clear();
+	}
+	const uint64_t offset = static_cast<uint64_t>(parts.size()) * NETFILEPARTSIZE;
+	if (part != parts.size() || offset >= bytes ||
+	    size != std::min<uint64_t>(bytes - offset, NETFILEPARTSIZE)) {
+		return false;
+	}
+	parts.push_back(fp);
+	return offset + size == bytes;
 }
 
 DisconnectException::DisconnectException(const char* fmt, ...) {

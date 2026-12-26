@@ -1,3 +1,5 @@
+add_subdirectory(test)
+
 wl_library(network
   SRCS
     bufferedconnection.cc

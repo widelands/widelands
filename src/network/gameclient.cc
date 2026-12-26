@@ -18,6 +18,8 @@
 
 #include "network/gameclient.h"
 
+#include <algorithm>
+#include <cstring>
 #include <memory>
 
 #include <SDL_timer.h>
@@ -32,7 +34,6 @@
 #include "game_io/game_loader.h"
 #include "io/fileread.h"
 #include "io/filesystem/filesystem_exceptions.h"
-#include "io/filewrite.h"
 #include "logic/filesystem_constants.h"
 #include "logic/game.h"
 #include "logic/map_objects/tribes/tribe_basic_info.h"
@@ -956,55 +957,29 @@ void GameClient::handle_file_part(RecvPacket& packet) {
 		return;  // silently ignore
 	}
 
-	uint32_t part = packet.unsigned_32();
-	uint32_t size = packet.unsigned_32();
-
-	FilePart fp;
-
-	char buf[NETFILEPARTSIZE];
-	assert(size <= NETFILEPARTSIZE);
-
-	// TODO(Klaus Halfmann): read directly into FilePart?
-	if (packet.data(buf, size) != size) {
-		log_warn("Readproblem. Will try to go on anyways\n");
-	}
-	memcpy(fp.part, &buf[0], size);
-	d->file_->parts.push_back(fp);
-
 	// Write file to disk as soon as all parts arrived
-	uint32_t left = (d->file_->bytes - NETFILEPARTSIZE * part);
-	if (left <= NETFILEPARTSIZE) {
-
+	if (d->file_->receive_part(packet)) {
 		// Send an answer. We got everything
 		SendPacket s;
 		s.unsigned_8(NETCMD_FILE_PART);
-		s.unsigned_32(part);
+		s.unsigned_32(d->file_->parts.size() - 1);
 		s.string(d->file_->md5sum);
 		d->net->send(s);
 
-		FileWrite fw;
-		left = d->file_->bytes;
-		uint32_t i = 0;
 		// Put all data together
-		while (left > 0) {
-			uint32_t writeout = (left > NETFILEPARTSIZE) ? NETFILEPARTSIZE : left;
-			fw.data(d->file_->parts[i].part, writeout, FileWrite::Pos::null());
+		const uint32_t bytes = d->file_->bytes;
+		std::unique_ptr<char[]> complete(new char[bytes]);
+		uint32_t left = bytes;
+		for (const FilePart& fp : d->file_->parts) {
+			const uint32_t writeout = std::min<uint32_t>(left, NETFILEPARTSIZE);
+			memcpy(complete.get() + (bytes - left), fp.part, writeout);
 			left -= writeout;
-			++i;
 		}
-		// Now really write the file
-		fw.write(*g_fs, d->file_->filename);
 
 		// Check for consistence
-		FileRead fr;
-		fr.open(*g_fs, d->file_->filename);
-
-		std::unique_ptr<char[]> complete(new char[d->file_->bytes]);
-
-		fr.data_complete(complete.get(), d->file_->bytes);
-		std::string localmd5 = crypto::md5_str(complete.get(), d->file_->bytes);
-		if (localmd5 != d->file_->md5sum) {
+		if (crypto::md5_str(complete.get(), bytes) != d->file_->md5sum) {
 			// Something went wrong! We have to rerequest the file.
+			d->file_->parts.clear();
 			s.reset();
 			s.unsigned_8(NETCMD_NEW_FILE_AVAILABLE);
 			d->net->send(s);
@@ -1013,14 +988,12 @@ void GameClient::handle_file_part(RecvPacket& packet) {
 			s.unsigned_8(NETCMD_CHAT);
 			s.string(_("/me ’s file failed md5 checksumming."));
 			d->net->send(s);
-			try {
-				g_fs->fs_unlink(d->file_->filename);
-			} catch (const FileError& e) {
-				log_err("file error in GameClient::handle_packet: case NETCMD_FILE_PART: "
-				        "%s\n",
-				        e.what());
-			}
+			return;
 		}
+
+		// Now really write the file
+		g_fs->write(d->file_->filename, complete.get(), bytes);
+
 		// Check file for validity
 		bool invalid = false;
 		if (d->settings.savegame) {
@@ -1057,6 +1030,7 @@ void GameClient::handle_file_part(RecvPacket& packet) {
 			           "I can not handle the file."));
 			d->net->send(s);
 		}
+		d->file_.reset(nullptr);
 		// Notify UI to refresh the map data
 		Notifications::publish(NoteGameSettings(NoteGameSettings::Action::kMap));
 	}
