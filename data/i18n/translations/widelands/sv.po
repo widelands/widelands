@@ -5443,14 +5443,14 @@ msgstr "• ‘%1$s’ kräver ‘%2$s’ som är inaktiverad"
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1789
 #, c-format
 msgid "• ‘%1$s’ requires ‘%2$s’ which is listed below the requiring add-on"
-msgstr "• ”%1” kräver ”%2”, som listas nedanför det tillägg som kräver det"
+msgstr "• ”%1$s” kräver ”%2$s”, som listas nedanför det tillägg som kräver det"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1817
 #, c-format
 msgid ""
 "• ‘%1$s’ requires first ‘%2$s’ and then ‘%3$s’, but they are listed in the "
 "wrong order"
-msgstr "• ”%1” kräver först ”%2” och sedan ”%3”, men de listas i fel ordning"
+msgstr "• ”%1$s” kräver först ”%2$s” och sedan ”%3$s”, men de listas i fel ordning"
 
 #: ../../../../src/ui/fsmenu/addons/manager.cc:1833
 #, c-format
