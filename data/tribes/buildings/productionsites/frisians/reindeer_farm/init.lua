@@ -23,32 +23,29 @@ wl.Descriptions():new_productionsite_type {
       reed = 1
    },
 
-   spritesheets = {
+   baked_animations = {
+      build = {
+         atlas = "reindeer_farm",
+         frames = 4,
+         hotspot = { 84, 61 }
+      },
       idle = {
-         hotspot = {84, 81},
+         atlas = "reindeer_farm",
          frames = 20,
-         columns = 5,
-         rows = 4,
-         fps = 10
+         fps = 10,
+         hotspot = { 84, 81 }
       },
       working = {
-         hotspot = {84, 81},
+         atlas = "reindeer_farm",
          frames = 20,
-         columns = 5,
-         rows = 4,
-         fps = 10
+         fps = 10,
+         hotspot = { 84, 81 }
       },
-      build = {
-         hotspot = {84, 61},
-         frames = 4,
-         columns = 2,
-         rows = 2,
-      }
-   },
-   animations = {
       unoccupied = {
-         hotspot = {84, 61}
-      }
+         atlas = "reindeer_farm",
+         frames = 1,
+         hotspot = { 84, 61 }
+      },
    },
 
    aihints = {

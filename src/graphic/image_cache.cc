@@ -92,6 +92,18 @@ uint8_t ImageCache::get_mipmap_bitset(const std::string& hash) {
 	return mipmap_it->second;
 }
 
+const Image* ImageCache::get_playercolor_mask(const std::string& hash) {
+	auto it = images_.find(hash);
+	if (it == images_.end()) {
+		NoteThreadSafeFunction::instantiate(
+		   [this, &hash]() { images_.insert(std::make_pair(hash, load_playercolor_mask(hash))); },
+		   true);
+		it = images_.find(hash);
+		assert(it != images_.end());
+	}
+	return it->second.get();
+}
+
 /** Lazy access to images_ via hash.
  *
  * In case hash is not not found it will we fetched via load_image().

@@ -75,14 +75,6 @@ make_key_blended(const uint64_t program_id, const uint64_t z_value, const uint64
 	return (z_value << 40) | (program_id << 36) | extra_value;
 }
 
-inline void from_item(const RenderQueue::Item& item, BlitProgram::Arguments* args) {
-	args->texture = item.blit_arguments.texture;
-	args->blend = item.blit_arguments.blend;
-	args->mask = item.blit_arguments.mask;
-	args->blit_mode = item.blit_arguments.mode;
-	args->destination_rect = item.blit_arguments.destination_rect;
-}
-
 inline void from_item(const RenderQueue::Item& item, DrawLineProgram::Arguments* args) {
 	args->vertices = item.line_arguments.vertices;
 }
@@ -124,6 +116,34 @@ std::vector<FillRectProgram::Arguments> batch_up(const RenderQueue::Program prog
 		      current_item.rect_arguments.destination_rect, current_item.z_value,
 		      current_item.rect_arguments.color, current_item.blend_mode);
 		all_args.insert(all_args.end(), insert_args.begin(), insert_args.end());
+		++(*index);
+	}
+	return all_args;
+}
+
+template <>
+std::vector<BlitProgram::Arguments> batch_up(const RenderQueue::Program program_id,
+                                             const std::vector<RenderQueue::Item>& items,
+                                             size_t* index) {
+	std::vector<BlitProgram::Arguments> all_args;
+	while (*index < items.size()) {
+		const RenderQueue::Item& current_item = items.at(*index);
+		if (current_item.program_id != program_id) {
+			break;
+		}
+		const RenderQueue::BlitArguments& blit = current_item.blit_arguments;
+		const BlitProgram::Arguments args{blit.destination_rect,
+		                                  current_item.z_value,
+		                                  blit.texture,
+		                                  blit.mask,
+		                                  blit.blend,
+		                                  current_item.blend_mode,
+		                                  blit.mode};
+		if (blit.quads.empty()) {
+			all_args.push_back(args);
+		} else {
+			BlitProgram::append_quads(args, blit.quads, &all_args);
+		}
 		++(*index);
 	}
 	return all_args;

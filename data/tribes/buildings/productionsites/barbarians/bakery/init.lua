@@ -22,17 +22,11 @@ wl.Descriptions():new_productionsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
-      idle = {
-         hotspot = { 41, 58 },
-      },
-      unoccupied = {
-         hotspot = { 41, 58 },
-      },
-      working = {
-         basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 41, 58 },
-      },
+   baked_animations = {
+      idle = { atlas = "bakery", frames = 1, hotspot = { 48, 70 } },
+      unoccupied = { atlas = "bakery", frames = 1, hotspot = { 48, 70 } },
+      working = { atlas = "bakery", fps = 6, frames = 60, hotspot = { 48, 70 } },
+      build = { atlas = "bakery", frames = 4, hotspot = { 48, 70 } },
    },
 
    aihints = {

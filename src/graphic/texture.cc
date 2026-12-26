@@ -106,6 +106,28 @@ Texture::Texture(int w, int h) : owns_texture_(false) {
 	             GL_UNSIGNED_BYTE, nullptr);
 }
 
+Texture::Texture(int w, int h, Format format, std::vector<uint8_t> pixels) : owns_texture_(false) {
+	init(w, h);
+
+	if (blit_data_.texture_id == 0) {
+		return;
+	}
+
+	const bool is_rgba = format == Format::kColor || format == Format::kPalette;
+	const int bpp = is_rgba ? 4 : 1;
+	assert(pixels.size() == static_cast<size_t>(w) * h * bpp);
+	Gl::swap_rows(w, h, w * bpp, bpp, pixels.data());
+
+	if (format == Format::kIndex || format == Format::kPalette) {
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, static_cast<GLint>(GL_NEAREST));
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, static_cast<GLint>(GL_NEAREST));
+	}
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	glTexImage2D(GL_TEXTURE_2D, 0, static_cast<GLint>(is_rgba ? GL_RGBA : GL_LUMINANCE8), w, h, 0,
+	             is_rgba ? GL_RGBA : GL_LUMINANCE, GL_UNSIGNED_BYTE, pixels.data());
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+}
+
 Texture::Texture(SDL_Surface* surface, bool intensity) : owns_texture_(false) {
 	init(surface->w, surface->h);
 
@@ -287,6 +309,23 @@ void Texture::do_blit_blended(const Rectf& dst_rect,
 	}
 	setup_gl();
 	BlitProgram::instance().draw(dst_rect, 0.f, texture, mask, blend, BlendMode::UseAlpha);
+}
+
+void Texture::do_blit_quads(std::vector<GlQuad> quads,
+                            const BlitData& texture,
+                            const BlitData& mask,
+                            const RGBAColor& blend,
+                            BlitMode blit_mode,
+                            BlendMode blend_mode) {
+	if (blit_data_.texture_id == 0) {
+		return;
+	}
+	setup_gl();
+	std::vector<BlitProgram::Arguments> arguments;
+	arguments.reserve(quads.size());
+	BlitProgram::append_quads(
+	   {Rectf(), 0.f, texture, mask, blend, blend_mode, blit_mode}, quads, &arguments);
+	BlitProgram::instance().draw(arguments);
 }
 
 void Texture::do_blit_monochrome(const Rectf& dst_rect,

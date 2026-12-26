@@ -22,6 +22,7 @@
 
 #include "base/log.h"
 #include "base/multithreading.h"
+#include "graphic/animation/baked_animation.h"
 #include "graphic/animation/nonpacked_animation.h"
 #include "graphic/animation/spritesheet_animation.h"
 #include "graphic/texture.h"
@@ -40,6 +41,10 @@ uint32_t AnimationManager::load(const LuaTable& table,
 	case Animation::Type::kSpritesheet:
 		animations_.push_back(std::unique_ptr<Animation>(
 		   new SpriteSheetAnimation(table, basename, animation_directory)));
+		break;
+	case Animation::Type::kBaked:
+		animations_.push_back(
+		   std::unique_ptr<Animation>(new BakedAnimation(table, basename, animation_directory)));
 		break;
 	default:
 		NEVER_HERE();

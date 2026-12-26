@@ -179,6 +179,11 @@ MapObjectDescr::MapObjectDescr(const MapObjectType init_type,
 		add_animations(
 		   *table.get_table("spritesheets"), animation_directory, Animation::Type::kSpritesheet);
 	}
+	if (table.has_key("baked_animations")) {
+		has_animations = true;
+		add_animations(
+		   *table.get_table("baked_animations"), animation_directory, Animation::Type::kBaked);
+	}
 	if (has_animations) {
 		if (!is_animation_known("idle")) {
 			throw GameDataError(

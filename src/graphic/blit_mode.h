@@ -30,6 +30,13 @@ enum class BlitMode {
 	// Blit texture tinted with a color everywhere where a mask is not
 	// transparent,
 	kBlendedWithMask,
+
+	// Blit a texture that contains indices into a palette. The palette takes the place of the mask.
+	// Its first row contains the colors, its second row the strength of the player color.
+	kPaletted,
+
+	// The same, but tinted with a color according to the strengths in the palette.
+	kPalettedBlended,
 };
 
 #endif  // end of include guard: WL_GRAPHIC_BLIT_MODE_H

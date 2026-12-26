@@ -18,6 +18,8 @@
 
 #include "graphic/surface.h"
 
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdlib>
 
@@ -149,6 +151,51 @@ void Surface::blit_blended(const Rectf& dst_rect,
 	const Rectf rect = rect_to_gl_renderbuffer(width(), height(), dst_rect);
 	do_blit_blended(rect, adjust_for_src(image.blit_data(), src_rect),
 	                adjust_for_src(texture_mask.blit_data(), src_rect), blend);
+}
+
+void Surface::blit_quads(const Rectf& dst_rect,
+                         const Rectf& src_rect,
+                         const std::vector<BlitQuad>& quads,
+                         const Image& image,
+                         const Image* mask,
+                         const RGBAColor& blend,
+                         const BlitMode blit_mode,
+                         const BlendMode blend_mode) {
+	// Quads that share an edge must get exactly the same coordinate for it, or there are gaps.
+	// Rounding to a multiple of 2^-20 makes the sums and differences below exact.
+	constexpr float kPrecision = 1 << 20;
+	const auto to_gl_x = [this, &dst_rect, &src_rect](const float x) {
+		const float pixel = dst_rect.x + (x - src_rect.x) * (dst_rect.w / src_rect.w);
+		return std::round((pixel / width() * 2.f - 1.f) * kPrecision) / kPrecision;
+	};
+	const auto to_gl_y = [this, &dst_rect, &src_rect](const float y) {
+		const float pixel = dst_rect.y + (y - src_rect.y) * (dst_rect.h / src_rect.h);
+		return std::round((1.f - pixel / height() * 2.f) * kPrecision) / kPrecision;
+	};
+
+	const BlitData& texture = image.blit_data();
+	std::vector<GlQuad> result;
+	result.reserve(quads.size());
+	for (const BlitQuad& quad : quads) {
+		const float left = std::max<float>(quad.rect.x, src_rect.x);
+		const float top = std::max<float>(quad.rect.y, src_rect.y);
+		const float right = std::min<float>(quad.rect.x + quad.rect.w, src_rect.x + src_rect.w);
+		const float bottom = std::min<float>(quad.rect.y + quad.rect.h, src_rect.y + src_rect.h);
+		if (left >= right || top >= bottom) {
+			continue;
+		}
+		const float gl_left = to_gl_x(left);
+		const float gl_bottom = to_gl_y(bottom);
+		result.push_back(GlQuad{
+		   Rectf(gl_left, gl_bottom, to_gl_x(right) - gl_left, to_gl_y(top) - gl_bottom),
+		   Rectf(texture.rect.x + quad.source.x + left - quad.rect.x,
+		         texture.rect.y + quad.source.y + top - quad.rect.y, right - left, bottom - top)});
+	}
+	if (!result.empty()) {
+		do_blit_quads(std::move(result), texture,
+		              mask == nullptr ? BlitData{0, 0, 0, Rectf()} : mask->blit_data(), blend,
+		              blit_mode, blend_mode);
+	}
 }
 
 void Surface::blit(const Rectf& dst_rect,

@@ -30,6 +30,23 @@ wl_binary(wl_create_spritesheet
 )
 
 
+wl_binary(wl_render_animation
+  SRCS
+    render_animation.cc
+  DEPENDS
+    base
+    graphic
+    graphic_animation
+    graphic_gl_utils
+    graphic_image_io
+    graphic_surface
+    io_filesystem
+    logic
+    logic_map_objects
+    website_common
+    widelands_options
+)
+
 wl_binary(wl_map_info
   SRCS
     map_info.cc

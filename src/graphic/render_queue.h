@@ -25,6 +25,7 @@
 #include "base/rect.h"
 #include "graphic/blend_mode.h"
 #include "graphic/blit_mode.h"
+#include "graphic/blit_quad.h"
 #include "graphic/color.h"
 #include "graphic/gl/draw_line_program.h"
 #include "graphic/gl/fields_to_draw.h"
@@ -100,6 +101,8 @@ public:
 		BlitData mask;
 		RGBAColor blend;
 		Rectf destination_rect;
+		// If not empty, these are drawn in this order instead of 'destination_rect'.
+		std::vector<GlQuad> quads;
 	};
 
 	struct RectArguments {

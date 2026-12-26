@@ -102,7 +102,7 @@ void BlitProgram::draw(const std::vector<Arguments>& arguments) {
 			const float blend_a = current_args.blend.a / 255.;
 
 			const Rectf texture_rect = to_gl_texture(current_args.texture);
-			const Rectf mask_rect = to_gl_texture(current_args.mask);
+			Rectf mask_rect = to_gl_texture(current_args.mask);
 			float program_flavor = 0;
 			switch (current_args.blit_mode) {
 			case BlitMode::kDirect:
@@ -115,6 +115,14 @@ void BlitProgram::draw(const std::vector<Arguments>& arguments) {
 
 			case BlitMode::kBlendedWithMask:
 				program_flavor = 2.;
+				break;
+
+			case BlitMode::kPaletted:
+			case BlitMode::kPalettedBlended:
+				program_flavor = current_args.blit_mode == BlitMode::kPaletted ? 3. : 4.;
+				// The shader needs no position in the palette, but the size of the texture.
+				mask_rect =
+				   Rectf(current_args.texture.parent_width, current_args.texture.parent_height, 0, 0);
 				break;
 
 			default:
@@ -168,6 +176,24 @@ void BlitProgram::draw(const std::vector<Arguments>& arguments) {
 
 		if (draw_arg.blend_mode == BlendMode::Copy) {
 			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+		}
+	}
+}
+
+// static
+void BlitProgram::append_quads(const Arguments& common,
+                               const std::vector<GlQuad>& quads,
+                               std::vector<Arguments>* arguments) {
+	for (const GlQuad& quad : quads) {
+		arguments->push_back(common);
+		Arguments& current = arguments->back();
+		current.destination_rect = quad.destination_rect;
+		current.texture.rect = quad.source_rect;
+		if (common.blit_mode == BlitMode::kBlendedWithMask) {
+			current.mask.rect.x += quad.source_rect.x - common.texture.rect.x;
+			current.mask.rect.y += quad.source_rect.y - common.texture.rect.y;
+			current.mask.rect.w = quad.source_rect.w;
+			current.mask.rect.h = quad.source_rect.h;
 		}
 	}
 }
