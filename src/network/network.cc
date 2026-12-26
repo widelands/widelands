@@ -23,6 +23,8 @@
 #include <SDL_timer.h>
 
 #include "base/log.h"
+#include "io/filesystem/filesystem.h"
+#include "logic/filesystem_constants.h"
 
 namespace {
 
@@ -220,6 +222,17 @@ bool RecvPacket::end_of_file() const {
 }
 
 /*** struct NetTransferFile ***/
+
+bool NetTransferFile::is_valid_filename(const std::string& path) {
+	const std::string directory = path.substr(0, path.find(FileSystem::file_separator()));
+	if (directory != kMapsDir && directory != kSaveDir && directory != kAddOnDir &&
+	    directory != kTempFileDir) {
+		return false;
+	}
+	const std::string extension = to_lower(FileSystem::filename_ext(path));
+	return extension == kWidelandsMapExtension || extension == kS2MapExtension1 ||
+	       extension == kS2MapExtension2 || extension == kSavegameExtension;
+}
 
 bool NetTransferFile::receive_part(StreamRead& packet) {
 	const uint32_t part = packet.unsigned_32();

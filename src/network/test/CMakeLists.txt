@@ -4,6 +4,7 @@ wl_test(test_network
     test_file_transfer.cc
   DEPENDS
     base_test
+    io_filesystem
     io_stream
     network
 )

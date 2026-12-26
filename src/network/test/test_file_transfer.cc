@@ -21,6 +21,7 @@
 #include <string>
 
 #include "base/test.h"
+#include "io/filesystem/disk_filesystem.h"
 #include "io/streamread.h"
 #include "network/network.h"
 
@@ -56,6 +57,10 @@ private:
 bool receive(NetTransferFile& file, uint32_t part, const std::string& content) {
 	PartPacket packet(part, content.size(), content);
 	return file.receive_part(packet);
+}
+
+bool is_valid(const std::string& path) {
+	return NetTransferFile::is_valid_filename(RealFSImpl(".").fix_cross_file(path));
 }
 
 const std::string kFullPart(NETFILEPARTSIZE, 'x');
@@ -148,6 +153,33 @@ TESTCASE(announced_size) {
 	check_equal(receive(file, 0, kFullPart), false);
 	check_equal(receive(file, file.bytes / NETFILEPARTSIZE, kFullPart), false);
 	check_equal(file.parts.size(), 1U);
+}
+
+TESTCASE(valid_filenames) {
+	check_equal(is_valid("maps/Crater.wmf"), true);
+	check_equal(is_valid("maps\\My_Maps\\Crater.wmf"), true);
+	check_equal(is_valid("maps/My_Maps/Größe (2)..final.wmf"), true);
+	check_equal(is_valid("maps/OLD.SWD"), true);
+	check_equal(is_valid("maps/old.wld"), true);
+	check_equal(is_valid("addons/maps.wad/Crater.wmf"), true);
+	check_equal(is_valid("save/wl_autosave_00.wgf"), true);
+	check_equal(is_valid("temp/2026-12-26T12.00.00.wmf"), true);
+}
+
+TESTCASE(invalid_filenames) {
+	check_equal(is_valid(""), false);
+	check_equal(is_valid("/"), false);
+	check_equal(is_valid("maps"), false);
+	check_equal(is_valid("Crater.wmf"), false);
+	check_equal(is_valid("config"), false);
+	check_equal(is_valid("save/campaigns.conf"), false);
+	check_equal(is_valid("addons/evil.wad/shortcuts.lua"), false);
+	check_equal(is_valid("scripting/Crater.wmf"), false);
+	check_equal(is_valid("/maps/Crater.wmf"), false);
+	check_equal(is_valid("C:\\maps\\Crater.wmf"), false);
+	check_equal(is_valid("~/maps/Crater.wmf"), false);
+	check_equal(is_valid("../maps/Crater.wmf"), false);
+	check_equal(is_valid("maps/../config"), false);
 }
 
 TESTSUITE_END()

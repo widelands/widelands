@@ -895,29 +895,33 @@ void GameClient::handle_new_file(RecvPacket& packet) {
 	uint32_t bytes = packet.unsigned_32();
 	std::string expected_md5 = packet.string();
 
-	// Check whether the file or a file with that name already exists
-	if (g_fs->file_exists(path)) {
-		// If the file is a directory, we have to rename the file and replace it with the version
-		// of the host. If it is a zipped file, we can check, whether the host and the client have
-		// got the same file.
-		if (!g_fs->is_directory(path)) {
-			FileRead fr;
-			fr.open(*g_fs, path);
-			if (bytes == fr.get_size()) {
-				std::unique_ptr<char[]> complete(new char[bytes]);
-				if (!complete) {
-					throw wexception("Out of memory");
-				}
-				fr.data_complete(complete.get(), bytes);
-				// TODO(Klaus Halfmann): compute MD5 on the fly in FileRead...
-				std::string localmd5 = crypto::md5_str(complete.get(), bytes);
-				if (localmd5 == expected_md5) {
-					// everything is alright we now have the file.
-					return;
-				}
+	// If a file with that name already exists, check whether the host and the client have got the
+	// same file.
+	if (g_fs->file_exists(path) && !g_fs->is_directory(path)) {
+		FileRead fr;
+		fr.open(*g_fs, path);
+		if (bytes == fr.get_size()) {
+			std::unique_ptr<char[]> complete(new char[bytes]);
+			if (!complete) {
+				throw wexception("Out of memory");
+			}
+			fr.data_complete(complete.get(), bytes);
+			// TODO(Klaus Halfmann): compute MD5 on the fly in FileRead...
+			std::string localmd5 = crypto::md5_str(complete.get(), bytes);
+			if (localmd5 == expected_md5) {
+				// everything is alright we now have the file.
+				return;
 			}
 		}
-		// Don't overwrite the file, better rename the original one
+	}
+
+	if (!NetTransferFile::is_valid_filename(path)) {
+		log_err("[Client] Host offers a file with invalid name '%s'", path.c_str());
+		throw DisconnectException("INVALID_FILE_TRANSFER");
+	}
+
+	if (g_fs->file_exists(path)) {
+		// Don't overwrite the file or directory, better rename the original one
 		try {
 			g_fs->fs_rename(path, backup_file_name(path));
 		} catch (const FileError& e) {

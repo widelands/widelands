@@ -158,6 +158,13 @@ struct NetTransferFile {
 	~NetTransferFile() = default;
 
 	/**
+	 * Whether a file that is offered by the host may be stored under this name, i.e. whether it is
+	 * a map or a saved game in one of the directories that a host sends files from.
+	 * \param path must have been treated with \ref FileSystem::fix_cross_file before.
+	 */
+	[[nodiscard]] static bool is_valid_filename(const std::string& path);
+
+	/**
 	 * Reads the payload of a \ref NETCMD_FILE_PART packet sent by the host and appends it to
 	 * \ref parts. Parts that do not continue the file are skipped.
 	 * \throws DisconnectException if the packet violates the protocol
