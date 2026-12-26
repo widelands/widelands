@@ -767,7 +767,7 @@ msgstr ""
 msgid ""
 "The small crowns beside the name mark it as your headquarters. As you play "
 "Widelands, you will see three kinds of warehouses, marked by little icons:"
-msgstr ""
+msgstr "Pikku kruunut nimen vieressä merkkaavat sen päämajaksesi. Widelandsia pelatessa huomaat kolmenlaisia varastoja, jotka on merkitty pikku kuvakkeilla:"
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:506
 msgid ""
@@ -779,20 +779,20 @@ msgstr "Yleensä aloitat pelin päämajasta. Se on merkitty pienillä kruunuilla
 msgid ""
 "Plain warehouses that simply hold wares and workers to keep them distributed"
 " all over your territory. They are marked by small houses: ⟰"
-msgstr ""
+msgstr "Perusvarastoja, jotka ihan vain säilyttävät tuotteita ja työntekijöitä jaettaviksi ympäri aluettasi. Ne on merkattu pikku taloilla: ⟰"
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:508
 msgid ""
 "Ports that you’ll use in seafaring. They don’t only store your wares and "
 "workers, but can also load them on your ships to send them across the seas. "
 "They are marked by small anchors: ⚓"
-msgstr ""
+msgstr "Satamia merenkäyntiä varten. Ne eivät vain varastoi tuotteitasi ja työntekijöitäsi, vaan myös lastaavat niitä laivoihisi lähetettäviksi pitkin meriä. Ne on merkattu pikku ankkureilla: ⚓"
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:509
 msgid ""
 "All of them are assigned names automatically that match the tribe, but you "
 "can change their names to your liking too."
-msgstr ""
+msgstr "Niille kaikille on automaattisesti määrätty nimet, jotka sopivat heimoon, mutta nimet voi myös muuttaa mieleisiksi."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:517
 msgid "Change the name of your little village"

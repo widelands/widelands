@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-01-01 03:54+0000\n"
+"POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-03 14:47+0000\n"
 "Last-Translator: Ondřej Itřech, 2020-2021,2025\n"
 "Language-Team: Czech (http://app.transifex.com/widelands/widelands/language/cs/)\n"
@@ -128,22 +128,22 @@ msgid ""
 " of %2%%% for each level."
 msgstr "Úhyb je šance, že se voják vyhne útoku. Barbar na úrovni 0 má %1%%% šanci vyhnout se útoku a tato šance se zvyšuje o dalších %2%%% s každou další úrovní."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:57
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:79
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:60
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:83
 msgid "The Battle Arena"
 msgstr "Bitevní aréna"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:59
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:62
 msgid "Now I have talked about training and levels. Let me elaborate on that."
 msgstr "Mluvili jsme o výcviku úrovní. Tak se na něj podívejme blíže."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:60
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:63
 msgid ""
 "A newly created soldier has no experience and is not very good at fighting. "
 "To make him stronger, you can build training sites."
 msgstr "Nově získaný voják nemá žádné zkušenosti a v boji si nepovede moc dobře. Aby byl silnější, můžeš mu postavit cvičiště."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:61
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:64
 msgid ""
 "One of these training sites is the battle arena. It is a big and expensive "
 "building, and it trains soldiers in evade. Since soldiers get very hungry "
@@ -151,135 +151,135 @@ msgid ""
 "a real game, you should have a good infrastructure before you build it."
 msgstr "Jedním z těchto cvičišť je bitevní aréna. Je to velká, drahá stavba a vojáci se zde cvičí v úhybu. Jelikož vojáci během výcviku velmi vyhladoví, je třeba budovu zásobovat spoustou jídla a silného piva. Ve skutečné hře musíš mít dobře rozvinuté hospodářství, předtím než ji postavíš."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:62
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:65
 msgid "To see evade training in action, build a battle arena."
 msgstr "Abychom se podívali na výcvik úhybu v praxi, postav bitevní arénu."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:63
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:66
 msgid ""
 "While we’re waiting for the battle arena, you’ll probably notice some "
 "soldiers walking around. They are automatically exchanged from time to time."
 " I’ll teach you about that later."
 msgstr "Zatímco budeme čekat na bitevní arénu, zřejmě upoutají tvou pozornost vojáci, kteří se kolem pohybují. Probíhá jejich automatická výměna. O té si povíme později."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:69
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:73
 msgid "Battle Arena"
 msgstr "Bitevní aréna"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:71
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:75
 msgid "Build a battle arena"
 msgstr "Postav bitevní arénu"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:72
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:76
 msgid "Build a battle arena. It is a big building."
 msgstr "Postav bitevní arénu. Je to velká stavba."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:73
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:77
 msgid ""
 "Since the construction will take some time, you can change the game speed "
 "using %1$s and %2$s."
 msgstr "Protože stavba zabere nějaký ten čas, můžeš si rychlost hry upravit pomocí %1$s a %2$s podle svých potřeb."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:81
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:85
 msgid "The Battle Arena Has Been Constructed"
 msgstr "Bitevní aréna byla dokončena"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:82
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:86
 msgid ""
 "Very good. Our battle arena has been finished, and the soldiers are already "
 "walking towards it."
 msgstr "Velmi dobře. Naše bitevní aréna byla dokončena a už k ní míří vojáci."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:84
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:88
 msgid ""
 "The needed wares are also delivered there. For successful training, you need"
 " pitta bread and strong beer, as well as either fish or meat."
 msgstr "Už jsou doručovány i potřebné suroviny. K úspěšnému výcviku budou potřeba chlebové placky a silné pivo, stejně jako buďto ryby, nebo maso."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:85
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:89
 msgid ""
 "For more information, you can have a look at the building’s help window, "
 "accessible via the question mark in every building’s window."
 msgstr "Pro více informací se lze podívat do nápovědy k dané budově, která je přístupná přes tlačítko s otazníkem v okně každé budovy."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:86
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:90
 msgid ""
 "To learn how far your soldiers have progressed in their training, you can "
 "have a look at their icons. They are modified by red dots:"
 msgstr "To, jak tví vojáci pokročili s výcvikem, můžeš zjistit, když se podíváš na jejich ikony. Jsou upravovány pomocí červených teček:"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:87
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:91
 msgid ""
 "No red dots means that the soldier is not trained, so he has level 0. All "
 "your new recruits have this."
 msgstr "Bez tečky znamená, že voják není vycvičen, takže má úroveň 0. Tu mají všichni noví vojáci."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:88
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:92
 msgid ""
 "With every successful training step, your soldier becomes stronger. This is "
 "indicated by a red dot. This soldier is on level 1 in evade training."
 msgstr "S každým úspěšně prošlým výcvikem se tvůj voják stává silnějším. To se projeví červenou tečkou. Tento voják je ve výcviku úhybu na úrovni 1."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:89
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:93
 msgid ""
 "When your soldier has reached the highest possible level (in this case level"
 " 2), this is indicated by a white background color."
 msgstr "Když tvůj voják dosáhne nejvyšší dostupné úrovně (v tomto případě úrovně 2), barva pozadí se změní na bílou."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:95
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:97
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:115
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:99
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:101
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:119
 msgid "The Training Camp"
 msgstr "Výcvikový tábor"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:98
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:102
 msgid ""
 "There is a second training site: the training camp. It is a big building "
 "too, and to complement the battle arena, it trains attack and health "
 "(remember, the Barbarian soldiers cannot be trained in defense)."
 msgstr "Tady je druhé cvičiště: výcvikový tábor. Je to také velká stavba a doplňuje bitevní arénu. Trénuje útok a zdraví (pamatuj, že barbarští vojáci nemohou trénovat obranu)."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:99
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:109
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:103
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:113
 msgid "Build a training camp."
 msgstr "Postav výcvikový tábor."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:105
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:109
 msgid "Training Camp"
 msgstr "Výcvikový tábor"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:107
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:111
 msgid "Build a training camp"
 msgstr "Postav výcvikový tábor"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:108
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:112
 msgid ""
 "The battle arena only trains the soldiers in evade. To get the strongest "
 "possible soldier, you also need to build a training camp, which trains them "
 "in attack and health."
 msgstr "Bitevní aréna trénuje vojáky pouze v úhybu. Abychom získali vojáky nejvyšší úrovně, je potřeba postavit také výcvikový tábor, který cvičí útok a zdraví."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:117
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:121
 msgid ""
 "Great, our training camp has now been finished, too. Now nothing will hinder"
 " us from getting the strongest warriors the world has ever seen."
 msgstr "Skvělé, náš výcvikový tábor už je také hotový. Teď už nám nic nebrání, abychom vytrénovali ty nejsilnější bojovníky, jaké kdy svět spatřil."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:118
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:122
 msgid ""
 "To train in the training camp, our soldiers need food like in the battle "
 "arena, but no strong beer. Instead, they need different axes for attack "
 "training and helmets for health training."
 msgstr "Pro trénink ve výcvikovém táboře potřebují vojáci, stejně jako v bitevní aréně, jídlo, ale není potřeba silné pivo. Místo toho potřebují různé sekery pro výcvik útoku a přilby pro výcvik zdraví."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:119
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:123
 msgid ""
 "This equipment is produced in smithies out of coal, iron, and sometimes "
 "gold. You will learn more about this in the second scenario of the Barbarian"
 " campaign."
 msgstr "Toto vybavení je vyráběno v kovárně z uhlí, železa a někdy zlata. Více se o tom dozvíš v druhém scénáři barbarské kampaně."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:120
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:124
 msgid ""
 "You should also keep in mind that each of the tribes in Widelands has its "
 "own way of training, so the buildings and wares are different. Also, the "
@@ -288,127 +288,128 @@ msgid ""
 "attack of %2%."
 msgstr "Všimni si, že každý kmen, za který můžeš ve Widelands hrát, má svůj specifický výcvik. Liší se v cvičištích i surovinách. Také úrovně schopností nejsou jednoduše porovnatelné. Císařský voják má základní útok na úrovni 0 %1%, zatímco barbarský voják na té samé úrovni má útok pouze %2%."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:126
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:138
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:131
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:144
 msgid "Scout’s Hut"
 msgstr "Chata průzkumníka"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:128
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:133
 msgid "Explore Your Surroundings"
 msgstr "Prozkoumej své okolí"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:129
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:134
 msgid ""
 "Large parts of the map haven’t been explored yet. It might be a good idea to"
 " know which direction is best for expanding our empire."
 msgstr "Velká část mapy zůstává neprozkoumaná. Bude zřejmě praktické vědět, který směr se nejlépe hodí k rozšíření námi ovládaného území."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:130
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:135
 msgid ""
 "You can try your luck and expand randomly, but this is risky. A safer way is"
 " to use a scout to explore unseen parts of the map. What if he finds "
 "mountains overflowing with gold?"
 msgstr "Můžeš zkusit štěstí a rozšířit své území náhodně, ale to je nejisté. Bezpečnějším způsobem je prozkoumání skrytých částí mapy za pomoci průzkumníka. Co když zrovna objeví hory překypující zlatem?"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:131
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:136
 msgid "We will need a scout’s hut to start exploring. It is a small building."
 msgstr "Budeme potřebovat chatu průzkumníka, abychom zjistili, co je v našem okolí. Je to malá budova."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:132
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:137
 msgid "Build a scout’s hut."
 msgstr "Postav chatu průzkumníka."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:140
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:146
 msgid "Build a scout’s hut"
 msgstr "Postav chatu průzkumníka"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:141
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:147
 msgid ""
 "It’s good to know your surroundings. A scout will explore unseen parts of "
 "the map for you."
 msgstr "Je dobré vědět, co se nachází v našem okolí. Průzkumník nám odkryje skryté části mapy."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:142
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:148
 msgid "Build a Scout’s Hut."
 msgstr "Postav chatu průzkumníka."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:148
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:154
 msgid "Scout is ready"
 msgstr "Průzkumník je připravený"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:150
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:156
 msgid "Ready to go!"
 msgstr "Vzhůru na cestu!"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:151
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:157
 msgid ""
 "Well done! Your scout’s hut has been built. While our scout is moving in, "
 "let’s learn a little bit more about him."
 msgstr "Výborně! Chata průzkumníka je postavená, zatímco je průzkumník na cestě, můžeme si o něm něco povědět."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:152
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:158
 msgid ""
 "First of all, he will need to take some food with him on his scouting trips."
 " Fortunately, we have some rations in our warehouse."
 msgstr "Za prvé na svou výpravu bude potřebovat něco k jídlu. Naštěstí máme ve skladu nějaké malé svačiny."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:153
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:159
 msgid ""
 "When provided with food, he will walk randomly around the area. You should "
 "follow his movement before fog of war hides what he saw."
 msgstr "Pokud má jídlo, může náhodně bloumat po okolí. Snaž se sledovat jeho pohyb a dívat se, co vidí, než se oblast znovu zahalí do válečné mlhy."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:159
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:165
 msgid "Scout"
 msgstr "Průzkumník"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:161
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:167
 msgid "Explore the map"
 msgstr "Prozkoumej mapu"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:162
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:168
 msgid "Wait for the scout to explore unseen areas."
 msgstr "Počkej, než průzkumník odhalí skryté oblasti."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:163
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:169
 msgid "Observe your scout."
 msgstr "Pozoruj svého průzkumníka."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:169
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:175
 msgid "Scout made progress"
 msgstr "Průzkumník úspěšně pracuje"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:171
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:177
 msgid "New horizons?"
 msgstr "Nové obzory?"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:172
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:178
 msgid ""
 "As you can see, scouts can go quite far. The good news is that there are no "
 "enemies around."
 msgstr "Jak vidíš, průzkumník ujde pořádný kus cesty. Dobrou zprávou je, že v okolí nejsou žádní nepřátelé."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:173
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:179
 msgid "You can use the minimap to see the exploration’s progress."
 msgstr "To, jak pokračuje průzkum, můžeš sledovat na minimapě."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:174
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:180
 msgid ""
 "Don’t forget that scouting is hard work and as such cannot be done without "
 "provision of food."
 msgstr "Pamatuj, že bloumání po okolí je docela náročná práce, a nelze ji dělat bez přísunu jídla."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:180
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:182
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:187
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:189
 msgid "Heroes and Rookies"
 msgstr "Hrdinové a bačkory"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:183
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:190
 msgid ""
-"While our soldiers are training, let me tell you what we can do with them."
-msgstr "Zatímco naši vojáci cvičí, můžeme si říci, k čemu nám budou dobří."
+"While we wait for our soldiers to start their training, let me tell you what"
+" we can do with them."
+msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:184
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:191
 msgid ""
 "In every military building, you can set the preference for heroes (trained "
 "soldiers) or rookies. From time to time, a soldier will walk out of the "
@@ -416,29 +417,29 @@ msgid ""
 "what you saw earlier."
 msgstr "V každé vojenské budově lze nastavit, zda má být přednostně obsazena hrdiny (vycvičenými vojáky), nebo bačkorami. Čas od času voják vychází z budovy, aby byl vyměněn silnějším/slabším vojákem. Děje se tak automaticky, jak jsme to pozorovali už dříve."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:185
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:192
 msgid ""
 "The initial setting depends on the type of the building. For the Barbarians,"
 " the sentry is the only building that prefers rookies by default. You should"
 " change this setting to fit your current needs."
 msgstr "Různé budovy mají různá počáteční nastavení. U Barbarů je strážnice jedinou stavbou, která ve svém vstupním nastavení preferuje bačkory před hrdiny. Nastavení můžeš měnit podle své aktuální potřeby."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:186
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:193
 msgid ""
 "When you are expanding into no man’s land, you can make your buildings "
 "prefer rookies. When you are planning to attack, send heroes into that "
 "region. Conquered buildings always prefer heroes."
 msgstr "Když rozšiřuješ své území v neobsazené oblasti, můžeš nastavit preferenci vojenských budov na slabé vojáky. Když plánuješ útočit, pošli na své hranice cvičené hrdiny. Budovy, které dobudeš, vždy preferují hrdiny, pokud preferenci nezměníš."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:192
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:199
 msgid "Soldier capacity"
 msgstr "Kapacita vojenské budovy"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:194
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:201
 msgid "Adjusting the number of soldiers"
 msgstr "Úprava počtu vojáků"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:195
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:202
 msgid ""
 "There is another way how you can control the strength of a military "
 "building: by the number of soldiers stationed there. Just click on the arrow"
@@ -447,59 +448,88 @@ msgid ""
 "example."
 msgstr "Ještě je tu jeden způsob, jak řídit vojenský potenciál budovy, a to velikost posádky, která budovu obývá. Stačí kliknout na tlačítka šipek pro zvýšení nebo snížení požadovaného počtu vojáků. Každá budova má svou maximální kapacitu. V případě hradby je to například pět."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:196
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:203
 msgid ""
 "If you wish to send a certain soldier away, you can simply click on it. It "
 "will then be replaced by another soldier."
 msgstr "Pokud chceš poslat některého vojáka pryč, stačí na něj kliknout. Bude pak nahrazen jiným vojákem."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:197
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:204
 msgid ""
 "Let me also describe what the numbers in the status string mean. This string"
 " can contain an arrow and up to three numbers, e.g. ‘↑ 1 (+5) soldier (+2)’."
 msgstr "Dovol mi také vysvětlit, co znamenají čísla v popisku stavu budovy. Tento popisek může obsahovat šipku a až tři čísla, např. ‘↑ 1 (+5) voják (+2)‘."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:198
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:205
 msgid ""
 "The arrow shows whether the building is set to prefer heroes (upwards arrow)"
 " or rookies (downwards arrow)."
 msgstr "Šipky ukazují, zda je budova nastavena na preferování hrdinů (šipka nahoru) nebo nováčků/bačkor (šipka dolů)."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:199
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:206
 msgid ""
 "The first number describes how many soldiers are currently in this building."
 " In this example, only one soldier is left inside (each military building is"
 " always guarded by at least one soldier)."
 msgstr "První číslo říká, kolik vojáků je v současné chvíli v budově. V našem příkladě je to jen jeden voják (každá obsazená vojenská budova je vždy hlídána alespoň jedním vojákem)."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:200
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:207
 msgid ""
 "The second number tells you how many additional soldiers reside in this "
 "building, but are currently outside. The five soldiers may be attacking an "
 "enemy. They will return when they have been successful."
 msgstr "Druhé číslo říká, kolik dalších vojáků budovu obývá, ale jsou v současné chvíli mimo budovu. Těch pět vojáků možná útočí na nepřítele. Vrátí se, až dosáhnou úspěchu."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:201
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:208
 msgid ""
 "The third number indicates the missing soldiers. From the eight soldiers (1 "
 "+ 5 + 2) you wish to have here, two may have died. They will be replaced by "
 "new soldiers from your warehouse, if possible."
 msgstr "Třetí číslo ukazuje počet chybějících vojáků. Z osmi vojáků (1 + 5 + 2), kteří zde mohou pobývat, dva možná zemřeli. Budou nahrazeni novými z tvého skladu, pokud to bude možné."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:207
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:209
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:215
+msgid "Send some heroes to the sentry"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
+msgid "Try it for yourself"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:225
+msgid "Reinforcements"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
+msgid "Send heroes to the south-eastern sentry"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:228
+msgid ""
+"Set the preference of the south-eastern sentry to heroes and watch as the "
+"replacements arrive."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
+msgid ""
+"You can also use this opportunity to experiment with the heroes/rookies "
+"preference and the capacity in the other military buildings too."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:237
 msgid "Soldiers in the headquarters"
 msgstr "Vojáci v hlavní budově"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:210
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:238
 msgid ""
-"Your headquarters has some capabilities of military sites: It conquers some "
-"land, the enemy can attack it directly, and the stored soldiers defend it "
-"and its surroundings when attacked. On the other hand, there’s a difference "
-"too: you can’t start an attack with the soldiers in your headquarters."
-msgstr "Tvá hlavní budova má některé vlastnosti společné s vojenskými budovami. Rozšiřuje tvé území, nepřítel na ni může zaútočit a v ní přebývající vojáci brání při nepřátelském útoku ji i její okolí. V čem se naopak liší je to, že z ní nelze zahájit útok."
+"Your headquarters has some capabilities of military sites too: It conquers "
+"some land, the enemy can attack it directly, and the stored soldiers defend "
+"it and its surroundings when attacked. On the other hand, there’s a "
+"difference too: you can’t start an attack with the soldiers in your "
+"headquarters."
+msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:211
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:239
 msgid ""
 "The military capabilities of the headquarters are a big difference from "
 "plain warehouses that don’t conquer land, and need nearby military sites for"
@@ -507,12 +537,12 @@ msgid ""
 "fighting, and plain warehouses can’t be attacked directly."
 msgstr "Tyto bojové vlastnosti hlavní budovu výrazně odlišují od obyčejného skladu, který nezabírá území a na svou obranu potřebuje ve své blízkosti vojenské budovy. Vojáci ubytovaní v běžném skladu se nijak neúčastní bojových akcí a budovu nelze ani napadnout."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:219
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:247
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:249
 msgid "Soldier settings of the headquarters"
 msgstr "Vojenské nastavení hlavní budovy"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:220
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:250
 msgid ""
 "While all soldiers who happen to be in your headquarters help defending it, "
 "they are not permanently assigned to the headquarters, so they can be sent "
@@ -523,7 +553,7 @@ msgid ""
 "not soldiers from the assigned garrison."
 msgstr "I když vojáci, kteří zrovna přebývají v hlavní budově, budovu brání, nedrží si zde svou pozici trvale. Mohou kdykoliv odejít, pokud je jich potřeba na obsazení jiné pozice v neplněobsazené vojenské budově. Avšak i pro hlavní budovu lze vyhradit vojenskou posádku nastavením preferencí stejně jako u vojenských budov. Pokud této možnosti využiješ, hlavní budovu budou moci opustit jen vojáci, kteří jsou počtem nad stanovený limit."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:221
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:251
 msgid ""
 "If you look at the status lines, you can see that your warehouse has nothing"
 " in it, but your headquarters has a ‘—’ sign initially. That means that "
@@ -534,23 +564,43 @@ msgid ""
 "shown in the status."
 msgstr "Když se podíváš na popisek stavu budovy, můžeš si všimnout, že sklad ho nemá, ale hlavní budova má přednastaveno \"—\". To znamená, že není vyhrazena žádná posádka k obraně budovy, přesto v ní stále mohou být nějací vojáci. Pokud nastavíš požadovanou posádku na více než nula, pak se i u hlavní budovy začne zobrazovat stejný popisek jako u vojenské budovy. Nadbytečné vojáky popisek nezohledňuje."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:252
+msgid ""
+"You can see and change the soldier settings in the third (last) tab of the "
+"headquarters window. This tab also shows you the number of present soldiers "
+"of each possible training level combination."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:259
+msgid "We need guards in our headquarters!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:261
+msgid "Bring some soldiers to the headquarters"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:262
+msgid ""
+"Set the soldier capacity of the headquarters to 5 and watch them arrive."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
 msgid "Dismantle your sentry"
 msgstr "Rozeber strážnici"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:270
 msgid "Dismantling military buildings"
 msgstr "Rozebírání vojenských budov"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:230
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:271
 msgid ""
-"You can only reduce the number of soldiers to one. The last soldier of a "
-"building will never come out (unless this building is attacked). If you want"
-" to have your soldier elsewhere, you will have to dismantle or burn down the"
-" building."
-msgstr "Počet vojáků lze snížit až na jednoho. Poslední voják budovu neopustí (pokud na ni někdo nezaútočí). Jestliže potřebuješ vojáka jinde, budeš muset budovu rozebrat, nebo nechat shořet."
+"In military buildings, you can only reduce the number of soldiers to one. "
+"The last soldier of a building will never come out (unless this building is "
+"attacked). If you want to have your soldier elsewhere, you will have to "
+"dismantle or burn down the building."
+msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:231
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:272
 msgid ""
 "However, destroying a military building is always linked with a risk: the "
 "land is still yours, but it is no longer protected. Any enemy that builds "
@@ -561,32 +611,26 @@ msgid ""
 "enemies."
 msgstr "Avšak zrušení vojenské budovy je vždy spojeno s rizikem. Území zůstává tvým, ale už není chráněno. Nepřítel, který v místě postaví vlastní základny, získá toto území bez boje a tvé budovy skončí v plamenech. Navíc část území se může zahalit do válečné mlhy. Vojenské posty proto ruš jen hluboko uvnitř svého území, kde ti nehrozí nepřítel."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:232
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:273
 msgid ""
 "Have you seen your sentry? Since it cannot contain many soldiers and is next"
 " to a stronger barrier, it is rather useless."
 msgstr "Vidíš svou strážnici? Protože nemůže ubytovat moc vojáků a stojí vedle silnější hradby, je celkem zbytečná."
 
 #. TRANSLATORS: 'it' refers to the Barbarian sentry
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:234
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:275
 msgid "Dismantle it."
 msgstr "Rozeber ji."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
-msgid ""
-"You can also use this opportunity to become familiar with the other options:"
-" the heroes/rookies preference and the capacity."
-msgstr "Při této příležitost se také můžeš lépe seznámit s dalšími volbami: nastavení hrdinů/bačkor a kapacitou."
-
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:241
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:284
 msgid "Soldiers, dismissed!"
 msgstr "Vojáci, opustit pozici!"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:243
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:286
 msgid "Dismantle your north-western sentry"
 msgstr "Rozeber svou strážnici na severozápadě"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:244
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:287
 msgid ""
 "You can control the number of soldiers stationed at a military site with the"
 " arrow buttons. If you want to get even your last soldier out, you will have"
@@ -594,59 +638,68 @@ msgid ""
 "which will make it vulnerable to hostile attacks."
 msgstr "Počet vojáků na vojenském postu můžeš měnit pomocí tlačítek s šipkou. Pokud chceš poslat pryč i posledního vojáka, musíš základnu zrušit. Pak ale nebude tvé území nadále chráněno a dáváš ho tak napospas rozpínavosti svých nepřátel."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:245
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:288
 msgid "Dismantle your sentry in the north-west, next to the barrier."
 msgstr "Rozeber strážnici na severozápadě, vedle hradby."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:251
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:264
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:294
+msgid "Soldiers dismissed"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
+msgid ""
+"Well done. Now you know how to draw back your soldiers from the places where"
+" you don’t need them."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:302
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:317
 msgid "Enhance Your Fortress"
 msgstr "Vylepši svou pevnost"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:253
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:304
 msgid "Enhancing Buildings"
 msgstr "Vylepšování budov"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:254
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:305
 msgid ""
-"Well done. Now you know how to draw back your soldiers from the places where"
-" you don’t need them. It is time to tell you how to reinforce your front "
-"line."
-msgstr "Výborně. Teď už víš, jak stáhnout své vojáky z míst, kde jich není potřeba. Teď si povíme, jak posílit frontovou linii."
+"Now that you have started training your soldiers, it is time to tell you how"
+" to reinforce your front line."
+msgstr ""
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:255
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:306
 msgid ""
 "Your fortress is already quite strong and conquers a lot of space. But there"
 " is an even bigger building: the citadel."
 msgstr "Tvá pevnost je už tak docela silná a pokrývá velkou oblast. Ale je tu ještě větší budova a tou je tvrz."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:256
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:307
 msgid ""
 "Citadels can’t be built directly. Instead, you’ll have to construct a "
 "fortress first and then enhance it to a citadel. To do so, click on the "
 "fortress, then choose the ‘Enhance to Citadel’ button."
 msgstr "Tvrz nepostavíš přímo. Nejdříve je nutné vybudovat pevnost a pak ji vylepšit na tvrz. To provedeme kliknutím na pevnost a výběrem tlačítka \"Vylepšit na tvrz\"."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:257
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:308
 msgid ""
 "Your soldiers will leave the fortress while the construction is going on. "
 "This means that your fortress will lose its military influence, as I "
 "described above."
 msgstr "Tví vojáci pevnost po dobu výstavby opustí. To způsobí, že pevnost ztratí svůj vojenský význam, jak bylo popisováno výše."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:258
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:309
 msgid "Enhance your fortress to a citadel now."
 msgstr "Vylepši nyní svou pevnost na tvrz."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:266
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:319
 msgid "Enhance your fortress to a citadel"
 msgstr "Vylepši svou pevnost na tvrz"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:267
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:320
 msgid "Enhance your fortress to a mighty citadel."
 msgstr "Vylepši svou pevnost na mocnou tvrz."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:321
 msgid ""
 "The citadel can house 12 soldiers, and it is the biggest military building "
 "the Barbarians can build. It also costs a lot of resources and takes a long "
@@ -654,15 +707,312 @@ msgid ""
 "like constricted points or mountains."
 msgstr "V tvrzi může být umístěno až 12 vojáků a je to tak největší vojenská budova, kterou mohou Barbaři postavit. Stojí také mnoho surovin a její stavba trvá dlouho. Je nejvhodnější na hlídání strategicky důležitých míst, jako průsmyky nebo hory."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:275
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:327
+msgid "Training preferences: Introduction"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:329
+msgid "Training site preferences"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:330
+msgid ""
+"While the citadel is getting built, let me tell you about the soldier "
+"preference setting of trainingsites."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:331
+msgid ""
+"Just like in military buildings, you can control the soldiers in the "
+"training sites too, but the soldier settings are in the third (last) tab of "
+"the training site windows. The preference works a little differently though:"
+" When there are empty positions, stronger or weaker soldiers will fill them "
+"according to the preference, just like in military buildings, but training "
+"sites will not replace soldiers automatically as long as they can be "
+"trained. Soldiers will be sent away either when they have reached the "
+"maximum levels the site can train, or when the site has not had the required"
+" wares to train any of the present soldiers for a while, but it has wares to"
+" train some other soldiers who are in a warehouse. You can also send "
+"soldiers away by clicking on them."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:332
+msgid ""
+"The other difference is that the soldier preference controls the training "
+"sequence too: If set to heroes or rookies, then the strongest or weakest "
+"soldier, who has all required wares present in the building for his next "
+"level, will be trained next. If no preference is selected, then each "
+"training level will be tried in turn, and the first soldier who needs it "
+"will be trained, regardless of his relative strength."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:339
+msgid "Training preferences: Watch the effect"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:341
+msgid "A little demonstration"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:342
+msgid "Let me show you what this means."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:343
+msgid ""
+"First of all, please open the windows of both the battle arena and the "
+"training camp, and select the soldiers tab in both. The preference should be"
+" heroes in both if you haven’t changed it earlier. If you did, please set it"
+" back to heroes."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:344
+#, lua-format
+msgid ""
+"It may be easier to see the changes in the Soldier Statistics window. You "
+"can open it by pressing %s."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:345
+msgid ""
+"Also, please set the number of soldiers to four in both. That will be enough"
+" to see the difference between the preference settings, but few enough to "
+"finish their training in the time we have."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:346
+msgid ""
+"Each training step needs more than half a minute, so you may want to "
+"increase the game speed too."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:354
+msgid "Watch the training"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:356
+msgid "Watch your soldiers getting trained"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:357
+msgid ""
+"Open the windows of both the battle arena and the training camp, and select "
+"the soldiers tab in both."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:358
+msgid "Set the number of soldiers to four in both."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:359
+msgid "Increase the game speed."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:360
+msgid "Open the Soldier Statistics window."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:361
+msgid ""
+"Sit back and watch the little red dots accumulate and fully trained soldiers"
+" get replaced."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:362
+msgid "Try to guess which soldier will be the next."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:363
+msgid ""
+"You can also experiment with sending some soldiers away to see who they will"
+" be replaced with."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:364
+msgid ""
+"Whenever there are three soldiers of the same strength, send one or two of "
+"them away to have a good mix. Otherwise it will be harder to see the effect "
+"of the different preferences."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:370
+msgid "Training preferences: Heroes"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:372
+msgid "Strongest first"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:373
+msgid ""
+"The simplest case is the default: always train the strongest soldier. If the"
+" site has all wares and you start with all rookies, then a single soldier "
+"will go through all training steps. All others will wait patiently until he "
+"reaches the highest level of the site and leaves."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:374
+msgid ""
+"In this tutorial, we started with some soldiers with partial training. You "
+"will see that the training of the strongest will always be finished first, "
+"then the next strongest and so on."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:381
+msgid "Training the strongest soldiers"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:383
+msgid "Watch the strongest soldiers getting trained first"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:384
+msgid ""
+"Make sure the soldier preference is heroes in both the battle arena and the "
+"training camp."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:390
+msgid "Training preferences: Rookies"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:392
+msgid "It’s time for a change"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:393
+msgid "OK, that will be enough of the heroes setting. Now let’s see rookies."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:394
+msgid ""
+"Always training the weakest soldier will bring all soldiers in the building "
+"up to the same level. There’s a catch though: When the first soldier becomes"
+" a hero, he will leave and a new rookie will come. When he arrives, he will "
+"get all the training, and all the others who only need the final step keep "
+"waiting. This is not a very good use of all the costly equipment they needed"
+" for their training."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:395
+msgid ""
+"In real games, you will seldom have this good supply of wares, so you will "
+"usually have a more mixed selection of soldiers, but even then, with the "
+"rookies preference, you should regularly check your training sites and "
+"manage soldier replacement manually."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:402
+msgid "Training the weakest soldiers"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:404
+msgid "Watch the weakest soldiers getting trained first"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:405
+msgid ""
+"Set the soldier preference of both the battle arena and the training camp to"
+" rookies."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:411
+msgid "Training preferences: No preference"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:413
+msgid "... and the last one"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:414
+msgid ""
+"Just a little more patience, please. Now we can switch to no preference."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:415
+msgid ""
+"As I said before, this setting tries each possible training step in turn. "
+"With a good supply, this will also usually train the same soldier through "
+"all levels, though it may switch soldiers any time when there are multiple "
+"candidates for the next training step. So if you start with all rookies, you"
+" won’t be able to tell the difference from the heroes setting."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:416
+msgid ""
+"Your soldiers are likely at similar levels at the trainingsites now, as the "
+"result of the rookies setting. If so, I suggest you send away one of them "
+"before changing the setting to get replaced by a rookie, then another after "
+"changing it to be replaced by some random soldier. This way you will have "
+"soldiers of different levels available for a better demonstration of this "
+"setting. Then, when a soldier finishes his training, any other soldier may "
+"get picked who is at level 0 of the first training category of the site."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:423
+msgid "Training with no preference"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:425
+msgid "Watch training with no preference"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:426
+msgid ""
+"Set the soldier preference of both the battle arena and the training camp to"
+" “No preference”."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:427
+msgid "Try to make sure that there is a varied mix of soldiers at both sites."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:434
+msgid "Please watch the training sequence!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:442
+msgid "Please keep both training site windows open at the soldiers tabs!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:445
+msgid ""
+"Please set both training site capacities to four! Otherwise you won’t be "
+"able to see the differences."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:450
+msgid "Please set both training site preferences to heroes!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:452
+msgid "Please set both training site preferences to rookies!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:454
+msgid "Please set both training site preferences to no preference!"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:466
+msgid "End of demonstration"
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:467
+msgid ""
+"Thank you for your patience. You may close the training site windows now. I "
+"hope I helped you better understand the effect of the different training "
+"preference options."
+msgstr ""
+
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:475
 msgid "Defeat your Enemy"
 msgstr "Poraž svého nepřítele"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:277
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:477
 msgid "Defeat the Enemy"
 msgstr "Poraž nepřítele"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:278
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:478
 msgid ""
 "Great work, the citadel is finished. But what’s that? A hostile tribe has "
 "settled next to us while the citadel was under construction! Do you see how "
@@ -671,44 +1021,44 @@ msgid ""
 "defeat the enemy!"
 msgstr "Skvělá práce, tvrz je hotova. Ale co je toto? Nepřátelské klany se usídlily hned vedle, zatímco byla tvrz ve výstavbě! Vidíš, dokonce obsadili část našeho území? A náš dřevorubec teď ztratili své místo na práci. To je to, o čem jsem mluvil. Tak si vezměme naši zemi zpět a nepřítele poražme!"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:279
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:290
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:479
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:491
 msgid ""
 "To attack a building, click on its doors, choose the number of soldiers that"
 " you wish to send and click on the ‘Attack’ button."
 msgstr "Pro útok na budovu klikni na její dveře, vyber počet vojáků, které chceš do útoku poslat, a klikni na tlačítko \"Útok\"."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:279
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:479
 msgid ""
 "Your soldiers will come from all nearby military buildings. Likewise, the "
 "defenders will come from all nearby military buildings of the enemy and "
 "intercept your forces."
 msgstr "Tví vojáci potáhnou do boje ze všech blízkých vojenských budov. Stejně tak půjdou do boje i obránci z okolních budov nepřítele a budou se snažit odrazit tvůj nápor."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:280
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:480
 msgid ""
 "Attack and conquer all military buildings of the enemy and destroy their "
 "headquarters."
 msgstr "Zaútoč a dobuď všechny vojenské budovy nepřítele a znič jeho hlavní budovu."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:286
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:487
 msgid "Defeat Your Enemy"
 msgstr "Poraž svého nepřítele"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:288
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:489
 msgid "Defeat the enemy tribe"
 msgstr "Poraž nepřátelský kmen"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:289
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:490
 msgid "Defeat the nearby enemy."
 msgstr "Zdolej nedalekého nepřítele."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:297
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:496
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:498
 msgid "Conclusion"
 msgstr "Shrnutí"
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:298
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:499
 msgid ""
 "Thank you for playing this tutorial. I hope you enjoyed it and you learned "
 "how to create and train soldiers, how to control where they go and how to "
@@ -716,14 +1066,14 @@ msgid ""
 "Having trained soldiers is a huge advantage."
 msgstr "Děkuji ti za odehrání tohoto tutoriálu. Snad se ti líbil a naučil tě, jak získávat a trénovat vojáky, jak je poslat na zvolenou pozici a jak porazit nepřítele. Vidíš, jak snadno můžeš nepřítele přemoci? Mít trénovanou armádu je obrovská výhoda."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:299
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:500
 msgid ""
 "But a war is expensive, and not always the path leading to the goal. When "
 "setting up a new game, you can also choose peaceful win conditions. You "
 "should definitely try them out, they’re worth it."
 msgstr "Ale vedení války je velmi drahé a ne vždy vede k cíli. Při nastavování nové hry lze také zvolit mírovou výherní podmínku. Určitě to vyzkoušej, stojí to za."
 
-#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:300
+#: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:501
 msgid ""
 "You are now ready to play the campaigns. They will teach you about the "
 "different economies of the tribes. You can also play the remaining "

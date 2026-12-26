@@ -33,7 +33,7 @@ msgstr "Ekonomi"
 msgid ""
 "Welcome back. In this tutorial, I’ll tell you what you can do to check how "
 "well your economy works."
-msgstr "Välkommen tillbaka. I denna handledning kommer jag att tala om för dig vad du kan göra för att kontrollera hur bra din ekonomi fungerar."
+msgstr "Välkommen tillbaka. I den här handledningen visar jag hur du kan kontrollera hur bra din ekonomi fungerar."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:14
 msgid ""
@@ -46,7 +46,7 @@ msgstr "Att bygga upp din ekonomi och få den att fungera bra och växa är den 
 msgid ""
 "This is what I’ll show you in this tutorial: what actions can you take to "
 "define those general conditions?"
-msgstr "Detta är vad jag kommer att visa i denna handledning: vad kan du göra för att ställa in dessa generella förutsättningar?"
+msgstr "Det ska jag visa dig i den här handledningen. Vilka åtgärder kan du vidta för att ställa in dessa allmänna förutsättningar?"
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:23
 msgid "A Peaceful Land"
@@ -196,7 +196,7 @@ msgstr "‘2/4’ under vaktposten: Militärbyggnader visar antalet stationerade
 msgid ""
 "In both cases, the color (green - yellow - red) signals you how good the "
 "value is."
-msgstr "I båda fallen visar färgen (grön - gul - röd) hur bra värdet är."
+msgstr "I båda fallen visar färgen (grön – gul – röd) hur bra värdet är."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:89
 msgid ""
@@ -223,7 +223,7 @@ msgid ""
 "You have closed the building statistics window. I didn’t notice that you "
 "switched to the medium buildings to look up the number of taverns. Would you"
 " please be so nice and show it to me?"
-msgstr "Du har stängt byggnadsstatistikfönstret. Jag såg inte när du växlade till mellanstora byggnader för att hitta antalet krogar. Vill du vara snäll och visa det för mig?"
+msgstr "Du har stängt byggnadsstatistikfönstret. Jag såg inte när du växlade till mellanstora byggnader för att se hur många krogar du har. Vill du vara snäll och visa mig det?"
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:109
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:111
@@ -300,7 +300,7 @@ msgid ""
 "The stock window has four tabs. The first one shows you all your current "
 "wares, including those on roads, at flags and inside buildings waiting for "
 "processing."
-msgstr "Lagerfönstret har fyra flikar. Den första visar alla dina aktuella varor, inklusive de som finns på vägar, vid flaggor och inne i byggnader som väntar på att bearbetas."
+msgstr "Lagerfönstret har fyra flikar. Den första visar alla dina nuvarande varor, även dem som finns på vägar, vid flaggor och i byggnader i väntan på bearbetning."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:156
 msgid ""
@@ -329,7 +329,7 @@ msgstr "Den fjärde fliken visar samma sak för arbetare."
 msgid ""
 "The third tab tells you that there are no rations left in your headquarters "
 "– that’s not good!"
-msgstr "Den tredje fliken talar om för dig att inga matbitar finns kavar i ditt högkvarter – det är inte bra!"
+msgstr "Den tredje fliken visar att det inte finns några ransoner kvar i ditt högkvarter – det är inte bra!"
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:177
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:200
@@ -360,7 +360,7 @@ msgstr "Du stängde lagerfönstret innan jag hann berätta allt om det. Om du re
 #. TRANSLATORS: "it" refers to the "Stock" window.
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:195
 msgid "Otherwise, please reopen it and have a look at all its tabs."
-msgstr "Annars, öppna den igen och titta på alla flikar."
+msgstr "Öppna det annars igen och titta på alla flikar."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:203
 msgid ""
@@ -373,7 +373,7 @@ msgstr "Du har stängt lagerfönstret, men jag är inte klar med min förklaring
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:217
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:429
 msgid "Otherwise, please reopen it and choose the third tab."
-msgstr "Annars, öppna det igen och välj tredje fliken."
+msgstr "Öppna det annars igen och välj tredje fliken."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:223
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:225
@@ -508,7 +508,7 @@ msgid ""
 "The ‘Wares’ tab shows information about the wares that your tribe needs, "
 "including a short help text, a list of buildings that produce each ware, the"
 " needed wares to produce it and where the ware is consumed."
-msgstr "Fliken ”Varor” visar information om de varor som din stam behöver, inklusive en kort hjälptext, en lista över byggnader som producerar varje vara, de varor som behövs för att producera den och var varan konsumeras."
+msgstr "Fliken ”Varor” visar information om de varor som din stam behöver, däribland en kort hjälptext, en lista över byggnader som producerar varje vara, vilka varor som behövs för produktionen och var varan förbrukas."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:285
 msgid ""
@@ -526,7 +526,7 @@ msgstr "Fliken ”Byggnader” innehåller all nödvändig information om din st
 msgid ""
 "Finally, the ‘Immovables’ tab shows information about the specific "
 "immovables that your tribe’s workers can place on the map."
-msgstr "Slutligen visar fliken ”Fasta föremål” information om de specifika fasta föremål som dina stamarbetare kan placera på kartan."
+msgstr "Slutligen visar fliken ”Fasta föremål” information om de fasta föremål som din stams arbetare kan placera på kartan."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:294
 msgid "You closed the encyclopedia!"
@@ -554,7 +554,7 @@ msgstr "Du stängde uppslagsverket utan att söka efter den information vi behö
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:311
 msgid ""
 "Otherwise, please reopen the encyclopedia window and choose the second tab."
-msgstr "Annars öppnar du upp uppslagsverksfönstret igen och väljer den andra fliken."
+msgstr "Öppna annars uppslagsverkets fönster igen och välj den andra fliken."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:316
 msgid "Priority Settings"
@@ -610,7 +610,7 @@ msgid ""
 "because they supply our taverns, so you could set water to the highest "
 "priority for them. The other buildings (for example the donkey farm) would "
 "then get less water, but the bakery could work faster."
-msgstr "I din situation kanske du vill att bagarna ska jobba så fort som möjligt eftersom de förser våra krogar med bröd. I så fall kan du sätta vatten på högsta prioritet för dem. Övriga byggnader (till exempel åsneuppfödningen) får i så fall mindre vatten, men bageriet kan arbeta snabbare."
+msgstr "I din situation kanske du vill att bagerierna ska arbeta så fort som möjligt eftersom de förser krogarna med bröd. Då kan du ge vatten högsta prioritet i dem. Övriga byggnader, till exempel åsneuppfödningen, får då mindre vatten, men bagerierna kan arbeta snabbare."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:334
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:336
@@ -683,7 +683,7 @@ msgid ""
 "called ‘economy health’. You can see at one glance which one of those two is"
 " higher for the selected ware, that means whether the amount increases or "
 "decreases."
-msgstr "I denna fliken kan du se skillnaden mellan produktion och konsumtion, kallad 'ekonomihälsa'. Du kan med en blick se vilken av de två som är högst för vald vara, det vill säga om antalet ökar eller minskar."
+msgstr "På den här fliken ser du skillnaden mellan produktion och konsumtion, som kallas ”ekonomisk hälsa”. Du ser med en blick vilken av de två som är högst för den valda varan, alltså om lagret växer eller krymper."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:391
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:393
@@ -711,7 +711,7 @@ msgstr "Under den sista fliken kan du även se hela ditt lager. Det kommer att �
 msgid ""
 "The last two tabs are good indicators to see whether shortages are about to "
 "come. Don’t forget to check them regularly!"
-msgstr "De sista två flikarna är bra indikatorer för att se om brister håller på att närma sig. Glöm inte att inspektera dem regelbundet!"
+msgstr "De två sista flikarna ger en bra bild av om det snart kan uppstå brist. Glöm inte att kontrollera dem regelbundet!"
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:411
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:434
@@ -755,13 +755,13 @@ msgstr "Öppna fönstret \"Konfigurera ekonomi\""
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:461
 msgid "Open the ‘Configure economy’ window."
-msgstr "Öppna 'Ställ in ekonomi' fönstret."
+msgstr "Öppna fönstret ”Konfigurera ekonomi”."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:462
 msgid ""
 "The window can be accessed by clicking on any flag you own or from warehouse"
 " windows."
-msgstr "Fönstret kan öppnas genom att klicka på valfri flagga som du äger eller från lagerbyggnadsfönstren."
+msgstr "Du kan öppna fönstret genom att klicka på valfri flagga du äger eller via lagerbyggnadernas fönster."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:467
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:482
@@ -834,7 +834,7 @@ msgid ""
 " second farm will have to wait for its worker, who will lack a scythe. If "
 "you had set the target quantity to 2 before, two scythes would have been "
 "available and both farms would have been able to start working right away."
-msgstr "Om du bygger två bondgårdar kommer bara en av dem att kunna påbörja arbetet direkt. Den andra kommer att behöva vända på sin arbetare som saknar en lie. Om du tidigare hade ställt in målnivån till 2 hade det funnits två liar tillgängliga och båda bondgårdarna skulle kunnat påbörja arbetet direkt."
+msgstr "Om du bygger två bondgårdar kommer bara en av dem att kunna påbörja arbetet direkt. Den andra måste vänta på sin arbetare, som saknar en lie. Om du hade ställt in målnivån på 2 i förväg hade det funnits två liar tillgängliga och båda bondgårdarna hade kunnat börja arbeta direkt."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:499
 msgid ""
@@ -852,7 +852,7 @@ msgid ""
 "To ease the process of switching between different economic situations, you "
 "can save and apply economy profiles at the bottom of the economy options "
 "window. A profile for stockpiling and one for efficiency are preset there."
-msgstr "För att underlätta växlingen mellan olika ekonomiska situationer kan du spara och tillämpa ekonomiprofil i botten av fönstret för ekonomialternativ. En profil för lagerhållning och en för effektivitet är förinställda där."
+msgstr "För att underlätta växlingen mellan olika ekonomiska situationer kan du spara och tillämpa ekonomiprofiler längst ner i fönstret för ekonomiinställningar. Där finns förinställda profiler för lagerhållning och effektivitet."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:508
 msgid ""
@@ -913,7 +913,7 @@ msgstr "Genom att ändra målnivån kan du därför avgöra vilka varor och verk
 msgid ""
 "Only buildings that consume wares care about this setting. Buildings that "
 "produce wares for free (e.g. your farms or wells) will always keep working."
-msgstr "Bara byggnader som förbrukar varor bryr sig om denna inställning. Byggnader som producerar varor gratis (t ex bondgårdar och brunnar) kommer alltid att fortsätta jobba."
+msgstr "Bara byggnader som förbrukar varor tar hänsyn till denna inställning. Byggnader som producerar varor gratis, till exempel bondgårdar och brunnar, fortsätter alltid att arbeta."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:532
 msgid ""
@@ -943,7 +943,7 @@ msgstr "För att åstadkomma det behöver du göra två saker. Först ställer d
 msgid ""
 "Then, to move the marble columns out of your headquarters, you will have to "
 "click on the remove button there."
-msgstr "Bär sedan ut marmorpelarna från ditt högkvarter. För att göra det måste du klicka på knappen för att inte lagra valda varor här."
+msgstr "Klicka sedan på knappen för att tömma lagret vid högkvarteret så att marmorpelarna flyttas därifrån."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:552
 msgid "Warehouse Preferences"
@@ -1006,7 +1006,7 @@ msgid ""
 "player negotiate about which wares you wish to exchange with each other, and"
 " how many of them. But I’ll walk you through the process step by step. "
 "First, you need to build a market."
-msgstr "Handeln sker via marknader. När du har en marknad förhandlar du och den andra spelaren om vilka varor ni vill byta med varandra och hur många. Men jag ska gå igenom processen steg för steg. Först måste du bygga en marknad."
+msgstr "Handeln sker via marknader. När du har en marknad förhandlar du och den andra spelaren om vilka varor ni vill byta med varandra och hur många. Jag ska gå igenom processen steg för steg. Först måste du bygga en marknad."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:584
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:586
@@ -1090,7 +1090,7 @@ msgid ""
 "Imperial tribe can’t build houses out of Frisian brick and doesn’t eat their"
 " smoked fish. The panel only shows wares that you and your prospective "
 "trading partner can both use."
-msgstr "När du handlar med en annan stam kan inte alla varor bytas. Varje stam har sin egen ekonomi och använder olika varor. Friserna dricker till exempel inte vin och kan inte bygga hus av marmor, och din kejserliga stam kan inte bygga hus av frisiska tegelstenar och äter inte deras rökt fisk. Panelen visar endast varor som både du och din potentiella handelspartner kan använda."
+msgstr "När du handlar med en annan stam kan inte alla varor bytas. Varje stam har sin egen ekonomi och använder olika varor. Friserna dricker till exempel inte vin och kan inte bygga hus av marmor, och din kejserliga stam kan inte bygga hus av frisiska tegelstenar och äter inte deras rökta fisk. Panelen visar endast varor som både du och din tilltänkta handelspartner kan använda."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:635
 msgid ""
@@ -1277,7 +1277,7 @@ msgid ""
 "in the Frisian Drinking Hall. On the other hand, Frisians can burn charcoal "
 "much more efficiently than the Empire. Therefore, trading Imperial meals "
 "against Frisian coal is a trade from which both parties can benefit greatly."
-msgstr "Till exempel accepterar frisiska gruvarbetare gärna vilken måltid som helst, oavsett om den har producerats billigt av ett kejserligt värdshus eller till en mycket högre kostnad i den frisiska dryckeshallen. Å andra sidan kan friserna bränna kol mycket mer effektivt än kejsardömet. Därför är handel med kejserliga måltider mot frisiskt kol en handel som båda parter kan dra stor nytta av."
+msgstr "Frisiska gruvarbetare tar till exempel gärna emot vilken måltid som helst, oavsett om den har tillagats billigt på ett kejserligt värdshus eller till en mycket högre kostnad i den frisiska dryckeshallen. Å andra sidan kan friserna bränna träkol mycket effektivare än kejsardömet. Båda parter kan därför ha stor nytta av att byta kejserliga måltider mot frisiskt träkol."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:741
 msgid ""

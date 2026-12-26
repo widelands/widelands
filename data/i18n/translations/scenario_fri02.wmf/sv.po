@@ -3,7 +3,6 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Niklas Nordgren, 2025
 # D M <kamera001dm@gmail.com>, 2025
 # Daniel Nylander <po@danielnylander.se>, 2026
 # 
@@ -50,8 +49,8 @@ msgid ""
 "Build a quarry, a reed farm, a clay pit, a well, a charcoal kiln, a brick "
 "kiln, and houses for a woodcutter and a forester."
 msgstr ""
-"Bygg ett stenbrott, en vassodling, en lergrop, en brunn, en kolugn, en "
-"tegelugn och hus för en skogshuggare och en skogsvaktare."
+"Bygg ett stenbrott, en vassodling, en lergrop, en brunn, en kolmila, ett "
+"tegelbruk och hus för en skogshuggare och en skogsvaktare."
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:33
 msgid "Expand to the south"
@@ -207,7 +206,7 @@ msgstr "Skicka en spejare för att spionera på Imperiet"
 msgid ""
 "Build a scout’s house near the border to discover the Empire’s secrets."
 msgstr ""
-"Bygg en spejarbostad nära gränsen för att ta reda på Imperiets hemligheter."
+"Bygg en spanarstuga nära gränsen för att ta reda på Imperiets hemligheter."
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:88
 msgid "Decipher the poem"
@@ -247,7 +246,7 @@ msgstr "Besegra barbarerna!"
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:101
 msgid "Defeat the Barbarians"
-msgstr "Besegra Barbarerna"
+msgstr "Besegra barbarerna"
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:102
 msgid "Defeat the hostile tribe living northwest of the Empire’s outpost!"
@@ -296,8 +295,8 @@ msgid ""
 "were at sea, tossed about by envious storms… it must have been months."
 msgstr ""
 "Jag började tro att resan aldrig skulle ta slut. Jag har ingen aning om hur "
-"länge vi var till havs, kastade omkring av svåra stormar… det måste ha varit"
-" månader."
+"länge vi var till havs, kastade omkring av avundsjuka stormar … det måste ha"
+" varit månader."
 
 #. TRANSLATORS: Reebaud – Introduction 1
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:130
@@ -375,7 +374,7 @@ msgid ""
 "beautiful."
 msgstr ""
 "Mina följeslagare säger att det här stället ser dystert och kargt ut, men "
-"jag tycker att det är... vackert."
+"jag tycker att det är … vackert."
 
 #. TRANSLATORS: Reebaud – Introduction 3
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:160
@@ -396,10 +395,10 @@ msgid ""
 "couldn’t copy."
 msgstr ""
 "Vi måste börja med att bygga alla grundläggande byggnader. Jag ser inga berg"
-" i närheten där vi skulle kunna bryta kol. Vi bör bygga en kolugn för att "
-"bränna ved till kol. Vi förbättrar ugnarna med lera så att de inte förbrukar"
-" så mycket ved. Våra grannar brukade avundas oss för denna smarta teknik, "
-"som de inte kunde kopiera."
+" i närheten där vi kan bryta kol. Vi bör bygga en kolmila för att omvandla "
+"ved till kol. Vi förbättrar milorna med lera så att de inte förbrukar så "
+"mycket ved. Våra grannar brukade avundas oss för denna fiffiga teknik, som "
+"de inte kunde kopiera."
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:168
 msgid "Go South"
@@ -407,7 +406,7 @@ msgstr "Åk söderut"
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:169
 msgid "Expand and conquer"
-msgstr "Expandera och erövra"
+msgstr "Utvidga och erövra"
 
 #. TRANSLATORS: Reebaud – Expand South
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:171
@@ -415,7 +414,7 @@ msgid ""
 "We have built a home in this wonderful landscape. But as our tribe grows, we"
 " need more space. We should start expanding our territory."
 msgstr ""
-"Vi har byggt ett hem i detta underbara landskap. Men när vår klan växer "
+"Vi har byggt ett hem i detta underbara landskap. Men när vår stam växer "
 "behöver vi mer utrymme. Vi bör börja utvidga vårt territorium."
 
 #. TRANSLATORS: Reebaud – Expand South
@@ -552,10 +551,10 @@ msgid ""
 "garments to equip new soldiers. Who knows whether we will have to fight "
 "eventually?"
 msgstr ""
-"Har vi redan en renfarm? Om inte, borde vi bygga en nu. Vi behöver fler "
-"renar för de hårt trafikerade vägarna, och vi kan redan börja sy pälskläder "
-"för att utrusta nya soldater. Vem vet om vi kommer att behöva slåss till "
-"slut?"
+"Har vi redan en renuppfödningsplats? Om inte, borde vi bygga en nu. Vi "
+"behöver fler renar för de hårt trafikerade vägarna och kan redan börja sy "
+"pälskläder för att utrusta nya soldater. Vem vet om vi till slut kommer att "
+"behöva slåss?"
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:223
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:233
@@ -709,9 +708,8 @@ msgid ""
 "Empire, demand to know who you are and what business you have in these "
 "lands!"
 msgstr ""
-"Främlingar! Jag, Murilius, prokonsul i de norra länderna, en provins i "
-"imperiet, kräver att få veta vilka ni är och vad ni har för ärenden i dessa "
-"trakter!"
+"Främlingar! Jag, Murilius, prokonsul i Nordlanden, en provins i imperiet, "
+"kräver att få veta vilka ni är och vad ni har för ärenden i dessa trakter!"
 
 #. TRANSLATORS: Reebaud – Supply Murilius 4. "Peace" is the traditional
 #. Frisian greeting, nothing more.
@@ -779,9 +777,9 @@ msgid ""
 "afford to spare that many wares to aid him. I propose that we destroy that "
 "ugly warehouse and let him fight his own battles."
 msgstr ""
-"Hövding Reebaud – kraven från denna arroganta imperieprokonsul är helt "
+"Hövding Reebaud – kraven från denne arrogante imperieprokonsul är helt "
 "orimliga. Han behandlar oss som om vi vore hans tjänare. Och vi har "
-"verkligen inte råd att avstå så mycket varor för att hjälpa honom. Jag "
+"verkligen inte råd att avstå så många varor för att hjälpa honom. Jag "
 "föreslår att vi förstör den fula lagerbyggnaden och låter honom utkämpa sina"
 " egna strider."
 
@@ -821,7 +819,7 @@ msgid ""
 "our territory when all we want is to build a new home, and threaten us with "
 "war if we refuse to be his slaves?"
 msgstr ""
-"Detta är det mest upprörande av allt. Hur vågar han beordra oss att sluta "
+"Det här är det mest upprörande av allt. Hur vågar han beordra oss att sluta "
 "utvidga vårt territorium när allt vi vill är att bygga ett nytt hem, och "
 "hota oss med krig om vi vägrar att bli hans slavar?"
 
@@ -942,9 +940,9 @@ msgid ""
 "this land with anyone, as sharing only leads to conflicts and battles, as we"
 " saw in our old home. We must defeat the Barbarians as well."
 msgstr ""
-"Den barbariska klan han nämnde är också ett hot. Jag vill inte dela landet "
-"med någon, eftersom det bara leder till konflikter och strider, som vi såg i"
-" vårt gamla hem. Vi måste också besegra barbarerna."
+"Barbarstammen han nämnde är också ett hot. Jag vill inte dela landet med "
+"någon, eftersom det bara leder till konflikter och strider, som vi såg i "
+"vårt gamla hem. Vi måste också besegra barbarerna."
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:382
 msgid "The Empire is Grateful"
@@ -1011,9 +1009,9 @@ msgid ""
 msgstr ""
 "Jag föreslår att du börjar med att skicka sändebud till huvudstaden för att "
 "ta reda på de senaste politiska händelserna. Väl där kan du få instruktioner"
-" för din klan från senaten. Du måste också ta reda på vilken tribut "
+" för din stam från senaten. Du måste också ta reda på vilken tribut "
 "huvudstaden kommer att kräva av dig och naturligtvis vem som ska vara din "
-"klans kung."
+"stams kung."
 
 #: ../../../../data/campaigns/fri02.wmf/scripting/texts.lua:403
 msgid "Another Enemy"

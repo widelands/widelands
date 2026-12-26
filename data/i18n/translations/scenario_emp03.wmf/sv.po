@@ -3,7 +3,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# efef6ec5b435a041fce803c7f8af77d2_2341d43, 2019
+# efef6ec5b435a041fce803c7f8af77d2_2341d43, 2018
 # Niklas Nordgren, 2022
 # D M <kamera001dm@gmail.com>, 2025
 # Daniel Nylander <po@danielnylander.se>, 2026
@@ -101,7 +101,7 @@ msgstr "Hitta en hamnplats på den lilla ön"
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:84
 msgid "Port Space"
-msgstr "Hamnyta"
+msgstr "Hamnplats"
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:85
 msgid "Search for a port space in order to regain access to the sea."
@@ -113,7 +113,7 @@ msgstr "Bygg en hamn och ett skeppsvarv på ön"
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:93
 msgid "Ship Industry"
-msgstr "Fartygsindustrin"
+msgstr "Fartygsindustri"
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:94
 msgid "Build a port to set sail from this island."
@@ -134,8 +134,7 @@ msgstr "Veteproduktion"
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:103
 msgid ""
 "Produce at least 50 sheaves of wheat to get your wool production started."
-msgstr ""
-"Producera åtminstone 50 kärvar vete för att få igång din ullproduktion."
+msgstr "Producera minst 50 kärvar vete för att få i gång din ullproduktion."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:109
 msgid "Produce cloth for building our first ship"
@@ -151,7 +150,7 @@ msgid ""
 " wool. Afterwards use the wool to weave cloth in order to build a ship."
 msgstr ""
 "Bygg nu en fårfarm och använd allt vete för att producera minst 50 balar "
-"ull. Använd sedan ullen för att väva tyg så att du kan bygga ett skepp."
+"ull. Använd sedan ullen för att väva tyg till ett skepp."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:118
 msgid "Build 2 ports on distant islands"
@@ -321,8 +320,8 @@ msgid ""
 msgstr ""
 "Återigen strandade vi på en okänd kust och sov i skuggan under några palmer "
 "tills solen stod högt på himlen. När vi vaknade vid middagstid var ingen "
-"särskilt förvånad över att allt vi kunde se var sand… även om mängden stenar"
-" nära vårt läger var häpnadsväckande."
+"särskilt förvånad över att allt vi kunde se var sand … även om mängden "
+"stenar nära vårt läger var häpnadsväckande."
 
 #. TRANSLATORS: Lutius - Diary
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:215
@@ -387,9 +386,9 @@ msgid ""
 "restrictive in spending them. Even for military buildings, we should be very"
 " careful."
 msgstr ""
-"Eftersom vi inte vet hur mycket resurser vi kan få, bör vi vara mycket "
-"restriktiva när det gäller att använda dem. Även när det gäller militära "
-"byggnader bör vi vara mycket försiktiga."
+"Eftersom vi inte vet hur mycket resurser vi kan få bör vi vara mycket "
+"återhållsamma med att använda dem. Även när det gäller militärbyggnader bör "
+"vi vara mycket försiktiga."
 
 #. TRANSLATORS: Message header - Saledus is advising to save resources
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:246
@@ -504,7 +503,7 @@ msgid ""
 "then build up a basic construction material industry."
 msgstr ""
 "Kanske vore det en bra idé att vänta tills stenbrottet har frigjort lite "
-"utrymme och sedan bygga upp en grundläggande byggmaterialindustri."
+"utrymme och sedan bygga upp en grundläggande produktion av byggnadsmaterial."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:300
 msgid "Amalea’s Recommendations"
@@ -549,7 +548,7 @@ msgstr "Amalea ser glad ut"
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:320
 msgid "I have excellent progress to report now."
-msgstr "Jag har stora framsteg att rapportera."
+msgstr "Jag har goda framsteg att rapportera."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:323
@@ -594,10 +593,9 @@ msgid ""
 "further to discover the whole island. Let’s try to find such a valuable "
 "construction site."
 msgstr ""
-"Problemet är att en hamn är en byggnad som behöver en mycket särskild plats "
-"för att kunna byggas. Medan vi bygger upp vår ekonomi ska vi därför "
-"fortsätta expandera och utforska hela ön. Låt oss försöka hitta en sådan "
-"värdefull byggplats."
+"Problemet är att en hamn behöver en särskild plats för att kunna byggas. "
+"Medan vi bygger upp vår ekonomi bör vi därför fortsätta expandera och "
+"utforska hela ön. Låt oss försöka hitta en sådan värdefull byggplats."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:346
 msgid "A Step Closer to Getting Home"
@@ -671,7 +669,7 @@ msgid ""
 msgstr ""
 "Låt oss fundera på detta. För att väva tyg behöver vi ull från en fårfarm. "
 "Fårfarmen behöver vete och vatten för att fungera. Låt oss därför hitta en "
-"plats för en stor byggnad och bygga en farm först."
+"plats för en stor byggnad och bygga en bondgård först."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:375
@@ -818,9 +816,9 @@ msgid ""
 "they have to use all our remaining gold for building the port. So, we won’t "
 "have any gold left after our port is built."
 msgstr ""
-"Salve Lutius. När jag pratade med alla våra modiga byggare berättade de att "
-"de måste använda allt vårt kvarvarande guld för att bygga hamnen. Så vi "
-"kommer inte att ha något guld kvar efter att hamnen är byggd."
+"Salve, Lutius. När jag pratade med alla våra modiga byggare berättade de att"
+" de måste använda allt vårt återstående guld för att bygga hamnen. Vi kommer"
+" alltså inte att ha något guld kvar när hamnen är byggd."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:441
@@ -850,7 +848,7 @@ msgid ""
 msgstr ""
 "Jag rekommenderar starkt att vi bygger en produktionskedja för gruvdrift och"
 " guldsmältning. Jag tror att vi behöver en vingård, ett vineri, en krog, en "
-"fiskares hus eller en jägares hus samt ett smältverk. Och naturligtvis "
+"fiskarstuga eller en jägarstuga samt ett smältverk. Och naturligtvis "
 "gruvorna själva."
 
 #. TRANSLATORS: Amalea
@@ -917,7 +915,7 @@ msgstr "Amalea är nöjd"
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:484
 msgid "Amalea is content that we will manage all our challenges"
-msgstr "Amalea är nöjd med att vi kommer att klara alla våra utmaningar"
+msgstr "Amalea är nöjd och tror att vi kommer att klara alla våra utmaningar."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:486
@@ -1047,9 +1045,9 @@ msgid ""
 "taking to the sea again. However, I thought it would be helpful to remind "
 "you that ship production is not the only industry that needs cloth."
 msgstr ""
-"Salve Lutius. Vi har just färdigställt vår vävfabrik. Nu är vi mycket nära "
-"att återigen ge oss ut till havs. Jag tänkte dock att det kunde vara bra att"
-" påminna dig om att skeppsbyggnad inte är den enda branschen som behöver "
+"Salve, Lutius. Vi har just färdigställt vårt väveri. Nu är vi mycket nära "
+"att ge oss ut till havs igen. Jag tänkte dock att det kunde vara bra att "
+"påminna dig om att skeppsbyggnad inte är den enda verksamhet som behöver "
 "tyg."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:541
@@ -1058,10 +1056,10 @@ msgid ""
 "it to build some of the training buildings for our soldiers. And most "
 "important and most imminent of all, we need it to send out expeditions."
 msgstr ""
-"Vi behöver lite tyg också för att producera rustning i vår rustningssmedja. "
-"Vi behöver den för att bygga några av träningsbyggnaderna för våra soldater."
-" Och viktigast och mest  överhängande av allt, vi behöver det för att skicka"
-" ut expeditioner."
+"Vi behöver också tyg för att tillverka rustning i vår rustningssmedja. Vi "
+"behöver det för att bygga några av träningsbyggnaderna för våra soldater. "
+"Viktigast och mest angeläget är att vi behöver det för att skicka ut "
+"expeditioner."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:543
 msgid ""
@@ -1129,9 +1127,9 @@ msgid ""
 "can’t worship him well. I think we should search the whole region to see if "
 "we can recover all six pieces of the shrine."
 msgstr ""
-"Tyvärr förlorade vi vår heliga Neptunus-helgedom i den stora stormen, så vi "
-"kan inte dyrka honom ordentligt. Jag tycker att vi borde söka igenom hela "
-"regionen för att se om vi kan återfå alla sex delarna av helgedomen."
+"Tyvärr förlorade vi vår heliga helgedom åt Neptunus i den stora stormen, så "
+"vi kan inte dyrka honom ordentligt. Jag tycker att vi borde söka igenom hela"
+" regionen för att se om vi kan återfå alla sex delarna av helgedomen."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:569
 msgid ""
@@ -1230,9 +1228,9 @@ msgid ""
 " important to increase the number of our soldiers as fast as we can. And we "
 "should train them well to improve their fighting abilities."
 msgstr ""
-"Ers höghet, vi måste träna några av vårt folk att tjänstgöra i vår mäktiga "
-"arme. Det är viktigt att öka antalet soldater så snabbt vi kan och vi ska "
-"träna dem väl för att förbättra deras stridsförmågor."
+"Min herre, vi måste träna några av vårt folk för att tjänstgöra i din "
+"mäktiga armé. Det är viktigt att öka antalet soldater så snabbt vi kan och "
+"träna dem väl för att förbättra deras stridsförmåga."
 
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:613
 msgid ""
@@ -1280,7 +1278,7 @@ msgstr "Äntligen har vi hittat en del av vår helgedom. Prisa Neptunus!"
 #. TRANSLATORS: Lutius - Diary
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:640
 msgid "We have discovered another piece of our shrine. Praise Neptune!"
-msgstr "Vi har upptäckt ytterligare en del av vårt helgedom. Prisa Neptunus!"
+msgstr "Vi har upptäckt ytterligare en del av vår helgedom. Prisa Neptunus!"
 
 #. TRANSLATORS: Lutius - Diary
 #: ../../../../data/campaigns/emp03.wmf/scripting/texts.lua:645

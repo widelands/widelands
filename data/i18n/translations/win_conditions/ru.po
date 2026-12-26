@@ -6,7 +6,7 @@
 # Anton Khabarov <2233009@gmail.com>, 2015-2016,2018
 # CupIvan <mail@cupivan.ru>, 2019
 # nskdmitry, 2021
-# Максим Дронь <dronmax@gmail.com>, 2015
+# Максим Дронь, 2015
 # GunChleoc, 2016
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2010
 # Sergey Trofimov <sarg@sarg.org.ru>, 2021

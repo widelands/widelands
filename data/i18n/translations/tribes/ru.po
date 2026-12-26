@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-02-23 04:25+0000\n"
+"POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-11-03 18:55+0000\n"
 "Last-Translator: mendov, 2025\n"
 "Language-Team: Russian (http://app.transifex.com/widelands/widelands/language/ru/)\n"
@@ -4319,8 +4319,8 @@ msgstr "Нет солдат для тренировки!"
 #: ../../../../data/tribes/buildings/trainingsites/amazons/training_glade/init.lua:208
 #: ../../../../data/tribes/buildings/trainingsites/amazons/warriors_gathering/init.lua:115
 msgctxt "amazons_building"
-msgid "No soldier found for this training level!"
-msgstr "Нет солдат для этого уровня тренировки!"
+msgid "No soldier found for the possible training levels!"
+msgstr ""
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/amazons/warriors_gathering/init.lua:8
@@ -4383,8 +4383,8 @@ msgstr "Нет солдат для тренировки!"
 #: ../../../../data/tribes/buildings/trainingsites/atlanteans/dungeon/init.lua:292
 #: ../../../../data/tribes/buildings/trainingsites/atlanteans/labyrinth/init.lua:144
 msgctxt "atlanteans_building"
-msgid "No soldier found for this training level!"
-msgstr "Нет солдат для этого уровня тренировки!"
+msgid "No soldier found for the possible training levels!"
+msgstr ""
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/atlanteans/labyrinth/init.lua:8
@@ -4453,8 +4453,8 @@ msgstr "Нет солдат для тренировки!"
 #: ../../../../data/tribes/buildings/trainingsites/barbarians/battlearena/init.lua:126
 #: ../../../../data/tribes/buildings/trainingsites/barbarians/trainingcamp/init.lua:206
 msgctxt "barbarians_building"
-msgid "No soldier found for this training level!"
-msgstr "Нет солдат для этого уровня тренировки!"
+msgid "No soldier found for the possible training levels!"
+msgstr ""
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/barbarians/trainingcamp/init.lua:8
@@ -4534,8 +4534,6 @@ msgstr "Нет солдат для тренировки!"
 #. TRANSLATORS: Empire training site tooltip when none of the present soldiers
 #. match the current training program
 #: ../../../../data/tribes/buildings/trainingsites/empire/arena/init.lua:113
-#: ../../../../data/tribes/buildings/trainingsites/empire/colosseum/init.lua:86
-#: ../../../../data/tribes/buildings/trainingsites/empire/trainingcamp/init.lua:195
 msgctxt "empire_building"
 msgid "No soldier found for this training level!"
 msgstr "Нет солдат для этого уровня тренировки!"
@@ -4551,6 +4549,14 @@ msgstr "Колизей"
 msgctxt "empire_building"
 msgid "upgrading soldier evade from level 1 to level 2"
 msgstr "повышает уклонение солдата с 1 до 2 уровня"
+
+#. TRANSLATORS: Empire training site tooltip when none of the present soldiers
+#. match the current training program
+#: ../../../../data/tribes/buildings/trainingsites/empire/colosseum/init.lua:86
+#: ../../../../data/tribes/buildings/trainingsites/empire/trainingcamp/init.lua:195
+msgctxt "empire_building"
+msgid "No soldier found for the possible training levels!"
+msgstr ""
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/empire/trainingcamp/init.lua:8
@@ -4654,8 +4660,8 @@ msgstr "Нет солдат для тренировки!"
 #: ../../../../data/tribes/buildings/trainingsites/frisians/training_arena/init.lua:186
 #: ../../../../data/tribes/buildings/trainingsites/frisians/training_camp/init.lua:183
 msgctxt "frisians_building"
-msgid "No soldier found for this training level!"
-msgstr "Нет солдат для этого уровня тренировки!"
+msgid "No soldier found for the possible training levels!"
+msgstr ""
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/trainingsites/frisians/training_camp/init.lua:8

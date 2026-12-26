@@ -34,7 +34,7 @@ msgstr "Kanin"
 
 #: ../../../../data/world/critters/chamois/init.lua:7
 msgid "Chamois"
-msgstr "Gems"
+msgstr "Gemse"
 
 #: ../../../../data/world/critters/deer/init.lua:7
 msgid "Deer"
@@ -70,7 +70,7 @@ msgstr "Får"
 
 #: ../../../../data/world/critters/stag/init.lua:7
 msgid "Stag"
-msgstr "Hjort"
+msgstr "Hjorttjur"
 
 #: ../../../../data/world/critters/wildboar/init.lua:7
 msgid "Wild boar"
@@ -753,7 +753,7 @@ msgstr "Artefakter"
 
 #: ../../../../data/world/init.lua:207
 msgid "These immovables are used by the win condition “Artifacts”."
-msgstr "Dessa fasta föremål används av vinstvillkoret ”Artefakter”."
+msgstr "Dessa fasta föremål används i segervillkoret ”Artefakter”."
 
 #. TRANSLATORS: A category in the editor for placing immovables on the map.
 #: ../../../../data/world/init.lua:220
@@ -989,7 +989,7 @@ msgstr "Hård mark 4"
 
 #: ../../../../data/world/terrains/wasteland/hardlava/init.lua:5
 msgid "Igneous Rocks"
-msgstr "Vulkaniska klippor"
+msgstr "Magmatiska bergarter"
 
 #: ../../../../data/world/terrains/wasteland/lava_stone1/init.lua:5
 msgid "Lava Rocks 1"
