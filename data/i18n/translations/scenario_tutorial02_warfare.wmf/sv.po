@@ -211,7 +211,7 @@ msgstr "Du ser hur långt soldaterna har kommit i träningen på deras ikoner. D
 msgid ""
 "No red dots means that the soldier is not trained, so he has level 0. All "
 "your new recruits have this."
-msgstr "Inga röda prickar betyder att soldaten är otränad, så han har nivå 0. Alla dina nya rekryter har det."
+msgstr "Inga röda prickar betyder att soldaten är otränad och har nivå 0. Alla dina nya rekryter börjar på den nivån."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:92
 msgid ""
@@ -223,7 +223,7 @@ msgstr "För varje lyckat träningssteg blir soldaten starkare, vilket visas med
 msgid ""
 "When your soldier has reached the highest possible level (in this case level"
 " 2), this is indicated by a white background color."
-msgstr "När din soldat har nått sin högsta möjliga nivå (i detta fall nivå 2) indikeras detta med en vit bakgrundsfärg."
+msgstr "När soldaten har nått den högsta möjliga nivån (i detta fall nivå 2) visas det med en vit bakgrund."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:99
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:101
@@ -285,7 +285,7 @@ msgid ""
 "ability levels cannot be compared: an Imperial soldier has a base attack of "
 "%1% at level 0, while a Barbarian soldier at the same level only has a base "
 "attack of %2%."
-msgstr "Kom också ihåg att varje klan i Widelands tränar på sitt eget sätt, så byggnader och varor skiljer sig åt. Förmågenivåerna kan inte heller jämföras: en imperiesoldat har en grundattack på %1% på nivå 0, medan en barbarsoldat på samma nivå bara har en grundattack på %2%."
+msgstr "Kom också ihåg att varje klan i Widelands tränar på sitt eget sätt, så byggnaderna och varorna skiljer sig åt. Förmågenivåerna kan inte heller jämföras. En imperiesoldat har ett grundattackvärde på %1% på nivå 0, medan en barbarsoldat på samma nivå bara har %2%."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:131
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:144
@@ -445,7 +445,7 @@ msgid ""
 " buttons to decrease or increase the desired number of soldiers. Every "
 "building has a maximum capacity. In case of the barrier, it is five, for "
 "example."
-msgstr "Du kan också styra en militärbyggnads styrka genom antalet soldater som är stationerade där. Klicka på pilknapparna för att minska eller öka önskat antal soldater. Varje byggnad har en högsta kapacitet. Fortet har till exempel plats för fem."
+msgstr "Du kan också styra en militärbyggnads styrka genom antalet soldater som är stationerade där. Klicka på pilknapparna för att minska eller öka önskat antal soldater. Varje byggnad har en högsta kapacitet. Spärren har till exempel plats för fem."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:203
 msgid ""
@@ -488,7 +488,7 @@ msgstr "Den tredje siffran visar hur många soldater som saknas. Av de åtta sol
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:215
 msgid "Send some heroes to the sentry"
-msgstr "Skicka några hjältar till vakthuset"
+msgstr "Skicka några hjältar till vaktposten"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
 msgid "Try it for yourself"
@@ -500,19 +500,19 @@ msgstr "Förstärkningar"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
 msgid "Send heroes to the south-eastern sentry"
-msgstr "Skicka hjältar till vakthuset i sydost"
+msgstr "Skicka hjältar till vaktposten i sydost"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:228
 msgid ""
 "Set the preference of the south-eastern sentry to heroes and watch as the "
 "replacements arrive."
-msgstr "Ställ in vakthuset i sydost på att föredra hjältar och se hur ersättarna anländer."
+msgstr "Ställ in vaktposten i sydost på att föredra hjältar och se hur ersättarna anländer."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
 msgid ""
 "You can also use this opportunity to experiment with the heroes/rookies "
 "preference and the capacity in the other military buildings too."
-msgstr "Du kan också passa på att experimentera med valet mellan hjältar och rekryter och med kapaciteten i de andra militärbyggnaderna."
+msgstr "Du kan också passa på att experimentera med valet mellan hjältar och nybörjare och med kapaciteten i de andra militärbyggnaderna."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:237
@@ -614,7 +614,7 @@ msgstr "Att förstöra en militärbyggnad innebär alltid en risk: marken är fo
 msgid ""
 "Have you seen your sentry? Since it cannot contain many soldiers and is next"
 " to a stronger barrier, it is rather useless."
-msgstr "Har du sett din vaktpost? Eftersom den inte kan innehålla många soldater och ligger bredvid ett starkare fort är den tämligen oanvändbar."
+msgstr "Har du sett din vaktpost? Eftersom den inte rymmer många soldater och ligger bredvid en starkare spärr är den tämligen oanvändbar."
 
 #. TRANSLATORS: 'it' refers to the Barbarian sentry
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:275
@@ -639,7 +639,7 @@ msgstr "Du kan styra hur många soldater som stationeras i en militärbyggnad me
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:288
 msgid "Dismantle your sentry in the north-west, next to the barrier."
-msgstr "Demontera din vaktpost åt nordväst, bredvid fortet."
+msgstr "Demontera din vaktpost åt nordväst, bredvid spärren."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:294
 msgid "Soldiers dismissed"
@@ -712,7 +712,7 @@ msgstr "Träningspreferenser: Inledning"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:329
 msgid "Training site preferences"
-msgstr "Träningsplatsens preferenser"
+msgstr "Träningsplatsens inställningar"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:330
 msgid ""
@@ -733,7 +733,7 @@ msgid ""
 " wares to train any of the present soldiers for a while, but it has wares to"
 " train some other soldiers who are in a warehouse. You can also send "
 "soldiers away by clicking on them."
-msgstr "Precis som i militärbyggnader kan du styra soldaterna på träningsplatserna, men soldatinställningarna finns på den tredje och sista fliken i träningsplatsernas fönster. Preferensen fungerar dock lite annorlunda. När det finns lediga platser fylls de av starkare eller svagare soldater beroende på inställningen, precis som i militärbyggnader. Träningsplatser byter däremot inte automatiskt ut soldater så länge de kan tränas. Soldater skickas antingen bort när de har nått de högsta nivåer som platsen kan erbjuda eller när det under en tid har saknats varor för att träna någon av de närvarande soldaterna, men det finns varor för att träna andra soldater i ett lager. Du kan också skicka bort soldater genom att klicka på dem."
+msgstr "Precis som i militärbyggnader kan du styra soldaterna på träningsplatserna, men soldatinställningarna finns på den tredje och sista fliken i träningsplatsernas fönster. Inställningen fungerar dock lite annorlunda. När det finns lediga platser fylls de av starkare eller svagare soldater beroende på inställningen, precis som i militärbyggnader. Träningsplatser byter däremot inte automatiskt ut soldater så länge de kan tränas. Soldater skickas antingen bort när de har nått de högsta nivåer som platsen kan erbjuda eller när det under en tid har saknats varor för att träna någon av de närvarande soldaterna, men det finns varor för att träna andra soldater i ett lager. Du kan också skicka bort soldater genom att klicka på dem."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:332
 msgid ""
@@ -763,7 +763,7 @@ msgid ""
 "training camp, and select the soldiers tab in both. The preference should be"
 " heroes in both if you haven’t changed it earlier. If you did, please set it"
 " back to heroes."
-msgstr "Öppna först fönstren för både stridsarenan och träningslägret och välj soldatfliken i båda. Om du inte har ändrat inställningen tidigare bör hjältar vara valt i båda. Om du har ändrat den, välj hjältar igen."
+msgstr "Öppna först fönstren för både stridsarenan och träningslägret och välj soldatfliken i båda. Om du inte har ändrat inställningen tidigare bör hjältar vara valt i båda. Om du har ändrat den väljer du hjältar igen."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:344
 #, lua-format
@@ -1070,7 +1070,7 @@ msgid ""
 "But a war is expensive, and not always the path leading to the goal. When "
 "setting up a new game, you can also choose peaceful win conditions. You "
 "should definitely try them out, they’re worth it."
-msgstr "Men krig är dyrt och leder inte alltid till målet. När du startar ett nytt spel kan du också välja fredliga vinstvillkor. Prova dem gärna; de är väl värda det."
+msgstr "Men krig är dyrt och leder inte alltid till målet. När du startar ett nytt spel kan du också välja fredliga vinstvillkor. Prova dem gärna, de är väl värda att testa."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:501
 msgid ""

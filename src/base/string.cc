@@ -23,7 +23,7 @@
 std::string to_lower(const std::string& str) {
 	std::string s;
 	for (const char* c = str.c_str(); *c != 0; ++c) {
-		s.push_back(tolower(*c));
+		s.push_back(tolower(static_cast<unsigned char>(*c)));
 	}
 	return s;
 }
@@ -32,7 +32,7 @@ bool iequals(const std::string& str1, const std::string& str2) {
 	const char* a = str1.c_str();
 	const char* b = str2.c_str();
 	for (; (*a != 0) && (*b != 0); ++a, ++b) {
-		if (tolower(*a) != tolower(*b)) {
+		if (tolower(static_cast<unsigned char>(*a)) != tolower(static_cast<unsigned char>(*b))) {
 			return false;
 		}
 	}
@@ -43,7 +43,9 @@ bool starts_with(const std::string& str, const std::string& test, const bool cas
 	const char* a = str.c_str();
 	const char* b = test.c_str();
 	for (; (*a != 0) && (*b != 0); ++a, ++b) {
-		if (case_sensitive ? (*a != *b) : (tolower(*a) != tolower(*b))) {
+		if (case_sensitive ?
+		       (*a != *b) :
+		       (tolower(static_cast<unsigned char>(*a)) != tolower(static_cast<unsigned char>(*b)))) {
 			return false;
 		}
 	}
@@ -71,7 +73,9 @@ bool ends_with(const std::string& str, const std::string& test, const bool case_
 	for (; len_b != 0u; --len_b) {
 		--b;
 		--a;
-		if (case_sensitive ? (*a != *b) : (tolower(*a) != tolower(*b))) {
+		if (case_sensitive ?
+		       (*a != *b) :
+		       (tolower(static_cast<unsigned char>(*a)) != tolower(static_cast<unsigned char>(*b)))) {
 			return false;
 		}
 	}

@@ -65,7 +65,7 @@ msgstr "Befästning"
 #: ../../../../data/tribes/buildings/militarysites/amazons/fortification/init.lua:32
 msgctxt "amazons_building"
 msgid "Your soldiers have occupied your fortification."
-msgstr "Dina soldater har ockuperat din befästning."
+msgstr "Dina soldater har tagit befästningen i besittning."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/fortification/init.lua:34
@@ -101,7 +101,7 @@ msgstr "Fästning"
 #: ../../../../data/tribes/buildings/militarysites/amazons/fortress/init.lua:62
 msgctxt "amazons_building"
 msgid "Your soldiers have occupied your fortress."
-msgstr "Dina soldater har ockuperat din fästning."
+msgstr "Dina soldater har tagit fästningen i besittning."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/fortress/init.lua:64
@@ -137,7 +137,7 @@ msgstr "Utkikstorn"
 #: ../../../../data/tribes/buildings/militarysites/amazons/observation_tower/init.lua:30
 msgctxt "amazons_building"
 msgid "Your soldiers have occupied your observation tower."
-msgstr "Dina soldater har ockuperat ditt utkikstorn."
+msgstr "Dina soldater har tagit utkikstornet i besittning."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/observation_tower/init.lua:32
@@ -173,7 +173,7 @@ msgstr "Vakthydda"
 #: ../../../../data/tribes/buildings/militarysites/amazons/patrol_post/init.lua:39
 msgctxt "amazons_building"
 msgid "Your soldiers have occupied your patrol post."
-msgstr "Dina soldater har ockuperat din vakthydda."
+msgstr "Dina soldater har tagit vakthyddan i besittning."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/patrol_post/init.lua:41
@@ -209,7 +209,7 @@ msgstr "Torn"
 #: ../../../../data/tribes/buildings/militarysites/amazons/tower/init.lua:59
 msgctxt "amazons_building"
 msgid "Your soldiers have occupied your tower."
-msgstr "Dina soldater har ockuperat ditt torn."
+msgstr "Dina soldater har tagit ditt torn i besittning."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/tower/init.lua:61
@@ -239,37 +239,37 @@ msgstr "Dina soldater besegrade fienden vid tornet."
 #: ../../../../data/tribes/buildings/militarysites/amazons/treetop_sentry/init.lua:8
 msgctxt "amazons_building"
 msgid "Treetop Sentry"
-msgstr "Trädtoppsbefästning"
+msgstr "Vaktpost i trädkronorna"
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/treetop_sentry/init.lua:41
 msgctxt "amazons_building"
 msgid "Your soldier has occupied your treetop sentry."
-msgstr "Din soldat har ockuperat din vaktpost i trädkronorna."
+msgstr "Din soldat har tagit vaktposten i trädkronorna i besittning."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/treetop_sentry/init.lua:43
 msgctxt "amazons_building"
 msgid "Your treetop sentry discovered an aggressor."
-msgstr "Din trädtoppsbefästning har upptäckt en angripare."
+msgstr "Din vaktpost i trädkronorna har upptäckt en angripare."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/treetop_sentry/init.lua:45
 msgctxt "amazons_building"
 msgid "Your treetop sentry is under attack."
-msgstr "Din trädtoppsbefästning är under attack."
+msgstr "Din vaktpost i trädkronorna är under attack."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/treetop_sentry/init.lua:47
 msgctxt "amazons_building"
 msgid "The enemy defeated your soldiers at the treetop sentry."
-msgstr "Fienden besegrade dina soldater i trädtoppsbefästningen."
+msgstr "Fienden besegrade dina soldater i vaktposten i trädkronorna."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/treetop_sentry/init.lua:49
 msgctxt "amazons_building"
 msgid "Your soldiers defeated the enemy at the treetop sentry."
-msgstr "Dina soldater besegrade fienden vid trädtoppsbefästningen."
+msgstr "Dina soldater besegrade fienden vid vaktposten i trädkronorna."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/militarysites/amazons/warriors_dwelling/init.lua:8
@@ -281,7 +281,7 @@ msgstr "Krigarbostad"
 #: ../../../../data/tribes/buildings/militarysites/amazons/warriors_dwelling/init.lua:41
 msgctxt "amazons_building"
 msgid "Your soldiers have occupied your warriors’ dwelling."
-msgstr "Dina soldater har ockuperat din krigarbostad."
+msgstr "Dina soldater har tagit krigarbostaden i besittning."
 
 #. TRANSLATORS: Message sent by an Amazon military site
 #: ../../../../data/tribes/buildings/militarysites/amazons/warriors_dwelling/init.lua:43
@@ -317,7 +317,7 @@ msgstr "Slott"
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/castle/init.lua:153
 msgctxt "atlanteans_building"
 msgid "Your soldiers have occupied your castle."
-msgstr "Dina soldater har ockuperat ditt slott."
+msgstr "Dina soldater har tagit slottet i besittning."
 
 #. TRANSLATORS: Message sent by an Atlantean military site
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/castle/init.lua:155
@@ -353,7 +353,7 @@ msgstr "Vakthus"
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/guardhall/init.lua:42
 msgctxt "atlanteans_building"
 msgid "Your soldiers have occupied your guardhall."
-msgstr "Dina soldater har ockuperat ditt vakthus."
+msgstr "Dina soldater har tagit vakthuset i besittning."
 
 #. TRANSLATORS: Message sent by an Atlantean military site
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/guardhall/init.lua:44
@@ -389,7 +389,7 @@ msgstr "Vaktstuga"
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/guardhouse/init.lua:40
 msgctxt "atlanteans_building"
 msgid "Your soldiers have occupied your guardhouse."
-msgstr "Dina soldater har ockuperat din vaktstuga."
+msgstr "Dina soldater har tagit vaktstugan i besittning."
 
 #. TRANSLATORS: Message sent by an Atlantean military site
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/guardhouse/init.lua:42
@@ -461,7 +461,7 @@ msgstr "Högt torn"
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/tower_high/init.lua:29
 msgctxt "atlanteans_building"
 msgid "Your soldiers have occupied your high tower."
-msgstr "Dina soldater har ockuperat ditt höga torn."
+msgstr "Dina soldater har tagit det höga tornet i besittning."
 
 #. TRANSLATORS: Message sent by an Atlantean military site
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/tower_high/init.lua:31
@@ -497,7 +497,7 @@ msgstr "Litet torn"
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/tower_small/init.lua:41
 msgctxt "atlanteans_building"
 msgid "Your soldiers have occupied your small tower."
-msgstr "Dina soldater har ockuperat ditt lilla torn."
+msgstr "Dina soldater har tagit det lilla tornet i besittning."
 
 #. TRANSLATORS: Message sent by an Atlantean military site
 #: ../../../../data/tribes/buildings/militarysites/atlanteans/tower_small/init.lua:43
@@ -527,37 +527,37 @@ msgstr "Dina soldater besegrade fienden vid det lilla tornet."
 #: ../../../../data/tribes/buildings/militarysites/barbarians/barrier/init.lua:8
 msgctxt "barbarians_building"
 msgid "Barrier"
-msgstr "Fort"
+msgstr "Spärr"
 
 #. TRANSLATORS: Message sent by a Barbarian military site
 #: ../../../../data/tribes/buildings/militarysites/barbarians/barrier/init.lua:52
 msgctxt "barbarians_building"
 msgid "Your soldiers have occupied your barrier."
-msgstr "Dina soldater har ockuperat ditt fort."
+msgstr "Dina soldater har tagit spärren i besittning."
 
 #. TRANSLATORS: Message sent by a Barbarian military site
 #: ../../../../data/tribes/buildings/militarysites/barbarians/barrier/init.lua:54
 msgctxt "barbarians_building"
 msgid "Your barrier discovered an aggressor."
-msgstr "Ditt fort upptäckte en angripare."
+msgstr "Din spärr har upptäckt en angripare."
 
 #. TRANSLATORS: Message sent by a Barbarian military site
 #: ../../../../data/tribes/buildings/militarysites/barbarians/barrier/init.lua:56
 msgctxt "barbarians_building"
 msgid "Your barrier is under attack."
-msgstr "Ditt fort är under attack."
+msgstr "Din spärr är under attack."
 
 #. TRANSLATORS: Message sent by a Barbarian military site
 #: ../../../../data/tribes/buildings/militarysites/barbarians/barrier/init.lua:58
 msgctxt "barbarians_building"
 msgid "The enemy defeated your soldiers at the barrier."
-msgstr "Fienden besegrade dina soldater vid fortet."
+msgstr "Fienden besegrade dina soldater vid spärren."
 
 #. TRANSLATORS: Message sent by a Barbarian military site
 #: ../../../../data/tribes/buildings/militarysites/barbarians/barrier/init.lua:60
 msgctxt "barbarians_building"
 msgid "Your soldiers defeated the enemy at the barrier."
-msgstr "Dina soldater besegrade fienden vid fortet."
+msgstr "Dina soldater besegrade fienden vid spärren."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/militarysites/barbarians/citadel/init.lua:8
@@ -569,7 +569,7 @@ msgstr "Citadell"
 #: ../../../../data/tribes/buildings/militarysites/barbarians/citadel/init.lua:43
 msgctxt "barbarians_building"
 msgid "Your soldiers have occupied your citadel."
-msgstr "Dina soldater har ockuperat ditt citadell."
+msgstr "Dina soldater har tagit citadellet i besittning."
 
 #. TRANSLATORS: Message sent by a Barbarian military site
 #: ../../../../data/tribes/buildings/militarysites/barbarians/citadel/init.lua:45
@@ -641,7 +641,7 @@ msgstr "Vaktpost"
 #: ../../../../data/tribes/buildings/militarysites/barbarians/sentry/init.lua:54
 msgctxt "barbarians_building"
 msgid "Your soldiers have occupied your sentry."
-msgstr "Dina soldater har ockuperat din vaktpost."
+msgstr "Dina soldater har tagit vaktposten i besittning."
 
 #. TRANSLATORS: Message sent by a Barbarian military site
 #: ../../../../data/tribes/buildings/militarysites/barbarians/sentry/init.lua:56
@@ -749,7 +749,7 @@ msgstr "Blockhus"
 #: ../../../../data/tribes/buildings/militarysites/empire/blockhouse/init.lua:50
 msgctxt "empire_building"
 msgid "Your soldier has occupied your blockhouse."
-msgstr "Din soldat har ockuperat ditt blockhus."
+msgstr "Din soldat har tagit blockhuset i besittning."
 
 #. TRANSLATORS: Message sent by an Empire military site
 #: ../../../../data/tribes/buildings/militarysites/empire/blockhouse/init.lua:52
@@ -815,37 +815,37 @@ msgstr "Dina soldater besegrade fienden vid slottet."
 #: ../../../../data/tribes/buildings/militarysites/empire/fortress/init.lua:8
 msgctxt "empire_building"
 msgid "Fortress"
-msgstr "Borg"
+msgstr "Fästning"
 
 #. TRANSLATORS: Message sent by an Empire military site
 #: ../../../../data/tribes/buildings/militarysites/empire/fortress/init.lua:73
 msgctxt "empire_building"
 msgid "Your soldiers have occupied your fortress."
-msgstr "Dina soldater har ockuperat din borg."
+msgstr "Dina soldater har tagit fästningen i besittning."
 
 #. TRANSLATORS: Message sent by an Empire military site
 #: ../../../../data/tribes/buildings/militarysites/empire/fortress/init.lua:75
 msgctxt "empire_building"
 msgid "Your fortress discovered an aggressor."
-msgstr "Din borg upptäckte en angripare."
+msgstr "Din fästning har upptäckt en angripare."
 
 #. TRANSLATORS: Message sent by an Empire military site
 #: ../../../../data/tribes/buildings/militarysites/empire/fortress/init.lua:77
 msgctxt "empire_building"
 msgid "Your fortress is under attack."
-msgstr "Din borg är under attack."
+msgstr "Din fästning är under attack."
 
 #. TRANSLATORS: Message sent by an Empire military site
 #: ../../../../data/tribes/buildings/militarysites/empire/fortress/init.lua:79
 msgctxt "empire_building"
 msgid "The enemy defeated your soldiers at the fortress."
-msgstr "Fienden besegrade dina soldater vid borgen."
+msgstr "Fienden besegrade dina soldater vid fästningen."
 
 #. TRANSLATORS: Message sent by an Empire military site
 #: ../../../../data/tribes/buildings/militarysites/empire/fortress/init.lua:81
 msgctxt "empire_building"
 msgid "Your soldiers defeated the enemy at the fortress."
-msgstr "Dina soldater besegrade fienden vid borgen."
+msgstr "Dina soldater besegrade fienden vid fästningen."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/militarysites/empire/outpost/init.lua:8
@@ -857,7 +857,7 @@ msgstr "Utpost"
 #: ../../../../data/tribes/buildings/militarysites/empire/outpost/init.lua:59
 msgctxt "empire_building"
 msgid "Your soldiers have occupied your outpost."
-msgstr "Dina soldater har ockuperat din utpost."
+msgstr "Dina soldater har tagit utposten i besittning."
 
 #. TRANSLATORS: Message sent by an Empire military site
 #: ../../../../data/tribes/buildings/militarysites/empire/outpost/init.lua:61
@@ -1037,7 +1037,7 @@ msgstr "Vaktkur"
 #: ../../../../data/tribes/buildings/militarysites/frisians/sentinel/init.lua:57
 msgctxt "frisians_building"
 msgid "Your soldiers have occupied your sentinel."
-msgstr "Dina soldater har ockuperat din vaktkur."
+msgstr "Dina soldater har tagit vaktkuren i besittning."
 
 #. TRANSLATORS: Message sent by a Frisian military site
 #: ../../../../data/tribes/buildings/militarysites/frisians/sentinel/init.lua:59
@@ -1109,7 +1109,7 @@ msgstr "Trätorn"
 #: ../../../../data/tribes/buildings/militarysites/frisians/wooden_tower/init.lua:66
 msgctxt "frisians_building"
 msgid "Your soldier has occupied your wooden tower."
-msgstr "Din soldat har ockuperat ditt trätorn."
+msgstr "Din soldat har tagit trätornet i besittning."
 
 #. TRANSLATORS: Message sent by a Frisian military site
 #: ../../../../data/tribes/buildings/militarysites/frisians/wooden_tower/init.lua:68
@@ -1145,7 +1145,7 @@ msgstr "Högt trätorn"
 #: ../../../../data/tribes/buildings/militarysites/frisians/wooden_tower_high/init.lua:40
 msgctxt "frisians_building"
 msgid "Your soldiers have occupied your high wooden tower."
-msgstr "Dina soldater har ockuperat ditt höga trätorn."
+msgstr "Dina soldater har tagit det höga trätornet i besittning."
 
 #. TRANSLATORS: Message sent by a Frisian military site
 #: ../../../../data/tribes/buildings/militarysites/frisians/wooden_tower_high/init.lua:42
@@ -1313,13 +1313,13 @@ msgctxt "amazons_building"
 msgid ""
 "The farmer working at this cassava plantation has no cleared soil to plant "
 "her seeds."
-msgstr "Bonden som arbetar på detta kassavaplantage har ingen röjd mark där hon kan plantera sina frön."
+msgstr "Bonden som arbetar på denna kassavaplantage har ingen röjd mark att så på."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/cassava_root_cooker/init.lua:8
 msgctxt "amazons_building"
 msgid "Cassava Root Cooker"
-msgstr "Kassavarotkock"
+msgstr "Kassavarotkök"
 
 #. TRANSLATORS: Completed/Skipped/Did not start preparing a ration because ...
 #. TRANSLATORS: Completed/Skipped/Did not start baking bread because ...
@@ -1372,7 +1372,7 @@ msgctxt "amazons_building"
 msgid ""
 "The cocoa farmer working at this cocoa farm has no cleared soil to plant her"
 " seeds."
-msgstr "Kakaoodlaren som arbetar på denna kakaoodling har ingen röjd mark där hon kan plantera sina frön."
+msgstr "Kakaoodlaren som arbetar på denna kakaoodling har ingen röjd mark att så på."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/dressmakery/init.lua:8
@@ -1435,13 +1435,13 @@ msgstr "tillverka ett vadderat skydd"
 #: ../../../../data/tribes/buildings/productionsites/amazons/ferry_yard/init.lua:8
 msgctxt "amazons_building"
 msgid "Ferry Yard"
-msgstr "Båtsnickeri"
+msgstr "Färjevarv"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/food_preserver/init.lua:8
 msgctxt "amazons_building"
 msgid "Food Preserver"
-msgstr "Konserverare"
+msgstr "Konserveringshus"
 
 #. TRANSLATORS: Completed/Skipped/Did not start preparing a ration because ...
 #: ../../../../data/tribes/buildings/productionsites/amazons/food_preserver/init.lua:59
@@ -1537,7 +1537,7 @@ msgid ""
 "This gold digger dwelling’s main vein is exhausted. Expect strongly "
 "diminished returns on investment. You should consider dismantling or "
 "destroying it."
-msgstr "Guldgrävarstugans huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern vid guldgrävarstugan är tömd. Räkna med att utbytet minskar kraftigt. Överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/hunter_gatherers_hut/init.lua:8
@@ -1575,7 +1575,7 @@ msgctxt "amazons_building"
 msgid ""
 "The hunter-gatherer working out of this hunter-gatherer’s hut can’t find any"
 " game or fish in her work area."
-msgstr "Djurfångaren som jobbar i denna hydda kan inte hitta mer vilt eller fisk inom sitt arbetsområde."
+msgstr "Djurfångaren som arbetar i denna hydda hittar inte längre något vilt eller någon fisk i sitt arbetsområde."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/initiation_site/init.lua:8
@@ -1593,7 +1593,7 @@ msgstr "rekrytera soldat"
 #: ../../../../data/tribes/buildings/productionsites/amazons/jungle_preservers_hut/init.lua:8
 msgctxt "amazons_building"
 msgid "Jungle Preserver’s Hut"
-msgstr "Djungelbevararhydda"
+msgstr "Djungelvaktarkoja"
 
 #. TRANSLATORS: Completed/Skipped/Did not start planting trees because ...
 #: ../../../../data/tribes/buildings/productionsites/amazons/jungle_preservers_hut/init.lua:54
@@ -1635,13 +1635,13 @@ msgid ""
 "The liana cutter working at this site can’t find any tree in her work area. "
 "You should consider dismantling or destroying the building or building a "
 "jungle preserver’s hut."
-msgstr "Lianskäraren som arbetar på denna plats kan inte hitta några träd med lianer inom sitt arbetsområde. Du bör överväga att demontera eller rasera byggnaden eller bygga en djungelbevararhydda."
+msgstr "Lianskäraren som arbetar här hittar inga träd med lianer i sitt arbetsområde. Överväg att demontera eller förstöra byggnaden eller bygga en djungelvaktarkoja."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/rare_tree_cutters_hut/init.lua:8
 msgctxt "amazons_building"
 msgid "Rare Tree Cutter’s Hut"
-msgstr "Bostad för erfaren skogshuggare"
+msgstr "Kojan för sällsynta träd"
 
 #. TRANSLATORS: Completed/Skipped/Did not start preparing only one ration
 #. because ... (can produce more efficient when supply is good)
@@ -1700,7 +1700,7 @@ msgstr "göra ett rep"
 #: ../../../../data/tribes/buildings/productionsites/amazons/scouts_hut/init.lua:8
 msgctxt "amazons_building"
 msgid "Scout’s Hut"
-msgstr "Scouthydda"
+msgstr "Spejarkoja"
 
 #. TRANSLATORS: Completed/Skipped/Did not start scouting because ...
 #: ../../../../data/tribes/buildings/productionsites/amazons/scouts_hut/init.lua:49
@@ -1730,7 +1730,7 @@ msgstr "Skeppsvarv"
 #: ../../../../data/tribes/buildings/productionsites/empire/shipyard/init.lua:86
 #: ../../../../data/tribes/buildings/productionsites/frisians/shipyard/init.lua:81
 msgid "constructing a ship"
-msgstr "bygga en båt"
+msgstr "bygga ett skepp"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/stone_workshop/init.lua:8
@@ -1806,7 +1806,7 @@ msgstr "göra en stenskål"
 #. TRANSLATORS: Completed/Skipped/Did not start making firestones because ...
 #: ../../../../data/tribes/buildings/productionsites/amazons/stone_workshop/init.lua:195
 msgid "making firestones"
-msgstr "tillverkning av eldstenar"
+msgstr "tillverka eldstenar"
 
 #. TRANSLATORS: Completed/Skipped/Did not start making a wooden spear because
 #. ...
@@ -1900,14 +1900,14 @@ msgstr "Inga stenar"
 
 #: ../../../../data/tribes/buildings/productionsites/amazons/stonemine/init.lua:98
 msgid "Main Stone Vein Exhausted"
-msgstr "Huvudstenådern uttömd"
+msgstr "Huvudådern är uttömd"
 
 #: ../../../../data/tribes/buildings/productionsites/amazons/stonemine/init.lua:100
 msgctxt "amazons_building"
 msgid ""
 "This stone mine’s main vein is exhausted. Expect strongly diminished returns"
 " on investment. You should consider dismantling or destroying it."
-msgstr "Denna stengruvas huvudsakliga åder är uttömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern i denna stengruva är uttömd. Räkna med att utbytet minskar kraftigt. Överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/amazons/tapir_farm/init.lua:8
@@ -1998,7 +1998,7 @@ msgid ""
 "The woodcutter working at this woodcutter’s hut can’t find any trees in her "
 "work area. You should consider dismantling or destroying the building or "
 "building a jungle preserver’s hut."
-msgstr "Skogshuggaren som utgår från denna skogshuggarkoja kan inte hitta några träd inom sitt arbetsområde. Du borde överväga att demontera eller rasera byggnaden eller bygga en djungelbevararhydda."
+msgstr "Skogshuggaren som arbetar i denna skogshuggarkoja hittar inga träd i sitt arbetsområde. Överväg att demontera eller förstöra byggnaden eller bygga en djungelvaktarkoja."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/armorsmithy/init.lua:170
@@ -2064,7 +2064,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "The blackroot farmer working at this blackroot farm has no cleared soil to "
 "plant his seeds."
-msgstr "Svartrotsodlaren som arbetar på denna svartrotsodling har ingen röjd mark där han kan plantera sina frön."
+msgstr "Svartrotsodlaren som arbetar på denna svartrotsodling har ingen röjd mark att så på."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/charcoal_kiln/init.lua:8
@@ -2133,7 +2133,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "This coal mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. You should consider dismantling or destroying it."
-msgstr "Denna kolgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna kolgruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/crystalmine/init.lua:8
@@ -2160,7 +2160,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "This crystal mine’s main vein is exhausted. Expect strongly diminished "
 "returns on investment. You should consider dismantling or destroying it."
-msgstr "Denna kristallgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna kristallgruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/farm/init.lua:8
@@ -2219,7 +2219,7 @@ msgid ""
 "water where he can breed fish in his work area. Remember that you can only "
 "regenerate your fish resources if there ever were some fish in the vicinity "
 "in the first place."
-msgstr "Fiskodlaren som arbetar på denna fiskodling kan inte hitta något vatten som det går att odla fisk i inom sitt arbetsområde. Kom ihåg att du endast kan återskapa dina fiskresurser om det fanns fisk i vattnet från början."
+msgstr "Fiskodlaren som arbetar på denna fiskodling hittar inget vatten att odla fisk i inom sitt arbetsområde. Kom ihåg att fiskbeståndet bara kan fyllas på om det redan fanns fisk i närheten."
 
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/fishbreeders_house/init.lua:61
 msgid "The fishing grounds are full"
@@ -2276,7 +2276,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "This gold mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. You should consider dismantling or destroying it."
-msgstr "Denna guldgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna guldgruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/horsefarm/init.lua:8
@@ -2378,7 +2378,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "This iron mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. You should consider dismantling or destroying it."
-msgstr "Denna järngruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna järngruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/mill/init.lua:8
@@ -2415,7 +2415,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "The stonecutter working at this quarry can’t find any rocks in his work "
 "area."
-msgstr "Stenhuggaren som jobbar i detta stenbrott kan inte hitta några stenar inom sitt arbetsområde."
+msgstr "Stenhuggaren som arbetar i detta stenbrott hittar inga stenar i sitt arbetsområde."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/sawmill/init.lua:8
@@ -2535,7 +2535,7 @@ msgstr "göra en jaktpilbåge"
 #. ...
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/toolsmithy/init.lua:160
 msgid "making milking tongs"
-msgstr "göra en spindeltång"
+msgstr "göra mjölkningstänger"
 
 #. TRANSLATORS: Completed/Skipped/Did not start making a saw because ...
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/toolsmithy/init.lua:186
@@ -2597,7 +2597,7 @@ msgstr "Väveri"
 #. ...
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/weaving_mill/init.lua:63
 msgid "weaving spidercloth"
-msgstr "väva spindelkläder"
+msgstr "väva spindeltyg"
 
 #. TRANSLATORS: Completed/Skipped/Did not start tailoring a tabard because ...
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/weaving_mill/init.lua:76
@@ -2619,7 +2619,7 @@ msgstr "Brunn"
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/well/init.lua:60
 msgctxt "atlanteans_building"
 msgid "The carrier working at this well can’t find any water in his well."
-msgstr "Bäraren som jobbar vid brunnen kan inte få upp något vatten eftersom brunnen har sinat."
+msgstr "Bäraren som arbetar vid brunnen hittar inget vatten i den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/atlanteans/woodcutters_house/init.lua:8
@@ -2687,7 +2687,7 @@ msgstr "rekrytera soldat"
 #: ../../../../data/tribes/buildings/productionsites/barbarians/big_inn/init.lua:8
 msgctxt "barbarians_building"
 msgid "Big Inn"
-msgstr "Stort Värdshus"
+msgstr "Stort värdshus"
 
 #. TRANSLATORS: Completed/Skipped/Did not start preparing a snack because ...
 #: ../../../../data/tribes/buildings/productionsites/barbarians/big_inn/init.lua:75
@@ -2744,7 +2744,7 @@ msgctxt "barbarians_building"
 msgid ""
 "This coal mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. You should consider enhancing, dismantling or destroying it."
-msgstr "Denna kolgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att bygga ut, demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna kolgruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att bygga ut, demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/barbarians/coalmine_deep/init.lua:8
@@ -2764,7 +2764,7 @@ msgid ""
 "This coal mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. This mine can’t be enhanced any further, so you should "
 "consider dismantling or destroying it."
-msgstr "Denna kolgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Gruvan kan inte byggas ut mer så du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern i denna kolgruva är tömd. Räkna med att utbytet minskar kraftigt. Gruvan kan inte byggas ut mer, så överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/barbarians/farm/init.lua:8
@@ -2827,7 +2827,7 @@ msgctxt "barbarians_building"
 msgid ""
 "This gold mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. You should consider enhancing, dismantling or destroying it."
-msgstr "Denna guldgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att bygga ut, demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna guldgruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att bygga ut, demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/barbarians/goldmine_deep/init.lua:8
@@ -2847,7 +2847,7 @@ msgid ""
 "This gold mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. This mine can’t be enhanced any further, so you should "
 "consider dismantling or destroying it."
-msgstr "Denna guldgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Gruvan kan inte byggas ut mer så du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern i denna guldgruva är tömd. Räkna med att utbytet minskar kraftigt. Gruvan kan inte byggas ut mer, så överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/barbarians/granitemine/init.lua:8
@@ -2873,7 +2873,7 @@ msgid ""
 "This granite mine’s main vein is exhausted. Expect strongly diminished "
 "returns on investment. This mine can’t be enhanced any further, so you "
 "should consider dismantling or destroying it."
-msgstr "Denna granitgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Gruvan kan inte byggas ut mer så du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern i denna granitgruva är tömd. Räkna med att utbytet minskar kraftigt. Gruvan kan inte byggas ut mer, så överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/barbarians/helmsmithy/init.lua:8
@@ -2931,7 +2931,7 @@ msgctxt "barbarians_building"
 msgid ""
 "This iron mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. You should consider enhancing, dismantling or destroying it."
-msgstr "Denna järngruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att bygga ut, demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna järngruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att bygga ut, demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/barbarians/ironmine_deep/init.lua:8
@@ -2951,7 +2951,7 @@ msgid ""
 "This iron mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. This mine can’t be enhanced any further, so you should "
 "consider dismantling or destroying it."
-msgstr "Denna järngruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Gruvan kan inte byggas ut mer så du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern i denna järngruva är tömd. Räkna med att utbytet minskar kraftigt. Gruvan kan inte byggas ut mer, så överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/barbarians/lime_kiln/init.lua:8
@@ -3035,7 +3035,7 @@ msgstr "Skogvaktarkoja"
 #: ../../../../data/tribes/buildings/productionsites/barbarians/reed_yard/init.lua:8
 msgctxt "barbarians_building"
 msgid "Reed Yard"
-msgstr "Vassfält"
+msgstr "Vassodling"
 
 #. TRANSLATORS: Completed/Skipped/Did not start planting reed because ...
 #: ../../../../data/tribes/buildings/productionsites/barbarians/reed_yard/init.lua:58
@@ -3266,7 +3266,7 @@ msgctxt "empire_building"
 msgid ""
 "The fisher working out of this fisher’s house can’t find any fish in his "
 "work area."
-msgstr "Fiskaren som utgår från denna fiskarstuga kan inte hitta någon fisk inom sitt arbetsområde."
+msgstr "Fiskaren som utgår från denna fiskarstuga hittar ingen fisk i sitt arbetsområde."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/empire/foresters_house/init.lua:8
@@ -3360,7 +3360,7 @@ msgid ""
 "The lumberjack working at this lumberjack’s house can’t find any trees in "
 "his work area. You should consider dismantling or destroying the building or"
 " building a forester’s house."
-msgstr "Skogshuggaren som utgår från denna skogshuggarbostad hittar inga träd i sitt arbetsområde. Du borde överväga att demontera eller förstöra byggnaden eller bygga ett skogsvaktarboställe."
+msgstr "Skogshuggaren som utgår från denna skogshuggarstuga hittar inga träd i sitt arbetsområde. Överväg att demontera eller förstöra byggnaden eller bygga en skogsvaktarstuga."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/empire/marblemine/init.lua:8
@@ -3392,7 +3392,7 @@ msgid ""
 "This marble mine’s main vein is exhausted. Expect strongly diminished "
 "returns on investment. You should consider enhancing, dismantling or "
 "destroying it."
-msgstr "Denna marmorgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att bygga ut, demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna marmorgruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att bygga ut, demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/empire/marblemine_deep/init.lua:8
@@ -3406,7 +3406,7 @@ msgid ""
 "This marble mine’s main vein is exhausted. Expect strongly diminished "
 "returns on investment. This mine can’t be enhanced any further, so you "
 "should consider dismantling or destroying it."
-msgstr "Denna marmorgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Gruvan kan inte byggas ut mer så du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern i denna marmorgruva är tömd. Räkna med att utbytet minskar kraftigt. Gruvan kan inte byggas ut mer, så överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/empire/mill/init.lua:8
@@ -3417,7 +3417,7 @@ msgstr "Väderkvarn"
 #. TRANSLATORS: Completed/Skipped/Did not start grinding wheat because ...
 #: ../../../../data/tribes/buildings/productionsites/empire/mill/init.lua:67
 msgid "grinding wheat"
-msgstr "mala mjöl"
+msgstr "mala vete"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/empire/piggery/init.lua:8
@@ -3457,7 +3457,7 @@ msgstr "Sågverk"
 #: ../../../../data/tribes/buildings/productionsites/empire/scouts_house/init.lua:8
 msgctxt "empire_building"
 msgid "Scout’s House"
-msgstr "Spanarbostad"
+msgstr "Spejarstuga"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/empire/sheepfarm/init.lua:8
@@ -3492,7 +3492,7 @@ msgstr "Stenhuggeri"
 #. because ...
 #: ../../../../data/tribes/buildings/productionsites/empire/stonemasons_house/init.lua:57
 msgid "sculpting a marble column"
-msgstr "skulpterar en marmorpelare"
+msgstr "skulptera en marmorpelare"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/empire/tavern/init.lua:8
@@ -3522,7 +3522,7 @@ msgstr "Vingård"
 #. ...
 #: ../../../../data/tribes/buildings/productionsites/empire/vineyard/init.lua:67
 msgid "planting grapevines"
-msgstr "plantera vindruvor"
+msgstr "plantera vinrankor"
 
 #. TRANSLATORS: Completed/Skipped/Did not start harvesting grapevines because
 #. ...
@@ -3593,7 +3593,7 @@ msgstr "Bäraren som jobbar vid brunnen kan inte få upp något vatten eftersom 
 #: ../../../../data/tribes/buildings/productionsites/empire/winery/init.lua:8
 msgctxt "empire_building"
 msgid "Winery"
-msgstr "Vintillverkare"
+msgstr "Vineri"
 
 #. TRANSLATORS: Completed/Skipped/Did not start making wine because ...
 #: ../../../../data/tribes/buildings/productionsites/empire/winery/init.lua:59
@@ -3622,7 +3622,7 @@ msgid ""
 "area. Please make sure there is a working clay pit nearby and the aqua farm "
 "is supplied with all needed wares, or consider dismantling or destroying "
 "this building."
-msgstr "Fiskaren som jobbar på den här fiskodlingen kan inte hitta några fiskdammar inom sitt arbetsområde. Säkerställ att det finns ett fungerande lertag i närheten och att fiskodlingen har tillgång till alla varor den behöver, eller nedmontera eller förstör den."
+msgstr "Fiskaren som arbetar på denna fiskodling hittar inga fiskdammar i sitt arbetsområde. Se till att det finns ett fungerande lertag i närheten och att fiskodlingen får alla varor den behöver, eller överväg att demontera eller förstöra byggnaden."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/armor_smithy_large/init.lua:8
@@ -3704,7 +3704,7 @@ msgid ""
 "The beekeeper working at this beekeeper’s house can’t find any flowering "
 "fields or bushes in his work area. You should consider building another farm"
 " or berry farm nearby, or dismantling or destroying this building."
-msgstr "Biodlaren som arbetar på denna biodling kan inte hitta några blommande fält eller buskar inom arbetsområdet. Du borde överväga att bygga en kornodling eller bärodling i närheten eller att demontera eller förstöra denna byggnad."
+msgstr "Biodlaren som arbetar här hittar inga blommande fält eller buskar i sitt arbetsområde. Överväg att bygga en ny gård eller bärodling i närheten eller att demontera eller förstöra byggnaden."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/berry_farm/init.lua:8
@@ -3755,13 +3755,13 @@ msgstr "bränner tegelstenar"
 #: ../../../../data/tribes/buildings/productionsites/frisians/charcoal_burners_house/init.lua:8
 msgctxt "frisians_building"
 msgid "Charcoal Burner’s House"
-msgstr "Kolugn"
+msgstr "Kolarstuga"
 
 #. TRANSLATORS: Completed/Skipped/Did not start making a charcoal stack
 #. because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/charcoal_burners_house/init.lua:73
 msgid "making a charcoal stack"
-msgstr "gör en hög träkol"
+msgstr "bygga en kolmila"
 
 #. TRANSLATORS: Completed/Skipped/Did not start collecting coal because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/charcoal_burners_house/init.lua:87
@@ -3813,7 +3813,7 @@ msgid ""
 "The clay digger working at this clay pit can’t find any level ground in his "
 "work area. Consider dismantling this clay pit and rebuilding it somewhere "
 "else."
-msgstr "Lergrävaren som arbetar i detta lertag kan inte hitta någon jämn markyta inom sitt arbetsområde. Överväg att demontera lertaget och bygga upp det på annan plats."
+msgstr "Lergrävaren som arbetar i detta lertag hittar ingen jämn mark i sitt arbetsområde. Överväg att demontera lertaget och bygga upp det på en annan plats."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/coalmine/init.lua:8
@@ -3846,12 +3846,12 @@ msgstr "Denna kolgruvas huvudsakliga åder är tömd. Förvänta dig starkt mins
 #: ../../../../data/tribes/buildings/productionsites/frisians/collectors_house/init.lua:8
 msgctxt "frisians_building"
 msgid "Fruit Collector’s House"
-msgstr "Fruktplockarbostad"
+msgstr "Fruktplockarhus"
 
 #. TRANSLATORS: Completed/Skipped/Did not start gathering berries because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/collectors_house/init.lua:56
 msgid "gathering berries"
-msgstr "plockar bär"
+msgstr "plocka bär"
 
 #: ../../../../data/tribes/buildings/productionsites/frisians/collectors_house/init.lua:69
 msgid "No Bushes"
@@ -3867,12 +3867,12 @@ msgid ""
 "The fruit collector working at this fruit collector’s house can’t find any "
 "berry bushes in his work area. You should consider building another berry "
 "farm, or dismantling or destroying this building."
-msgstr "Fruktplockaren som bor i denna fruktplockarbostad kan inte hitta några bärbuskar i sitt arbetsområde. Du borde överväga att bygga en närliggande bärodling eller demontera eller rasera denna byggnad."
+msgstr "Fruktplockaren som arbetar här hittar inga bärbuskar i sitt arbetsområde. Överväg att bygga en ny bärodling eller att demontera eller förstöra byggnaden."
 
 #: ../../../../data/tribes/buildings/productionsites/frisians/dikers_house/init.lua:7
 msgctxt "frisians_building"
 msgid "Diker’s House"
-msgstr "Dikesgrävarbostad"
+msgstr "Dikesgrävarhus"
 
 #. TRANSLATORS: Completed/Skipped/Did not start diking because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/dikers_house/init.lua:70
@@ -3882,13 +3882,13 @@ msgstr "dikning"
 #. TRANSLATORS: Completed/Skipped/Did not start building a dike because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/dikers_house/init.lua:83
 msgid "building a dike"
-msgstr "gräver ett dike"
+msgstr "gräva ett dike"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/drinking_hall/init.lua:8
 msgctxt "frisians_building"
 msgid "Drinking Hall"
-msgstr "Gästgiveri"
+msgstr "Dryckeshall"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/farm/init.lua:8
@@ -3980,7 +3980,7 @@ msgstr "Honungsbrödsbageri"
 #: ../../../../data/tribes/buildings/productionsites/frisians/honey_bread_bakery/init.lua:64
 #: ../../../../data/tribes/buildings/productionsites/frisians/honey_bread_bakery/init.lua:76
 msgid "baking honey bread"
-msgstr "bakar honungsbröd"
+msgstr "baka honungsbröd"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/hunters_house/init.lua:8
@@ -4115,7 +4115,7 @@ msgctxt "frisians_building"
 msgid ""
 "This rock mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. You should consider enhancing, dismantling or destroying it."
-msgstr "Denna stenblocksgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Du borde överväga att bygga ut, demontera eller förstöra gruvan."
+msgstr "Huvudådern i denna stengruva är tömd. Räkna med att utbytet minskar kraftigt. Överväg att bygga ut, demontera eller förstöra gruvan."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/rockmine_deep/init.lua:8
@@ -4129,7 +4129,7 @@ msgid ""
 "This rock mine’s main vein is exhausted. Expect strongly diminished returns "
 "on investment. This mine can’t be enhanced any further, so you should "
 "consider dismantling or destroying it."
-msgstr "Denna stenblocksgruvas huvudsakliga åder är tömd. Förvänta dig starkt minskat utbyte från dina investeringar. Gruvan kan inte byggas ut mer så du borde överväga att demontera eller förstöra den."
+msgstr "Huvudådern i denna stengruva är tömd. Räkna med att utbytet minskar kraftigt. Gruvan kan inte byggas ut mer, så överväg att demontera eller förstöra den."
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/scouts_house/init.lua:8
@@ -4146,7 +4146,7 @@ msgstr "Syateljé"
 #. TRANSLATORS: Completed/Skipped/Did not start sewing fur garment because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/sewing_room/init.lua:81
 msgid "sewing fur garment"
-msgstr "syr skinnkläder"
+msgstr "sy skinnkläder"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/shipyard/init.lua:8
@@ -4170,13 +4170,13 @@ msgstr "Skrädderi"
 #. because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/tailors_shop/init.lua:64
 msgid "sewing studded fur garment"
-msgstr "syr besatt skinnklädsel"
+msgstr "sy nitade skinnkläder"
 
 #. TRANSLATORS: Completed/Skipped/Did not start sewing golden fur garment
 #. because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/tailors_shop/init.lua:76
 msgid "sewing golden fur garment"
-msgstr "syr guldutsmyckade skinnkläder"
+msgstr "sy guldutsmyckade skinnkläder"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/tavern/init.lua:8
@@ -4188,12 +4188,12 @@ msgstr "Värdshus"
 #. because ... (can produce more efficient when supply is good)
 #: ../../../../data/tribes/buildings/productionsites/frisians/tavern/init.lua:97
 msgid "preparing only one ration"
-msgstr "tillagar bara en matbit"
+msgstr "laga bara en ranson"
 
 #. TRANSLATORS: Completed/Skipped/Did not start preparing rations because ...
 #: ../../../../data/tribes/buildings/productionsites/frisians/tavern/init.lua:111
 msgid "preparing rations"
-msgstr "tillagar matbitar"
+msgstr "laga ransoner"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/productionsites/frisians/weaving_mill/init.lua:8
@@ -4757,7 +4757,7 @@ msgstr "Högkvarter"
 #: ../../../../data/tribes/buildings/warehouses/empire/headquarters_shipwreck/init.lua:8
 msgctxt "empire_building"
 msgid "Headquarters Shipwreck"
-msgstr "Högkvartervrak"
+msgstr "Högkvartersvrak"
 
 #. TRANSLATORS: This is a building name used in lists of buildings
 #: ../../../../data/tribes/buildings/warehouses/empire/port/init.lua:8
@@ -4859,35 +4859,35 @@ msgstr "Blåbärsris (nysått)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_black/medium/init.lua:9
 msgid "Black Currant (medium)"
-msgstr "Svart vinbärsbuske (halvmogen)"
+msgstr "Svarta vinbär (halvmogna)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_black/ripe/init.lua:9
 msgid "Black Currant (ripe)"
-msgstr "Svart vinbärsbuske (mogen)"
+msgstr "Svarta vinbär (mogna)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_black/small/init.lua:9
 msgid "Black Currant (small)"
-msgstr "Svart vinbärsbuske (gröna bär)"
+msgstr "Svarta vinbär (omogna)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_black/tiny/init.lua:9
 msgid "Black Currant (tiny)"
-msgstr "Svart vinbärsbuske (utan bär)"
+msgstr "Svarta vinbär (utan bär)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_red/medium/init.lua:9
 msgid "Red Currant (medium)"
-msgstr "Röd vinbärsbuske (halvmogen)"
+msgstr "Röda vinbär (halvmogna)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_red/ripe/init.lua:9
 msgid "Red Currant (ripe)"
-msgstr "Röd vinbärsbuske (mogen)"
+msgstr "Röda vinbär (mogna)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_red/small/init.lua:9
 msgid "Red Currant (small)"
-msgstr "Röd vinbärsbuske (gröna bär)"
+msgstr "Röda vinbär (omogna)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/currant_red/tiny/init.lua:9
 msgid "Red Currant (tiny)"
-msgstr "Röd vinbärsbuske (utan bär)"
+msgstr "Röda vinbär (utan bär)"
 
 #: ../../../../data/tribes/immovables/berry_bushes/desert_hackberry/medium/init.lua:9
 msgid "Desert Hackberry (medium)"
@@ -5091,25 +5091,25 @@ msgstr "Dike"
 #: ../../../../data/tribes/immovables/grapevine/medium/init.lua:8
 msgctxt "immovable"
 msgid "Grapevine (medium)"
-msgstr "Vinodling (mellan)"
+msgstr "Vinranka (halvmogen)"
 
 #. TRANSLATORS: This is an immovable name used in lists of immovables
 #: ../../../../data/tribes/immovables/grapevine/ripe/init.lua:8
 msgctxt "immovable"
 msgid "Grapevine (ripe)"
-msgstr "Vinodling (moget)"
+msgstr "Vinranka (mogen)"
 
 #. TRANSLATORS: This is an immovable name used in lists of immovables
 #: ../../../../data/tribes/immovables/grapevine/small/init.lua:8
 msgctxt "immovable"
 msgid "Grapevine (small)"
-msgstr "Vinodling (litet)"
+msgstr "Vinranka (liten)"
 
 #. TRANSLATORS: This is an immovable name used in lists of immovables
 #: ../../../../data/tribes/immovables/grapevine/tiny/init.lua:8
 msgctxt "immovable"
 msgid "Grapevine (tiny)"
-msgstr "Vinodling (nysått)"
+msgstr "Vinranka (nyplanterad)"
 
 #. TRANSLATORS: This is an immovable name used in lists of immovables
 #: ../../../../data/tribes/immovables/pond/burning/init.lua:8
@@ -5199,7 +5199,7 @@ msgstr "Inga resurser"
 #: ../../../../data/tribes/immovables/resi/amazons/stones_1/init.lua:8
 msgctxt "resource_indicator"
 msgid "Some Quartz"
-msgstr "Några kvarts"
+msgstr "Lite kvarts"
 
 #. TRANSLATORS: This is a resource name used in lists of resources
 #: ../../../../data/tribes/immovables/resi/amazons/stones_2/init.lua:8
@@ -5555,7 +5555,7 @@ msgstr "Folket från Amazonas djungel."
 #: ../../../../data/tribes/initialization/empire/starting_conditions/discovery.lua:11
 #: ../../../../data/tribes/initialization/frisians/starting_conditions/discovery.lua:11
 msgid "Discovery"
-msgstr "Upptäckare"
+msgstr "Upptäckt"
 
 #. TRANSLATORS: This is the tooltip for the "Discovery" starting condition
 #: ../../../../data/tribes/initialization/amazons/starting_conditions/discovery.lua:13
@@ -5584,7 +5584,7 @@ msgstr "Befäst by"
 #: ../../../../data/tribes/initialization/empire/starting_conditions/fortified_village.lua:13
 #: ../../../../data/tribes/initialization/frisians/starting_conditions/fortified_village.lua:13
 msgid "Start the game with a fortified military installation"
-msgstr "Starta spelet befäst med militära byggnader"
+msgstr "Börja spelet med en befäst militär anläggning"
 
 #. TRANSLATORS: This is the name of a starting condition
 #: ../../../../data/tribes/initialization/amazons/starting_conditions/headquarters.lua:11
@@ -5697,7 +5697,7 @@ msgstr "Handelsstation"
 msgid ""
 "If this player runs low on important wares, they will be replenished for "
 "free"
-msgstr "Om denna spelare får brist på viktiga varor kommer de att fritt fyllas på"
+msgstr "Om den här spelaren får brist på viktiga varor fylls de på gratis"
 
 #. TRANSLATORS: This is the name of a starting condition
 #: ../../../../data/tribes/initialization/amazons/starting_conditions/village.lua:11
@@ -5762,15 +5762,15 @@ msgstr "Friserna"
 
 #: ../../../../data/tribes/initialization/frisians/init.lua:13
 msgid "The inhabitants of the rough North Sea shore."
-msgstr "Invånarna vid den ogästvänliga nordsjökusten."
+msgstr "Invånarna vid den ogästvänliga Nordsjökusten"
 
 #: ../../../../data/tribes/scripting/help/init.lua:85
 msgid "Tribal Encyclopedia"
-msgstr "Uppslagsbok, stammar"
+msgstr "Stammarnas uppslagsverk"
 
 #: ../../../../data/tribes/scripting/help/init.lua:90
 msgid "General"
-msgstr "Generellt"
+msgstr "Allmänt"
 
 #: ../../../../data/tribes/scripting/help/init.lua:95
 msgid "Introduction"
@@ -5802,7 +5802,7 @@ msgstr "Klanernas fasta föremål"
 
 #: ../../../../data/tribes/scripting/help/init.lua:144
 msgid "World Immovables"
-msgstr "Världen fasta föremål"
+msgstr "Världens fasta föremål"
 
 #. TRANSLATORS: This is the ship's name used in lists of units
 #: ../../../../data/tribes/ships/amazons/init.lua:8
@@ -6953,7 +6953,7 @@ msgstr "Zinchi Roqa"
 #: ../../../../data/tribes/ships/amazons/init.lua:428
 msgctxt "shipname"
 msgid "Lake Titicaca"
-msgstr "Lake Titicaca"
+msgstr "Titcacasjön"
 
 #. TRANSLATORS: This Amazonian ship is named after the main Inca temple
 #: ../../../../data/tribes/ships/amazons/init.lua:430
@@ -6977,25 +6977,25 @@ msgstr "Abaco"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:155
 msgctxt "shipname"
 msgid "Agate"
-msgstr "Agate"
+msgstr "Agat"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:157
 msgctxt "shipname"
 msgid "Alexandrite"
-msgstr "Alexandrite"
+msgstr "Alexandrit"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:159
 msgctxt "shipname"
 msgid "Amber"
-msgstr "Amber"
+msgstr "Bärnsten"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:161
 msgctxt "shipname"
 msgid "Amethyst"
-msgstr "Amethyst"
+msgstr "Ametist"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:163
@@ -7013,13 +7013,13 @@ msgstr "Antigua"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:167
 msgctxt "shipname"
 msgid "Aquamarine"
-msgstr "Aquamarine"
+msgstr "Akvamarin"
 
 #. TRANSLATORS: This is an Atlantean ship name
 #: ../../../../data/tribes/ships/atlanteans/init.lua:169
 msgctxt "shipname"
 msgid "Atlantean’s Stronghold"
-msgstr "Atlantean’s Stronghold"
+msgstr "Atlanteisk befästning"
 
 #. TRANSLATORS: This is an Atlantean ship name
 #: ../../../../data/tribes/ships/atlanteans/init.lua:171
@@ -7049,7 +7049,7 @@ msgstr "Barbuda"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:179
 msgctxt "shipname"
 msgid "Beryl"
-msgstr "Beryl"
+msgstr "Beryll"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:181
@@ -7067,19 +7067,19 @@ msgstr "Caicos"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:185
 msgctxt "shipname"
 msgid "Cassiterite"
-msgstr "Cassiterite"
+msgstr "Kassiterit"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:187
 msgctxt "shipname"
 msgid "Cat’s Eye"
-msgstr "Cat’s Eye"
+msgstr "Kattöga"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:189
 msgctxt "shipname"
 msgid "Citrine"
-msgstr "Citrine"
+msgstr "Citrin"
 
 #. TRANSLATORS: This Atlantean ship is named after an in-game character
 #: ../../../../data/tribes/ships/atlanteans/init.lua:191
@@ -7103,7 +7103,7 @@ msgstr "Eleuthera"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:197
 msgctxt "shipname"
 msgid "Emerald"
-msgstr "Emerald"
+msgstr "Smaragd"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:199
@@ -7139,13 +7139,13 @@ msgstr "Juventud"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:209
 msgctxt "shipname"
 msgid "King Ajanthul"
-msgstr "King Ajanthul"
+msgstr "Kung Ajanthul"
 
 #. TRANSLATORS: This Atlantean ship is named after an in-game character
 #: ../../../../data/tribes/ships/atlanteans/init.lua:211
 msgctxt "shipname"
 msgid "King Askandor"
-msgstr "King Askandor"
+msgstr "Kung Askandor"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:213
@@ -7163,7 +7163,7 @@ msgstr "Loftomor"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:217
 msgctxt "shipname"
 msgid "Malachite"
-msgstr "Malachite"
+msgstr "Malakit"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:219
@@ -7181,13 +7181,13 @@ msgstr "Montserrat"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:223
 msgctxt "shipname"
 msgid "Moonstone"
-msgstr "Moonstone"
+msgstr "Månsten"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:225
 msgctxt "shipname"
 msgid "Mystic Quartz"
-msgstr "Mystic Quartz"
+msgstr "Mystisk kvarts"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:227
@@ -7235,7 +7235,7 @@ msgstr "Ostur"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:241
 msgctxt "shipname"
 msgid "Pearl"
-msgstr "Pearl"
+msgstr "Pärla"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:243
@@ -7259,13 +7259,13 @@ msgstr "Sidolus"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:249
 msgctxt "shipname"
 msgid "Sphalerite"
-msgstr "Sphalerite"
+msgstr "Sfalerit"
 
 #. TRANSLATORS: This is an Atlantean ship name
 #: ../../../../data/tribes/ships/atlanteans/init.lua:251
 msgctxt "shipname"
 msgid "Spider"
-msgstr "Spider"
+msgstr "Spindel"
 
 #. TRANSLATORS: This Atlantean ship is named after a mineral
 #: ../../../../data/tribes/ships/atlanteans/init.lua:253
@@ -7295,7 +7295,7 @@ msgstr "Tobago"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:261
 msgctxt "shipname"
 msgid "Topaz"
-msgstr "Topaz"
+msgstr "Topas"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:263
@@ -7307,7 +7307,7 @@ msgstr "Tortuga"
 #: ../../../../data/tribes/ships/atlanteans/init.lua:265
 msgctxt "shipname"
 msgid "Tourmaline"
-msgstr "Tourmaline"
+msgstr "Turmalin"
 
 #. TRANSLATORS: This Atlantean ship is named after an island
 #: ../../../../data/tribes/ships/atlanteans/init.lua:267
@@ -7349,7 +7349,7 @@ msgstr "Björn"
 #: ../../../../data/tribes/ships/barbarians/init.lua:49
 msgctxt "shipname"
 msgid "Beowulf"
-msgstr "Varulv"
+msgstr "Beowulf"
 
 #. TRANSLATORS: This a Barbarian ship name
 #: ../../../../data/tribes/ships/barbarians/init.lua:51
@@ -7421,7 +7421,7 @@ msgstr "Heimdallr"
 #: ../../../../data/tribes/ships/barbarians/init.lua:73
 msgctxt "shipname"
 msgid "Hnoss"
-msgstr "Harald Hårfager"
+msgstr "Hnoss"
 
 #. TRANSLATORS: This a Barbarian ship name
 #: ../../../../data/tribes/ships/barbarians/init.lua:75
@@ -7547,13 +7547,13 @@ msgstr "Valkyria"
 #: ../../../../data/tribes/ships/barbarians/init.lua:115
 msgctxt "shipname"
 msgid "Wisent"
-msgstr "Vicenten"
+msgstr "Visent"
 
 #. TRANSLATORS: This a Barbarian ship name
 #: ../../../../data/tribes/ships/barbarians/init.lua:117
 msgctxt "shipname"
 msgid "Wolverine"
-msgstr "Wolverine"
+msgstr "Järv"
 
 #. TRANSLATORS: This a Barbarian ship name
 #: ../../../../data/tribes/ships/barbarians/init.lua:119
@@ -7571,7 +7571,7 @@ msgstr "Skepp"
 #: ../../../../data/tribes/ships/empire/init.lua:41
 msgctxt "shipname"
 msgid "Adriatic Sea"
-msgstr "Adriatic Sea"
+msgstr "Adriatiska havet"
 
 #. TRANSLATORS: This is an Empire ship name
 #: ../../../../data/tribes/ships/empire/init.lua:43
@@ -7631,13 +7631,13 @@ msgstr "Aurum"
 #: ../../../../data/tribes/ships/empire/init.lua:61
 msgctxt "shipname"
 msgid "Azurea Sea"
-msgstr "Azurea Sea"
+msgstr "Azureahavet"
 
 #. TRANSLATORS: This is an Empire ship name
 #: ../../../../data/tribes/ships/empire/init.lua:63
 msgctxt "shipname"
 msgid "Baltic Sea"
-msgstr "Baltic Sea"
+msgstr "Östersjön"
 
 #. TRANSLATORS: This is an Empire ship name
 #: ../../../../data/tribes/ships/empire/init.lua:65
@@ -7823,7 +7823,7 @@ msgstr "Lutius"
 #: ../../../../data/tribes/ships/empire/init.lua:125
 msgctxt "shipname"
 msgid "Marble"
-msgstr "Marble"
+msgstr "Marmor"
 
 #. TRANSLATORS: This is an Empire ship name
 #: ../../../../data/tribes/ships/empire/init.lua:127
@@ -8150,7 +8150,7 @@ msgstr "Nordstrandischmoor"
 #: ../../../../data/tribes/ships/frisians/init.lua:84
 msgctxt "shipname"
 msgid "Oland"
-msgstr "Öland"
+msgstr "Oland"
 
 #. TRANSLATORS: This Frisian ship is named after an island in Northern Frisia
 #: ../../../../data/tribes/ships/frisians/init.lua:86
@@ -8314,7 +8314,7 @@ msgstr "Svartrotsmjöl"
 #: ../../../../data/tribes/wares/blackwood/init.lua:8
 msgctxt "ware"
 msgid "Blackwood"
-msgstr "Härdat trä"
+msgstr "Svartträ"
 
 #. TRANSLATORS: This is a ware name used in lists of wares
 #: ../../../../data/tribes/wares/boots_hero/init.lua:8
@@ -8705,7 +8705,7 @@ msgstr "Kött"
 #: ../../../../data/tribes/wares/milking_tongs/init.lua:8
 msgctxt "ware"
 msgid "Milking Tongs"
-msgstr "Spindeltång"
+msgstr "Mjölkningstång"
 
 #. TRANSLATORS: This is a ware name used in lists of wares
 #: ../../../../data/tribes/wares/needles/init.lua:8
@@ -9036,7 +9036,7 @@ msgstr "Sömmerska"
 #: ../../../../data/tribes/workers/amazons/ferry/init.lua:8
 msgctxt "amazons_worker"
 msgid "Ferry"
-msgstr "Transportbåt"
+msgstr "Färja"
 
 #. TRANSLATORS: This is a worker name used in lists of workers
 #: ../../../../data/tribes/workers/amazons/geologist/init.lua:8
@@ -9072,7 +9072,7 @@ msgstr "Djungelmästare"
 #: ../../../../data/tribes/workers/amazons/jungle_preserver/init.lua:8
 msgctxt "amazons_worker"
 msgid "Jungle Preserver"
-msgstr "Djungelbevarare"
+msgstr "Djungelvaktare"
 
 #. TRANSLATORS: This is a worker name used in lists of workers
 #: ../../../../data/tribes/workers/amazons/liana_cutter/init.lua:8
@@ -9084,7 +9084,7 @@ msgstr "Lianskärare"
 #: ../../../../data/tribes/workers/amazons/scout/init.lua:8
 msgctxt "amazons_worker"
 msgid "Scout"
-msgstr "Spanare"
+msgstr "Spejare"
 
 #. TRANSLATORS: This is a worker name used in lists of workers
 #: ../../../../data/tribes/workers/amazons/shipwright/init.lua:8
@@ -9882,7 +9882,7 @@ msgstr "Bonde"
 #: ../../../../data/tribes/workers/frisians/ferry/init.lua:8
 msgctxt "frisians_worker"
 msgid "Ferry"
-msgstr "Pråm"
+msgstr "Färja"
 
 #. TRANSLATORS: This is a worker name used in lists of workers
 #: ../../../../data/tribes/workers/frisians/fisher/init.lua:8
@@ -9948,7 +9948,7 @@ msgstr "Ren"
 #: ../../../../data/tribes/workers/frisians/reindeer_breeder/init.lua:8
 msgctxt "frisians_worker"
 msgid "Reindeer Breeder"
-msgstr "Renskötare"
+msgstr "Renuppfödare"
 
 #. TRANSLATORS: This is a worker name used in lists of workers
 #: ../../../../data/tribes/workers/frisians/scout/init.lua:8
@@ -9966,7 +9966,7 @@ msgstr "Sömmerska"
 #: ../../../../data/tribes/workers/frisians/seamstress_master/init.lua:8
 msgctxt "frisians_worker"
 msgid "Master Seamstress"
-msgstr "Erfaren sömmerska"
+msgstr "Mästersömmerska"
 
 #. TRANSLATORS: This is a worker name used in lists of workers
 #: ../../../../data/tribes/workers/frisians/shipwright/init.lua:8

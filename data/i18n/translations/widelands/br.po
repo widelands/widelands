@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-12-14 16:49+0000\n"
+"POT-Creation-Date: 2026-12-24 08:13+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Anthony Guéchoum <a.guechoum@proton.me>, 2025\n"
 "Language-Team: Breton (http://app.transifex.com/widelands/widelands/language/br/)\n"
@@ -7801,7 +7801,7 @@ msgstr "Rizh"
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:249
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:366
 #: ../../../../src/ui/game/summary.cc:118
-#: ../../../../src/ui/shared/chat_panel.cc:451
+#: ../../../../src/ui/shared/chat_panel.cc:452
 msgid "Team"
 msgstr "Skipailh"
 
@@ -10555,12 +10555,12 @@ msgstr "Anv-arveriad:"
 msgid "Recipient"
 msgstr ""
 
-#: ../../../../src/ui/shared/chat_panel.cc:375
-#: ../../../../src/ui/shared/chat_panel.cc:500
+#: ../../../../src/ui/shared/chat_panel.cc:376
+#: ../../../../src/ui/shared/chat_panel.cc:501
 msgid "Unknown Recipient"
 msgstr ""
 
-#: ../../../../src/ui/shared/chat_panel.cc:444
+#: ../../../../src/ui/shared/chat_panel.cc:445
 msgctxt "all_players"
 msgid "All"
 msgstr ""
