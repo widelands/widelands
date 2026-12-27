@@ -23,7 +23,7 @@ msgstr ""
 #. TRANSLATORS: Name of a backup autosave
 #: ../../../../data/campaigns/fri01.wmf/scripting/mission_thread.lua:129
 msgid "The Great Stormflood (Backup Autosave)"
-msgstr "Den enorma stormfloden (Automatisk säkerhetssparning)"
+msgstr "Den stora stormfloden (Automatisk säkerhetssparning)"
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/starting_conditions.lua:8
 msgid "Langeneß"
@@ -80,7 +80,7 @@ msgstr "30 × stock"
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:46
 msgid "30 × Granite"
-msgstr "30 × stenblock"
+msgstr "30 × granit"
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:47
 msgid "10 × Clay"
@@ -136,7 +136,7 @@ msgid ""
 "bakery, a brewery, and another tavern."
 msgstr ""
 "Bygg minst två kornodlingar, en bigård bredvid bärodlingen, ett bageri, ett "
-"bryggeri och ytterligare ett värdshus."
+"bryggeri och ytterligare en krog."
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:72
 msgid "Build an iron mine and a mining infrastructure"
@@ -162,7 +162,7 @@ msgstr "Rekrytera soldater"
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:83
 msgid "Build a barracks, a reindeer farm and a sewing room."
-msgstr "Bygg ett logement, en renuppfödningsplats och en syateljé."
+msgstr "Bygg en kasern, en renuppfödningsplats och en syateljé."
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:88
 msgid "Discover more of the island"
@@ -325,10 +325,9 @@ msgid ""
 "by adding some logs and granite. The roofs are thatched with reed, "
 "naturally. Nothing is better suited to keep the rain out."
 msgstr ""
-"Som alla friser uppför vi våra byggnader mestadels av tegelsten. Vi "
-"förbättrar dem genom att addera några stockar och stenblock. Taken är "
-"naturligtvis täckta av vass. Det finns ingenting bättre för att hålla ute "
-"regnet."
+"Som alla friser bygger vi våra hus främst av tegel. Vi förstärker dem med "
+"stockar och granit. Taken täcks naturligtvis med vass. Ingenting är bättre "
+"på att hålla regnet ute."
 
 #. TRANSLATORS: Hauke – Introduction 3
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:153
@@ -367,11 +366,11 @@ msgid ""
 "rocks, but I don’t see any here. Perhaps these hills contain enough stones "
 "to mine some granite."
 msgstr ""
-"Vår trä- och vassförsörjning är säkrad. Nu måste vi ta tag i vår "
-"tegelstensproduktion. Tegel bränns i tegelbruk av stenblock och lera så vi "
-"behöver först producera dessa varor. På fastlandet brukade vi hugga "
-"stenblock ur klippor, men jag ser inga här. Kanske de här bergen innehåller "
-"tillräckligt mycket sten för att kunna bryta några stenblock."
+"Vår trä- och vassförsörjning är säkrad. Nu måste vi ta hand om "
+"tegelförsörjningen. Tegel bränns i ett tegelbruk av granit och lera, så vi "
+"måste först producera dessa. På fastlandet brukade vi hugga ut granit ur "
+"klippor, men jag ser inga här. Kanske innehåller kullarna tillräckligt med "
+"sten för att bryta granit."
 
 #. TRANSLATORS: Hauke – Introduction 4
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:166
@@ -485,7 +484,7 @@ msgstr ""
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:200
 msgid "Brick Shortages"
-msgstr "Brist på tegelsten"
+msgstr "Brist på tegelstenar"
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:201
 msgid "Build another brick kiln"
@@ -500,11 +499,10 @@ msgid ""
 "in the construction site window so as to resolve the shortage as soon as "
 "possible."
 msgstr ""
-"Jag noterade att vi börjar få slut på tegelsten. Det saktar ner hastigheten "
-"med vilken vi kan uppföra nya byggnader eftersom vi behöver mycket tegelsten"
-" till det. Vi borde verkligen börja bygga ytterligare ett tegelbruk och höja"
-" prioriteten för tegelsten i byggarbetsplatsfönstret till högsta prioritet "
-"så vi kan få fart på produktionen så snart som möjligt."
+"Jag märkte att vi börjar få slut på tegelstenar. Det saktar ner bygget av "
+"våra hus, eftersom vi behöver så mycket tegel. Vi borde bygga ytterligare "
+"ett tegelbruk och ge det högsta prioritet för tegelstenar i "
+"byggarbetsplatsfönstret för att åtgärda bristen så snart som möjligt."
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:204
 msgid ""
@@ -532,10 +530,9 @@ msgid ""
 "in the west to be useful for long-time ware storage."
 msgstr ""
 "Vi utvidgar vårt område allt längre österut och varorna måste transporteras "
-"över längre sträckor. Vi bör bygga lagerbyggnader nära den östra gränsen med"
-" jämna mellanrum och helst lagra byggmaterial i den som ligger längst "
-"österut. Högkvarteret ligger för långt västerut för att vara användbart för "
-"långvarig varulagning."
+"längre sträckor. Vi bör bygga lagerbyggnader med jämna mellanrum nära den "
+"östra gränsen och helst lagra byggmaterial i den som ligger längst österut. "
+"Högkvarteret ligger för långt västerut för långvarig lagring av varor."
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:214
 msgid "Hungry Miners"
@@ -598,9 +595,9 @@ msgid ""
 "happy. Better take precautions – build a second tavern, then consider "
 "enhancing one to a drinking hall."
 msgstr ""
-"Men när gruvorna behöver byggas ut räcker ransonerna inte längre för att "
-"hålla gruvarbetarna nöjda. Som en försiktighetsåtgärd – bygg ett andra "
-"värdshus och överväg sedan att bygga ut ett till gästgiveri."
+"Men när gruvorna behöver uppgraderas räcker ransonerna inte längre för att "
+"hålla gruvarbetarna nöjda. Bygg för säkerhets skull ett andra värdshus och "
+"överväg sedan att bygga ut ett till en dryckeshall."
 
 #. TRANSLATORS: Hauke – better food
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:236
@@ -697,10 +694,10 @@ msgid ""
 "meat as a by-product of fur, and it also trains reindeer to help our "
 "carriers on busy roads."
 msgstr ""
-"Vi kommer förstås att behöva ett logement, men även en renuppfödningsplats "
-"för att producera skinn och en syateljé där vi kan sy klädnader av skinnen. "
-"Som en biprodukt producerar renuppfödningsplatsen även lite kött och den "
-"förser oss också med renar som hjälper våra bärare på vägarna."
+"Vi kommer förstås att behöva en kasern, men även en renuppfödningsplats för "
+"att producera skinn och en syateljé där vi kan sy kläder av skinnen. "
+"Renuppfödningsplatsen ger också lite kött som biprodukt och tränar renar som"
+" hjälper våra bärare på trafikerade vägar."
 
 #. TRANSLATORS: Hauke – recruit 2
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:269
@@ -738,7 +735,7 @@ msgstr "Expansion"
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:279
 msgid ""
 "Our barracks has started working, and we are recruiting new soldiers now."
-msgstr "Våra logement har kommit igång och nu rekryterar vi soldater."
+msgstr "Vår kasern har kommit i gång och nu rekryterar vi soldater."
 
 #. TRANSLATORS: Reebaud – expand
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:282
@@ -889,7 +886,7 @@ msgid ""
 " strewn out over a long distance. Build a third warehouse there which will "
 "store only the food needed for training."
 msgstr ""
-"Vi bör bygga dessa byggnader nära logementet. Som jag redan nämnt är det "
+"Vi bör bygga dessa byggnader nära kasernen. Som jag redan nämnt är det "
 "mycket effektivare att samla alla militära anläggningar i ett rekryterings- "
 "och träningscentrum än att sprida ut dem över ett stort område. Bygg där en "
 "tredje lagerbyggnad som bara lagrar maten som behövs för träningen."
@@ -936,7 +933,7 @@ msgid ""
 "send any soldiers into a battle they will likely lose. I’d prefer to wait a "
 "bit longer until we can certainly beat the enemy without losing soldiers."
 msgstr ""
-"Med all respekt, hövding, var inte så överilad! Fienden är mycket stark och "
+"Med all respekt, hövding, ha inte så bråttom! Fienden är mycket stark och "
 "jag är fortfarande inte övertygad om att vi kan besegra den. Jag vill helst "
 "inte skicka soldater till en strid som de troligen förlorar. Jag vill hellre"
 " vänta tills vi säkert kan besegra fienden utan att förlora soldater."
@@ -1161,5 +1158,5 @@ msgid ""
 " help us build a new home, far from the false God’s vengeful reach…"
 msgstr ""
 "Du har slutfört uppdraget. Du kan nu gå vidare till nästa scenario och "
-"hjälpa oss att bygga ett nytt hem, långt från den falske gudens hämndlystna "
+"hjälpa oss att bygga ett nytt hem, långt utom den falske gudens hämndlystna "
 "räckvidd …"

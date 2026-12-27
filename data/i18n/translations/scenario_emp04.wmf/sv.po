@@ -107,7 +107,7 @@ msgstr ""
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:85
 msgid "Build at least 3 lumberjack’s houses and 2 quarries"
-msgstr "Bygg minst 3 skogshuggarshus och 2 stenbrott"
+msgstr "Bygg minst 3 skogshuggarbostäder och 2 stenbrott"
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:87
 msgid "Quarries and Lumberjacks"
@@ -118,8 +118,8 @@ msgid ""
 "Build at least three new lumberjack’s houses and two new quarries to renew "
 "your building material supply chain."
 msgstr ""
-"Bygg minst tre nya skogshuggarshus och två nya stenbrott för att förnya din "
-"leveranskedja för byggmaterial."
+"Bygg minst tre nya skogshuggarbostäder och två nya stenbrott för att "
+"återställa försörjningskedjan för byggnadsmaterial."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:94
 msgid "Produce fish and rations"
@@ -176,8 +176,8 @@ msgid ""
 "Decide: Either collect 35 sheaves of wheat and 15 amphoras of wine for the "
 "goddess in your headquarters or conquer the monastery."
 msgstr ""
-"Bestäm dig: Antingen samla 35 skärvar vete och 15 amforor vin till gudinnan "
-"i ditt högkvarter eller erövra klostret."
+"Välj mellan att samla 35 kärvar vete och 15 amforor vin åt gudinnan i ditt "
+"högkvarter och att erövra klostret."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:130
 msgid "Train at least 3 heroes"
@@ -216,9 +216,9 @@ msgid ""
 "Make sure you don’t have your half trained soldiers garrisoned in a military"
 " building."
 msgstr ""
-"En träningsplats väljer alltid den bäst lämpade soldat som finns tillgänglig"
-" för träning. Se till att dina halvutbildade soldater inte är stationerade i"
-" en militärbyggnad."
+"En träningsplats väljer alltid den bäst lämpade tillgängliga soldaten för "
+"träning. Se till att dina halvutbildade soldater inte är stationerade i en "
+"militärbyggnad."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:142
 msgid "Produce at least 10 tools"
@@ -304,7 +304,7 @@ msgstr "Mer effektiva träningsbyggnader"
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:193
 msgid "Build a training camp and enhance your arena to a colosseum."
-msgstr "Bygg ett träningsläger och förvandla din arena till ett kolosseum."
+msgstr "Bygg ett träningsläger och uppgradera din arena till ett kolosseum."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:204
 msgid "Home, Sweet Home"
@@ -343,8 +343,8 @@ msgid ""
 "Praise the gods! We just ensured a constant tool supply. Now we should be "
 "able to expand our economy."
 msgstr ""
-"Prisa gudarna! Vi har just säkerställt en konstant tillgång på verktyg. Nu "
-"borde vi kunna expandera vår ekonomi."
+"Prisa gudarna! Vi har just säkerställt en jämn tillgång på verktyg. Nu borde"
+" vi kunna utöka vår ekonomi."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:223
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:622
@@ -465,7 +465,7 @@ msgid ""
 "Ave, Sire! The people and me are so glad to see you returning back home. We "
 "really need some good leadership around here."
 msgstr ""
-"Ave, Min herre! Folket och jag är så glada att se dig återvända hem. Vi "
+"Ave, min herre! Folket och jag är så glada att se dig återvända hem. Vi "
 "behöver verkligen ett bra ledarskap här."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:280
@@ -503,8 +503,8 @@ msgid ""
 " and inability to govern the city."
 msgstr ""
 "Men detta var ett av hans sämsta beslut någonsin. Sekreteraren blev "
-"förblindad av sin nya makt. Hans själviska instinkter var lika hemska som "
-"hans totala dumhet och oförmåga att styra staden."
+"förblindad av sin nya makt. Hans själviskhet och fullständiga oförmåga att "
+"styra staden fick hemska följder."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:292
 msgid ""
@@ -580,10 +580,10 @@ msgid ""
 "of the lumberjacks’ houses and the wells seem also to be inefficient or worn"
 " out."
 msgstr ""
-"Så först och främst behöver vi byggmaterial för att kunna rätta till de "
-"misstag som den ökända sekreteraren har gjort. Jag tycker att vi ska försöka"
-" riva små, improduktiva byggnader för att återvinna byggmaterial från dem "
-"och samla det i vårt högkvarter. Såvitt jag kan se just nu finns det inga "
+"Så först och främst behöver vi byggnadsmaterial för att kunna rätta till de "
+"misstag som den ökände sekreteraren har gjort. Jag tycker att vi ska försöka"
+" riva små, improduktiva byggnader för att återvinna byggnadsmaterial från "
+"dem och samla det i vårt högkvarter. Såvitt jag kan se finns det inga "
 "resurser i närheten av fiskarnas hus och stenbrotten. Alla skogshuggarnas "
 "hus och brunnarna verkar också vara ineffektiva eller slitna."
 
@@ -636,9 +636,9 @@ msgid ""
 "instructions on how to construct and operate farms. Therefore they have zero"
 " productivity and the constructors don’t know how to dismantle them either."
 msgstr ""
-"Denna situation orsakades av det sorgliga faktum att vårt folk förlorade "
-"instruktionerna för hur man bygger och driver gårdar. Därför har de ingen "
-"produktivitet och byggarna vet inte heller hur man river dem."
+"Situationen uppstod på grund av det sorgliga faktum att vårt folk förlorade "
+"instruktionerna för hur man bygger och driver gårdar. Därför producerar de "
+"ingenting, och byggarna vet inte heller hur man river dem."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:339
@@ -647,9 +647,9 @@ msgid ""
 "operation of farms. One older constructor told me that they might have been "
 "concealed in a cave in the hills east of our border."
 msgstr ""
-"Därför måste vi snarast återfå ritningarna för byggandet och driften av "
-"gårdarna. En äldre byggmästare berättade för mig att de kanske gömts i en "
-"grotta i bergen öster om vår gräns."
+"Därför måste vi snarast hitta ritningarna för hur man bygger och driver "
+"gårdar. En äldre byggmästare berättade för mig att de kanske gömts i en "
+"grotta i kullarna öster om vår gräns."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:342
@@ -695,9 +695,9 @@ msgid ""
 " are doing their job, somebody should clear up our road network. They are "
 "leaving us no space to place the buildings that we need."
 msgstr ""
-"Åh, innan jag glömmer det: vi har en annan uppgift att utföra. Medan våra "
-"byggare gör sitt jobb borde någon rensa upp vårt vägnät. Det lämnar oss "
-"inget utrymme att placera de byggnader vi behöver."
+"Åh, innan jag glömmer det, vi har en annan uppgift att utföra. Medan våra "
+"byggare gör sitt jobb borde någon rensa upp vårt vägnät. Vägarna lämnar oss "
+"inget utrymme för de byggnader vi behöver."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:365
 msgid "Amalea is Somewhat Relieved"
@@ -827,9 +827,9 @@ msgid ""
 "behind his experience and expectations. So, I took a close look at our "
 "foresters’ performance."
 msgstr ""
-"En av våra skogsarbetare berättade för mig att återväxten i våra skogar "
-"ligger långt efter hans erfarenhet och förväntningar. Så jag tittade närmare"
-" på våra skogvaktares arbete."
+"En av våra skogshuggare berättade att återväxten i våra skogar ligger långt "
+"under vad han har erfarenhet av och förväntat sig. Jag tittade därför "
+"närmare på hur våra skogsvaktare arbetar."
 
 #. TRANSLATORS: Amalea
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:423
@@ -838,7 +838,7 @@ msgid ""
 " seed is degenerated. For this reason, they need much more time than usual "
 "for planting trees."
 msgstr ""
-"Och vet du vad? De är väldigt gamla. Deras hus och redskap är slitna och "
+"Och vet du vad? De är mycket gamla. Deras hus och redskap är slitna och "
 "deras frön har försämrats. Därför behöver de mycket mer tid än vanligt för "
 "att plantera träd."
 
@@ -850,9 +850,9 @@ msgid ""
 "eventually destroy the old one or at least expel the forester to change "
 "houses."
 msgstr ""
-"Den enda lösningen är att bygga två nya skogvaktarstugor nära våra "
-"skogshuggare. Se till att först bygga en ny skogvaktarstuga och sedan "
-"förstöra den gamla eller åtminstone skicka iväg skogvaktaren så att han "
+"Den enda lösningen är att bygga två nya skogsvaktarstugor nära våra "
+"skogshuggare. Se till att först bygga en ny skogsvaktarstuga och sedan vid "
+"behov förstöra den gamla eller åtminstone avhysa skogsvaktaren så att han "
 "byter hus."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:433
@@ -948,7 +948,7 @@ msgid ""
 msgstr ""
 "Det enda problemet kan vara att det kommer att ta lång tid att samla in alla"
 " varor. Vi kommer framför allt att behöva minska tillförseln till våra "
-"gruvor drastiskt. Detta kommer att innebära en stor nackdel för vår "
+"gruvor drastiskt. Det kommer att bli en stor nackdel för vår "
 "metallproduktion."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:472
@@ -979,7 +979,7 @@ msgid ""
 "an Empire goddess on our souls."
 msgstr ""
 "Dessutom kommer vi att få leva med skuldkänslorna över att ha förstört ett "
-"tempel åt en gudinna från Imperiet."
+"tempel åt en av imperiets gudinnor."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:483
 msgid "Amalea is Very Content"
@@ -1081,9 +1081,9 @@ msgid ""
 "mining shortfalls with charcoal. But be careful to ensure a continuous log "
 "supply afterwards."
 msgstr ""
-"Under tiden kan det vara bra att bygga en kolugn för att kompensera "
-"eventuella brister i gruvdriften med kol. Men se till att det finns en "
-"kontinuerlig tillgång på stockar efteråt."
+"Under tiden kan det vara bra att bygga en kolmila för att kompensera "
+"eventuella brister i gruvdriften med kol. Men se till att det sedan finns en"
+" jämn tillgång på stockar."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:523
 msgid "Amalea is in a Good Mood"
@@ -1190,9 +1190,9 @@ msgid ""
 " lumberjack’s house until we have gained enough building materials by "
 "dismantling the ineffective buildings."
 msgstr ""
-"Därför tog jag mig friheten att begränsa våra nuvarande byggnadsalternativ "
-"till skogshuggarens hus tills vi har fått tillräckligt med byggmaterial "
-"genom att riva de ineffektiva byggnaderna."
+"Därför tog jag mig friheten att begränsa våra byggnadsalternativ till "
+"skogshuggarens hus tills vi har fått tillräckligt med byggmaterial genom att"
+" riva de ineffektiva byggnaderna."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:571
 msgid "Amalea Reminds to Clear Road Network"
@@ -1381,9 +1381,9 @@ msgid ""
 "and train them adequately."
 msgstr ""
 "Min herre, jag medger att detta har visat sig vara en mycket bra affär, även"
-" om vi kunde ha fått planerna mycket tidigare. Hur som helst kommer vi inte "
-"att kunna sluta några avtal med barbarerna, så det är bäst att vi håller "
-"våra soldater på gott humör och tränar dem ordentligt."
+" om vi kunde ha fått ritningarna mycket tidigare. Hur som helst kommer vi "
+"inte att kunna sluta några avtal med barbarerna, så det är bäst att vi "
+"håller våra soldater på gott humör och tränar dem ordentligt."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:659
 msgid "Pride"
@@ -1490,7 +1490,7 @@ msgstr ""
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:708
 msgid "We Just Need Another Hero"
-msgstr "Vi behöver bara en annan hjälte"
+msgstr "Vi behöver bara en hjälte till"
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:709
 msgid "Saledus is in a good mood…"
@@ -1529,7 +1529,7 @@ msgstr ""
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:722
 msgid "We Should Expel The Barbarians"
-msgstr "Vi borde utvisa barbarerna"
+msgstr "Vi borde fördriva barbarerna"
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:723
 msgid "Saledus is excited…"
@@ -1601,7 +1601,7 @@ msgid ""
 "We have to finish them off and regain control over our lands. They shall "
 "regret deeply that they ever came!"
 msgstr ""
-"Vi måste göra slut på dem och återta kontrollen över våra marker. De ska få "
+"Vi måste fördriva dem och återta kontrollen över våra marker. De ska få "
 "ångra bittert att de någonsin kom hit!"
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:760
@@ -1621,7 +1621,7 @@ msgid ""
 msgstr ""
 "Ave, Lutius! Om du vill att vi ska hjälpa dig måste du först dyrka vår "
 "gudinna Vesta. Leverera därför 35 kärvar vete och 15 amforor vin för att "
-"förbereda ett värdigt offer till henne."
+"förbereda ett värdigt offer åt henne."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/texts.lua:768
 msgid "May The Gods Bless You"
@@ -1687,7 +1687,7 @@ msgstr "arbetar"
 #: ../../../../data/campaigns/emp04.wmf/scripting/tribes/farm1/init.lua:49
 msgctxt "empire_building"
 msgid "planting wheat"
-msgstr "planterar vete"
+msgstr "sår vete"
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/tribes/farm1/init.lua:56
 msgctxt "empire_building"
@@ -1709,8 +1709,7 @@ msgctxt "empire_building"
 msgid ""
 "The farmer working at this farm has no cleared soil to plant his seeds."
 msgstr ""
-"Bonden som arbetar på denna gård har ingen röjd mark där han kan plantera "
-"sina frön."
+"Bonden som arbetar på denna gård har ingen röjd mark att så sina frön på."
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/tribes/foresters_house1/init.lua:7
 msgctxt "empire_building"
@@ -1748,8 +1747,8 @@ msgid ""
 "The forester’s house needs free space within the work area to plant the "
 "trees."
 msgstr ""
-"Skogvaktarstugan behöver fritt utrymme inom arbetsområdet för att träd ska "
-"kunna planteras."
+"Skogvaktarstugan behöver fritt utrymme inom arbetsområdet där träden kan "
+"planteras."
 
 #. TRANSLATORS: Purpose helptext for an Empire production site: Lumberjack’s
 #. House
@@ -1845,7 +1844,7 @@ msgstr ""
 #: ../../../../data/campaigns/emp04.wmf/scripting/tribes/mill1/init.lua:7
 msgctxt "empire_building"
 msgid "Mill"
-msgstr "Väderkvarn"
+msgstr "Kvarn"
 
 #: ../../../../data/campaigns/emp04.wmf/scripting/tribes/mill1/init.lua:62
 msgctxt "empire_building"
@@ -1940,5 +1939,5 @@ msgstr "Slut på vatten"
 msgctxt "empire_building"
 msgid "The carrier working at this well can’t find any water in his well."
 msgstr ""
-"Bäraren som arbetar vid denna brunn kan inte få upp något vatten eftersom "
-"brunnen har sinat."
+"Bäraren som arbetar vid denna brunn hittar inget vatten eftersom brunnen har"
+" sinat."

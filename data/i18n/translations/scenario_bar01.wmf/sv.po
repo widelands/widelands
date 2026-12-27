@@ -146,7 +146,7 @@ msgstr "En jägare kan jaga villebråd, medan en viltvårdare förhindrar att de
 msgid ""
 "This is only the first example of a ware which has to be refined before "
 "being used in a secondary building – others will follow."
-msgstr "Det här är bara det första exemplet på en vara som måste förädlas innan den används i en sekundär byggnad – fler följer."
+msgstr "Det här är bara det första exemplet på en vara som måste förädlas innan den används i en annan byggnad. Fler exempel följer."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:68
 msgid "Bake bread"
@@ -163,7 +163,7 @@ msgid ""
 "before it becomes edible. You can obtain water by building a well. For the "
 "best productivity, build it on a spot where your geologists have found a "
 "water source."
-msgstr "Andra sätt att producera mat – olika typer av mat – är fiskare och bondgårdar. Vetet från bondgårdarna måste bearbetas tillsammans med vatten i ett bageri innan det blir ätbart. Du kan skaffa vatten genom att bygga en brunn. För bästa resultat bygger du brunnen på en plats där dina geologer har hittat en vattenkälla."
+msgstr "Andra sätt att producera mat är att fiska och odla. Vetet från gårdarna måste bearbetas tillsammans med vatten i ett bageri innan det blir ätbart. Du kan skaffa vatten genom att bygga en brunn. För bästa resultat bygger du brunnen på en plats där dina geologer har hittat en vattenkälla."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:76
 msgid "Refine your mined resources"
@@ -177,7 +177,7 @@ msgstr "Bygg ett smältverk"
 msgid ""
 "The iron ore your miners dig up is not usable yet – it has to be melted into"
 " iron first."
-msgstr "Järnmalmen som dina gruvarbetare bryter kan ännu inte användas – den måste smältas till järn först"
+msgstr "Järnmalmen som dina gruvarbetare bryter kan ännu inte användas. Den måste först smältas till järn."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:84
 msgid "Enhance buildings and build a micro brewery"
@@ -211,7 +211,7 @@ msgid ""
 "become more advanced workers, who are necessary to operate the enhanced "
 "buildings. Do not enhance a building before you have enough advanced workers"
 " to operate the advanced building!"
-msgstr "Arbetare får erfarenhet genom lyckat arbete. Med tillräcklig erfarenhet blir de mer kvalificerade arbetare som krävs för att driva de uppgraderade byggnaderna. Uppgradera inte en byggnad innan du har nog med kvalificerade arbetare som kan arbeta i den avancerade byggnaden!"
+msgstr "Arbetare får erfarenhet genom att arbeta. Med tillräcklig erfarenhet blir de mer kvalificerade, vilket krävs för att driva de uppgraderade byggnaderna. Uppgradera inte en byggnad innan du har tillräckligt med kvalificerade arbetare som kan arbeta där!"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:91
 msgid ""
@@ -297,7 +297,7 @@ msgid ""
 "The third material necessary for improved buildings is reed, used to cover "
 "roofs. Reed fields are planted by a gardener around his building, the reed "
 "yard."
-msgstr "Det tredje materialet som behövs för förbättrade byggnader är vass, som används för att täcka tak. En trädgårdsmästare planterar vass runt sin byggnad, vassfältet."
+msgstr "Det tredje materialet som behövs för förbättrade byggnader är vass, som används till tak. En trädgårdsmästare planterar vass runt sin byggnad, vassfältet."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:127
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:129
@@ -326,7 +326,7 @@ msgstr "Berättelsen börjar"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:142
 msgid "Thron sighs…"
-msgstr "Thron suckar..."
+msgstr "Thron suckar …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:144
@@ -346,7 +346,7 @@ msgstr "Mina krigare jagar om dagen och vakar om natten – de lyssnar efter lju
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:156
 msgid ""
 "We can see the raging flames that swallow Al’thunran from here, miles away."
-msgstr "Vi kan se de rasande lågor som slukar Al’thunran ända härifrån, flera kilometer bort."
+msgstr "Vi kan se de rasande lågorna som slukar Al’thunran ända härifrån, flera kilometer bort."
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:159
@@ -387,7 +387,7 @@ msgstr "Thron funderar över kriget"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:187
 msgid "Thron is shaking his head…"
-msgstr "Thron skakar på huvudet..."
+msgstr "Thron skakar på huvudet …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:189
@@ -423,7 +423,7 @@ msgstr "Idag tog mina jägare med sig män, kvinnor och små barn till mig. De h
 msgid ""
 "To rise against whoever threatens our very existence, even though it may be "
 "one of your own blood or mind?"
-msgstr "Att resa sig upp mot den som hotar vår existens, även om det skulle vara någon av ditt eget kött och blod?"
+msgstr "Att resa sig mot den som hotar själva vår existens, även om det är någon av ditt eget kött och blod eller delar dina tankar?"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:211
 msgid "Thron is Considering the Future"
@@ -454,7 +454,7 @@ msgstr "Någon kommer fram till dig"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:223
 msgid "An old man says…"
-msgstr "En gammal man säger..."
+msgstr "En gammal man säger …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:225
@@ -486,7 +486,7 @@ msgstr "Rådgivaren"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:235
 msgid "Khantrukh notes…"
-msgstr "Khantrukh noterar..."
+msgstr "Khantrukh noterar …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:237
@@ -517,7 +517,7 @@ msgstr "På natten"
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:250
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:264
 msgid "Thron says…"
-msgstr "Thron säger..."
+msgstr "Thron säger …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:252
@@ -544,7 +544,7 @@ msgid ""
 "Once again, I went up to my father’s tomb, in a sacred grove at the foot of "
 "the great spire of Kal’mavrath. I just stood there and felt neither the "
 "hours pass nor the cold rain pouring down from the darkened sky…"
-msgstr "Än en gång gick jag till min faders grav, i en helig dunge vid foten av Kal’mavraths höga topp. Jag bara stod där och kände varken att timmarna gick eller att regnet föll från skyn, som blev allt mörkare..."
+msgstr "Än en gång gick jag till min faders grav, i en helig dunge vid foten av Kal’mavraths höga topp. Jag bara stod där och märkte varken att timmarna gick eller att det kalla regnet föll från den mörknande skyn …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:269
@@ -559,7 +559,7 @@ msgstr "Häromdagen"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:278
 msgid "Thron says thoughtfully…"
-msgstr "Thron säger eftertänksamt..."
+msgstr "Thron säger eftertänksamt …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:280
@@ -583,7 +583,7 @@ msgstr "Eden"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:289
 msgid "Thron looks furious…"
-msgstr "Thron verkar rasande..."
+msgstr "Thron ser rasande ut …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:291
@@ -612,7 +612,7 @@ msgstr "Din lojala följeslagare"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:300
 msgid "Brave Boldreth steps to your side…"
-msgstr "Den modiga Boldreth kliver fram vid din sida..."
+msgstr "Den modige Boldreth kliver fram vid din sida …"
 
 #. TRANSLATORS: Boldreth
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:302
@@ -625,7 +625,7 @@ msgstr "Så du vill förbereda oss inför en lång vistelse i dessa skogar, Thro
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:308
 msgid "Khantrukh joins in…"
-msgstr "Khantrukh blandar sig i..."
+msgstr "Khantrukh lägger sig i …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:310
@@ -655,12 +655,12 @@ msgstr "Khantrukh knorrar..."
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:327
 msgid "Old man? Disrespectful youth!"
-msgstr "Gammal man? Respektlösa ungdom!"
+msgstr "Gammal man? Vilken respektlös ungdom!"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:333
 msgid "Khantrukh nods satisfied…"
-msgstr "Khantrukh nickar nöjt..."
+msgstr "Khantrukh nickar nöjt …"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:334
 msgid "At last! These rocks should last for a while."
@@ -668,7 +668,7 @@ msgstr "Äntligen! Dessa klippor borde räcka ett tag."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:339
 msgid "Boldreth exclaims…"
-msgstr "Boldreth utbrister..."
+msgstr "Boldreth utbrister …"
 
 #. TRANSLATORS: Boldreth
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:341
@@ -703,7 +703,7 @@ msgstr "Det kanske till och med räcker för att …"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:360
 msgid "Khantrukh interrupts…"
-msgstr "Khantrukh avbryter..."
+msgstr "Khantrukh avbryter …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:362
@@ -716,7 +716,7 @@ msgstr "Det är förstås sant, men vi får tänka på det senare, för nu finns
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:368
 msgid "Boldreth nods…"
-msgstr "Boldreth nickar..."
+msgstr "Boldreth nickar …"
 
 #. TRANSLATORS: Boldreth
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:370
@@ -733,7 +733,7 @@ msgstr "Det verkar finnas många djur i skogarna här – vi kan ju alltid jaga 
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:379
 msgid "The elder jumps into the air…"
-msgstr "Den gamle hoppar upp i luften..."
+msgstr "Den gamle hoppar upp i luften …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:381
@@ -750,7 +750,7 @@ msgstr "Norr om det mäktiga berget finns en stor slätt. Skulle vi inte kunna n
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:390
 msgid "Boldreth cheers up…"
-msgstr "Boldreth muntrar upp sig..."
+msgstr "Boldreth muntrar upp sig …"
 
 #. TRANSLATORS: Boldreth
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:392
@@ -766,7 +766,7 @@ msgstr "Jag lovar dig att innan solen går ner i kväll kommer du att få en fan
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:400
 msgid "Khantrukh gazes over the plains…"
-msgstr "Khantrukh blickar ut över slätten..."
+msgstr "Khantrukh blickar ut över slätten …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:402
@@ -782,7 +782,7 @@ msgstr "En vacker morgon"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:407
 msgid "Thron recognizes…"
-msgstr "Thron känner igen..."
+msgstr "Thron inser …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:409
@@ -797,11 +797,11 @@ msgstr "En krog öppnade för vårt folk igår. Även om jag inte känner för a
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:412
 msgid ""
 "Maybe we actually are slowly creating a place here which we can… call home."
-msgstr "Kanske skapar vi verkligen sakta men säkert en plats här som vi kan... kalla vårt hem."
+msgstr "Kanske skapar vi verkligen sakta men säkert en plats här som vi kan … kalla vårt hem."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:417
 msgid "Boldreth remarks…"
-msgstr "Boldreth påpekar..."
+msgstr "Boldreth påpekar …"
 
 #. TRANSLATORS: Boldreth
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:419
@@ -815,7 +815,7 @@ msgstr "Nu när vi har både gruvor och nog med mat för att hålla dem igång b
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:425
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:476
 msgid "Khantrukh speaks…"
-msgstr "Khantrukh talar..."
+msgstr "Khantrukh talar …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:427
@@ -834,7 +834,7 @@ msgstr "Det är förstås mörkt och kallt nere i sådana djup, och bara ett få
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:436
 msgid "Boldreth seems concerned…"
-msgstr "Boldreth verkar bekymrad..."
+msgstr "Boldreth verkar bekymrad …"
 
 #. TRANSLATORS: Boldreth
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:438
@@ -851,7 +851,7 @@ msgstr "Vi behöver en trähärdare, och det omedelbart!"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:447
 msgid "Boldreth smiles…"
-msgstr "Boldreth ler..."
+msgstr "Boldreth ler …"
 
 #. TRANSLATORS: Boldreth
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:449
@@ -870,7 +870,7 @@ msgstr "Fast det skulle ju inte skada att samla på sig lite murbruk inför fram
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:458
 msgid "Khantrukh steps in…"
-msgstr "Khantrukh kliver in..."
+msgstr "Khantrukh kliver in …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:460
@@ -889,7 +889,7 @@ msgstr "Vi måste göra något åt det här!"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:469
 msgid "Khantrukh seems relieved…"
-msgstr "Khantrukh verkar lättad..."
+msgstr "Khantrukh verkar lättad …"
 
 #. TRANSLATORS: Khantrukh
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:471
@@ -917,7 +917,7 @@ msgid ""
 "They are amazing animals: The ox is as swift as a human being while being "
 "much stronger and very frugal: all we need is wheat and water to breed them "
 "and they will do their work on the roads loyally and reliably."
-msgstr "De är fantastiska djur. Oxen är lika snabb som en människa, medan den är mycket starkare och väldigt resurssnål. Allt vi behöver för aveln är vete och vatten, sedan gör de sitt jobb på vägarna lojalt och pålitligt."
+msgstr "De är fantastiska djur. Oxen är lika snabb som en människa men mycket starkare och väldigt resurssnål. Allt vi behöver för aveln är vete och vatten. Sedan gör oxarna sitt jobb på vägarna lojalt och pålitligt."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:487
 msgid "Mission Complete"
@@ -927,7 +927,7 @@ msgstr "Uppdrag slutfört"
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:503
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:526
 msgid "Thron speaks…"
-msgstr "Thron talar..."
+msgstr "Thron talar …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:490
@@ -948,7 +948,7 @@ msgstr "När jag såg mig omkring såg jag ansikten fyllda av tro, som litade p�
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:496
 msgid "The news he brought changed everything…"
-msgstr "Nyheterna han kom med förändrade allting..."
+msgstr "Nyheterna han kom med förändrade allting …"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:497
 msgid "Victory"
@@ -958,7 +958,7 @@ msgstr "Seger"
 msgid ""
 "You have completed this mission. You may continue playing if you wish, "
 "otherwise move on to the next mission."
-msgstr "Du har slutfört det här uppdraget. Du kan fortsätta spela om du vill. Annars går du vidare till nästa uppdrag."
+msgstr "Du har slutfört det här uppdraget. Du kan fortsätta spela om du vill, annars kan du gå vidare till nästa uppdrag."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:502
 msgid "One Full Moon Night"
@@ -986,7 +986,7 @@ msgstr "Ännu en kall dag"
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:513
 msgid "Thron looks worried…"
-msgstr "Thron verkar bekymrad..."
+msgstr "Thron ser bekymrad ut …"
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:515
@@ -994,7 +994,7 @@ msgid ""
 "The winter is upon us. Many of us are suffering from the cold, yet we must "
 "endure. The day we may return cannot be far anymore – it must not be far "
 "anymore."
-msgstr "Vintern är över oss. Många av oss lider av kylan, men vi måste härda ut. Dagen för vår återvändo kan inte vara långt borta nu – den får inte vara långt borta nu."
+msgstr "Vintern är här. Många av oss lider av kylan, men vi måste härda ut. Dagen då vi får återvända kan inte vara långt borta nu – den får inte vara långt borta nu."
 
 #. TRANSLATORS: Thron
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:518

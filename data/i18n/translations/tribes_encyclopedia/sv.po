@@ -192,7 +192,7 @@ msgctxt "amazons_ware"
 msgid ""
 "The Amazons use granite for making some tools as well. It is produced by the"
 " stonecutters and in stone mines."
-msgstr "Amazonerna använder också granit för att tillverka vissa verktyg. Graniten bryts av stenhuggare och i stenbrott."
+msgstr "Amazonerna använder också granit för att tillverka vissa verktyg. Graniten bryts av stenhuggare och i gruvor."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Quartz, part 1
 #: ../../../../data/tribes/initialization/amazons/units.lua:114
@@ -275,7 +275,7 @@ msgid ""
 "Cassava roots are a special kind of root produced at cassava plantations. "
 "The Amazons like their strong taste for making bread and they also feed "
 "their tapirs with them."
-msgstr "Kassava-rötter är en speciell sorts rot som odlas på kassava-plantager. Amazonasborna uppskattar deras starka smak när de bakar bröd och de matar även sina tapirer med dem."
+msgstr "Kassavarötter är en sorts rot som odlas på kassavaplantager. Amazonerna uppskattar deras kraftiga smak när de bakar bröd och använder dem även som foder åt sina tapirer."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Cocoa Beans
 #: ../../../../data/tribes/initialization/amazons/units.lua:204
@@ -309,7 +309,7 @@ msgid ""
 "the food preserver to prepare rations for the workers digging for gold dust "
 "and granite. It is also consumed at the training sites (training glade and "
 "warriors’ gathering) and for recruiting new soldiers."
-msgstr "Fisk är en av Amazonernas två viktigaste livsmedelsresurser. Den används av livsmedelsförvararen för att tillaga ransoner till arbetarna som gräver efter guldstoft och granit. Den konsumeras också på träningsplatserna (träningsgläntan och krigarnas samlingsplats) och vid rekryteringen av nya soldater."
+msgstr "Fisk är en av amazonernas två viktigaste livsmedelsresurser. Den används för att tillaga ransoner åt arbetarna som gräver efter guldstoft och granit. Den förbrukas också på träningsplatserna (träningsgläntan och krigarnas samlingsplats) och vid rekrytering av nya soldater."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Meat, part 1
 #: ../../../../data/tribes/initialization/amazons/units.lua:246
@@ -334,7 +334,7 @@ msgctxt "amazons_ware"
 msgid ""
 "A small bite to keep the workers digging for gold dust and granite strong "
 "and working. The scout also consumes rations on her scouting trips."
-msgstr "En liten tugga för att hålla arbetarna som gräver efter guldstoft och granit starka och arbetande. Scouten äter också matbitar under sina upptäcktsfärder."
+msgstr "En liten matbit som ger arbetarna som gräver efter guldstoft och granit kraft att fortsätta arbeta. Spejaren äter också ransoner under sina upptäcktsfärder."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Ration, part 2
 #: ../../../../data/tribes/initialization/amazons/units.lua:261
@@ -498,7 +498,7 @@ msgstr "Stenbägare används för att tvätta guld och smälta guldstoft."
 #: ../../../../data/tribes/initialization/amazons/units.lua:422
 msgctxt "amazons_ware"
 msgid "Firestones are used to light the fires of charcoal kilns and furnaces."
-msgstr "Firestones används för att tända eld i kolugnar och smältugnar."
+msgstr "Eldstenar används för att tända eld i kolugnar och smältugnar."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Wooden Spear, part 1
 #: ../../../../data/tribes/initialization/amazons/units.lua:433
@@ -513,7 +513,7 @@ msgstr "Detta spjut är det grundläggande vapnet i Amazons militära system. De
 #: ../../../../data/tribes/initialization/amazons/units.lua:435
 msgctxt "amazons_ware"
 msgid "It is used by the Amazon hunter-gatherers as well."
-msgstr "Den används även av Amazonas jägare-samlare."
+msgstr "Den används också av amazonernas jägare och samlare."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Stone Tipped Spear
 #: ../../../../data/tribes/initialization/amazons/units.lua:449
@@ -633,7 +633,7 @@ msgstr "Tapirer hjälper till att transportera föremål längs trafikerade väg
 #: ../../../../data/tribes/initialization/amazons/units.lua:599
 msgctxt "amazons_worker"
 msgid "Breeds tapirs for adding them to the transportation system."
-msgstr "Uppfödning av tapirer för att lägga till dem i transportsystemet."
+msgstr "Föder upp tapirer som kan hjälpa till med transporterna."
 
 #. TRANSLATORS: Helptext for an Amazon worker: Stonecutter
 #: ../../../../data/tribes/initialization/amazons/units.lua:609
@@ -665,7 +665,7 @@ msgstr "Planterar träd."
 #: ../../../../data/tribes/initialization/amazons/units.lua:637
 msgctxt "amazons_worker"
 msgid "Plants special trees: ironwood, rubber and balsa."
-msgstr "Växter speciella träd: järnträ, gummi och balsa."
+msgstr "Planterar sällsynta träd: järnvedsträd, gummiträd och balsaträd."
 
 #. TRANSLATORS: Helptext for an Amazon worker: Liana Cutter
 #: ../../../../data/tribes/initialization/amazons/units.lua:644
@@ -719,7 +719,7 @@ msgstr "Odlar vilt eller fisk."
 #: ../../../../data/tribes/initialization/amazons/units.lua:706
 msgctxt "amazons_worker"
 msgid "Discovers resources for mining."
-msgstr "Upptäck resurser för gruvdrift."
+msgstr "Upptäcker resurser för gruvdrift."
 
 #. TRANSLATORS: Helptext for an Amazon worker: Gold Digger
 #: ../../../../data/tribes/initialization/amazons/units.lua:713
@@ -849,7 +849,7 @@ msgstr "Detta balsaträd är redo att skördas av en mästerskogshuggare. Andra 
 #: ../../../../data/tribes/initialization/amazons/units.lua:970
 #: ../../../../data/tribes/initialization/amazons/units.lua:998
 msgid "This ironwood tree has just been planted."
-msgstr "Detta järnträd har just planterats."
+msgstr "Det här järnvedsträdet har just planterats."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Ironwood Tree Pole
 #: ../../../../data/tribes/initialization/amazons/units.lua:921
@@ -857,7 +857,7 @@ msgstr "Detta järnträd har just planterats."
 #: ../../../../data/tribes/initialization/amazons/units.lua:977
 #: ../../../../data/tribes/initialization/amazons/units.lua:1005
 msgid "This ironwood tree is growing."
-msgstr "Detta järnträd växer."
+msgstr "Det här järnvedsträdet växer."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Ironwood Tree Mature
 #: ../../../../data/tribes/initialization/amazons/units.lua:928
@@ -865,7 +865,7 @@ msgstr "Detta järnträd växer."
 #: ../../../../data/tribes/initialization/amazons/units.lua:984
 #: ../../../../data/tribes/initialization/amazons/units.lua:1012
 msgid "This ironwood tree is fully grown. Lianas can be gathered from it."
-msgstr "Detta järnträd är fullvuxet. Lianer kan samlas in från det."
+msgstr "Det här järnvedsträdet är fullvuxet. Lianer kan samlas in från det."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Ironwood Tree Old
 #: ../../../../data/tribes/initialization/amazons/units.lua:935
@@ -875,7 +875,7 @@ msgstr "Detta järnträd är fullvuxet. Lianer kan samlas in från det."
 msgid ""
 "This ironwood tree is ready for harvesting ironwood by a master woodcutter. "
 "Other tribes can harvest it for normal logs."
-msgstr "Detta järnträd är redo att skördas av en mästerskogshuggare. Andra stammar kan skörda det för vanliga stockar."
+msgstr "Det här järnvedsträdet är redo att avverkas för järnved av en mästerskogshuggare. Andra stammar kan fälla det för vanliga stockar."
 
 #. TRANSLATORS: Helptext for an Amazon immovable: Rubber Tree Sapling
 #: ../../../../data/tribes/initialization/amazons/units.lua:1026
@@ -1035,7 +1035,7 @@ msgstr "Det finns bara lite guld här."
 #: ../../../../data/tribes/initialization/amazons/units.lua:1242
 msgid ""
 "Granite is a basic building material and can be dug up by a stone mine."
-msgstr "Granit är ett grundläggande byggmaterial och kan brytas i en stenbrott."
+msgstr "Granit är ett grundläggande byggmaterial och kan brytas i en stengruva."
 
 #. TRANSLATORS: Helptext for an Amazon resource indicator: Stones, part 2
 #: ../../../../data/tribes/initialization/amazons/units.lua:1222
@@ -1099,7 +1099,7 @@ msgctxt "amazons_building"
 msgid ""
 "Serves as a base for overseas colonization and trade. Also stores your "
 "soldiers, wares and tools."
-msgstr "Fungerar som bas för utländsk kolonisering och handel. Lagrar även dina soldater, varor och verktyg."
+msgstr "Fungerar som bas för kolonisering och handel över havet. Lagrar även dina soldater, varor och verktyg."
 
 #. TRANSLATORS: Note helptext for an Amazon warehouse: Port
 #: ../../../../data/tribes/initialization/amazons/units.lua:1282
@@ -1126,7 +1126,7 @@ msgstr "Skär ut råa granitbitar ur stenar i närheten."
 #: ../../../../data/tribes/initialization/amazons/units.lua:1302
 msgctxt "amazons_building"
 msgid "The stonecutter’s hut needs rocks to cut within the work area."
-msgstr "Stenhuggarnas hydda behöver stenar att hugga i arbetsområdet."
+msgstr "Stenbrytarkojan behöver stenar att hugga i arbetsområdet."
 
 #. TRANSLATORS: Performance helptext for an Amazon production site:
 #. Stonecutter's Hut, part 1
@@ -1135,7 +1135,7 @@ msgctxt "amazons_building"
 msgid ""
 "This building can produce one granite between %1$s and %2$s, depending on "
 "how far the stonecutter has to walk."
-msgstr "Denna byggnad kan producera mellan %1$s och %2$s granit, beroende på hur långt stenhuggaren måste gå."
+msgstr "Den här byggnaden kan producera en enhet granit mellan %1$s och %2$s, beroende på hur långt stenbrytaren måste gå."
 
 #. TRANSLATORS: Performance helptext for an Amazon production site:
 #. Stonecutter's Hut, part 2
@@ -1191,7 +1191,7 @@ msgstr "Fäller träd i omgivningen och bearbetar dem till stockar."
 #: ../../../../data/tribes/initialization/amazons/units.lua:1317
 msgctxt "amazons_building"
 msgid "The woodcutter’s hut needs trees to fell within the work area."
-msgstr "Skogshuggarnas stuga behöver träd att fälla inom arbetsområdet."
+msgstr "Skogshuggarkojan behöver träd att fälla inom arbetsområdet."
 
 #. TRANSLATORS: Performance helptext for an Amazon production site:
 #. Woodcutter's Hut, part 1
@@ -1259,7 +1259,7 @@ msgid ""
 "This building can produce one meat or one fish between %1$s and %2$s, "
 "depending on how far the hunter-gatherer has to walk. If both kinds of food "
 "are available, then one of each kind is produced between %3$s and %4$s."
-msgstr "Denna byggnad kan producera en köttportion eller en fisk mellan %1$s och %2$s, beroende på hur långt jägare-samlaren måste gå. Om båda typerna av mat är tillgängliga produceras en av varje sort mellan %3$s och %4$s."
+msgstr "Den här byggnaden kan ge en portion kött eller en fisk mellan %1$s och %2$s, beroende på hur långt jägaren och samlaren måste gå. Om båda sorterna finns produceras en av varje mellan %3$s och %4$s."
 
 #. TRANSLATORS: Lore author helptext for an Amazon production site: Liana
 #. Cutter's Hut
@@ -1324,7 +1324,7 @@ msgstr "Vattenhämtaren behöver öppet vatten inom arbetsområdet. Dina arbetar
 #: ../../../../data/tribes/initialization/amazons/units.lua:1388
 msgctxt "amazons_building"
 msgid "Roads and trees along the shoreline block drawing water."
-msgstr "Vägar och träd längs strandlinjen hindrar vatten från att rinna ut."
+msgstr "Vägar och träd längs strandlinjen hindrar vattenhämtningen."
 
 #. TRANSLATORS: Performance helptext for an Amazon production site: Water
 #. Gatherer's Hut, part 1
@@ -1545,7 +1545,7 @@ msgstr "Om denna byggnad är fullt utrustad och alla klänningar, stövlar och r
 #: ../../../../data/tribes/initialization/amazons/units.lua:1509
 msgctxt "amazons_building"
 msgid "Burns logs into charcoal."
-msgstr "Brännar ved till kol."
+msgstr "Bränner ved till träkol."
 
 #. TRANSLATORS: Performance helptext for an Amazon production site: Charcoal
 #. Kiln
@@ -1570,7 +1570,7 @@ msgctxt "amazons_building"
 msgid ""
 "If all needed wares are delivered in time, this building can produce one "
 "bread in %s on average."
-msgstr "Om alla nödvändiga varor levereras i tid kan denna byggnad producera ett bröd i genomsnitt var %s."
+msgstr "Om alla nödvändiga varor levereras i tid kan byggnaden i genomsnitt baka ett bröd på %s."
 
 #. TRANSLATORS: Purpose helptext for an Amazon production site: Chocolate
 #. Brewery
@@ -1760,7 +1760,7 @@ msgctxt "amazons_building"
 msgid ""
 "The stone mine can produce one slab of each kind of stone in %s on average "
 "if the supply with rations is steady and the mine is not worn out."
-msgstr "Stenbrottet kan i genomsnitt producera en platta av varje sorts sten i %s om tillgången på ransoner är stabil och gruvan inte är utsliten."
+msgstr "Stengruvan kan i genomsnitt producera en platta av varje sorts sten på %s om tillgången på ransoner är stabil och gruvan inte är utsliten."
 
 #. TRANSLATORS: Purpose helptext for an Amazon production site: Gold Digger
 #. Dwelling
@@ -1833,7 +1833,7 @@ msgid ""
 "soldier to the first level in evade or health, or both defense levels in "
 "%1$s on average. The rest of evade and health levels are trained in %2$s "
 "each."
-msgstr "Om alla nödvändiga varor levereras i tid kan en träningsglänta i genomsnitt träna en soldat till första nivån i parering eller hälsa, eller båda försvarsnivåerna i %1$s. Resten av parering- och hälsonivåerna tränas i %2$s vardera."
+msgstr "Om alla nödvändiga varor levereras i tid kan en träningsglänta i genomsnitt träna en soldat till första nivån i parering eller hälsa, eller till båda försvarsnivåerna, på %1$s. Återstående parerings- och hälsonivåer tar i genomsnitt %2$s vardera."
 
 #. TRANSLATORS: Purpose helptext for an Amazon military site: Patrol Post
 #. TRANSLATORS: Purpose helptext for an Amazon military site: Treetop Sentry
@@ -1884,7 +1884,7 @@ msgstr "Du kan bara bygga denna byggnad ovanpå ett träd."
 #: ../../../../data/tribes/initialization/amazons/units.lua:1731
 msgctxt "amazons_building"
 msgid "Builds ferries."
-msgstr "Byggar färjor."
+msgstr "Bygger färjor."
 
 #. TRANSLATORS: Note helptext for an Amazon production site: Ferry Yard, part
 #. 1
@@ -1939,7 +1939,7 @@ msgctxt "amazons_building"
 msgid ""
 "Constructs ships that are used for overseas colonization and for trading "
 "between ports."
-msgstr "Byggar fartyg som används för utomeuropeisk kolonisering och för handel mellan hamnar."
+msgstr "Bygger skepp som används för kolonisering över haven och för handel mellan hamnar."
 
 #. TRANSLATORS: Note helptext for an Amazon production site: Shipyard, part 1
 #. TRANSLATORS: Note helptext for an Atlantean production site: Shipyard, part
@@ -2053,7 +2053,7 @@ msgid ""
 "A building is being dismantled at this dismantle site, returning some of the"
 " resources that were used during this building’s construction to your "
 "tribe’s stores."
-msgstr "En byggnad rivs på denna rivningsplats, vilket återför en del av de resurser som användes vid byggandet av denna byggnad till din stam."
+msgstr "En byggnad demonteras på denna plats. En del av resurserna som användes för att bygga den återförs till stammens förråd."
 
 #. TRANSLATORS: This Amazonian warehouse is named after a town in the Amazon
 #. Basin
@@ -3214,7 +3214,7 @@ msgstr "Yora"
 #: ../../../../data/tribes/initialization/amazons/units.lua:2135
 msgctxt "amazons"
 msgid "Worker missing"
-msgstr "Arbetare saknad"
+msgstr "Arbetare saknas"
 
 #. TRANSLATORS: Productivity label on an Amazon building if there is 1 worker
 #. coming
@@ -3309,7 +3309,7 @@ msgstr "Atlanterna använder stockar även för att göra plankor, vilka använd
 #: ../../../../data/tribes/initialization/empire/units.lua:136
 msgctxt "ware"
 msgid "Planks are an important building material."
-msgstr "Plankor är viktigt byggnadsmaterial."
+msgstr "Plankor är ett viktigt byggmaterial."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Planks, part 2
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:458
@@ -3332,7 +3332,7 @@ msgid ""
 "Spider silk is produced by spiders, which are bred by spider farms. It can "
 "be processed into spidercloth or tabards in a weaving mill, or used to make "
 "tools in the toolsmithy."
-msgstr "Spindeltråd produceras av spindlar som odlas på spindelodlingar. Den kan bearbetas till spindelduk eller tabarder i en vävfabrik, eller användas för att tillverka verktyg i verktygssmedjan."
+msgstr "Spindeltråd produceras av spindlar som föds upp på spindelodlingar. Den kan bearbetas till spindelväv eller tabarder i ett väveri eller användas för att tillverka verktyg i verktygssmedjan."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Spidercloth
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:479
@@ -3358,7 +3358,7 @@ msgctxt "atlanteans_ware"
 msgid ""
 "As no Atlantean likes raw fish, smoking it in a smokery is the most common "
 "way to make it edible."
-msgstr "Eftersom ingen Atlant tycker om rå fisk är rökning i ett rökeri det vanligaste sättet att få den ätbar."
+msgstr "Eftersom atlanterna inte tycker om rå fisk är rökning i ett rökeri det vanligaste sättet att göra den ätbar."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Meat, part 1
 #. TRANSLATORS: Helptext for a Barbarian ware: Meat, part 1
@@ -3421,7 +3421,7 @@ msgid ""
 "Blackroots are a special kind of root produced at blackroot farms and "
 "processed in mills. The Atlanteans like their strong taste and use their "
 "flour for making bread."
-msgstr "Svartrötter är en speciell sorts rot som odlas i svartrosodlingar och förädlas i kvarnar. Atlanterna tycker om rötternas starka smak och använder dess mjöl i sitt bröd."
+msgstr "Svartrötter är en sorts rot som odlas på svartrotsodlingar och bearbetas i kvarnar. Atlanterna tycker om deras kraftiga smak och använder mjölet för att baka bröd."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Blackroot Flour
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:566
@@ -3438,7 +3438,7 @@ msgid ""
 "This tasty bread is made in bakeries out of cornmeal, blackroot flour and "
 "water. It is appreciated as basic food by miners, scouts and soldiers in "
 "training sites (labyrinth and dungeon)."
-msgstr "Detta välsmakande bröd bakas i bagerier av majsmjöl, svartrotsmjöl och vatten. Det uppskattas som basföda för gruvarbetare, spanare och soldater i träningsanläggningar (labyrint och fånghåla)."
+msgstr "Detta välsmakande bröd bakas i bagerier av majsmjöl, svartrotsmjöl och vatten. Det uppskattas som basföda av gruvarbetare, spejare och soldater på träningsanläggningar (labyrint och fängelsehåla)."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Quartz
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:587
@@ -3454,7 +3454,7 @@ msgctxt "atlanteans_ware"
 msgid ""
 "These wonderful diamonds are used to build some exclusive buildings. They "
 "are mined in a crystal mine."
-msgstr "Dessa underbara diamanter används för att bygga några exklusiva byggnadstyper. De utvinns i en kristallgruvorna."
+msgstr "Dessa vackra diamanter används för att bygga några exklusiva byggnader. De bryts i en kristallgruva."
 
 #. TRANSLATORS: Helptext for an Atlantean ware: Coal, part 1
 #. TRANSLATORS: Helptext for a Barbarian ware: Coal, part 1
@@ -3906,13 +3906,13 @@ msgstr "Arbetar långt ner i gruvorna för att bryta kol, järnmalm, guldmalm el
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1066
 msgctxt "atlanteans_worker"
 msgid "Burns coal."
-msgstr "Bränner kol."
+msgstr "Framställer träkol av ved."
 
 #. TRANSLATORS: Helptext for an Atlantean worker: Smelter
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1073
 msgctxt "atlanteans_worker"
 msgid "Smelts ores into metal."
-msgstr "Förädlar malm till metall."
+msgstr "Smälter malm till metall."
 
 #. TRANSLATORS: Helptext for an Atlantean worker: Toolsmith
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1083
@@ -3955,7 +3955,7 @@ msgstr "Framställer rustningar till soldaterna."
 msgctxt "atlanteans_worker"
 msgid ""
 "Scouts like Scotty the scout scouting unscouted areas in a scouty fashion."
-msgstr "Utforskar okända områden."
+msgstr "Spejaren utforskar områden som ännu inte har kartlagts."
 
 #. TRANSLATORS: Helptext for an Atlantean resource indicator: Water
 #. TRANSLATORS: Helptext for a Barbarian resource indicator: Water
@@ -4153,7 +4153,7 @@ msgstr "Det finns många ädelstenar här."
 #: ../../../../data/tribes/initialization/frisians/units.lua:1515
 msgid ""
 "This tree is only planted by the Amazon tribe but can be harvested for logs."
-msgstr "Detta träd planteras endast av Amazonasstammarna, men kan avverkas för timmer."
+msgstr "Bara amazonernas stam planterar detta träd, men alla stammar kan avverka det för timmer."
 
 #. TRANSLATORS: Purpose helptext for an Atlantean warehouse: Headquarters
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1432
@@ -4179,7 +4179,7 @@ msgstr "Vi har grundat denna nya koloni, gå nu med Satul och gör ditt bästa f
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1438
 msgctxt "atlanteans_building"
 msgid "Priest of Satul inaugurating you as leader of the Atleantean tribe"
-msgstr "Prästen i Satul inviger dig som ledare för Atleantean-stammen"
+msgstr "Prästen i Satul inviger dig som ledare för den atlantiska stammen"
 
 #. TRANSLATORS: Purpose helptext for an Atlantean warehouse: Warehouse
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1446
@@ -4226,7 +4226,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "This is the building where expeditions will be equipped to boldly go and "
 "find new shores."
-msgstr "Det här är byggnaden där expeditioner kommer att utrustas för att djärvt ge sig ut och upptäcka nya kuster."
+msgstr "Det här är byggnaden där expeditioner utrustas för att modigt ge sig av och upptäcka nya kuster."
 
 #. TRANSLATORS: Note lore_autor for an Atlantean production site: Port
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1466
@@ -4409,7 +4409,7 @@ msgstr "Skogsvaktaren planterar ett träd mellan %1$s och %2$s, beroende på hur
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1544
 msgctxt "atlanteans_building"
 msgid "Fishes on the coast near the fisher’s house."
-msgstr "Fiskar längs med kusten i anslutning till fiskestugan."
+msgstr "Fiskar längs kusten intill fiskestugan."
 
 #. TRANSLATORS: Note helptext for an Atlantean production site: Fisher's
 #. House, part 1
@@ -4553,7 +4553,7 @@ msgstr "Denna byggnad kan producera mellan %1$s och %2$s kött, beroende på hur
 #: ../../../../data/tribes/initialization/frisians/units.lua:1687
 msgctxt "building"
 msgid "Draws water out of the deep."
-msgstr "Förser dig med vatten."
+msgstr "Hämtar vatten från djupet."
 
 #. TRANSLATORS: Note helptext for an Atlantean production site: Well
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1616
@@ -4617,7 +4617,7 @@ msgstr "Nej, vi kan inte spinna guldtråd av halm. Vi behöver riktigt guld. Vil
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1639
 msgctxt "atlanteans_building"
 msgid "Painted on a gold spinning mill without supplies"
-msgstr "Målad på en guldspinneri utan förnödenheter"
+msgstr "Avbildat på ett guldspinneri utan förnödenheter"
 
 #. TRANSLATORS: Performance helptext for an Atlantean production site: Gold
 #. Spinning Mill
@@ -4704,7 +4704,7 @@ msgstr "Våra sågverk är konstruerade för att vara enkla att använda, men ä
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1677
 msgctxt "atlanteans_building"
 msgid "Askadus, Inventor of the vertical axis windmill"
-msgstr "Askadus, uppfinnaren av vindkraftverket med vertikal axel"
+msgstr "Askadus, uppfinnaren av väderkvarnen med vertikal axel"
 
 #. TRANSLATORS: Performance helptext for an Atlantean production site: Sawmill
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1679
@@ -4719,7 +4719,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "Smokes meat and fish to feed the scouts and miners and to train soldiers in "
 "the dungeon and labyrinth."
-msgstr "Röker kött och fisk för att mätta spanarna och gruvarbetarna och för att träna soldaterna i fängelsehålan och labyrinten."
+msgstr "Röker kött och fisk för att förse spejarna och gruvarbetarna med mat och för att träna soldater i fängelsehålan och labyrinten."
 
 #. TRANSLATORS: Lore helptext for an Atlantean production site:  Smokery
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1688
@@ -4753,7 +4753,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "Grinds blackroots and corn to produce blackroot flour and cornmeal, "
 "respectively."
-msgstr "Maler svartrötter och majs till svartrotsmjöl och majsmjöl."
+msgstr "Maler svartrötter och majs till svartrotsmjöl respektive majsmjöl."
 
 #. TRANSLATORS: Note helptext for an Atlantean production site: Mill
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1702
@@ -4775,7 +4775,7 @@ msgstr "Vi uppfann denna vertikala axeldesign först, sågverket kopierade bara 
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1706
 msgctxt "atlanteans_building"
 msgid "Miller arguing with a sawyer"
-msgstr "Miller grälar med en sågare"
+msgstr "En mjölnare grälar med en sågare"
 
 #. TRANSLATORS: Performance helptext for an Atlantean production site: Mill
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1708
@@ -4813,7 +4813,7 @@ msgstr "Du kan inte jämföra vårt bröd med något från de andra stammarna. D
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1723
 msgctxt "atlanteans_building"
 msgid "Head of the bakers’ guild"
-msgstr "Ordförande för bagarskået"
+msgstr "Bagarskråets ordförande"
 
 #. TRANSLATORS: Performance helptext for an Atlantean production site: Bakery
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1725
@@ -4890,7 +4890,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "We learned the smelting from our forefathers, a basic craftsmanship taming "
 "the fire and the ore into pure metals."
-msgstr "Vi lärde oss smältningen av våra förfäder, ett grundläggande hantverk som tämjer elden och malmen till rena metaller."
+msgstr "Vi lärde oss att smälta malm av våra förfäder, ett grundläggande hantverk där elden tämjer malmen till rena metaller."
 
 #. TRANSLATORS: Lore author helptext for an Atlantean production site:
 #. Smelting Works
@@ -5047,7 +5047,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "Breeds the strong Atlantean horses for adding them to the transportation "
 "system."
-msgstr "Föder upp de starka Atlanthästarna för att användas till transporter."
+msgstr "Föder upp de starka atlantiska hästarna för att användas till transporter."
 
 #. TRANSLATORS: Lore helptext for an Atlantean production site: Horse Farm
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1819
@@ -5121,7 +5121,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "The secret of Atlantean health and strength is hidden in these roots. It’s "
 "not spinach, it’s not a carrot, it’s … a secret."
-msgstr "Hemligheten bakom atlantidernas hälsa och styrka ligger gömd i dessa rötter. Det är inte spenat, det är inte morötter, det är ... en hemlighet."
+msgstr "Hemligheten bakom atlanternas hälsa och styrka ligger gömd i dessa rötter. Det är inte spenat, det är ingen morot, det är … en hemlighet."
 
 #. TRANSLATORS: Lore author helptext for an Atlantean production site:
 #. Blackroot Farm
@@ -5179,7 +5179,7 @@ msgstr "En spindeluppfödare visar upp sin gård"
 #, lua-format
 msgctxt "atlanteans_building"
 msgid "The spider farm needs %s on average to produce one spider silk."
-msgstr "Spindelodlingen behöver i genomsnitt %s för att producera ett spindeltråd."
+msgstr "Spindelodlingen behöver i genomsnitt %s för att producera en spindeltråd."
 
 #. TRANSLATORS: Purpose helptext for an Atlantean production site: Weaving
 #. Mill
@@ -5232,7 +5232,7 @@ msgid ""
 "Only the pure, white stones Diamond and Quartz will enlighten our people. "
 "Thus, every major building will need them so the inhabitants may worship "
 "Satul to warm them."
-msgstr "Endast de rena, vita stenarna Diamant och Kvarts kan upplysa vårt folk. Därför kommer alla större byggnader att behöva dem så att invånarna kan dyrka Satul för att värma sig."
+msgstr "Endast de rena, vita stenarna diamant och kvarts kan upplysa vårt folk. Därför behöver alla större byggnader dem, så att invånarna kan dyrka Satul för att hålla sig varma."
 
 #. TRANSLATORS: Lore author helptext for an Atlantean production site: Crystal
 #. Mine
@@ -5281,7 +5281,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "‘Way down here in this deep mine<br>where the sun it dare not shine,<br>I "
 "sweat and toil till day is done,<br>but I’ll be back with morning come.’"
-msgstr "Här nere i denna djupa gruva<br>där solen inte vågar skina,<br>svettas och sliter jag tills dagen är slut,<br>men jag kommer tillbaka när morgonen gryr.\""
+msgstr "”Här nere i den djupa gruvan<br>där solen inte vågar skina<br>svettas och sliter jag tills dagen är slut,<br>men när morgonen gryr kommer jag tillbaka.”"
 
 #. TRANSLATORS: Lore author helptext for an Atlantean production site:  Coal
 #. Mine
@@ -5378,14 +5378,14 @@ msgctxt "atlanteans_building"
 msgid ""
 "If the food supply is steady, this mine can produce gold ore in %s on "
 "average."
-msgstr "Om livsmedelsförsörjningen är stabil kan denna gruva producera guldmalm i genomsnitt %s."
+msgstr "Om tillgången på mat är jämn kan gruvan i genomsnitt producera guldmalm på %s."
 
 #. TRANSLATORS: Purpose helptext for an Atlantean training site: Dungeon, part
 #. 1
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1962
 msgctxt "atlanteans_building"
 msgid "Trains soldiers in ‘Attack’."
-msgstr "Tränar soldaterna i 'Attack'."
+msgstr "Tränar soldater i ”Attack”."
 
 #. TRANSLATORS: Purpose helptext for an Atlantean training site: Dungeon, part
 #. 2
@@ -5435,7 +5435,7 @@ msgstr "En soldats fullständiga utbildning tar i genomsnitt %s."
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1983
 msgctxt "atlanteans_building"
 msgid "Trains soldiers in ‘Defense’, ‘Evade’, and ‘Health’."
-msgstr "Tränar soldaterna i 'Försvar', 'Parering' och 'Hälsa'."
+msgstr "Tränar soldater i ”Försvar”, ”Parering” och ”Hälsa”."
 
 #. TRANSLATORS: Lore helptext for an Atlantean training site: Labyrinth
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:1988
@@ -5509,7 +5509,7 @@ msgstr "Hej soldat, även om detta är den minsta av våra militära byggnader f
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:2013
 msgctxt "atlanteans_building"
 msgid "Officer visiting a remote guardhouse"
-msgstr "Polisbesök i en avlägsen vaktstuga"
+msgstr "Officer på besök i en avlägsen vaktstuga"
 
 #. TRANSLATORS: Lore helptext for an Atlantean production site: Guardhall
 #: ../../../../data/tribes/initialization/atlanteans/units.lua:2024
@@ -5654,7 +5654,7 @@ msgctxt "atlanteans_building"
 msgid ""
 "‘Soon may the wellerman come,<br>to bring us bread and smoked fish.<br>We "
 "set sail for a faraway shore<br>we praise Satul the best we wish.’"
-msgstr "Snart kommer väl Wellerman<br>och ge oss bröd och rökt fisk.<br>Vi sätter segel mot en avlägsen kust<br>och prisar Satul så gott vi kan.\""
+msgstr "”Snart kommer väl sjömannen<br>med bröd och rökt fisk till oss.<br>Vi sätter segel mot en avlägsen kust<br>och prisar Satul så gott vi kan.”"
 
 #. TRANSLATORS: Lore author helptext for an Atlantean production site:
 #. Shipyard -- not directly stolen from the wellerman song
@@ -6231,7 +6231,7 @@ msgctxt "barbarians_ware"
 msgid ""
 "Granite can be processed into grout which provides a solid, non burning "
 "building material. Grout is produced in a lime kiln."
-msgstr "Granit kan omvandlas till murbruk, vilket är ett hårt och inte brännbart material. Murbruk produceras i ett kalkbränneri."
+msgstr "Granit kan bearbetas till murbruk, ett fast och obrännbart byggmaterial. Murbruk tillverkas i ett kalkbränneri."
 
 #. TRANSLATORS: Helptext for a Barbarian ware: Reed
 #: ../../../../data/tribes/initialization/barbarians/units.lua:139
@@ -6305,7 +6305,7 @@ msgctxt "barbarians_ware"
 msgid ""
 "Beer is produced in micro breweries and used in inns and big inns to produce"
 " snacks."
-msgstr "Öl framställs i bryggstugor och används av värdshus och stora värdshus vid tillagning av matportioner."
+msgstr "Öl framställs i bryggstugor och används i värdshus och stora värdshus för att tillreda matbitar."
 
 #. TRANSLATORS: Helptext for a Barbarian ware: Strong Beer
 #: ../../../../data/tribes/initialization/barbarians/units.lua:222
@@ -6327,7 +6327,7 @@ msgctxt "ware"
 msgid ""
 "A small bite to keep miners strong and working. The scout also consumes "
 "rations on his scouting trips."
-msgstr "En liten matbit för att hålla gruvarbetarna starka och arbetande. Spejaren äter också matbitar på sina upptäcktsfärder."
+msgstr "En liten matbit som ger gruvarbetarna kraft att fortsätta arbeta. Spejaren äter också ransoner på sina upptäcktsfärder."
 
 #. TRANSLATORS: Helptext for a Barbarian ware: Ration, part 2
 #: ../../../../data/tribes/initialization/barbarians/units.lua:234
@@ -6610,7 +6610,7 @@ msgstr "Oxar hjälper till att bära saker längs med vältrafikerade vägar. De
 #: ../../../../data/tribes/initialization/barbarians/units.lua:569
 msgctxt "barbarians_worker"
 msgid "Breeds strong oxen for adding them to the transportation system."
-msgstr "Föder upp starka oxar för att ta hjälp av dem i transportsystemet."
+msgstr "Föder upp starka oxar som kan hjälpa till med transporterna."
 
 #. TRANSLATORS: Helptext for a Barbarian worker: Stonemason
 #: ../../../../data/tribes/initialization/barbarians/units.lua:579
@@ -6640,7 +6640,7 @@ msgstr "Arbetar vid byggarbetsplatser för att uppföra nya byggnader."
 #: ../../../../data/tribes/initialization/barbarians/units.lua:607
 msgctxt "barbarians_worker"
 msgid "Mixes grout out of granite, water and coal in the lime kiln."
-msgstr "Tillverkar murbruk av granit, vatten och kol i kalkbränneriet."
+msgstr "Blandar murbruk av granit, vatten och kol i kalkbränneriet."
 
 #. TRANSLATORS: Helptext for a Barbarian worker: Gardener
 #: ../../../../data/tribes/initialization/barbarians/units.lua:614
@@ -7039,7 +7039,7 @@ msgctxt "barbarians_building"
 msgid ""
 "The ranger plants one tree between %1$s and %2$s, depending on how far he "
 "has to walk."
-msgstr "Rangern planterar ett träd mellan %1$s och %2$s, beroende på hur långt han måste gå."
+msgstr "Skogvaktaren planterar ett träd mellan %1$s och %2$s, beroende på hur långt han måste gå."
 
 #. TRANSLATORS: Lore helptext for a Barbarian production site: Fisher's Hut
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1199
@@ -7126,7 +7126,7 @@ msgstr "”Han älskar djuren och att föda upp dem<br>precis som vi älskar att
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1243
 msgctxt "barbarians_building"
 msgid "Barbarian nursery rhyme"
-msgstr "Barbariskt barnkammarrim"
+msgstr "Barbarisk barnramsa"
 
 #. TRANSLATORS: Purpose helptext for production site: Gamekeeper's Hut
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1245
@@ -7149,7 +7149,7 @@ msgctxt "barbarians_building"
 msgid ""
 "‘Oh how sweet is the source of life,<br> that comes down from the sky <br> "
 "and lets the earth drink.’"
-msgstr "'Åh så ljuv är livets källa,\nkommen utifrån himlens sky\nför att låta jorden dricka.'"
+msgstr "”Åh, så ljuv är livets källa,<br>som kommer ner från skyn<br>och låter jorden dricka.”"
 
 #. TRANSLATORS: Lore author helptext for a Barbarian production site: Well
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1260
@@ -7188,7 +7188,7 @@ msgctxt "barbarians_building"
 msgid ""
 "‘Behind the next hill there might be wealth and happiness but also hostility"
 " and doom.<br>He who will not explore it commits the crime of stupidity.’"
-msgstr "\"Bakom nästa kulle kan det finnas rikedom och lycka, men också fientlighet och undergång.<br>Den som inte utforskar det begår ett brott av dumhet.”"
+msgstr "”Bakom nästa kulle kan det finnas rikedom och lycka, men också fiendskap och undergång.<br>Den som inte utforskar den begår dumhetens brott.”"
 
 #. TRANSLATORS: Lore author helptext for a Barbarian production site: Scout's
 #. Hut
@@ -7228,7 +7228,7 @@ msgctxt "barbarians_building"
 msgid ""
 "Hardens logs by fire into blackwood, which is used to construct robust "
 "buildings."
-msgstr "Härdar stockar med eld till härdat trä. Detta används för att bygga robusta byggnader."
+msgstr "Härdar stockar med eld till svartträ, som används för att bygga robusta byggnader."
 
 #. TRANSLATORS: Performance helptext for a Barbarian production site: Wood
 #. Hardener
@@ -7306,7 +7306,7 @@ msgctxt "barbarians_building"
 msgid ""
 "Processes granite to make ‘grout’, a substance that solidifies and so "
 "reinforces masonry."
-msgstr "Processar granit för att göra murbruk, ett material som stelnar och därmed förstärker murverk."
+msgstr "Bearbetar granit till murbruk, ett material som stelnar och förstärker murverk."
 
 #. TRANSLATORS: Note helptext for a Barbarian production site: Lime Kiln
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1334
@@ -7340,7 +7340,7 @@ msgctxt "barbarians_building"
 msgid ""
 "Khantarakh, ‘The Modern Barbarian Economy’,<br>3ʳᵈ cowhide ‘Craftsmanship "
 "and Trade’"
-msgstr "Khantarakh, ”Den moderna barbariska ekonomin”,<br>3ʳᵈ kohud ”Hantverk och handel”"
+msgstr "Khantarakh, ”Den moderna barbariska ekonomin”,<br>3:e kohuden ”Hantverk och handel”"
 
 #. TRANSLATORS: Purpose helptext for a Barbarian production site: Bakery
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1347
@@ -7404,7 +7404,7 @@ msgstr "”När Barbarian skapades<br>var detta det första han sa:<br>”Vill d
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1374
 msgctxt "barbarians_building"
 msgid "First verse of the drinking song ‘Way of the Barbarian’"
-msgstr "Första versen i dryckesvisan ”Way of the Barbarian”"
+msgstr "Första versen i dryckesvisan ”Barbarens väg”"
 
 #. TRANSLATORS: Purpose helptext for a Barbarian production site: Brewery
 #. TRANSLATORS: Purpose helptext for an Empire production site: Brewery
@@ -7451,7 +7451,7 @@ msgstr "Tillagar matbitar åt spejare och gruvarbetare."
 msgctxt "barbarians_building"
 msgid ""
 "The tavern can produce one ration in %s on average, if the supply is steady."
-msgstr "Krogen kan producera en ransoneringsportion i %s i genomsnitt, om tillgången är stabil."
+msgstr "Krogen kan tillaga en ranson på i genomsnitt %s om tillgången är stabil."
 
 #. TRANSLATORS: Lore helptext for a Barbarian production site: Inn
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1398
@@ -7495,7 +7495,7 @@ msgstr "Säsongens fisk- och vilträtter serverade med pitabröd.<br>Välj bland
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1413
 msgctxt "barbarians_building"
 msgid "Menu of ‘The Laughing Barbarian’"
-msgstr "Meny för \"The Laughing Barbarian\""
+msgstr "Meny för ”Den skrattande barbaren”"
 
 #. TRANSLATORS: Purpose helptext for a Barbarian production site: Big Inn
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1415
@@ -7524,7 +7524,7 @@ msgid ""
 "sky.<br>He sets the fire, sees it smolder<br>The logs he carried on his "
 "shoulder.<br>Burnt down to just one single coal<br>This troubles much a "
 "burner’s soul.’"
-msgstr "\"Vad gör en kolare?<br>Han är stammens mest flitiga försörjare!<br>Han staplar ved på ved,<br>tills ugnen når himlen.<br>Han tänder elden och ser den glöda<br>Trästockarna han bar på sina axlar.<br>Brända ner till en enda kolbit<br>Detta bekymrar mycket en brännares själ."
+msgstr "”Vad gör en kolare?<br>Han är stammens tålmodige försörjare!<br>Han staplar ved på ved allt högre,<br>tills kolmilan når himlen.<br>Han tänder elden och ser den pyra<br>under veden han bar på sina axlar.<br>Att allt brinner ner till en enda kolbit<br>bekymrar kolaren djupt.”"
 
 #. TRANSLATORS: Lore author helptext for a Barbarian production site: Charcoal
 #. Kiln
@@ -7754,7 +7754,7 @@ msgstr "”Se åkrarna som sträcker sig från här till horisonten. De är ett 
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1542
 msgctxt "barbarians_building"
 msgid "Line from the harvesting song ‘The Wealth of the Fields’"
-msgstr "Rad ur skördesången ”The Wealth of the Fields”"
+msgstr "Rad ur skördesången ”Åkrarnas rikedom”"
 
 #. TRANSLATORS: Purpose helptext for production site: Farm
 #. TRANSLATORS: Purpose helptext for an Empire production site: Farm
@@ -7771,7 +7771,7 @@ msgctxt "barbarians_building"
 msgid ""
 "The farmer sows and harvests one sheaf of wheat between %1$s and %2$s, "
 "depending on how far he has to walk."
-msgstr "Bonden sår och skördar en skärv vete mellan %1$s och %2$s, beroende på hur långt han måste gå."
+msgstr "Bonden sår och skördar en kärve vete mellan %1$s och %2$s, beroende på hur långt han måste gå."
 
 #. TRANSLATORS: Performance helptext for a Barbarian production site: Farm,
 #. part 2; %s is replaced by 'N growing fields'
@@ -7819,7 +7819,7 @@ msgstr "Om denna byggnad är fullt utrustad och alla hjälmar behövs av ekonomi
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1572
 msgctxt "barbarians_building"
 msgid "‘I can handle tons of granite, man, but no more of your vain prattle.’"
-msgstr "'Jag kan hantera ton av granit, men inte mer av ditt fåfängda pladder.'"
+msgstr "”Jag klarar tonvis med granit, men inte mer av ditt tomma prat.”"
 
 #. TRANSLATORS: Lore author helptext for a Barbarian production site: Granite
 #. Mine, part 1
@@ -7829,7 +7829,7 @@ msgid ""
 "This phrase was the reply Rimbert the miner – later known as Rimbert the "
 "loner – gave, when he was asked to remain seated on an emergency meeting at "
 "Stonford in the year of the great flood."
-msgstr "Denna fras var svaret som gruvarbetaren Rimbert – senare känd som Rimbert den ensamme – gav när han ombads att sitta kvar vid ett krismöte i Stonford under det år då den stora översvämningen inträffade."
+msgstr "Så svarade gruvarbetaren Rimbert, senare känd som Rimbert den ensamme, när han ombads sitta kvar på ett krismöte i Stonford året för den stora översvämningen."
 
 #. TRANSLATORS: Lore author helptext for a Barbarian production site: Granite
 #. Mine, part 2
@@ -7951,7 +7951,7 @@ msgctxt "barbarians_building"
 msgid ""
 "‘Soft and supple.<br> And yet untouched by time and weather.<br> Rays of "
 "sun, wrought into eternity…’"
-msgstr "'Mjuk och smidig.\nÄndå oberörd av tid och väder.\nAv solens strålar, bearbetad i evighet...'"
+msgstr "”Mjuk och smidig,<br>ändå oberörd av tid och väder.<br>Solens strålar, formade för evigheten …”"
 
 #. TRANSLATORS: Lore author helptext for a Barbarian production site: Gold
 #. Mine
@@ -7965,7 +7965,7 @@ msgstr "'Mjuk och smidig.\nÄndå oberörd av tid och väder.\nAv solens stråla
 msgctxt "barbarians_building"
 msgid ""
 "Excerpt from ‘Our Treasures Underground’,<br> a traditional Barbarian song."
-msgstr "Utdrag ur 'Våra skatter under jorden'',\nen traditionell barbarsång."
+msgstr "Utdrag ur ”Våra skatter under jorden”,<br>en traditionell barbarsång."
 
 #. TRANSLATORS: Performance helptext for production site: Gold Mine
 #. TRANSLATORS: Performance helptext for production site: Deep Gold Mine
@@ -7999,7 +7999,7 @@ msgstr "Påstås komma från Neidhardt, den kända tränaren."
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1723
 msgctxt "barbarians_building"
 msgid "Trains soldiers in ‘Evade’."
-msgstr "Tränar soldaterna i att 'Parera'."
+msgstr "Tränar soldater i ”Parering”."
 
 #. TRANSLATORS: Purpose helptext for a Barbarian training site: Battle Arena,
 #. part 2
@@ -8018,7 +8018,7 @@ msgctxt "barbarians_building"
 msgid ""
 "Barbarian soldiers cannot be trained in ‘Defense’ and will remain at their "
 "initial level."
-msgstr "Barbarsoldater kan inte tränas i 'Försvar' och kommer alltid att stanna på sin startnivå."
+msgstr "Barbarsoldater kan inte tränas i ”Försvar” utan stannar på sin ursprungliga nivå."
 
 #. TRANSLATORS: Performance helptext for a Barbarian training site: Battle
 #. Arena, part 1
@@ -8054,14 +8054,14 @@ msgstr "'Han som är stark ska varken förlåta eller glömma, utan hämnas alla
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1743
 msgctxt "barbarians_building"
 msgid "Chief Chat’Karuth in a speech to his army."
-msgstr "Hövdingen Chat’Karuth i ett tal till sin arme."
+msgstr "Hövdingen Chat’Karuth i ett tal till sin armé."
 
 #. TRANSLATORS: Purpose helptext for a Barbarian training site: Training Camp,
 #. part 1
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1746
 msgctxt "barbarians_building"
 msgid "Trains soldiers in ‘Attack’ and in ‘Health’."
-msgstr "Tränar soldater i 'Attack' och 'Hälsa'."
+msgstr "Tränar soldater i ”Attack” och ”Hälsa”."
 
 #. TRANSLATORS: Purpose helptext for a Barbarian training site: Training Camp,
 #. part 2
@@ -8221,7 +8221,7 @@ msgstr "Khantarakh, ”Den moderna barbariska ekonomin”,<br>9ᵗʰ cowhide ”
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1882
 msgctxt "barbarians_building"
 msgid "Weaves cloth out of reed."
-msgstr "Vävt tyg av vass."
+msgstr "Väver tyg av vass."
 
 #. TRANSLATORS: Performance helptext for a Barbarian production site: Weaving
 #. Mill
@@ -8289,7 +8289,7 @@ msgstr "Ar’dal"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1933
 msgctxt "warehousename"
 msgid "Asker"
-msgstr "Frågeställare"
+msgstr "Asker"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1935
@@ -8457,7 +8457,7 @@ msgstr "Bren’ey"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1989
 msgctxt "warehousename"
 msgid "B’gland"
-msgstr "Bhutan"
+msgstr "B’gland"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1991
@@ -8877,7 +8877,7 @@ msgstr "Haugesund"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2129
 msgctxt "warehousename"
 msgid "Heim"
-msgstr "Hem"
+msgstr "Heim"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2131
@@ -8931,7 +8931,7 @@ msgstr "Hol"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2147
 msgctxt "warehousename"
 msgid "Hole"
-msgstr "Hål"
+msgstr "Hole"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2149
@@ -9369,7 +9369,7 @@ msgstr "Mos'kenes"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2293
 msgctxt "warehousename"
 msgid "Mos’s"
-msgstr "Mos"
+msgstr "Mos’"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2295
@@ -9447,7 +9447,7 @@ msgstr "Nit'dal"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2319
 msgctxt "warehousename"
 msgid "Nome"
-msgstr "NomeCity in Alaska USA"
+msgstr "Nome"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2321
@@ -9489,7 +9489,7 @@ msgstr "Nord’re"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2333
 msgctxt "warehousename"
 msgid "No’re"
-msgstr "Nej"
+msgstr "No’re"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2335
@@ -9699,7 +9699,7 @@ msgstr "R’ros"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2403
 msgctxt "warehousename"
 msgid "Rest"
-msgstr "Vila"
+msgstr "Rest"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2405
@@ -10059,7 +10059,7 @@ msgstr "Thronsund"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2523
 msgctxt "warehousename"
 msgid "Time"
-msgstr "Tid"
+msgstr "Time"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2525
@@ -10185,7 +10185,7 @@ msgstr "Uts’ra"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2565
 msgctxt "warehousename"
 msgid "Vadso"
-msgstr "Vadso"
+msgstr "Tromsø"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2567
@@ -10203,7 +10203,7 @@ msgstr "Vogo"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2571
 msgctxt "warehousename"
 msgid "V’gan"
-msgstr "Vegan"
+msgstr "Vågan"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2573
@@ -10239,7 +10239,7 @@ msgstr "Van’lven"
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2583
 msgctxt "warehousename"
 msgid "Vardo"
-msgstr "Vardo"
+msgstr "Vardø"
 
 #. TRANSLATORS: This Barbarian warehouse is inspired by a Norwegian town name.
 #: ../../../../data/tribes/initialization/barbarians/units.lua:2585
@@ -10472,7 +10472,7 @@ msgid ""
 "Meat can also be obtained as pork from piggeries. It is used in the inns and"
 " taverns to prepare lunch for the miners and is consumed at the training "
 "sites (arena, colosseum, training camp)."
-msgstr "Kött kan också fås som skinka från grisuppfödningar. Det används av krogar och värdshus för att tillreda mat åt gruvarbetarna och det äts också i träningsanläggningarna (arena, colosseum och träningsläger)."
+msgstr "Kött fås också från grisuppfödningar. Det används i värdshus och krogar för att tillreda lunch åt gruvarbetarna och äts även på träningsplatserna (arena, colosseum och träningsläger)."
 
 #. TRANSLATORS: Helptext for an Empire ware: Water, part 2
 #: ../../../../data/tribes/initialization/empire/units.lua:194
@@ -10488,7 +10488,7 @@ msgctxt "empire_ware"
 msgid ""
 "Wheat is produced by farms and used by mills and breweries. Donkey farms, "
 "sheep farms and piggeries also need to be supplied with wheat."
-msgstr "Vete produceras av jordbruk och används av kvarnar och bryggerier. Åsne-, får- och grisgårdar behöver också förses med vete."
+msgstr "Vete odlas på bondgårdar och används i kvarnar och bryggerier. Åsne-, får- och grisuppfödningar behöver också vete."
 
 #. TRANSLATORS: Helptext for an Empire ware: Flour
 #: ../../../../data/tribes/initialization/empire/units.lua:216
@@ -10521,7 +10521,7 @@ msgctxt "empire_ware"
 msgid ""
 "These grapes are the base for a tasty wine. They are harvested in a vineyard"
 " and processed in a winery."
-msgstr "Dessa vindruvor utgör grunden för ett gott vin. De skördas på vingården och förädlas i en vinjäsningsanläggning."
+msgstr "Dessa vindruvor är grunden till ett gott vin. De skördas på en vingård och bearbetas i ett vineri."
 
 #. TRANSLATORS: Helptext for an Empire ware: Wine
 #: ../../../../data/tribes/initialization/empire/units.lua:250
@@ -10529,13 +10529,13 @@ msgctxt "empire_ware"
 msgid ""
 "This tasty wine is drunk by the miners working the marble and gold mines. It"
 " is produced in a winery."
-msgstr "Detta goda vin dricks av gruvarbetarna som jobbar i marmor- och guldgruvorna. Det produceras i en vinjäsningsanläggning."
+msgstr "Detta goda vin dricks av gruvarbetarna i marmor- och guldgruvorna. Det produceras i ett vineri."
 
 #. TRANSLATORS: Helptext for an Empire ware: Ration, part 2
 #: ../../../../data/tribes/initialization/empire/units.lua:262
 msgctxt "empire_ware"
 msgid "Rations are produced in a tavern out of fish or meat or bread."
-msgstr "Matbitar tillreds i en krog av fisk eller kött och bröd."
+msgstr "Matbitar tillreds i en krog av fisk eller kött eller bröd."
 
 #. TRANSLATORS: Helptext for an Empire ware: Meal
 #: ../../../../data/tribes/initialization/empire/units.lua:272
@@ -10607,7 +10607,7 @@ msgctxt "empire_ware"
 msgid ""
 "Picks are used by stonemasons and miners. They are produced by the "
 "toolsmith."
-msgstr "Hackor används av stenhuggare och gruvarbetare. De produceras av verktygssmeden."
+msgstr "Hackor används av stenhuggare och gruvarbetare. De tillverkas av verktygssmeden."
 
 #. TRANSLATORS: Helptext for an Empire ware: Felling Ax, part 2
 #: ../../../../data/tribes/initialization/empire/units.lua:382
@@ -10842,7 +10842,7 @@ msgstr "Arbetar i skeppsvarvet med att bygga nya skepp."
 #: ../../../../data/tribes/initialization/empire/units.lua:692
 msgctxt "empire_worker"
 msgid "Catches fish in the sea."
-msgstr "Fångar fisk i vattendragen."
+msgstr "Fångar fisk i havet."
 
 #. TRANSLATORS: Helptext for an Empire worker: Hunter
 #: ../../../../data/tribes/initialization/empire/units.lua:699
@@ -10983,7 +10983,7 @@ msgstr "Denna vinranka växer."
 #: ../../../../data/tribes/initialization/empire/units.lua:932
 #: ../../../../data/tribes/initialization/frisians/units.lua:1423
 msgid "This grapevine is ready for harvesting."
-msgstr "Denna vindruva är redo för skörd."
+msgstr "Denna vinranka är redo för skörd."
 
 #. TRANSLATORS: Helptext for an Empire resource indicator: Stones, part 1
 #: ../../../../data/tribes/initialization/empire/units.lua:987
@@ -11213,7 +11213,7 @@ msgctxt "empire_building"
 msgid ""
 "This building can produce one granite between %1$s and %2$s and one marble "
 "between %3$s and %4$s, depending on how far the stonemason has to walk."
-msgstr "Denna byggnad kan producera granit mellan %1$s och %2$s och marmor mellan %3$s och %4$s, beroende på hur långt stenhuggaren måste gå."
+msgstr "Den här byggnaden kan producera en enhet granit mellan %1$s och %2$s och en enhet marmor mellan %3$s och %4$s, beroende på hur långt stenhuggaren måste gå."
 
 #. TRANSLATORS: Performance helptext for an Empire production site: Quarry,
 #. part 2
@@ -11249,7 +11249,7 @@ msgstr "Vid lutningar eller hinder på vägen ökar tiden."
 #. "Don’t carry logs to the forest."
 #: ../../../../data/tribes/initialization/empire/units.lua:1287
 msgid "In silvam non ligna feras."
-msgstr "I skogen finns inga träd eller djur."
+msgstr "Bär inte ved till skogen."
 
 #. TRANSLATORS: Lore helptext for an Empire production site: Lumberjack's
 #. House
@@ -11733,7 +11733,7 @@ msgstr "Producerar vin."
 #, lua-format
 msgctxt "empire_building"
 msgid "The winery needs %s on average to produce one wine."
-msgstr "Vingården behöver i genomsnitt %s för att producera ett vin."
+msgstr "Vineriet behöver i genomsnitt %s för att producera en enhet vin."
 
 #. TRANSLATORS: DO NOT TRANSLATE, but you may transliterate into non-latin
 #. fonts.
@@ -11821,7 +11821,7 @@ msgstr "Ska de markeras med krita eller kol?"
 #: ../../../../data/tribes/initialization/empire/units.lua:1656
 msgctxt "empire_building"
 msgid "Imperial proverb meaning to judge whether they are good or bad"
-msgstr "Kejserligt ordspråk som betyder att bedöma om de är bra eller dåliga"
+msgstr "Kejserligt ordspråk om att bedöma om något är bra eller dåligt"
 
 #. TRANSLATORS: Performance helptext for an Empire production site: Charcoal
 #. Kiln
@@ -11844,7 +11844,7 @@ msgstr "Video ferrum ex isdem tenebris esse prolatum, quibus aurum."
 #. "Video ferrum ex isdem tenebris esse prolatum, quibus aurum."
 #: ../../../../data/tribes/initialization/empire/units.lua:1675
 msgid "I see that iron was produced from the same darkness as gold."
-msgstr "Jag ser att järn producerades från samma mörker som guld."
+msgstr "Jag ser att järn hämtades ur samma mörker som guld."
 
 #. TRANSLATORS: Lore author helptext for an Empire production site: Smelting
 #. Works
@@ -12016,7 +12016,7 @@ msgctxt "empire_building"
 msgid ""
 "If all needed wares are delivered in time, this building can produce a "
 "donkey in %s on average."
-msgstr "Om alla nödvändiga varor levereras i tid kan denna byggnad producera en åsna i %s i genomsnitt."
+msgstr "Om alla nödvändiga varor levereras i tid kan byggnaden föda upp en åsna på i genomsnitt %s."
 
 #. TRANSLATORS: DO NOT TRANSLATE, but you may transliterate into non-latin
 #. fonts.
@@ -12118,14 +12118,14 @@ msgstr "Kejserligt ordspråk för att försöka det omöjliga"
 #: ../../../../data/tribes/initialization/empire/units.lua:1841
 msgctxt "empire_building"
 msgid "Keeps sheep for their wool."
-msgstr "Håller får för dess ull."
+msgstr "Föder upp får för ullens skull."
 
 #. TRANSLATORS: Performance helptext for an Empire production site: Sheep Farm
 #: ../../../../data/tribes/initialization/empire/units.lua:1843
 #, lua-format
 msgctxt "empire_building"
 msgid "The sheep farm needs %s on average to produce one wool."
-msgstr "Fårfarmen behöver i genomsnitt %s för att producera en ull."
+msgstr "Fårgården behöver i genomsnitt %s för att producera ull."
 
 #. TRANSLATORS: DO NOT TRANSLATE, but you may transliterate into non-latin
 #. fonts.
@@ -12511,7 +12511,7 @@ msgstr "Ave Cæsar! Morituri te salutant!"
 #. "Ave Cæsar! Morituri te salutant!"
 #: ../../../../data/tribes/initialization/empire/units.lua:2118
 msgid "Hail Cæsar! Those who are about to die greet you!"
-msgstr "Hail Cæsar! De som ska dö hälsar dig!"
+msgstr "Hell, Caesar! De som ska dö hälsar dig!"
 
 #. TRANSLATORS: Lore author helptext for an Empire training site: Colosseum
 #: ../../../../data/tribes/initialization/empire/units.lua:2121
@@ -12693,7 +12693,7 @@ msgstr "Binæ contra urbem a castris station erant, una ultra flumen, altera eis
 msgid ""
 "Two were stationed on the other side of the city than the camp: one over the"
 " river, the other by the river above the camp."
-msgstr "Två var stationerade på andra sidan staden än lägret: en över floden, den andra vid floden ovanför lägret."
+msgstr "Två var stationerade på andra sidan staden sett från lägret: en på andra sidan floden, den andra vid floden ovanför lägret."
 
 #. TRANSLATORS: Lore author helptext for an Empire military site: Outpost
 #: ../../../../data/tribes/initialization/empire/units.lua:2238
@@ -12738,7 +12738,7 @@ msgstr "Jag kom, jag såg, jag segrade!"
 #. "Veni, Vidi, Vici!"
 #: ../../../../data/tribes/initialization/empire/units.lua:2281
 msgid "I came, I saw, I conquered!"
-msgstr "Jag kom, jag såg, jag erövrade!"
+msgstr "Jag kom, jag såg, jag segrade!"
 
 #. TRANSLATORS: Lore author helptext for an Empire military site: Tower
 #: ../../../../data/tribes/initialization/empire/units.lua:2285
@@ -13999,7 +13999,7 @@ msgid ""
 " are also used in the blacksmithy to build basic tools, and in the charcoal "
 "kiln for the production of coal. Smokeries use logs as fuel for smoking meat"
 " and fish."
-msgstr "Skogshuggare fäller träden och skogsvaktare sköter om trädbeståndet. Trästockar används också i smedjan för att tillverka grundläggande verktyg och i kolugnen för att producera kol. Rökeri använder trestockar som bränsle för att röka kött och fisk."
+msgstr "Skogshuggare fäller träden och skogvaktare sköter trädbeståndet. Stockar används också i smedjan för att tillverka grundläggande verktyg och i kolugnen för att framställa träkol. Rökerier använder stockar som bränsle för att röka kött och fisk."
 
 #. TRANSLATORS: Helptext for a Frisian ware: Granite, part 2
 #: ../../../../data/tribes/initialization/frisians/units.lua:112
@@ -14040,7 +14040,7 @@ msgctxt "frisians_ware"
 msgid ""
 "Fur is won from reindeer in a reindeer farm. It is woven into cloth or "
 "turned into fur garments for soldiers."
-msgstr "Päls vinns från renar på en renfarm. Den vävs till tyg eller förvandlas till pälskläder för soldater."
+msgstr "Renhår fås från renar på en renfarm. Det vävs till tyg eller används till pälskläder för soldater."
 
 #. TRANSLATORS: Helptext for a Frisian ware: Cloth
 #: ../../../../data/tribes/initialization/frisians/units.lua:157
@@ -14055,7 +14055,7 @@ msgctxt "frisians_ware"
 msgid ""
 "Fruit are berries gathered from berry bushes by a fruit collector. They are "
 "used for rations and for feeding the fish at the aqua farms."
-msgstr "Frukt är bär som plockas från bärbuskar av en fruktplockare. De används som proviant och som foder till fiskarna på vattenbruk."
+msgstr "Frukt är bär som en fruktplockare samlar från bärbuskar. De används till ransoner och som foder åt fiskarna i vattenbruken."
 
 #. TRANSLATORS: Helptext for a Frisian ware: Water, part 2
 #: ../../../../data/tribes/initialization/frisians/units.lua:179
@@ -14103,7 +14103,7 @@ msgctxt "frisians_ware"
 msgid ""
 "Beer is produced in breweries and used in drinking halls to produce meals. "
 "Soldiers drink beer while receiving basic training."
-msgstr "Öl produceras i bryggerier och används i matsalar för att tillaga måltider. Soldater dricker öl under grundutbildningen."
+msgstr "Öl bryggs i bryggerier och används i dryckeshallar för att tillreda måltider. Soldater dricker öl under grundutbildningen."
 
 #. TRANSLATORS: Helptext for a Frisian ware: Mead
 #: ../../../../data/tribes/initialization/frisians/units.lua:232
@@ -14151,7 +14151,7 @@ msgctxt "frisians_ware"
 msgid ""
 "Rations are produced in taverns and drinking halls out of something to eat: "
 "Fruit, bread or smoked meat or fish."
-msgstr "Ransonerna tillverkas i tavernor och dryckeslokaler av något att äta: frukt, bröd eller rökt kött eller fisk."
+msgstr "Ransoner tillreds i krogar och dryckeshallar av frukt, bröd eller rökt kött eller fisk."
 
 #. TRANSLATORS: Helptext for a Frisian ware: Meal
 #: ../../../../data/tribes/initialization/frisians/units.lua:293
@@ -14234,7 +14234,7 @@ msgstr "Hackor används av stenhuggare och gruvarbetare."
 #: ../../../../data/tribes/initialization/frisians/units.lua:409
 msgctxt "frisians_ware"
 msgid "Felling axes are used by woodcutters and produced by the blacksmithy."
-msgstr "Fällningsyxor används av skogshuggare och tillverkas av smederiet."
+msgstr "Fällningsyxor används av skogshuggare och tillverkas i smedjan."
 
 #. TRANSLATORS: Helptext for a Frisian ware: Shovel, part 2
 #: ../../../../data/tribes/initialization/frisians/units.lua:422
@@ -14404,7 +14404,7 @@ msgstr "Renar hjälper till att transportera varor längs trafikerade vägar. De
 #: ../../../../data/tribes/initialization/frisians/units.lua:647
 msgctxt "frisians_worker"
 msgid "Breeds reindeer as carriers and for their fur."
-msgstr "Uppfödning av renar som transportmedel och för deras päls."
+msgstr "Föder upp renar för transporter och för deras päls."
 
 #. TRANSLATORS: Helptext for a Frisian worker: Stonemason
 #: ../../../../data/tribes/initialization/frisians/units.lua:657
@@ -14428,7 +14428,7 @@ msgstr "Planterar träd."
 #: ../../../../data/tribes/initialization/frisians/units.lua:678
 msgctxt "frisians_worker"
 msgid "Makes clay out of mud and water."
-msgstr "Gör lera av lera och vatten."
+msgstr "Gör lera av gyttja och vatten."
 
 #. TRANSLATORS: Helptext for a Frisian worker: Brickmaker
 #: ../../../../data/tribes/initialization/frisians/units.lua:685
@@ -14470,7 +14470,7 @@ msgstr "Arbetar på skeppsvarvet och bygger nya fartyg."
 #: ../../../../data/tribes/initialization/frisians/units.lua:727
 msgctxt "frisians_worker"
 msgid "Constructs breakwaters to gain new land from the sea."
-msgstr "Byggar vågbrytare för att vinna ny mark från havet."
+msgstr "Bygger vågbrytare för att vinna ny mark från havet."
 
 #. TRANSLATORS: Helptext for a Frisian worker: Fisher
 #: ../../../../data/tribes/initialization/frisians/units.lua:737
@@ -14488,7 +14488,7 @@ msgstr "Jägaren för med sig färskt, rått kött till kolonisterna."
 #: ../../../../data/tribes/initialization/frisians/units.lua:751
 msgctxt "frisians_worker"
 msgid "Plants fields."
-msgstr "Växtfält."
+msgstr "Sår fält."
 
 #. TRANSLATORS: Helptext for a Frisian worker: Berry Farmer
 #: ../../../../data/tribes/initialization/frisians/units.lua:758
@@ -14698,14 +14698,14 @@ msgstr "Det finns fiskar i denna damm. En fiskare som arbetar på en vattenbruks
 msgid ""
 "A charcoal stack is burning in this earthen hole. When it has burnt down, a "
 "charcoal burner will be able to gather coal from it."
-msgstr "En kolhög brinner i detta jordhål. När den har brunnit ner kan en kolförbrännare samla kol från den."
+msgstr "En kolmila brinner i denna jordgrop. När den har brunnit ut kan kolaren samla träkol från den."
 
 #. TRANSLATORS: Helptext for a Frisian immovable: Pond
 #: ../../../../data/tribes/initialization/frisians/units.lua:1232
 msgid ""
 "A charcoal stack, which had been erected in this earthen hole, is ready for "
 "a charcoal burner to gather coal from it."
-msgstr "En kolstapel, som hade rests i detta jordhål, är redo för en kolbrännare att samla kol från."
+msgstr "En kolmila i denna jordgrop är klar för kolaren att samla träkol från."
 
 #. TRANSLATORS: Helptext for a Frisian immovable: Dike
 #: ../../../../data/tribes/initialization/frisians/units.lua:1239
@@ -14730,7 +14730,7 @@ msgstr "Detta vassfält blommar. Honung kan produceras från det av en biodlare.
 #: ../../../../data/tribes/initialization/frisians/units.lua:1324
 #: ../../../../data/tribes/initialization/frisians/units.lua:1368
 msgid "Granite is a basic building material and can be dug up by a rock mine."
-msgstr "Granit är ett grundläggande byggmaterial och kan brytas i en stenbrott."
+msgstr "Granit är ett grundläggande byggmaterial och kan brytas i en stengruva."
 
 #. TRANSLATORS: Helptext for an Empire immovable usable by Frisians: Grapevine
 #: ../../../../data/tribes/initialization/frisians/units.lua:1408
@@ -14781,7 +14781,7 @@ msgid ""
 "Tradecraft is the fine art of getting others to give you the wares that you "
 "want in exchange for wares you don’t want; excuse me, I mean, for wares you "
 "convince them to think that they need."
-msgstr "Tradecraft är konsten att få andra att ge dig de varor du vill ha i utbyte mot varor du inte vill ha; ursäkta, jag menar, för varor som du övertygar dem om att de behöver."
+msgstr "Handel är konsten att få andra att ge dig varorna du vill ha i utbyte mot varor du inte vill ha. Ursäkta, jag menar varor som du får dem att tro att de behöver."
 
 #. TRANSLATORS: Lore author helptext for a Frisian market: Market
 #: ../../../../data/tribes/initialization/frisians/units.lua:1556
@@ -15102,7 +15102,7 @@ msgctxt "building"
 msgid ""
 "Digs up mud from the ground and uses water to turn it into clay. Clay is "
 "used to make bricks, reinforce the charcoal kiln and to build ships."
-msgstr "Gräver upp lera från marken och använder vatten för att omvandla den till lergods. Lergods används för att tillverka tegelstenar, förstärka kolugnen och bygga fartyg."
+msgstr "Gräver upp gyttja ur marken och blandar den med vatten till lera. Leran används till tegelstenar, för att förstärka kolugnen och för att bygga skepp."
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Clay Pit,
 #. part 1
@@ -15140,7 +15140,7 @@ msgctxt "building"
 msgid ""
 "The charcoal burner’s house needs holes in the ground that were dug by a "
 "clay pit’s worker nearby to erect charcoal stacks in them."
-msgstr "Kolbrännarens hus behöver hål i marken som grävts av en lergruvarbetare i närheten för att kunna uppföra kolstaplar i dem."
+msgstr "Kolarens hus behöver gropar i marken som en lergrävare i närheten har grävt, så att kolaren kan bygga kolmilor i dem."
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Charcoal
 #. Burner's House, part 1
@@ -15176,7 +15176,7 @@ msgstr "Planterar bärbuskar i omgivningen."
 msgctxt "frisians_building"
 msgid ""
 "The berry farm needs free space within the work area to plant the bushes."
-msgstr "Bärgården behöver ledigt utrymme inom arbetsområdet för att plantera buskarna."
+msgstr "Bärodlingen behöver ledigt utrymme inom arbetsområdet för att plantera buskarna."
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Berry
 #. Farm, part 1
@@ -15287,7 +15287,7 @@ msgctxt "building"
 msgid ""
 "The aqua farm needs holes in the ground that were dug by a clay pit’s worker"
 " nearby to use as fishing ponds."
-msgstr "Vattenodlingen behöver hål i marken som grävts av en lergruvarbetare i närheten för att användas som fiskedammar."
+msgstr "Fiskodlingen behöver gropar som en lergrävare i närheten har grävt, så att de kan användas som fiskdammar."
 
 #. TRANSLATORS: Lore helptext for a Frisian production site: Scout's House
 #: ../../../../data/tribes/initialization/frisians/units.lua:1812
@@ -15325,7 +15325,7 @@ msgctxt "frisians_building"
 msgid ""
 "If there is not enough coal, only the most foolish of leaders would deprive "
 "his brick kilns of it first."
-msgstr "Om det inte finns tillräckligt med kol, skulle bara den mest dåraktiga ledaren först beröva sina tegelugnar på det."
+msgstr "Om det är ont om kol skulle bara en riktigt dåraktig ledare låta tegelugnarna bli utan först."
 
 #. TRANSLATORS: Lore author helptext for a Frisian production site: Brick Kiln
 #: ../../../../data/tribes/initialization/frisians/units.lua:1834
@@ -15392,7 +15392,7 @@ msgstr "Naturligtvis kunde dessa vapen användas av andra soldater igen utan att
 #: ../../../../data/tribes/initialization/frisians/units.lua:1860
 msgctxt "frisians_building"
 msgid "A smelter explaining the need for recycling to his impatient chieftain"
-msgstr "En smältverksarbetare förklarar vikten av återvinning för sin otålige chef"
+msgstr "En smältverksarbetare förklarar vikten av återvinning för sin otålige hövding"
 
 #. TRANSLATORS: Purpose helptext for a Frisian production site: Recycling
 #. Center
@@ -15546,7 +15546,7 @@ msgstr "Syr pälskläder av renpäls."
 #, lua-format
 msgctxt "frisians_building"
 msgid "The sewing room needs %s on average to produce one fur garment."
-msgstr "Syrummet behöver i genomsnitt %s för att producera ett pälsplagg."
+msgstr "Sömnadsverkstaden behöver i genomsnitt %s för att tillverka ett pälsklädesplagg."
 
 #. TRANSLATORS: Lore helptext for a Frisian production site: Tailor's Shop
 #: ../../../../data/tribes/initialization/frisians/units.lua:1923
@@ -15757,7 +15757,7 @@ msgid ""
 "If the tavern is fully supplied, it can produce one ration in %1$s on "
 "average, using two kinds of ingredients. If it can only use one kind of "
 "ingredient, it can produce one ration in %2$s on average."
-msgstr "Om tavernan är fullt försörjd kan den i genomsnitt producera en ransoneringsportion i %1$s med hjälp av två sorters ingredienser. Om den endast kan använda en sorts ingrediens kan den i genomsnitt producera en ransoneringsportion i %2$s."
+msgstr "Om krogen har full tillgång till varor kan den i genomsnitt tillaga en ranson på %1$s med två sorters ingredienser. Med bara en sort tar det i genomsnitt %2$s att tillaga en ranson."
 
 #. TRANSLATORS: Lore helptext for a Frisian production site: Drinking Hall
 #: ../../../../data/tribes/initialization/frisians/units.lua:2027
@@ -15872,7 +15872,7 @@ msgctxt "frisians_building"
 msgid ""
 "No frost, no heat; no rain, no drought; no rats, no locusts; naught can "
 "destroy my harvest."
-msgstr "Ingen frost, ingen hetta; ingen regn, ingen torka; inga råttor, inga gräshoppor; ingenting kan förstöra min skörd."
+msgstr "Ingen frost, ingen hetta, inget regn, ingen torka, inga råttor, inga gräshoppor. Ingenting kan förstöra min skörd."
 
 #. TRANSLATORS: Lore author helptext for a Frisian production site: Farm
 #: ../../../../data/tribes/initialization/frisians/units.lua:2072
@@ -15916,7 +15916,7 @@ msgstr "Gården behöver minst %s för att kunna arbeta med full produktivitet u
 #: ../../../../data/tribes/initialization/frisians/units.lua:2089
 msgctxt "frisians_building"
 msgid "Constructs breakwaters nearby to gain new land from the sea."
-msgstr "Bygg vågbrytare i närheten för att vinna ny mark från havet."
+msgstr "Bygger vågbrytare i närheten för att vinna ny mark från havet."
 
 #. TRANSLATORS: Note helptext for a Frisian production site: Diker's House
 #: ../../../../data/tribes/initialization/frisians/units.lua:2091
@@ -15952,7 +15952,7 @@ msgctxt "frisians_building"
 msgid ""
 "If the food supply is steady, the rock mine can produce granite in %s on "
 "average."
-msgstr "Om livsmedelsförsörjningen är stabil kan stenbrottet producera granit i %s i genomsnitt."
+msgstr "Om tillgången på mat är stabil kan stengruvan producera granit på i genomsnitt %s."
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Deep Rock
 #. Mine
@@ -16200,7 +16200,7 @@ msgstr "En sömmerskas arbetsvisa"
 #: ../../../../data/tribes/initialization/frisians/units.lua:2318
 msgctxt "building"
 msgid "Sews cloth for ship sails out of reed and reindeer fur."
-msgstr "Syr segel till skepp av vass och renhår."
+msgstr "Väver tyg till skeppssegel av vass och renhår."
 
 #. TRANSLATORS: Performance helptext for a Frisian production site: Weaving
 #. Mill
@@ -16600,7 +16600,7 @@ msgstr "Tååting"
 #: ../../../../data/tribes/initialization/frisians/units.lua:2461
 msgctxt "warehousename"
 msgid "Taning"
-msgstr "Solning"
+msgstr "Taning"
 
 #. TRANSLATORS: This Frisian warehouse is named after a town in Northern
 #. Frisia
@@ -16740,7 +16740,7 @@ msgstr "Text saknas"
 #. TRANSLATORS: Heading for a flavour text in the building help.
 #: ../../../../data/tribes/scripting/help/building_help.lua:255
 msgid "Lore"
-msgstr "Bra att veta"
+msgstr "Bakgrund"
 
 #: ../../../../data/tribes/scripting/help/building_help.lua:264
 #: ../../../../data/tribes/scripting/help/init.lua:90
@@ -16765,7 +16765,7 @@ msgid ""
 "This mine will exploit all of its resources down to the deepest level. But "
 "even after having done so, it will still have a %1%%% chance of finding some"
 " more of them."
-msgstr "Denna gruva kommer att utvinna alla sina resurser ända ner till den djupaste nivån. Men även efter att ha gjort det kommer den fortfarande att ha en %1%%% chans att hitta fler resurser."
+msgstr "Denna gruva kommer att utvinna alla sina resurser ner till den djupaste nivån. Därefter har den fortfarande %1%%% chans att hitta fler resurser."
 
 #: ../../../../data/tribes/scripting/help/building_help.lua:359
 #: ../../../../data/tribes/scripting/help/building_help.lua:506
@@ -16801,7 +16801,7 @@ msgstr "Kapacitet:"
 
 #: ../../../../data/tribes/scripting/help/building_help.lua:377
 msgid "Vision range:"
-msgstr "Synfält:"
+msgstr "Sikträckvidd:"
 
 #: ../../../../data/tribes/scripting/help/building_help.lua:407
 msgid "%1$s from: %2$s"
@@ -16878,11 +16878,11 @@ msgstr "Okänd"
 
 #: ../../../../data/tribes/scripting/help/building_help.lua:587
 msgid "If built directly, dismantle yields:"
-msgstr "Om den byggs direkt återvinns vid rivning:"
+msgstr "Vid direktbygge återvinns följande vid demontering:"
 
 #: ../../../../data/tribes/scripting/help/building_help.lua:592
 msgid "If enhanced, dismantle yields:"
-msgstr "Om den är utbyggd återvinns vid rivning:"
+msgstr "Efter utbyggnad återvinns följande vid demontering:"
 
 #. TRANSLATORS: This is a heading for the resources that you will get back
 #. when you dismantle a building of this type. What dismantling will give you.
@@ -16963,7 +16963,7 @@ msgstr "Pareringsträning:"
 #: ../../../../data/tribes/scripting/help/building_help.lua:813
 #: ../../../../data/tribes/scripting/help/ware_help.lua:60
 msgid "Ware produced:"
-msgstr "Vara producerad:"
+msgstr "Vara som produceras:"
 
 #. TRANSLATORS: Ware Encyclopedia: More than 1 ware produced by a
 #. productionsite
@@ -16990,7 +16990,7 @@ msgstr "Beräkning saknas"
 
 #: ../../../../data/tribes/scripting/help/building_help.lua:844
 msgid "Performance:"
-msgstr "Prestation:"
+msgstr "Produktivitet:"
 
 #: ../../../../data/tribes/scripting/help/controls.lua:7
 #: ../../../../data/tribes/scripting/help/init.lua:101
@@ -17032,7 +17032,7 @@ msgstr "'Ctrl' + vänsterklicka på knappen"
 #. TRANSLATORS: This is the helptext for an access key combination.
 #: ../../../../data/tribes/scripting/help/controls.lua:22
 msgid "Skip confirmation dialog"
-msgstr "Hoppa över informationsdialog"
+msgstr "Hoppa över bekräftelsedialogen"
 
 #: ../../../../data/tribes/scripting/help/controls.lua:24
 msgid "Table Control"
@@ -17042,7 +17042,7 @@ msgstr "Tabellhantering"
 msgid ""
 "In tables that allow the selection of multiple entries, the following key "
 "combinations are available:"
-msgstr "I tabeller so medger val av flera värden är följande tangentkombinationer tillgängliga:"
+msgstr "I tabeller som tillåter val av flera poster kan du använda följande tangentkombinationer:"
 
 #. TRANSLATORS: This is an access key combination.
 #: ../../../../data/tribes/scripting/help/controls.lua:28
@@ -17198,11 +17198,11 @@ msgstr "Storlek"
 
 #: ../../../../data/tribes/scripting/help/immovable_help.lua:66
 msgid "Workers and animals can walk across fields with this immovable."
-msgstr "Arbetare och djur kan gå över fält med detta hinder."
+msgstr "Arbetare och djur kan gå över fält med detta fasta föremål:"
 
 #: ../../../../data/tribes/scripting/help/immovable_help.lua:68
 msgid "Workers and animals can’t walk across fields with this immovable."
-msgstr "Arbetare och djur kan inte gå över fält med detta fasta hinder."
+msgstr "Arbetare och djur kan inte gå över fält med detta fasta föremål."
 
 #: ../../../../data/tribes/scripting/help/immovable_help.lua:74
 msgid "Becomes"
@@ -17235,7 +17235,7 @@ msgstr "Byggnader"
 
 #: ../../../../data/tribes/scripting/help/init.lua:137
 msgid "Tribes Immovables"
-msgstr "Stammar fasta föremål"
+msgstr "Stammarnas fasta föremål"
 
 #: ../../../../data/tribes/scripting/help/init.lua:144
 msgid "World Immovables"
@@ -17295,7 +17295,7 @@ msgstr "Konsumenter"
 #. TRANSLATORS: Worker Encyclopedia: 1 worker recruited by a productionsite
 #: ../../../../data/tribes/scripting/help/worker_help.lua:53
 msgid "Worker recruited:"
-msgstr "Arbetare rekryterad:"
+msgstr "Arbetare som rekryteras:"
 
 #. TRANSLATORS: Worker Encyclopedia: Heading for 1 building where a worker can
 #. work
@@ -17390,8 +17390,8 @@ msgstr "Ökar med %d%% för varje nivå."
 
 #: ../../../../data/tribes/scripting/help/worker_help.lua:222
 msgid "This soldier cannot be trained in defense."
-msgstr "Denna soldat kan inte tränas i 'Försvar'."
+msgstr "Den här soldaten kan inte tränas i ”Försvar”."
 
 #: ../../../../data/tribes/scripting/help/worker_help.lua:225
 msgid "Evade"
-msgstr "Parera"
+msgstr "Parering"

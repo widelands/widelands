@@ -221,15 +221,15 @@ msgid ""
 "Like any other window, you can also close the ‘Objectives’ window by right-"
 "clicking on it."
 msgstr ""
-"Precis som alla andra fönster kan du också stänga fönstret ”Mål” genom att "
+"Precis som andra fönster kan du också stänga fönstret ”Mål” genom att "
 "högerklicka på det."
 
 #: ../../../../data/scripting/training_wheels/rocks.lua:122
 msgid ""
 "While you do that, check the markers to make the road as flat as possible:"
 msgstr ""
-"Medan du gör det, kontrollera markeringarna för att göra vägen så plan som "
-"möjligt:"
+"Medan du gör det kan du kontrollera markeringarna för att göra vägen så plan"
+" som möjligt:"
 
 #: ../../../../data/scripting/training_wheels/rocks.lua:123
 msgid ""
@@ -251,8 +251,8 @@ msgid ""
 "The connection between the fields is extremely steep. The speed increase in "
 "one direction is huge while the slowdown in the other is also substantial."
 msgstr ""
-"Övergången mellan fälten är extremt brant. Hastighetsökningen i en riktning "
-"är enorm, medan avmattningen i den andra riktningen också är betydande."
+"Förbindelsen mellan fälten är extremt brant. Hastighetsökningen i ena "
+"riktningen är enorm, medan minskningen i andra riktningen också är stor."
 
 #: ../../../../data/scripting/training_wheels/rocks.lua:128
 #: ../../../../data/scripting/training_wheels/rocks.lua:176

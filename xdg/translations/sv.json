@@ -1,7 +1,7 @@
 {
 	"name": "Widelands",
 	"category": "Strategispel",
-	"tagline": "Ett uppbyggnadsstrategispel i realtid",
+	"tagline": "Ett strategispel med uppbyggnad i realtid",
 	"developer": "Widelands utvecklingsteam",
 	"description": [
 		"Du är ledare för en liten klan. Din uppgift är att bygga en ständigt växande bosättning. Varje medlem i klanen bidrar till att ta fram fler resurser som gör att den kan växa.",
@@ -10,7 +10,7 @@
 	"release_notes": {
 		"1.4": [],
 		"1.3.1": [
-			"Buggfixutgåva"
+			"Utgåva med felrättningar"
 		],
 		"1.3": [
 			"Marknadshandel",
