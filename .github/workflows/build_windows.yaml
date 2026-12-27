@@ -1,4 +1,4 @@
-name: build - windows (mingw)
+name: build - windows msys2
 on:
   workflow_call:
 
@@ -11,12 +11,11 @@ jobs:
         arch: [x64]
         include:
           - arch: x64
-            bits: 64
-            archname: x86_64
-    name: Windows ${{ matrix.config }} ${{ matrix.arch }} Build (MinGW)
-    runs-on: windows-2022
+            msystem: ucrt64
+    name: Windows ${{ matrix.config }} ${{ matrix.arch }} Build (${{ matrix.msystem }})
+    runs-on: windows-2025
     env:
-      ARTIFACT_NAME: Widelands-${{ github.sha }}-mingw-${{ matrix.config }}-${{ matrix.arch }}
+      ARTIFACT_NAME: Widelands-${{ github.sha }}-${{ matrix.msystem }}-${{ matrix.config }}-${{ matrix.arch }}
     steps:
     - name: Checkout
       uses: actions/checkout@v6
@@ -27,27 +26,25 @@ jobs:
         $env:Path = "C:\msys64\usr\bin;$env:Path"
         pacman.exe --noconfirm -Syyuu --ignore ca-certificates
         pacman.exe --noconfirm -Syyuu --ignore ca-certificates
-        bash.exe -c "./install-dependencies.sh msys${{ matrix.bits }} --noconfirm --disable-download-timeout"
+        bash.exe -c "./install-dependencies.sh msys${{ matrix.msystem }} --noconfirm --disable-download-timeout"
         choco install innosetup
     - name: Compiler
       run: |
-        $env:Path = "C:/msys64/mingw${{ matrix.bits }}/include;C:/msys64/mingw${{ matrix.bits }}/lib;C:/msys64/mingw${{ matrix.bits }}/bin;C:/msys64/usr/bin;$env:Path"
-        $env:CC = "C:/msys64/mingw${{ matrix.bits }}/bin/gcc.exe"
-        $env:CXX = "C:/msys64/mingw${{ matrix.bits }}/bin/g++.exe"
+        $env:Path = "C:/msys64/${{ matrix.msystem }}/include;C:/msys64/${{ matrix.msystem }}/lib;C:/msys64/${{ matrix.msystem }}/bin;C:/msys64/usr/bin;$env:Path"
         mkdir $env:GITHUB_WORKSPACE\build
         cd $env:GITHUB_WORKSPACE\build
         cmake.exe -G Ninja .. -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DOPTION_BUILD_WEBSITE_TOOLS=OFF -DOPTION_BUILD_TESTS=ON -DOPTION_ASAN=OFF -DUSE_XDG=OFF -DOPTION_BUILD_CODECHECK=OFF -DCMAKE_JOB_POOLS="linking=1" -DCMAKE_JOB_POOL_LINK=linking -DOPTION_BUILD_WINSTATIC=ON -DOPTION_FORCE_EMBEDDED_MINIZIP=ON
         if ((Select-String -Quiet REVDETECT-BROKEN VERSION)) { exit 1 }
         cmake.exe --build .
         if ("${{ matrix.config }}" -Match "Release") {
-          strip -sv ./src/widelands.exe
+          strip -s ./src/widelands.exe
         }
         cd src
         C:\"Program Files"\7-Zip\7z.exe a -tzip ..\..\$env:ARTIFACT_NAME.zip widelands.exe
     - name: Uploading executable
       uses: actions/upload-artifact@v7
       with:
-        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Binary Only (MinGW)
+        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Binary Only (${{ matrix.msystem }})
         path: ${{ github.workspace }}\${{ env.ARTIFACT_NAME }}.zip
     - name: InnoSetup
       if: matrix.config == 'Release'
@@ -55,7 +52,6 @@ jobs:
         cd $env:GITHUB_WORKSPACE
         # Environment variables needed by our InnoSetup script
         $env:PLATFORM = "${{ matrix.arch }}"
-        $env:MINGWPATH = "C:\msys64\mingw${{ matrix.bits }}\bin"
         $env:CONFIGURATION = "${{ matrix.config }}"
         $env:APPVEYOR_BUILD_FOLDER = $env:GITHUB_WORKSPACE
         $env:APPVEYOR_BUILD_VERSION = "Widelands-${{ github.sha }}-${{ matrix.config }}-${{ matrix.arch }}"
@@ -63,6 +59,6 @@ jobs:
     - name: Uploading installer
       uses: actions/upload-artifact@v7
       with:
-        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Installer (MinGW)
+        name: Widelands ${{ matrix.config }} Windows ${{ matrix.arch }} Installer (${{ matrix.msystem }})
         path: ${{ github.workspace }}\${{ env.ARTIFACT_NAME }}.exe
         if-no-files-found: ignore
