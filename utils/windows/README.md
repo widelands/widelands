@@ -6,7 +6,7 @@ This directory holds tools and scripts for Windows users.
 * Copy CMakeSettings.json to the top level directory to use with Visual Studio
 * Copy launch.vs.json to .vs/ as start configuration
 
-* install_deps_mingw.sh is used to install msys2/mingw packages,
+* install_deps_msys2.sh is used to install MSYS2 packages,
   it supports pinning a version and automatically falls back to
   the last version in case a package is dropped from the repo
 

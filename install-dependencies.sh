@@ -168,15 +168,15 @@ elif [ "$DISTRO" = "openbsd" ]; then
 
 elif [ "$DISTRO" = "msysarm" ]; then
    echo "Installing dependencies for 64-bit ARM Windows (CLANGARM64)..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh clang-aarch64 $@
+   "${WL_DIR}"/utils/windows/install_deps_msys2.sh clang-aarch64 $@
 
 elif [ "$DISTRO" = "msysclang64" ]; then
    echo "Installing dependencies for 64-bit Windows (CLANG64)..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh clang-x86_64 $@
+   "${WL_DIR}"/utils/windows/install_deps_msys2.sh clang-x86_64 $@
 
 elif [ "$DISTRO" = "msysucrt64" ]; then
    echo "Installing dependencies for 64-bit Windows (UCRT64)..."
-   "${WL_DIR}"/utils/windows/install_deps_mingw.sh ucrt-x86_64 $@
+   "${WL_DIR}"/utils/windows/install_deps_msys2.sh ucrt-x86_64 $@
 
 elif [ "$DISTRO" = "homebrew" ]; then
    echo "Installing dependencies for Mac Homebrew..."

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Usage: install_deps_mingw.sh <arch> [<pacman-args...>]
+# Usage: install_deps_msys2.sh <arch> [<pacman-args...>]
 ARCH=${1:-ucrt-x86_64}
 shift 1
 PACMAN_ARGS=$@
@@ -16,7 +16,7 @@ elif [ "$ARCH" == "ucrt-x86_64" ]
 then
   MINGWURL="ucrt64"
 else 
-  echo "Unsupported mingw Architecture. Valid values are: clang-aarch64, clang-x86_64 and ucrt-x86_64."
+  echo "Unsupported MSYS2 architecture. Valid values are: clang-aarch64, clang-x86_64 and ucrt-x86_64."
   exit 1
 fi
 
@@ -121,6 +121,6 @@ do
   else
     pacman -S $PACMAN_ARGS mingw-w64-$ARCH-$PKG || install_old_pkg
   fi
-done < mingw_deps
+done < msys2_deps
 
 rm mingw msys
