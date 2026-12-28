@@ -49,6 +49,7 @@ static const std::map<std::string, std::string> ngmessages = {
     gettext_noop("Server sent a player update for a player that does not exist.")},
    {"USER_UPDATE_FOR_N_E_U",
     gettext_noop("Server sent a user update for a user that does not exist.")},
+   {"INVALID_FILE_TRANSFER", gettext_noop("Server sent invalid data for a file transfer.")},
    {"DIFFERENT_PROTOCOL_VERS", gettext_noop("Server uses a different protocol version")},
    {"PROTOCOL_EXCEPTION",
     gettext_noop("Received command number %s, which is not allowed in this state.")},
