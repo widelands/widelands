@@ -231,7 +231,8 @@ bool GameChatPanel::try_autocomplete() {
 	static const auto count_equal_chars = [](const std::string& a, const std::string& b) {
 		const size_t len = std::min(a.size(), b.size());
 		for (size_t i = 0; i < len; ++i) {
-			if (std::tolower(a[i]) != std::tolower(b[i])) {
+			if (std::tolower(static_cast<unsigned char>(a[i])) !=
+			    std::tolower(static_cast<unsigned char>(b[i]))) {
 				return i;
 			}
 		}

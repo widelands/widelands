@@ -178,7 +178,7 @@ msgstr "Akú verziu hry používate (inými slovami buď číslo zostavenia, ale
 msgid ""
 "Please also include which operating system you are running Widelands on as "
 "some bugs can be platform specific."
-msgstr "Uveďte tiež, v ktorom operačnom systéme ste spustili Widelands,\nkeďže niektoré chyby môžu byť príznačné pre istú platformu."
+msgstr "Uveďte tiež, v ktorom operačnom systéme ste spustili Widelands, keďže niektoré chyby môžu byť príznačné pre istú platformu."
 
 #: ../../../../data/txts/README.lua:32
 msgid "Which map you were playing when the bug occurred."
@@ -789,7 +789,7 @@ msgid ""
 "An economy consists of all buildings and flags connected by roads, ferries, "
 "or ships. The supplies and demands of buildings are handled in their "
 "economy. A player can have more than one economy."
-msgstr "Ekonomika sa skladá zo všetkých budov a vlajok spojenými cestami, trajektmi alebo loďami. Ponuku a dopyt každej budovy má na starosti príslušná ekonomika. Hráč môže mať viac ako jednu ekonomiku."
+msgstr "Ekonomika sa skladá zo všetkých budov a vlajok spojených cestami, trajektmi alebo loďami. Ponuku a dopyt každej budovy má na starosti príslušná ekonomika. Hráč môže mať viac ako jednu ekonomiku."
 
 #: ../../../../data/txts/tips/general_game.lua:69
 msgid ""

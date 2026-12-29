@@ -181,7 +181,7 @@ msgstr ""
 "pomáhal vojvodom z pevniny, keď sa bránili proti jeho chuti po vojne a "
 "dobývaní, a väčšinou sme ho odrazili. Ale pred ôsmimi týždňami pristál s "
 "niektorými svojimi spojencami a veľkou, dobre vycvičenou armádou na mojom "
-"vlastnom ostrove, Föhri, a pokúsil sa ho zmocniť."
+"vlastnom ostrove, Föhre, a pokúsil sa ho zmocniť."
 
 #. TRANSLATORS: Claus Lembeck – Introduction 3
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:100

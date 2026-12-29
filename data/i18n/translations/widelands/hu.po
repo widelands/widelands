@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-11-21 09:09+0000\n"
+"POT-Creation-Date: 2026-12-24 08:13+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Tóth András <txa-dev@posteo.hu>, 2021-2026\n"
 "Language-Team: Hungarian (http://app.transifex.com/widelands/widelands/language/hu/)\n"
@@ -1043,139 +1043,139 @@ msgid "Cleaning up for loading: Map (3/3)"
 msgstr "Elrendezés betöltéshez: Térkép (3/3)"
 
 #. * TRANSLATORS: Win condition for this game has not been set.
-#: ../../../../src/logic/game.cc:190
+#: ../../../../src/logic/game.cc:189
 msgid "Not set"
 msgstr "Nincs beállítva"
 
-#: ../../../../src/logic/game.cc:291 ../../../../src/logic/game.cc:334
-#: ../../../../src/logic/game.cc:452 ../../../../src/logic/game.cc:507
+#: ../../../../src/logic/game.cc:290 ../../../../src/logic/game.cc:333
+#: ../../../../src/logic/game.cc:451 ../../../../src/logic/game.cc:506
 msgid "Preloading map…"
 msgstr "Térkép előtöltése…"
 
-#: ../../../../src/logic/game.cc:390
+#: ../../../../src/logic/game.cc:389
 msgid "Initializing game…"
 msgstr "Játék előkészítése…"
 
 #. * TRANSLATORS: All players (plural)
-#: ../../../../src/logic/game.cc:649
+#: ../../../../src/logic/game.cc:648
 msgid "Creating player infrastructure…"
 msgstr "Infrastruktúra létrehozása…"
 
-#: ../../../../src/logic/game.cc:666 ../../../../src/logic/player.cc:260
+#: ../../../../src/logic/game.cc:665 ../../../../src/logic/player.cc:260
 msgid "Missing starting position"
 msgstr "Hiányzó kezdőpont"
 
-#: ../../../../src/logic/game.cc:667 ../../../../src/logic/player.cc:261
+#: ../../../../src/logic/game.cc:666 ../../../../src/logic/player.cc:261
 #, c-format
 msgid ""
 "Widelands could not start the game, because player %u has no starting position.\n"
 "You can manually add a starting position with the Widelands Editor to fix this problem."
 msgstr "A Widelands nem tudja elindítani a játékot, mert a %u játékosnak nincs kezdő helye.\nA hiba javításához kézzel kell kijelölnöd a kezdő pozíciót ennek a játékosnak a szerkesztőben."
 
-#: ../../../../src/logic/game.cc:767
+#: ../../../../src/logic/game.cc:766
 msgid "Initializing…"
 msgstr "Játék indítása…"
 
-#: ../../../../src/logic/game.cc:1335
+#: ../../../../src/logic/game.cc:1327
 msgid "Trade Offer"
 msgstr "Kereskedelmi ajánlat"
 
-#: ../../../../src/logic/game.cc:1337
+#: ../../../../src/logic/game.cc:1329
 msgid "New trade offer received"
 msgstr "Új üzleti ajánlat érkezett"
 
-#: ../../../../src/logic/game.cc:1338
+#: ../../../../src/logic/game.cc:1330
 #, c-format
 msgid "You have received a new trade offer from %s."
 msgstr "Új üzleti ajánlatot kaptál %s játékostól."
 
-#: ../../../../src/logic/game.cc:1368
+#: ../../../../src/logic/game.cc:1360
 msgid "Trade Accepted"
 msgstr "Üzleti ajánlat elfogadva"
 
-#: ../../../../src/logic/game.cc:1369
+#: ../../../../src/logic/game.cc:1361
 msgid "Trade offer accepted"
 msgstr "Üzleti ajánlat elfogadva"
 
-#: ../../../../src/logic/game.cc:1370
+#: ../../../../src/logic/game.cc:1362
 #, c-format
 msgid "%1$s has accepted your trade offer at %2$s."
 msgstr "%1$s elfogadta az üzleti ajánlatodat %2$s piacról. "
 
-#: ../../../../src/logic/game.cc:1388
+#: ../../../../src/logic/game.cc:1380
 msgid "Trade Rejected"
 msgstr "Üzleti ajánlat elutasítva"
 
-#: ../../../../src/logic/game.cc:1389
+#: ../../../../src/logic/game.cc:1381
 msgid "Trade offer rejected"
 msgstr "Üzleti ajánlat elutasítva"
 
-#: ../../../../src/logic/game.cc:1390
+#: ../../../../src/logic/game.cc:1382
 #, c-format
 msgid "%1$s has rejected your trade offer at %2$s."
 msgstr "%1$s elutasította az üzleti ajánlatodat %2$s piacról. "
 
-#: ../../../../src/logic/game.cc:1412
+#: ../../../../src/logic/game.cc:1404
 msgid "Trade Retracted"
 msgstr "Üzleti ajánlat visszavonva"
 
-#: ../../../../src/logic/game.cc:1414
+#: ../../../../src/logic/game.cc:1406
 msgid "Trade offer retracted"
 msgstr "Üzleti ajánlat visszavonva"
 
-#: ../../../../src/logic/game.cc:1415
+#: ../../../../src/logic/game.cc:1407
 #, c-format
 msgid "The trade offer by %s has been retracted."
 msgstr "%s visszavonta az üzleti ajánlatát."
 
-#: ../../../../src/logic/game.cc:1526
+#: ../../../../src/logic/game.cc:1518
 msgid "Trade Extension Proposal"
 msgstr "Javaslat üzlet meghosszabbítására"
 
-#: ../../../../src/logic/game.cc:1528
+#: ../../../../src/logic/game.cc:1520
 msgid "New trade extension proposal received"
 msgstr "Új javaslat egy üzlet meghosszabbítására"
 
-#: ../../../../src/logic/game.cc:1529
+#: ../../../../src/logic/game.cc:1521
 #, c-format
 msgid "%s has proposed to extend a trade."
 msgstr "%s kéri, hogy hosszabbítsatok meg egy üzletet."
 
-#: ../../../../src/logic/game.cc:1556
+#: ../../../../src/logic/game.cc:1548
 msgid "Trade Extension Retracted"
 msgstr "Üzlet hosszabbítási javaslat visszavonva"
 
-#: ../../../../src/logic/game.cc:1559
+#: ../../../../src/logic/game.cc:1551
 msgid "Trade extension proposal retracted"
 msgstr "Üzlet hosszabbítási javaslat visszavonva"
 
-#: ../../../../src/logic/game.cc:1560
+#: ../../../../src/logic/game.cc:1552
 #, c-format
 msgid "The proposal by %s to extend a trade has been retracted."
 msgstr "%s visszavonta egy üzlet meghosszabbítási javaslatát."
 
-#: ../../../../src/logic/game.cc:1598
+#: ../../../../src/logic/game.cc:1590
 msgid "Trade Extension Rejected"
 msgstr "Üzlet hosszabbítása elutasítva"
 
-#: ../../../../src/logic/game.cc:1601
+#: ../../../../src/logic/game.cc:1593
 msgid "Trade extension proposal rejected"
 msgstr "Üzlet hosszabbítása elutasítva"
 
-#: ../../../../src/logic/game.cc:1602
+#: ../../../../src/logic/game.cc:1594
 #, c-format
 msgid "%s has rejected your proposal to extend a trade."
 msgstr "%s elutasította a javaslatodat egy üzlet meghosszabbítására."
 
-#: ../../../../src/logic/game.cc:1653
+#: ../../../../src/logic/game.cc:1645
 msgid "Trade Extension Accepted"
 msgstr "Üzlet meghosszabbítása elfogadva"
 
-#: ../../../../src/logic/game.cc:1656
+#: ../../../../src/logic/game.cc:1648
 msgid "Trade extension proposal accepted"
 msgstr "Üzlet meghosszabbítása elfogadva"
 
-#: ../../../../src/logic/game.cc:1657
+#: ../../../../src/logic/game.cc:1649
 #, c-format
 msgid "%s has accepted your proposal to extend a trade."
 msgstr "%s elfogadta a javaslatodat egy üzlet meghosszabbítására."
@@ -1634,15 +1634,11 @@ msgid_plural "Recruited %s"
 msgstr[0] "%s toborozva"
 msgstr[1] "%s toborozva"
 
-#: ../../../../src/logic/map_objects/tribes/production_program.cc:1881
-msgid "No soldier found for this training level!"
-msgstr "Nem található katona ehhez a képzési szinthez!"
-
 #. * TRANSLATORS: Success message of a trainingsite '%s' stands for the
 #. description of the
 #. * training program, e.g. Completed upgrading soldier evade from level 0 to
 #. level 1
-#: ../../../../src/logic/map_objects/tribes/production_program.cc:1924
+#: ../../../../src/logic/map_objects/tribes/production_program.cc:1879
 #, c-format
 msgid "Completed %s"
 msgstr "%s befejeződött"
@@ -2000,6 +1996,10 @@ msgstr "A hajó megérkezett"
 msgid "Your ship has arrived at its destination."
 msgstr "A hajód megérkezett a kijelölt céljához."
 
+#: ../../../../src/logic/map_objects/tribes/trainingsite.cc:736
+msgid "All training levels are missing some wares, no training is possible!"
+msgstr "Egyik képzési szinthez sincs meg az összes áru, nem lehetséges semmilyen kiképzés!"
+
 #. * TRANSLATORS: Example: Loading Barbarians: Buildings (2/6)
 #: ../../../../src/logic/map_objects/tribes/tribe_descr.cc:160
 msgid "Loading %1%: %2% (%3%/%4%)"
@@ -2182,25 +2182,25 @@ msgstr "Érvénytelen térképfájl:\n%s"
 msgid "This objective has no description."
 msgstr "Ehhez a célkitűzéshez nincs leírás."
 
-#: ../../../../src/logic/player.cc:2072
+#: ../../../../src/logic/player.cc:2059
 #, c-format
 msgctxt "shipname"
 msgid "Ship %d"
 msgstr "%d. hajó"
 
-#: ../../../../src/logic/player.cc:2092
+#: ../../../../src/logic/player.cc:2079
 #, c-format
 msgctxt "warehouse"
 msgid "Port %d"
 msgstr "%d. kikötő"
 
-#: ../../../../src/logic/player.cc:2095
+#: ../../../../src/logic/player.cc:2082
 #, c-format
 msgctxt "market"
 msgid "Market %d"
 msgstr "%d. piactér"
 
-#: ../../../../src/logic/player.cc:2098
+#: ../../../../src/logic/player.cc:2085
 #, c-format
 msgctxt "warehouse"
 msgid "Warehouse %d"
@@ -2238,41 +2238,41 @@ msgstr "Játék elmentve"
 msgid "Player %u"
 msgstr "%u. játékos"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:986
+#: ../../../../src/map_io/map_buildingdata_packet.cc:987
 msgid "Building’s inputs changed!"
 msgstr "Az épület nyersanyagai megváltoztak!"
 
 #. * TRANSLATORS: The argument is the buiding name
-#: ../../../../src/map_io/map_buildingdata_packet.cc:997
+#: ../../../../src/map_io/map_buildingdata_packet.cc:998
 #, c-format
 msgid "%s: the building’s inputs have changed."
 msgstr "%s: az épület nyersanyagai megváltoztak."
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1000
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1001
 msgid "The following wares have been deleted:"
 msgstr "Az alábbi áruk elvesztek:"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1007
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1008
 #, c-format
 msgid "%1$u piece of %2$s"
 msgid_plural "%1$u pieces of %2$s"
 msgstr[0] "%1$u db. %2$s"
 msgstr[1] "%1$u db. %2$s"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1013
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1014
 #, c-format
 msgid "%1$u piece of an unknown ware"
 msgid_plural "%1$u pieces of unknown wares"
 msgstr[0] "%1$u db. ismeretlen áru"
 msgstr[1] "%1$u db. ismeretlen áru"
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1019
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1020
 msgid ""
 "The game was probably saved with a different Widelands version or with "
 "different enabled add-ons."
 msgstr "A játék valószínűleg a Widelands másik verziójával vagy más bővítményekkel volt elmentve."
 
-#: ../../../../src/map_io/map_buildingdata_packet.cc:1022
+#: ../../../../src/map_io/map_buildingdata_packet.cc:1023
 msgid "Please review the current production programs and input settings."
 msgstr "Ellenőrizd az új anyagszükségleteket és a nyersanyagok beállításait!"
 
@@ -3499,7 +3499,7 @@ msgid "Select the entire text"
 msgstr "A teljes szöveg kiválasztása"
 
 #: ../../../../src/ui/basic/window.cc:80
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 #: ../../../../src/ui/fsmenu/about.cc:41
 #: ../../../../src/ui/fsmenu/crash_report.cc:71
 #: ../../../../src/ui/fsmenu/crash_report.cc:161
@@ -3509,43 +3509,43 @@ msgid "Close"
 msgstr "Bezárás"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Minimize"
 msgstr "Összecsukás"
 
 #: ../../../../src/ui/basic/window.cc:147
-#: ../../../../src/ui/basic/window.cc:846
+#: ../../../../src/ui/basic/window.cc:845
 msgid "Restore"
 msgstr "Visszaállítás"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 #: ../../../../src/ui/wui/info_panel.cc:209
 msgid "Pin"
 msgstr "Rögzítés"
 
 #: ../../../../src/ui/basic/window.cc:152
-#: ../../../../src/ui/basic/window.cc:856
+#: ../../../../src/ui/basic/window.cc:855
 msgid "Unpin"
 msgstr "Feloldás"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Minimize the window"
 msgstr "Ablak összecsukása"
 
-#: ../../../../src/ui/basic/window.cc:847
+#: ../../../../src/ui/basic/window.cc:846
 msgid "Unminimize the window"
 msgstr "Ablak visszaállítása"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Pin the window"
 msgstr "Ablak rögzítése"
 
-#: ../../../../src/ui/basic/window.cc:857
+#: ../../../../src/ui/basic/window.cc:856
 msgid "Unpin the window"
 msgstr "Ablak feloldása"
 
-#: ../../../../src/ui/basic/window.cc:862
+#: ../../../../src/ui/basic/window.cc:861
 msgid "Close the window"
 msgstr "Ablak bezárása"
 
@@ -4263,60 +4263,60 @@ msgstr "Csapatösszeállítás hozzáadása"
 msgid "Add another suggested team lineup"
 msgstr "Újabb javasolt csapatösszeállítás hozzáadása"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:361
+#: ../../../../src/ui/editor/main_menu_map_options.cc:363
 msgid "Map name:"
 msgstr "Térkép neve:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:366
+#: ../../../../src/ui/editor/main_menu_map_options.cc:368
 #: ../../../../src/ui/fsmenu/addons/packager.cc:163
 msgid "Author:"
 msgstr "Szerző:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:372
+#: ../../../../src/ui/editor/main_menu_map_options.cc:374
 #: ../../../../src/ui/fsmenu/addons/packager.cc:186
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:161
 #: ../../../../src/ui/fsmenu/addons/screenshot_upload.cc:77
 msgid "Description:"
 msgstr "Leírás:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:378
+#: ../../../../src/ui/editor/main_menu_map_options.cc:380
 msgid "Hint (optional):"
 msgstr "Tipp (nem kötelező):"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:389
+#: ../../../../src/ui/editor/main_menu_map_options.cc:391
 msgid "Tags:"
 msgstr "Címkék:"
 
 #. * TRANSLATORS: Header for suitable team line-up tags, like "Free for all",
 #. * "Teams of 2", etc.
-#: ../../../../src/ui/editor/main_menu_map_options.cc:397
+#: ../../../../src/ui/editor/main_menu_map_options.cc:399
 msgid "This map is suitable for:"
 msgstr "Ez a térkép az alábbi játékmódokhoz használható:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:399
+#: ../../../../src/ui/editor/main_menu_map_options.cc:401
 msgid ""
 "Please add suggested team line-ups in the next tab for all selected options"
 msgstr "Kérjük, add meg a csapatok javasolt összeállítását is minden bejelölt lehetőséghez a következő lapon!"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:415
+#: ../../../../src/ui/editor/main_menu_map_options.cc:417
 msgid ""
 "Mark whether the starting positions provide equal conditions for each player"
 msgstr "Annak jelzése, hogy a játékosok kezdő pozíciói egyenlő feltételeket biztosítanak-e a játékosok számára"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:420
+#: ../../../../src/ui/editor/main_menu_map_options.cc:422
 msgid "Set the theme for the game loadscreens"
 msgstr "A játékbetöltés alatti háttérképek hangulata"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:421
+#: ../../../../src/ui/editor/main_menu_map_options.cc:423
 msgctxt "map_theme"
 msgid "(none)"
 msgstr "(nincs)"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:432
+#: ../../../../src/ui/editor/main_menu_map_options.cc:434
 msgid "Ferry range:"
 msgstr "Kompok hatótávja:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:433
+#: ../../../../src/ui/editor/main_menu_map_options.cc:435
 msgid ""
 "Enable ferries, waterways, and ferry yards on this map by setting the "
 "maximum length of waterways for ferries"
@@ -4325,41 +4325,41 @@ msgstr "A kompok és a csónakkészítő műhelyek akkor lesznek használhatók 
 #. * TRANSLATORS: Map Options: Waterways are disabled
 #. * TRANSLATORS: Placeholder for scroll direction when function should not
 #. use scroll wheel
-#: ../../../../src/ui/editor/main_menu_map_options.cc:450
+#: ../../../../src/ui/editor/main_menu_map_options.cc:452
 #: ../../../../src/ui/fsmenu/mousewheel_options.cc:57
 msgid "Disabled"
 msgstr "Letiltva"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:473
+#: ../../../../src/ui/editor/main_menu_map_options.cc:475
 #, c-format
 msgid "%u Player"
 msgid_plural "%u Players"
 msgstr[0] "%u játékos"
 msgstr[1] "%u játékos"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:477
+#: ../../../../src/ui/editor/main_menu_map_options.cc:479
 msgid "Suggested Teams:"
 msgstr "Javasolt csapatok:"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:500
+#: ../../../../src/ui/editor/main_menu_map_options.cc:502
 msgid "Main Options"
 msgstr "Főbeállítások"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:502
+#: ../../../../src/ui/editor/main_menu_map_options.cc:504
 #: ../../../../src/ui/shared/mapdetails.cc:177
 msgid "Tags"
 msgstr "Címkék"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:504
+#: ../../../../src/ui/editor/main_menu_map_options.cc:506
 msgid "Teams"
 msgstr "Csapatok"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:538
+#: ../../../../src/ui/editor/main_menu_map_options.cc:540
 #, c-format
 msgid "It is not recommended to permit waterway lengths greater than %u"
 msgstr "Nem javasolt %u-nál hosszabb kompjáratok engedélyezése"
 
-#: ../../../../src/ui/editor/main_menu_map_options.cc:554
+#: ../../../../src/ui/editor/main_menu_map_options.cc:556
 msgid "Size: %1% x %2%"
 msgstr "Méret: %1% x %2%"
 
@@ -6376,7 +6376,7 @@ msgstr "%1$s+%2$u"
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:251
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:468
 #: ../../../../src/ui/fsmenu/addons/rows_ui.cc:698
-#: ../../../../src/ui/game/constructionsitewindow.cc:140
+#: ../../../../src/ui/game/constructionsitewindow.cc:139
 #, c-format
 msgid "(%s)"
 msgstr "(%s)"
@@ -7681,7 +7681,7 @@ msgstr "Típus"
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:249
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:366
 #: ../../../../src/ui/game/summary.cc:118
-#: ../../../../src/ui/shared/chat_panel.cc:451
+#: ../../../../src/ui/shared/chat_panel.cc:452
 msgid "Team"
 msgstr "Csapat"
 
@@ -8395,7 +8395,7 @@ msgstr[1] "%u hajó"
 #. * TRANSLATORS: Number of soldiers that should attack. Used in the attack
 #. window.
 #: ../../../../src/ui/game/attack_window.cc:293
-#: ../../../../src/ui/game/constructionsitewindow.cc:604
+#: ../../../../src/ui/game/constructionsitewindow.cc:573
 #, c-format
 msgid "%u soldier"
 msgid_plural "%u soldiers"
@@ -8513,7 +8513,7 @@ msgid "%1$s  HP: %2$u/%3$u  AT: +%4$u%%"
 msgstr "%1$s  ÉP: %2$u/%3$u  TÁ: +%4$u%%"
 
 #: ../../../../src/ui/game/attack_window.cc:635
-#: ../../../../src/ui/game/soldierlist.cc:558
+#: ../../../../src/ui/game/soldierlist.cc:511
 #, c-format
 msgid "HP: %1$u/%2$u  AT: %3$u/%4$u  DE: %5$u/%6$u  EV: %7$u/%8$u"
 msgstr "ÉP: %1$u/%2$u  TÁ: %3$u/%4$u  VÉ: %5$u/%6$u  KI: %7$u/%8$u"
@@ -8667,7 +8667,7 @@ msgid "Show work area"
 msgstr "Munkaterület megjelenítése"
 
 #: ../../../../src/ui/game/buildingwindow.cc:737
-#: ../../../../src/ui/game/constructionsitewindow.cc:318
+#: ../../../../src/ui/game/constructionsitewindow.cc:330
 msgid "Start an expedition"
 msgstr "Expedíció indítása"
 
@@ -8733,82 +8733,67 @@ msgstr "Kilépés a játékból"
 msgid "Replace player with %s"
 msgstr "A játékos cseréje %s MI-vel"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:164
+#: ../../../../src/ui/game/constructionsitewindow.cc:163
 #: ../../../../src/ui/game/dismantlesitewindow.cc:79
 msgid "Send the builder away"
 msgstr "Építőmunkás elküldése"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:170
+#: ../../../../src/ui/game/constructionsitewindow.cc:169
 #: ../../../../src/ui/game/dismantlesitewindow.cc:85
 msgid "Building materials"
 msgstr "Építőanyag"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:246
+#: ../../../../src/ui/game/constructionsitewindow.cc:258
 msgid "Stopped"
 msgstr "Leállítás"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:247
+#: ../../../../src/ui/game/constructionsitewindow.cc:259
 msgid "Stop this building’s work after completion"
 msgstr "Befejezés után ne kezdjen dolgozni az épület"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:276
+#: ../../../../src/ui/game/constructionsitewindow.cc:288
 #: ../../../../src/ui/game/warehousewindow.cc:158
 msgid "Normal policy"
 msgstr "Normál eljárás"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:280
+#: ../../../../src/ui/game/constructionsitewindow.cc:292
 #: ../../../../src/ui/game/warehousewindow.cc:159
 msgid "Preferably store selected wares here"
 msgstr "A kiválasztott árukat lehetőleg itt tárolják"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:284
+#: ../../../../src/ui/game/constructionsitewindow.cc:296
 #: ../../../../src/ui/game/warehousewindow.cc:160
 msgid "Do not store selected wares here"
 msgstr "A kiválasztott árukat ne itt tárolják"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:288
+#: ../../../../src/ui/game/constructionsitewindow.cc:300
 #: ../../../../src/ui/game/warehousewindow.cc:161
 msgid "Remove selected wares from here"
 msgstr "A kijelölt áruk eltávolítása innen"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:307
+#: ../../../../src/ui/game/constructionsitewindow.cc:319
 msgid "Ware settings to apply after construction"
 msgstr "Az elkészült épületre alkalmazandó árubeállítások"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:310
+#: ../../../../src/ui/game/constructionsitewindow.cc:322
 msgid "Worker settings to apply after construction"
 msgstr "Az elkészült épületre alkalmazandó munkás beállítások"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:318
+#: ../../../../src/ui/game/constructionsitewindow.cc:330
 msgid "Start an expedition from this port after completion"
 msgstr "Expedíció indítása az elkészült kikötőből"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:371
-#: ../../../../src/ui/game/soldierlist.cc:490
-msgid "Prefer rookies"
-msgstr "Újoncok előnyben részesítése"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:375
-#: ../../../../src/ui/game/soldierlist.cc:493
-msgid "Prefer heroes"
-msgstr "Hősök előnyben részesítése"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:379
-#: ../../../../src/ui/game/soldierlist.cc:496
-msgid "No preference"
-msgstr "Mindegy"
-
-#: ../../../../src/ui/game/constructionsitewindow.cc:414
+#: ../../../../src/ui/game/constructionsitewindow.cc:385
 msgid "Settings to apply after construction"
 msgstr "Az elkészült épületre alkalmazandó beállítások"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:530
+#: ../../../../src/ui/game/constructionsitewindow.cc:499
 #: ../../../../src/ui/game/soldiercapacitycontrol.cc:85
 msgid ""
 "Decrease capacity. Hold down Ctrl to set the capacity to the lowest value"
 msgstr "Férőhelyek csökkentése. Ctrl billentyűt lenyomva a legalacsonyabbra"
 
-#: ../../../../src/ui/game/constructionsitewindow.cc:540
+#: ../../../../src/ui/game/constructionsitewindow.cc:509
 #: ../../../../src/ui/game/soldiercapacitycontrol.cc:94
 msgid ""
 "Increase capacity. Hold down Ctrl to set the capacity to the highest value"
@@ -10092,6 +10077,18 @@ msgstr "Átalakítás hadihajóvá"
 msgid "HP: %1$u/%2$u"
 msgstr "ÉP: %1$u/%2$u"
 
+#: ../../../../src/ui/game/soldier_preference_control.cc:63
+msgid "Prefer rookies"
+msgstr "Újoncok előnyben részesítése"
+
+#: ../../../../src/ui/game/soldier_preference_control.cc:66
+msgid "Prefer heroes"
+msgstr "Hősök előnyben részesítése"
+
+#: ../../../../src/ui/game/soldier_preference_control.cc:69
+msgid "No preference"
+msgstr "Mindegy"
+
 #: ../../../../src/ui/game/soldier_statistics_menu.cc:89
 #: ../../../../src/ui/game/soldier_statistics_menu.cc:182
 #, c-format
@@ -10142,7 +10139,7 @@ msgstr "×%u"
 msgid "Capacity"
 msgstr "Férőhelyek száma"
 
-#: ../../../../src/ui/game/soldierlist.cc:566
+#: ../../../../src/ui/game/soldierlist.cc:519
 msgid "Click soldier to send away"
 msgstr "Kattints egy katonára az elküldéséhez"
 
@@ -10405,12 +10402,12 @@ msgstr "Felhasználónév:"
 msgid "Recipient"
 msgstr "Címzett"
 
-#: ../../../../src/ui/shared/chat_panel.cc:375
-#: ../../../../src/ui/shared/chat_panel.cc:500
+#: ../../../../src/ui/shared/chat_panel.cc:376
+#: ../../../../src/ui/shared/chat_panel.cc:501
 msgid "Unknown Recipient"
 msgstr "Ismeretlen címzett"
 
-#: ../../../../src/ui/shared/chat_panel.cc:444
+#: ../../../../src/ui/shared/chat_panel.cc:445
 msgctxt "all_players"
 msgid "All"
 msgstr "mindenki"

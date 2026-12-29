@@ -221,11 +221,11 @@ msgid ""
 "storms that always blow at this time of year have sent many a careless "
 "sailor to a watery grave."
 msgstr ""
-"Idag är det Allhelgondagen, den andra dagen i november, och alla barn här i "
+"I dag är det alla själars dag, den andra november, och alla barn här i "
 "trakten vet att ingen kapten med sunt förnuft skulle drömma om att sätta "
-"segel inom en vecka efter denna dag. Sedan urminnes tider har de "
-"exceptionellt starka stormar som alltid blåser vid denna tid på året skickat"
-" många oförsiktiga sjömän till en våt grav."
+"segel inom en vecka från denna dag. Sedan urminnes tider har de "
+"exceptionellt starka stormar som alltid blåser vid denna tid på året sänt "
+"många oförsiktiga sjömän i en våt grav."
 
 #. TRANSLATORS: Claus Lembeck – Introduction 4
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:129
@@ -236,11 +236,11 @@ msgid ""
 "hope – it is obviously a sign that our perilous endeavour is blessed by the "
 "saints."
 msgstr ""
-"Det var ren tur som räddade oss. Våra skepp skadades knappt, inte en enda "
-"sjöman förlorades till vågorna. Jag skulle inte tro att någon någonsin kunde"
-" ha sådan tur om jag inte själv hade sett det. Vår otroliga flykt fyller mig"
-" med hopp – det är uppenbarligen ett tecken på att vårt farliga företag "
-"välsignas av helgonen."
+"Det var ren tur som räddade oss. Våra skepp skadades knappt, och inte en "
+"enda sjöman gick förlorad i vågorna. Jag skulle inte tro att någon någonsin "
+"kunde ha sådan tur om jag inte själv hade sett det. Vår otroliga räddning "
+"fyller mig med hopp – det är uppenbarligen ett tecken på att vårt farliga "
+"företag välsignas av helgonen."
 
 #. TRANSLATORS: Claus Lembeck – Introduction 4
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:132
@@ -252,12 +252,12 @@ msgid ""
 "hospitality, and the chance to rest and refresh ourselves before the battle "
 "will make a difference. Some of them might even join our cause."
 msgstr ""
-"Stormen drev vårt skepp ungefär två dagars resa från sin kurs. Lyckligtvis "
-"känner jag fortfarande igen dessa vatten, så detta är verkligen ett "
-"obetydligt bakslag. När stormen avtog befann vi oss nära ön Helgoland och "
-"beslutade att gå i land här. Öborna är välkända för sin gästfrihet, och "
-"möjligheten att vila och återhämta oss inför striden kommer att göra "
-"skillnad. Några av dem kanske till och med ansluter sig till vår sak."
+"Stormen drev vårt skepp ungefär två dagsresor ur kurs. Lyckligtvis känner "
+"jag fortfarande igen dessa vatten, så detta är verkligen ett obetydligt "
+"bakslag. När stormen avtog befann vi oss nära ön Helgoland och beslutade att"
+" gå i land här. Öborna är välkända för sin gästfrihet, och möjligheten att "
+"vila och återhämta oss inför striden kommer att göra skillnad. Några av dem "
+"kanske till och med ansluter sig till vår sak."
 
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:136
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:143
@@ -435,7 +435,7 @@ msgid ""
 msgstr ""
 "Genom handel. Vi säljer spannmål, fisk och olika andra varor till fastlandet"
 " och köper malm och granit därifrån. Låt oss dela upp uppgifterna efter vad "
-"var och en av oss gör bäst: Du tar ansvar för att omorganisera vår ekonomi "
+"var och en av oss gör bäst. Du tar ansvar för att omorganisera vår ekonomi "
 "för kriget och träna vårt folk för strid, och jag ordnar import av varor i "
 "den mängd du behöver. Lämna bara varorna som ska säljas i hamnarna så tar "
 "jag hand om resten. Detta diagram visar hur många varor av olika slag vi "
@@ -553,11 +553,11 @@ msgid ""
 "has been used up by the smokeries and charcoal burners!"
 msgstr ""
 "När det gäller vad vi ska bygga är jag av en annan åsikt. Fler militära "
-"anläggningar är viktiga, men ännu viktigare är förmågan att bygga byggnader "
-"över huvud taget. Det finns inga skogshuggare någonstans på ön, och vi kan "
-"inte förlita oss på handel för att få tag på virke, så vi måste omedelbart "
-"säkra vår virkesproduktion innan allt vårt virke har använts upp av rökugnar"
-" och kolare!"
+"anläggningar är viktiga, men ännu viktigare är möjligheten att bygga över "
+"huvud taget. Det finns inga skogshuggare någonstans på ön, och vi kan inte "
+"förlita oss på handel för att få tag på virke, så vi måste omedelbart säkra "
+"vår virkesproduktion innan allt vårt virke har förbrukats av rökerierna och "
+"kolmilorna!"
 
 #. TRANSLATORS: Henneke Lembeck – Getting Started 3
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:247
@@ -665,11 +665,11 @@ msgstr ""
 
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:283
 msgid "Wood Supply"
-msgstr "Träförsörjning"
+msgstr "Virkesförsörjning"
 
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:284
 msgid "Wood supply is ensured"
-msgstr "Träförsörjningen är tryggad"
+msgstr "Virkesförsörjningen är tryggad"
 
 #. TRANSLATORS: Henneke Lembeck – Wood Supply
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:286
@@ -679,8 +679,8 @@ msgid ""
 "been averted."
 msgstr ""
 "Våra skogsvaktare och skogshuggare har påbörjat sitt arbete. Det kommer att "
-"ta lite tid innan vi har en stabil tillgång på timmer, men det akuta "
-"problemet har avvärjts."
+"ta lite tid innan vi har en jämn tillgång på timmer, men det akuta problemet"
+" har avvärjts."
 
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:290
 msgid "Pass Secured"
@@ -904,7 +904,7 @@ msgstr ""
 "erbjudande. Mina två söner, Harke Ockesen och Eschel Ockesen, utbildar sig "
 "till soldater och befälhavare. Jag skulle vara mycket tacksam om ni lät dem "
 "följa med er på ert fälttåg till Kattegatt för att skaffa sig praktisk "
-"erfarenhet, och sedan skickade tillbaka dem till mig. Under tiden kommer vi "
+"erfarenhet och sedan skickade tillbaka dem till mig. Under tiden kommer vi "
 "att använda den industri ni byggt upp åt oss för att utbilda fler soldater "
 "som ska hjälpa er i era kommande strävanden."
 

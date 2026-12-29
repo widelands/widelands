@@ -144,11 +144,11 @@ fi
 
 # nproc is a GNU tool, may not be available everywhere, but it is preferable,
 # when it is available
-if hash nproc 2>/dev/null ; then
+if command -v nproc >/dev/null 2>&1 ; then
   MAXCORES="$(nproc)"
 else
   # try BSD / OS X
-  if hash sysctl 2>/dev/null ; then
+  if command -v sysctl >/dev/null 2>&1 ; then
     MAXCORES="$(sysctl -n hw.ncpu)" 2>/dev/null
     # we will check result later
   fi
@@ -551,15 +551,15 @@ buildtool="" #Use ninja by default, fall back to make if that is not available.
   set_buildtool () {
     GENERATOR=""
     #Defaults to ninja, but if that is not found, we use make instead
-    if [ `command -v ninja` ] ; then
+    if command -v ninja >/dev/null 2>&1 ; then
       buildtool="ninja"
       GENERATOR="-G Ninja"
     #On some systems (most notably Fedora), the binary is called ninja-build
-    elif [ `command -v ninja-build` ] ; then
+    elif command -v ninja-build >/dev/null 2>&1 ; then
       buildtool="ninja-build"
       GENERATOR="-G Ninja"
     #... and some systems refer to GNU make as gmake
-    elif [ `command -v gmake` ] ; then
+    elif command -v gmake >/dev/null 2>&1 ; then
       buildtool="gmake"
     else
       buildtool="make"
