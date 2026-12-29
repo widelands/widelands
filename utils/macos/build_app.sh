@@ -149,6 +149,16 @@ EOF
 	--fix-file "$DESTINATION/Widelands.app/Contents/MacOS/widelands" \
 	--dest-dir "$DESTINATION/Widelands.app/Contents/libs"
 
+   # Homebrew's SDL2 is sdl2-compat, which loads SDL3 at run time with dlopen(), first from
+   # its own directory. dylibbundler only follows link-time dependencies, so SDL3 is added here.
+   if strings "$DESTINATION/Widelands.app/Contents/libs/"libSDL2-*.dylib | grep -q 'libSDL3\.dylib'; then
+      echo "Bundling SDL3 for sdl2-compat ..."
+      cp -L "$(brew --prefix sdl3)/lib/libSDL3.dylib" "$DESTINATION/Widelands.app/Contents/libs/libSDL3.dylib"
+      dylibbundler --bundle-deps --no-codesign \
+         --fix-file "$DESTINATION/Widelands.app/Contents/libs/libSDL3.dylib" \
+         --dest-dir "$DESTINATION/Widelands.app/Contents/libs"
+   fi
+
    echo "Re-sign libraries with 'ad-hoc signing' see man codesign"
    codesign --sign - --force $DESTINATION/Widelands.app/Contents/libs/*
 
