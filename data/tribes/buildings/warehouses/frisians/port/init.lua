@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_warehouse_type {
+wl.Descriptions():new_warehouse_type {
    name = "frisians_port",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Port"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "port",
    map_check = {"seafaring"},
@@ -29,20 +30,17 @@ descriptions:new_warehouse_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {64, 117},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
-      }
-   },
-   animations = {
+      },
       build = {
-         directory = dirname,
-         basename = "build",
-         hotspot = {64, 117}
+         hotspot = {64, 117},
+         frames = 4,
+         columns = 2,
+         rows = 2,
       }
    },
 
@@ -52,6 +50,7 @@ descriptions:new_warehouse_type {
 
    conquers = 5,
    heal_per_second = 170,
+   max_garrison = 20,
 }
 
 pop_textdomain()

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -140,7 +139,7 @@ FilenameSet RealFSImpl::list_directory(const std::string& path) const {
 	}
 	std::set<std::string> results;
 
-	if (glob(buf.c_str(), 0, nullptr, &gl)) {
+	if (glob(buf.c_str(), 0, nullptr, &gl) != 0) {
 		return results;
 	}
 
@@ -186,9 +185,8 @@ FileSystem* RealFSImpl::make_sub_file_system(const std::string& path) {
 
 	if (fspath.is_directory_) {
 		return new RealFSImpl(fspath);
-	} else {
-		return new ZipFilesystem(fspath);
 	}
+	return new ZipFilesystem(fspath);
 }
 
 /**
@@ -203,9 +201,8 @@ FileSystem* RealFSImpl::create_sub_file_system(const std::string& path, Type con
 	if (fs == FileSystem::DIR) {
 		ensure_directory_exists(path);
 		return new RealFSImpl(fspath);
-	} else {
-		return new ZipFilesystem(fspath);
 	}
+	return new ZipFilesystem(fspath);
 }
 
 /**
@@ -360,7 +357,7 @@ void RealFSImpl::make_directory(const std::string& dirname) {
 	//       which would then also work with errno instead of GetLastError(),
 	//       but I am not sure if this is available (and works properly)
 	//       on all windows platforms or only with Visual Studio.
-	if (!CreateDirectory(fspath.c_str(), NULL)) {
+	if (!CreateDirectory(fspath.c_str(), nullptr)) {
 		throw FileError(
 		   "RealFSImpl::make_directory", fspath,
 		   std::string("file error (Windows error code ") + std::to_string(GetLastError()) + ")");
@@ -384,7 +381,7 @@ void* RealFSImpl::load(const std::string& fname, size_t& length) {
 
 	try {
 		file = fopen(fullname.c_str(), "rb");
-		if (!file) {
+		if (file == nullptr) {
 			throw FileError("RealFSImpl::load", fullname, "could not open file for reading");
 		}
 
@@ -405,28 +402,33 @@ void* RealFSImpl::load(const std::string& fname, size_t& length) {
 
 		// allocate a buffer and read the entire file into it
 		data = malloc(size + 1);  //  TODO(unknown): memory leak!
-		if (!data) {
+		if (data == nullptr) {
 			throw wexception(
 			   "RealFSImpl::load: memory allocation failed for reading file %s (%s) with size %" PRIuS
 			   "",
 			   fname.c_str(), fullname.c_str(), size);
 		}
 		int result = fread(data, size, 1, file);
-		if (size && (result != 1)) {
+		if ((size != 0u) && (result != 1)) {
 			throw wexception("RealFSImpl::load: read failed for %s (%s) with size %" PRIuS "",
 			                 fname.c_str(), fullname.c_str(), size);
 		}
 		static_cast<int8_t*>(data)[size] = 0;
 
-		fclose(file);
-		file = nullptr;
+		try {
+			fclose(file);
+			file = nullptr;
+		} catch (...) {
+			file = nullptr;
+			throw;
+		}
 
 		length = size;
 	} catch (...) {
-		if (file) {
+		if (file != nullptr) {
 			fclose(file);
 		}
-		if (data) {
+		if (data != nullptr) {
 			free(data);
 		}
 		throw;
@@ -451,14 +453,14 @@ void RealFSImpl::write(const std::string& fname,
 	fullname = canonicalize_name(fname);
 
 	FILE* const f = fopen(fullname.c_str(), append ? "a" : "wb");
-	if (!f) {
+	if (f == nullptr) {
 		throw FileError("RealFSImpl::write", fullname, "could not open file for writing");
 	}
 
 	size_t const c = fwrite(data, length, 1, f);
 	fclose(f);
 
-	if (length && c != 1) {  // data might be 0 blocks long
+	if ((length != 0u) && c != 1) {  // data might be 0 blocks long
 		throw wexception("Write to %s (%s) failed", fname.c_str(), fullname.c_str());
 	}
 }
@@ -484,7 +486,7 @@ namespace {
 
 struct RealFSStreamRead : public StreamRead {
 	explicit RealFSStreamRead(const std::string& fname) : file_(fopen(fname.c_str(), "rb")) {
-		if (!file_) {
+		if (file_ == nullptr) {
 			throw FileError(
 			   "RealFSStreamRead::RealFSStreamRead", fname, "could not open file for reading");
 		}
@@ -498,8 +500,8 @@ struct RealFSStreamRead : public StreamRead {
 		return fread(read_data, 1, bufsize, file_);
 	}
 
-	bool end_of_file() const override {
-		return feof(file_);
+	[[nodiscard]] bool end_of_file() const override {
+		return feof(file_) != 0;
 	}
 
 private:
@@ -524,7 +526,7 @@ namespace {
 struct RealFSStreamWrite : public StreamWrite {
 	explicit RealFSStreamWrite(const std::string& fname) : filename_(fname) {
 		file_ = fopen(fname.c_str(), "wb");
-		if (!file_) {
+		if (file_ == nullptr) {
 			throw FileError(
 			   "RealFSStreamWrite::RealFSStreamWrite", fname, "could not open file for writing");
 		}
@@ -563,16 +565,16 @@ unsigned long long RealFSImpl::disk_space() {  // NOLINT
 #ifdef _WIN32
 	ULARGE_INTEGER freeavailable;
 
-	return GetDiskFreeSpaceEx(root_.c_str(), &freeavailable, 0, 0) ?
-             // If more than 2G free space report that much
-             freeavailable.HighPart ? std::numeric_limits<unsigned long>::max() :  // NOLINT
-                                      freeavailable.LowPart :
-             0;
+	return GetDiskFreeSpaceEx(root_.c_str(), &freeavailable, nullptr, nullptr) ?
+	          // If more than 2G free space report that much
+	          freeavailable.HighPart ? std::numeric_limits<unsigned long>::max() :  // NOLINT
+	                                   freeavailable.LowPart :
+	          0;
 #else
 	struct statvfs svfs;
 	if (statvfs(root_.c_str(), &svfs) != -1) {
 		return static_cast<unsigned long long>(svfs.f_bsize) * svfs.f_bavail;  // NOLINT
 	}
-#endif
 	return 0;  //  can not check disk space
+#endif
 }

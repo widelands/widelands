@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # encoding: utf-8
 
 from lua_xgettext import gettext, Lua_GetText, head
@@ -10,7 +10,6 @@ sys.path.append(os.path.dirname(__file__) + os.path.sep + '..')
 
 
 class TestXGettext(unittest.TestCase):
-
     def runTest(self):
         self.assertTrue(True)
 

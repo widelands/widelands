@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2007-2021 by the Widelands Development Team
+ * Copyright (C) 2007-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -60,7 +59,8 @@ public:
 		return position_;
 	}
 
-	void get_neighbours(Widelands::WareWorker type, Widelands::RoutingNodeNeighbours&) override;
+	void get_neighbours(Widelands::WareWorker type,
+	                    Widelands::RoutingNodeNeighbours& /*n*/) override;
 
 	// test functionality
 	bool all_members_zeroed() const;
@@ -78,21 +78,21 @@ void TestingRoutingNode::get_neighbours(Widelands::WareWorker type,
 	for (TestingRoutingNode* nb : neighbours_) {
 		// second parameter is walktime in ms from this flag to the neighbour.
 		// only depends on slope
-		n.push_back(Widelands::RoutingNodeNeighbour(
-		   nb, 1000 * ((type == Widelands::wwWARE) ? 1 + waitcost_ : 1)));
+		n.emplace_back(nb, 1000 * ((type == Widelands::wwWARE) ? 1 + waitcost_ : 1));
 	}
 }
 bool TestingRoutingNode::all_members_zeroed() const {
-	bool integers_zero = !mpf_cycle_ware && !mpf_realcost_ware && !mpf_estimate_ware &&
-	                     !mpf_cycle_worker && !mpf_realcost_worker && !mpf_estimate_worker;
+	bool integers_zero = (mpf_cycle_ware == 0u) && (mpf_realcost_ware == 0) &&
+	                     (mpf_estimate_ware == 0) && (mpf_cycle_worker == 0u) &&
+	                     (mpf_realcost_worker == 0) && (mpf_estimate_worker == 0);
 	bool pointers_zero = (mpf_backlink_ware == nullptr) && (mpf_backlink_worker == nullptr);
 
 	return pointers_zero && integers_zero;
 }
 
 class TestingTransportCostCalculator : public Widelands::ITransportCostCalculator {
-	int32_t calc_cost_estimate(const Widelands::Coords& c1,
-	                           const Widelands::Coords& c2) const override {
+	[[nodiscard]] int32_t calc_cost_estimate(const Widelands::Coords& c1,
+	                                         const Widelands::Coords& c2) const override {
 		// We use an euclidian metric here. It is much easier for
 		// test cases
 		double xd = (c1.x - c2.x);
@@ -104,24 +104,20 @@ class TestingRoute : public Widelands::IRoute {
 public:
 	using Nodes = std::vector<Widelands::RoutingNode*>;
 
-	void init(int32_t) override {
+	void init(int32_t /* cost */) override {
 		nodes.clear();
 	}
 	void insert_as_first(Widelands::RoutingNode* node) override {
 		nodes.insert(nodes.begin(), node);
 	}
 
-	int32_t get_length() const {
+	[[nodiscard]] int32_t get_length() const {
 		return nodes.size();
 	}
 
 	bool has_node(Widelands::RoutingNode* const n) {
-		for (Widelands::RoutingNode* temp_node : nodes) {
-			if (temp_node == n) {
-				return true;
-			}
-		}
-		return false;
+		return std::any_of(nodes.begin(), nodes.end(),
+		                   [n](Widelands::RoutingNode* temp_node) { return temp_node == n; });
 	}
 	bool has_chain(Nodes& n) {
 		bool chain_begin_found = false;
@@ -249,12 +245,12 @@ struct SimpleRouterFixture {
 	 * Callback for the incredibly rare case that the \ref Router pathfinding
 	 * cycle wraps around.
 	 */
-	void reset() {
-		if (d0) {
+	void reset() const {
+		if (d0 != nullptr) {
 			d0->reset_path_finding_cycle(Widelands::wwWARE);
 			d0->reset_path_finding_cycle(Widelands::wwWORKER);
 		}
-		if (d1) {
+		if (d1 != nullptr) {
 			d1->reset_path_finding_cycle(Widelands::wwWARE);
 			d1->reset_path_finding_cycle(Widelands::wwWORKER);
 		}
@@ -415,7 +411,7 @@ struct ComplexRouterFixture {
 	 */
 	TestingRoutingNode* new_node_w_neighbour(TestingRoutingNode* const d,
 	                                         const Widelands::Coords& pos = Widelands::Coords(0, 0),
-	                                         int32_t = 1,
+	                                         int32_t /* unused */ = 1,
 	                                         int32_t const waitcost = 0) {
 		TestingRoutingNode* dnew = new TestingRoutingNode(waitcost, pos);
 

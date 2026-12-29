@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -24,8 +23,11 @@
 #include <memory>
 
 #include "base/log.h"
-#include "base/multithreading.h"
+#include "base/mutex.h"
 #include "base/wexception.h"
+#include "commands/cmd_act.h"
+#include "commands/cmd_destroy_map_object.h"
+#include "commands/cmd_queue.h"
 #include "graphic/animation/animation_manager.h"
 #include "graphic/font_handler.h"
 #include "graphic/rendertarget.h"
@@ -33,7 +35,6 @@
 #include "graphic/text_layout.h"
 #include "io/fileread.h"
 #include "io/filewrite.h"
-#include "logic/cmd_queue.h"
 #include "logic/game.h"
 #include "logic/game_data_error.h"
 #include "logic/player.h"
@@ -46,116 +47,13 @@ char const* const animation_direction_names[6] = {"_ne", "_e", "_se", "_sw", "_w
 
 namespace Widelands {
 
-CmdDestroyMapObject::CmdDestroyMapObject(const Time& t, MapObject& o)
-   : GameLogicCommand(t), obj_serial(o.serial()) {
-}
-
-void CmdDestroyMapObject::execute(Game& game) {
-	game.syncstream().unsigned_8(SyncEntry::kDestroyObject);
-	game.syncstream().unsigned_32(obj_serial);
-
-	if (MapObject* obj = game.objects().get_object(obj_serial)) {
-		obj->destroy(game);
-	}
-}
-
-constexpr uint16_t kCurrentPacketVersionDestroyMapObject = 1;
-
-void CmdDestroyMapObject::read(FileRead& fr, EditorGameBase& egbase, MapObjectLoader& mol) {
-	try {
-		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version == kCurrentPacketVersionDestroyMapObject) {
-			GameLogicCommand::read(fr, egbase, mol);
-			if (Serial const serial = fr.unsigned_32()) {
-				try {
-					obj_serial = mol.get<MapObject>(serial).serial();
-				} catch (const WException& e) {
-					throw GameDataError("%u: %s", serial, e.what());
-				}
-			} else {
-				obj_serial = 0;
-			}
-		} else {
-			throw UnhandledVersionError(
-			   "CmdDestroyMapObject", packet_version, kCurrentPacketVersionDestroyMapObject);
-		}
-	} catch (const WException& e) {
-		throw GameDataError("destroy map object: %s", e.what());
-	}
-}
-void CmdDestroyMapObject::write(FileWrite& fw, EditorGameBase& egbase, MapObjectSaver& mos) {
-	// First, write version
-	fw.unsigned_16(kCurrentPacketVersionDestroyMapObject);
-
-	// Write base classes
-	GameLogicCommand::write(fw, egbase, mos);
-
-	// Now serial
-	fw.unsigned_32(mos.get_object_file_index_or_zero(egbase.objects().get_object(obj_serial)));
-}
-
-CmdAct::CmdAct(const Time& t, MapObject& o, int32_t const a)
-   : GameLogicCommand(t), obj_serial(o.serial()), arg(a) {
-}
-
-void CmdAct::execute(Game& game) {
-	game.syncstream().unsigned_8(SyncEntry::kCmdAct);
-	game.syncstream().unsigned_32(obj_serial);
-
-	if (MapObject* const obj = game.objects().get_object(obj_serial)) {
-		game.syncstream().unsigned_8(static_cast<uint8_t>(obj->descr().type()));
-		obj->act(game, arg);
-	} else {
-		game.syncstream().unsigned_8(static_cast<uint8_t>(MapObjectType::MAPOBJECT));
-	}
-	// the object must queue the next CMD_ACT itself if necessary
-}
-
-constexpr uint16_t kCurrentPacketVersionCmdAct = 1;
-
-void CmdAct::read(FileRead& fr, EditorGameBase& egbase, MapObjectLoader& mol) {
-	try {
-		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version == kCurrentPacketVersionCmdAct) {
-			GameLogicCommand::read(fr, egbase, mol);
-			if (Serial const object_serial = fr.unsigned_32()) {
-				try {
-					obj_serial = mol.get<MapObject>(object_serial).serial();
-				} catch (const WException& e) {
-					throw GameDataError("object %u: %s", object_serial, e.what());
-				}
-			} else {
-				obj_serial = 0;
-			}
-			arg = fr.unsigned_32();
-		} else {
-			throw UnhandledVersionError("CmdAct", packet_version, kCurrentPacketVersionCmdAct);
-		}
-	} catch (const WException& e) {
-		throw wexception("act: %s", e.what());
-	}
-}
-void CmdAct::write(FileWrite& fw, EditorGameBase& egbase, MapObjectSaver& mos) {
-	// First, write version
-	fw.unsigned_16(kCurrentPacketVersionCmdAct);
-
-	// Write base classes
-	GameLogicCommand::write(fw, egbase, mos);
-
-	// Now serial
-	fw.unsigned_32(mos.get_object_file_index_or_zero(egbase.objects().get_object(obj_serial)));
-
-	// And arg
-	fw.unsigned_32(arg);
-}
-
 ObjectManager::~ObjectManager() {
 	// better not throw an exception in a destructor...
 	if (!objects_.empty()) {
 		log_warn("ObjectManager: ouch! remaining objects\n");
 	}
 
-	verb_log_info("lastserial: %i\n", lastserial_);
+	verb_log_info("lastserial: %u\n", lastserial_);
 }
 
 /**
@@ -228,11 +126,11 @@ std::vector<Serial> ObjectManager::all_object_serials_ordered() const {
 }
 
 MapObject* ObjectPointer::get(const EditorGameBase& egbase) {
-	if (!serial_) {
+	if (serial_ == 0u) {
 		return nullptr;
 	}
 	MapObject* const obj = egbase.objects().get_object(serial_);
-	if (!obj) {
+	if (obj == nullptr) {
 		serial_ = 0;
 	}
 	return obj;
@@ -243,7 +141,7 @@ MapObject* ObjectPointer::get(const EditorGameBase& egbase) {
 // that is pointed to.
 // That is, a 'const ObjectPointer' behaves like a 'ObjectPointer * const'.
 MapObject* ObjectPointer::get(const EditorGameBase& egbase) const {
-	return serial_ ? egbase.objects().get_object(serial_) : nullptr;
+	return serial_ != 0u ? egbase.objects().get_object(serial_) : nullptr;
 }
 
 /*
@@ -255,24 +153,21 @@ MapObjectDescr IMPLEMENTATION
 */
 MapObjectDescr::MapObjectDescr(const MapObjectType init_type,
                                const std::string& init_name,
-                               const std::string& init_descname)
+                               const std::string& init_descname,
+                               const std::vector<std::string>& attribs)
    : type_(init_type), name_(init_name), descname_(init_descname) {
+	if (!attribs.empty()) {
+		add_attributes(attribs);
+	}
 }
 MapObjectDescr::MapObjectDescr(const MapObjectType init_type,
                                const std::string& init_name,
                                const std::string& init_descname,
-                               const LuaTable& table)
-   : MapObjectDescr(init_type, init_name, init_descname) {
-	if (table.has_key("helptext_script")) {
-		// TODO(GunChleoc): Compatibility - remove after v1.0
-		log_warn("Helptexts script for %s is obsolete - please move strings to "
-		         "tribes/initializations/<tribename>/units.lua",
-		         name().c_str());
-	}
+                               const LuaTable& table,
+                               const std::vector<std::string>& attribs)
+   : MapObjectDescr(init_type, init_name, init_descname, attribs) {
 
 	bool has_animations = false;
-	// TODO(GunChleoc): When all animations have been converted, require that animation_directory is
-	// not empty if the map object has animations.
 	const std::string animation_directory(
 	   table.has_key("animation_directory") ? table.get_string("animation_directory") : "");
 	if (table.has_key("animations")) {
@@ -298,11 +193,6 @@ MapObjectDescr::MapObjectDescr(const MapObjectType init_type,
 		}
 	}
 	check_representative_image();
-
-	// TODO(GunChleoc): Compatibility, remove after v1.0
-	if (table.has_key("attributes")) {
-		throw GameDataError("Attributes need to be defined in 'register.lua' now");
-	}
 }
 MapObjectDescr::~MapObjectDescr() {
 	anims_.clear();
@@ -380,7 +270,7 @@ void MapObjectDescr::add_animations(const LuaTable& table,
 }
 
 void MapObjectDescr::assign_directional_animation(DirAnimations* anims,
-                                                  const std::string& basename) {
+                                                  const std::string& basename) const {
 	for (int32_t dir = 1; dir <= 6; ++dir) {
 		const std::string anim_name = basename + animation_direction_names[dir - 1];
 		try {
@@ -391,7 +281,8 @@ void MapObjectDescr::assign_directional_animation(DirAnimations* anims,
 	}
 }
 
-uint32_t MapObjectDescr::get_animation(const std::string& animname, const MapObject*) const {
+uint32_t MapObjectDescr::get_animation(const std::string& animname,
+                                       const MapObject* /* object */) const {
 	std::map<std::string, uint32_t>::const_iterator it = anims_.find(animname);
 	if (it == anims_.end()) {
 		throw GameDataError("Unknown animation: %s for %s", animname.c_str(), name().c_str());
@@ -429,7 +320,7 @@ const Image* MapObjectDescr::representative_image(const RGBColor* player_color) 
 	return nullptr;
 }
 
-void MapObjectDescr::check_representative_image() {
+void MapObjectDescr::check_representative_image() const {
 	if (representative_image() == nullptr) {
 		throw Widelands::GameDataError(
 		   "The %s %s has no representative image. Does it have an \"idle\" animation?",
@@ -451,12 +342,8 @@ const std::string& MapObjectDescr::icon_filename() const {
  * Search for the attribute in the attribute list
  */
 bool MapObjectDescr::has_attribute(AttributeIndex attr) const {
-	for (const uint32_t& attrib : attribute_ids_) {
-		if (attrib == attr) {
-			return true;
-		}
-	}
-	return false;
+	return std::any_of(attribute_ids_.begin(), attribute_ids_.end(),
+	                   [attr](const uint32_t atrribute) { return atrribute == attr; });
 }
 
 /**
@@ -530,8 +417,7 @@ MapObject IMPLEMENTATION
 /**
  * Zero-initialize a map object
  */
-MapObject::MapObject(const MapObjectDescr* const the_descr)
-   : descr_(the_descr), serial_(0), logsink_(nullptr), owner_(nullptr), reserved_by_worker_(false) {
+MapObject::MapObject(const MapObjectDescr* const the_descr) : descr_(the_descr) {
 }
 
 /**
@@ -593,7 +479,7 @@ void MapObject::do_draw_info(const InfoToDraw& info_to_draw,
                              const Vector2f& field_on_dst,
                              float scale,
                              RenderTarget* dst) const {
-	if (!(info_to_draw & (InfoToDraw::kCensus | InfoToDraw::kStatistics))) {
+	if ((info_to_draw & (InfoToDraw::kCensus | InfoToDraw::kStatistics)) == 0) {
 		return;
 	}
 
@@ -617,12 +503,12 @@ void MapObject::do_draw_info(const InfoToDraw& info_to_draw,
 	std::shared_ptr<const UI::RenderedText> rendered_census =
 	   UI::g_fh->render(as_richtext_paragraph(census, census_font, UI::Align::kCenter), 120 * scale);
 	Vector2i position = field_on_dst.cast<int>() - Vector2i(0, 48) * scale;
-	if (info_to_draw & InfoToDraw::kCensus) {
+	if ((info_to_draw & InfoToDraw::kCensus) != 0) {
 		rendered_census->draw(*dst, position, UI::Align::kCenter);
 	}
 
 	// Draw statistics if we want them, they are available and they fill fit
-	if (info_to_draw & InfoToDraw::kStatistics && !statictics.empty() && scale >= 0.5f) {
+	if (((info_to_draw & InfoToDraw::kStatistics) != 0) && !statictics.empty() && scale >= 0.5f) {
 		UI::FontStyleInfo statistics_font(
 		   g_style_manager->building_statistics_style().statistics_font());
 		statistics_font.set_size(scale * statistics_font.size());
@@ -635,13 +521,14 @@ void MapObject::do_draw_info(const InfoToDraw& info_to_draw,
 }
 
 const Image* MapObject::representative_image() const {
-	return descr().representative_image(get_owner() ? &get_owner()->get_playercolor() : nullptr);
+	return descr().representative_image(get_owner() != nullptr ? &get_owner()->get_playercolor() :
+	                                                             nullptr);
 }
 
 /**
  * Default implementation
  */
-int32_t MapObject::get_training_attribute(TrainingAttribute) const {
+int32_t MapObject::get_training_attribute(TrainingAttribute /* attr */) const {
 	return -1;
 }
 
@@ -664,7 +551,7 @@ Time MapObject::schedule_act(Game& game, const Duration& tdelta, uint32_t const 
 /**
  * Called when a CMD_ACT triggers.
  */
-void MapObject::act(Game&, uint32_t) {
+void MapObject::act(Game& /* game */, uint32_t /* data */) {
 }
 
 /**
@@ -674,7 +561,7 @@ void MapObject::set_logsink(LogSink* const sink) {
 	logsink_ = sink;
 }
 
-void MapObject::log_general_info(const EditorGameBase&) const {
+void MapObject::log_general_info(const EditorGameBase& /* egbase */) const {
 }
 
 const Player& MapObject::owner() const {
@@ -688,7 +575,7 @@ const Player& MapObject::owner() const {
  * Prints a log message prepended by the object's serial number.
  */
 void MapObject::molog(const Time& gametime, char const* fmt, ...) const {
-	if (!g_verbose && !logsink_) {
+	if (!g_verbose && (logsink_ == nullptr)) {
 		return;
 	}
 
@@ -699,7 +586,7 @@ void MapObject::molog(const Time& gametime, char const* fmt, ...) const {
 	vsnprintf(buffer, sizeof(buffer), fmt, va);
 	va_end(va);
 
-	if (logsink_) {
+	if (logsink_ != nullptr) {
 		logsink_->log(buffer);
 	}
 
@@ -725,7 +612,7 @@ constexpr uint8_t kCurrentPacketVersionMapObject = 2;
  *
  * Derived functions must call ancestor's function in the appropriate place.
  */
-void MapObject::Loader::load(FileRead& fr) {
+void MapObject::Loader::load(FileRead& fr) const {
 	try {
 		uint8_t const header = fr.unsigned_8();
 		if (header != HeaderMapObject) {
@@ -747,7 +634,7 @@ void MapObject::Loader::load(FileRead& fr) {
 
 		if (packet_version >= 2) {
 			MapObject& obj = *get_object();
-			obj.reserved_by_worker_ = fr.unsigned_8();
+			obj.reserved_by_worker_ = (fr.unsigned_8() != 0u);
 		}
 	} catch (const WException& e) {
 		throw wexception("map object: %s", e.what());
@@ -785,12 +672,12 @@ void MapObject::Loader::load_finish() {
 /**
  * Save the MapObject to the given file.
  */
-void MapObject::save(EditorGameBase&, MapObjectSaver& mos, FileWrite& fw) {
+void MapObject::save(EditorGameBase& /* egbase */, MapObjectSaver& mos, FileWrite& fw) {
 	fw.unsigned_8(HeaderMapObject);
 	fw.unsigned_8(kCurrentPacketVersionMapObject);
 
 	fw.unsigned_32(mos.get_object_file_index(*this));
-	fw.unsigned_8(reserved_by_worker_);
+	fw.unsigned_8(static_cast<uint8_t>(reserved_by_worker_));
 }
 
 }  // namespace Widelands

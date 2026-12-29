@@ -1,20 +1,43 @@
 add_subdirectory(test)
 
+wl_library(base
+  SRCS
+    format/abstract_node.h
+    format/boolean_node.h
+    format/common_nodes.h
+    format/float_node.h
+    format/number_node.h
+    format/string_node.h
+    format/tree.cc
+    format/tree.h
+    format/wildcard_node.h
+    format/write_number.h
+    i18n.h
+    i18n.cc
+    multithreading.h
+    multithreading.cc
+    mutex.h
+    log.cc
+    log.h
+    string.h
+    string.cc
+  USES_ATOMIC
+  USES_SDL2
+  USES_TINYGETTEXT
+  DEPENDS
+    base_exceptions
+    base_macros
+    base_times
+    build_info
+    io_filesystem
+    logic_filesystem_constants
+    notifications
+)
+
 wl_library(base_macros
   SRCS
     macros.h
     macros.cc
-)
-
-wl_library(base_log
-  SRCS
-    log.cc
-    log.h
-  USES_SDL2
-  DEPENDS
-    base_macros
-    base_times
-    build_info
 )
 
 wl_library(base_exceptions
@@ -24,33 +47,6 @@ wl_library(base_exceptions
     wexception.h
   DEPENDS
     base_macros
-)
-
-wl_library(base_i18n
-  SRCS
-    i18n.h
-    i18n.cc
-  USES_INTL
-  DEPENDS
-    base_log
-    base_macros
-    base_multithreading
-    base_string
-    io_filesystem
-    logic_filesystem_constants
-    third_party_gettext
-)
-
-wl_library(base_multithreading
-  SRCS
-    multithreading.h
-    multithreading.cc
-  USES_ATOMIC
-  DEPENDS
-    base_exceptions
-    base_log
-    notifications
-  USES_SDL2
 )
 
 wl_library(base_utf8
@@ -66,12 +62,12 @@ wl_library(base_geometry
     vector.cc
 )
 
-wl_library(base_md5
+wl_library(base_crypto
   SRCS
-    md5.cc
-    md5.h
+    crypto.cc
+    crypto.h
   DEPENDS
-    base_macros
+    third_party_libmd
 )
 
 wl_library(base_random
@@ -90,9 +86,8 @@ wl_library(base_scoped_timer
     scoped_timer.cc
   USES_SDL2
   DEPENDS
-    base_log
+    base
     base_macros
-    base_string
 )
 
 
@@ -101,7 +96,7 @@ wl_library(base_time_string
     time_string.h
     time_string.cc
   DEPENDS
-    base_i18n
+    base
 )
 
 
@@ -116,14 +111,6 @@ wl_library(base_times
 )
 
 
-wl_library(base_string
-  SRCS
-    string.h
-    string.cc
-  DEPENDS
-    base_log
-)
-
 wl_library(base_math
   SRCS
     math.h
@@ -137,6 +124,6 @@ wl_library(base_test
     test.h
     test.cc
   DEPENDS
+    base
     base_exceptions
-    base_string
 )

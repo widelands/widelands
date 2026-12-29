@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2007-2021 by the Widelands Development Team
+ * Copyright (C) 2007-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,13 +12,14 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #ifndef WL_LOGIC_VISION_H
 #define WL_LOGIC_VISION_H
+
+#include "base/wexception.h"
 
 namespace Widelands {
 
@@ -61,6 +62,8 @@ public:
 			// kVisible initializes to the "visible by teammates" state
 			value_ = 2;
 			break;
+		default:
+			NEVER_HERE();
 		}
 		override_ = static_cast<uint8_t>(Override::kNoOverride);
 	}
@@ -76,15 +79,17 @@ public:
 			// kVisible initializes to the "visible by teammates" state
 			value_ = 2;
 			break;
+		default:
+			NEVER_HERE();
 		}
 		override_ = static_cast<uint8_t>(Override::kNoOverride);
 		return *this;
 	}
 
-	uint16_t value() const {
+	[[nodiscard]] uint16_t value() const {
 		return value_;
 	}
-	operator VisibleState() const {
+	[[nodiscard]] VisibleState state() const {
 		switch (static_cast<Override>(override_)) {
 		case Override::kHidden:
 			return VisibleState::kUnexplored;
@@ -102,30 +107,30 @@ public:
 		}
 	}
 
-	bool operator==(const Vision other) const {
+	[[nodiscard]] bool operator==(const Vision other) const {
 		return value_ == other.value_ && override_ == other.override_;
 	}
 
-	bool operator!=(const Vision other) const {
+	[[nodiscard]] bool operator!=(const Vision other) const {
 		return value_ != other.value_ || override_ != other.override_;
 	}
 
-	bool is_explored() const {
+	[[nodiscard]] bool is_explored() const {
 		return value_ > 0;
 	}
-	bool is_visible() const {
+	[[nodiscard]] bool is_visible() const {
 		return value_ > 1;
 	}
-	bool is_seen_by_us() const {
+	[[nodiscard]] bool is_seen_by_us() const {
 		return seers() > 0 || is_revealed();
 	}
-	bool is_revealed() const {
+	[[nodiscard]] bool is_revealed() const {
 		return static_cast<Override>(override_) == Override::kRevealed;
 	}
-	bool is_hidden() const {
+	[[nodiscard]] bool is_hidden() const {
 		return static_cast<Override>(override_) == Override::kHidden;
 	}
-	uint16_t seers() const {
+	[[nodiscard]] uint16_t seers() const {
 		return value_ > 2 ? (value_ - 2) : 0;
 	}
 
@@ -165,7 +170,7 @@ private:
 	enum class Override : uint8_t { kNoOverride = 0, kHidden = 1, kRevealed = 2 };
 	uint16_t value_ : 14;
 	// Not using the Override type for the variable because it causes a warning in GCC<8.4
-	uint8_t override_ : 2;
+	uint16_t override_ : 2;
 };
 
 }  // namespace Widelands

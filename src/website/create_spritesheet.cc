@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018-2021 by the Widelands Development Team
+ * Copyright (C) 2018-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -33,7 +32,7 @@
 #include "logic/editor_game_base.h"
 #include "logic/map_objects/descriptions.h"
 #include "logic/map_objects/tribes/building.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
 #include "logic/map_objects/tribes/worker_descr.h"
 #include "logic/map_objects/world/critter.h"
@@ -189,7 +188,7 @@ void write_animation_spritesheets(Widelands::EditorGameBase& egbase,
 		descr = descriptions.get_immovable_descr(descriptions.immovable_index(map_object_name));
 	} else if (descriptions.ship_exists(descriptions.ship_index(map_object_name))) {
 		descr = descriptions.get_ship_descr(descriptions.ship_index(map_object_name));
-	} else if (descriptions.get_critter_descr(map_object_name)) {
+	} else if (descriptions.get_critter_descr(map_object_name) != nullptr) {
 		descr = descriptions.get_critter_descr(map_object_name);
 	} else {
 		// Frontier and flag animations need special treatment
@@ -230,8 +229,8 @@ void write_animation_spritesheets(Widelands::EditorGameBase& egbase,
 	// Representative animation for collecting global paramaters for the animation set
 	const Animation& representative_animation = g_animation_manager->get_animation(
 	   is_fontier_or_flag_animation ?
-         frontier_or_flag_animation_id :
-         descr->get_animation(is_directional ? animation_name + "_ne" : animation_name, nullptr));
+	      frontier_or_flag_animation_id :
+	      descr->get_animation(is_directional ? animation_name + "_ne" : animation_name, nullptr));
 
 	const int nr_frames = representative_animation.nr_frames();
 
@@ -291,7 +290,7 @@ void write_animation_spritesheets(Widelands::EditorGameBase& egbase,
 					   "Missing directional animation '%s\'", directional_animname.c_str());
 				}
 				const std::string filename_base =
-				   bformat("%s%s_%d", animation_name, animation_direction_names[dir - 1], scale);
+				   format("%s%s_%d", animation_name, animation_direction_names[dir - 1], scale);
 				const Animation& directional_animation = g_animation_manager->get_animation(
 				   descr->get_animation(directional_animname, nullptr));
 				spritesheets_to_write.emplace_back(
@@ -300,7 +299,7 @@ void write_animation_spritesheets(Widelands::EditorGameBase& egbase,
 
 		} else {
 			spritesheets_to_write.emplace_back(new SpritesheetData(
-			   bformat("%s_%d", animation_name, scale), representative_animation, scale));
+			   format("%s_%d", animation_name, scale), representative_animation, scale));
 		}
 
 		// Find margins for trimming
@@ -373,9 +372,7 @@ void write_animation_spritesheets(Widelands::EditorGameBase& egbase,
  */
 
 int main(int argc, char** argv) {
-#ifdef _WIN32
-	set_logging_dir();
-#endif
+	set_testcase_logging_dir();
 	if (argc != 4) {
 		log_err("Usage: %s <mapobject_name> <animation_name> <existing-output-path>\n", argv[0]);
 		return 1;

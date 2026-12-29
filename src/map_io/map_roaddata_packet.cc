@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -68,8 +67,9 @@ void MapRoaddataPacket::read(FileSystem& fs,
 						throw GameDataError("already loaded");
 					}
 					PlayerNumber player_index = fr.unsigned_8();
-					if (!(0 < player_index && player_index <= nr_players)) {
-						throw GameDataError("Invalid player number: %i.", player_index);
+					if (0 >= player_index || player_index > nr_players) {
+						throw GameDataError(
+						   "Invalid player number: %u.", static_cast<unsigned int>(player_index));
 					}
 
 					road.set_owner(egbase.get_player(player_index));
@@ -98,11 +98,11 @@ void MapRoaddataPacket::read(FileSystem& fs,
 					road.cost_[0] = fr.unsigned_32();
 					road.cost_[1] = fr.unsigned_32();
 					Path::StepVector::size_type const nr_steps = fr.unsigned_16();
-					if (!nr_steps) {
+					if (nr_steps == 0u) {
 						throw GameDataError("nr_steps = 0");
 					}
 					Path p(road.flags_[0]->get_position());
-					for (Path::StepVector::size_type i = nr_steps; i; --i) {
+					for (Path::StepVector::size_type i = nr_steps; i != 0u; --i) {
 						try {
 							p.append(map, read_direction_8(&fr));
 						} catch (const WException& e) {
@@ -117,7 +117,7 @@ void MapRoaddataPacket::read(FileSystem& fs,
 					road.link_into_flags(game, true);
 
 					uint32_t const count = fr.unsigned_32();
-					if (!count) {
+					if (count == 0u) {
 						throw GameDataError("no carrier slot");
 					}
 
@@ -136,7 +136,7 @@ void MapRoaddataPacket::read(FileSystem& fs,
 							carrier = nullptr;
 						}
 
-						if (fr.unsigned_8()) {
+						if (fr.unsigned_8() != 0u) {
 							(carrier_request =
 							    new Request(road, 0, Road::request_carrier_callback, wwWORKER))
 							   ->read(fr, game, mol);
@@ -150,7 +150,7 @@ void MapRoaddataPacket::read(FileSystem& fs,
 
 						assert(!road.carrier_slots_[i].carrier.get(egbase));
 						road.carrier_slots_[i].carrier = carrier;
-						if (carrier || carrier_request) {
+						if ((carrier != nullptr) || (carrier_request != nullptr)) {
 							delete road.carrier_slots_[i].carrier_request;
 							road.carrier_slots_[i].carrier_request = carrier_request;
 						}
@@ -221,7 +221,7 @@ void MapRoaddataPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObjectS
 						fw.unsigned_32(0);
 					}
 
-					if (temp_slot.carrier_request) {
+					if (temp_slot.carrier_request != nullptr) {
 						fw.unsigned_8(1);
 						temp_slot.carrier_request->write(fw, dynamic_cast<Game&>(egbase), mos);
 					} else {

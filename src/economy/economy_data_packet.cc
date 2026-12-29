@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -38,11 +37,10 @@ void EconomyDataPacket::read(FileRead& fr) {
 			const Serial saved_serial = fr.unsigned_32();
 			if (eco_->serial_ != saved_serial) {
 				throw GameDataError(
-				   "Representative flag/ship has economy serial %d, but the data packet has %d",
+				   "Representative flag/ship has economy serial %u, but the data packet has %u",
 				   eco_->serial_, saved_serial);
 			}
 			Economy* other_eco = nullptr;
-			assert(Economy::last_economy_serial_ >= eco_->serial_);
 			try {
 				const TribeDescr& tribe = eco_->owner().tribe();
 				while (const uint32_t last_modified = fr.unsigned_32()) {
@@ -67,7 +65,7 @@ void EconomyDataPacket::read(FileRead& fr) {
 								tq.permanent = permanent;
 								tq.last_modified = Time(last_modified);
 							}
-						} else if (other_eco) {
+						} else if (other_eco != nullptr) {
 							i = tribe.worker_index(type_name);
 							if (tribe.has_worker(i)) {
 								if (tribe.get_worker_descr(i)->default_target_quantity() == kInvalidWare) {
@@ -119,13 +117,15 @@ void EconomyDataPacket::read(FileRead& fr) {
 							         type_name, tribe.name().c_str());
 						}
 						break;
+					default:
+						NEVER_HERE();
 					}
 				}
 			} catch (const WException& e) {
 				throw GameDataError("target quantities: %s", e.what());
 			}
 			eco_->request_timerid_ = fr.unsigned_32();
-			if (other_eco) {
+			if (other_eco != nullptr) {
 				other_eco->request_timerid_ = eco_->request_timerid_;
 			}
 		} else {

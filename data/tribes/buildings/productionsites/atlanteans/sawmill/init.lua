@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_sawmill",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Sawmill"),
@@ -21,7 +21,7 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 53, 60 },
+         hotspot = { 60, 68 },
       },
    },
 
@@ -29,9 +29,9 @@ descriptions:new_productionsite_type {
       working = {
          fps = 25,
          frames = 19,
-         rows = 5,
-         columns = 4,
-         hotspot = { 53, 60 }
+         columns = 10,
+         rows = 2,
+         hotspot = { 60, 68 },
       },
    },
 
@@ -52,13 +52,14 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start sawing logs because ...
-         descname = _"sawing logs",
+         descname = _("sawing logs"),
          actions = {
+            -- time total: 16.4 + 20 + 3.6 = 40 sec
             "return=skipped unless economy needs planks",
             "consume=log:2",
-            "sleep=duration:16s500ms", -- Much faster than barbarians' wood hardener
+            "sleep=duration:16s400ms", -- Much faster than Barbarians' wood hardener
             "playsound=sound/atlanteans/saw/benchsaw priority:50% allow_multiple",
-            "animate=working duration:20s", -- Much faster than barbarians' wood hardener
+            "animate=working duration:20s", -- Much faster than Barbarians' wood hardener
             "produce=planks"
          }
       },

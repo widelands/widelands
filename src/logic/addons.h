@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020-2021 by the Widelands Development Team
+ * Copyright (C) 2020-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -40,11 +39,14 @@ enum class AddOnCategory {
 	kWorld,
 	kTribes,
 	kScript,
+	kSingleMap,
 	kMaps,
+	kMapGenerator,
 	kCampaign,
 	kWinCondition,
 	kStartingCondition,
-	kTheme
+	kTheme,
+	kUIPlugin,
 };
 
 // Note: Below you will see some lines like `std::function<std::string()> descname`.
@@ -57,6 +59,8 @@ struct AddOnCategoryInfo {
 	std::string internal_name;
 	std::function<std::string()> descname;
 	std::string icon;
+	bool network_relevant;
+	bool hide;
 };
 
 using AddOnVersion = std::vector<uint32_t>;
@@ -64,6 +68,9 @@ std::string version_to_string(const AddOnVersion&, bool localize = true);
 AddOnVersion string_to_version(std::string);
 // Returns true if and only if version `compare` is newer than version `base`
 bool is_newer_version(const AddOnVersion& base, const AddOnVersion& compare);
+bool matches_widelands_version(const std::string& min_wl_version,
+                               const std::string& max_wl_version,
+                               const std::string& warn_future_name = std::string());
 
 // Required add-ons for an add-on, map, or savegame with the recommended version
 using AddOnRequirements = std::vector<std::pair<std::string, AddOnVersion>>;
@@ -117,16 +124,34 @@ struct AddOnInfo {
 	uint8_t quality = 0;               ///< Quality rating.
 	uint32_t total_file_size = 0;      ///< Total size of all files, in bytes.
 	std::string upload_username;       ///< Who uploaded (may be different from author).
-	std::time_t upload_timestamp = 0;  ///< Date and time when this version was uploaded.
+	std::time_t upload_timestamp = 0;  ///< Date and time when the add-on was first uploaded.
+	std::time_t edit_timestamp = 0;    ///< Date and time when the most recent version was uploaded.
 
 	uint32_t download_count = 0;       ///< Total times downloaded.
 	uint32_t votes[kMaxRating] = {0};  ///< Total number of votes for each of the ratings 1-10.
 	std::map<size_t, AddOnComment> user_comments;
 
-	bool matches_widelands_version() const;
-	uint32_t number_of_votes() const;
-	double average_rating() const;
-	bool requires_texture_atlas_rebuild() const;
+	/* Values specific to kSingleMap add-ons, unused for other types. */
+	std::string unlocalized_map_hint;              ///< Map hint.
+	std::string unlocalized_map_uploader_comment;  ///< Comment by the uploader.
+	std::function<std::string()> map_hint;
+	std::function<std::string()> map_uploader_comment;
+
+	std::string map_file_name;   ///< Map file name (may contain whitespace and special characters).
+	std::string map_world_name;  ///< Map world name (unlocalized).
+	uint16_t map_width;          ///< Map width.
+	uint16_t map_height;         ///< Map height.
+	uint8_t map_nr_players;      ///< Maximum number of players on the map.
+	/* End of kSingleMap-specific section. */
+
+	// Development builds (version 1.x~n) are treated as the next stable version (version 1.x)
+	// `warn_future` enables logging of the match in development versions if the addon requires
+	// the next stable version.
+	[[nodiscard]] bool matches_widelands_version(bool warn_future = false) const;
+
+	[[nodiscard]] uint32_t number_of_votes() const;
+	[[nodiscard]] double average_rating() const;
+	[[nodiscard]] bool requires_texture_atlas_rebuild() const;
 };
 
 using AddOnsList = std::vector<std::shared_ptr<AddOns::AddOnInfo>>;
@@ -142,6 +167,7 @@ inline static std::string theme_addon_template_dir(const std::string& name) {
 // Sorted list of all add-ons mapped to whether they are currently enabled
 using AddOnState = std::pair<std::shared_ptr<AddOnInfo>, bool>;
 extern std::vector<AddOnState> g_addons;
+const AddOnInfo* find_addon(const std::string& name);
 
 extern const std::unordered_map<std::string, std::string> kDifficultyIcons;
 extern const std::map<AddOnCategory, AddOnCategoryInfo> kAddOnCategories;
@@ -153,15 +179,19 @@ AddOnConflict check_requirements(const AddOnRequirements&);
 
 unsigned count_all_dependencies(const std::string&, const std::map<std::string, AddOnState>&);
 
+std::string list_game_relevant_addons();
+
 /**
  * If an add-on of type `base` requires an add-on of type `dependency`, this function
  * tells whether the dependency must necessarily be listed after the requiring add-on.
  */
 bool order_matters(AddOnCategory base, AddOnCategory dependency);
+bool require_enabled(AddOnCategory base, AddOnCategory dependency);
 
 std::shared_ptr<AddOnInfo> preload_addon(const std::string&);
 
-i18n::GenericTextdomain* create_textdomain_for_addon(std::string addon);
+i18n::GenericTextdomain* create_textdomain_for_addon(std::string addon,
+                                                     const std::string& dflt = std::string());
 i18n::GenericTextdomain* create_textdomain_for_map(std::string mapfilename);
 
 enum class UpdateThemeAction { kEnableArgument, kLoadFromConfig, kAutodetect };

@@ -8,11 +8,15 @@
 
 # the compile.sh file creates some files, links and directories
 /build
+/auto_dependencies
 /data/datadirversion
 update.sh
 /widelands
+/widelands.exe
 wl_map*_info
 wl_create_spritesheet
+wl_map*_info.exe
+wl_create_spritesheet.exe
 locale
 VERSION
 
@@ -28,13 +32,18 @@ VERSION
 # QT Creator settings
 CMakeLists.txt.user*
 
-# Visual Studio settings
+# Visual Studio settings + VS Code
 /.vs
+/.vscode
 CMakeSettings.json
 
 # Profilers
 gmon.out
 
 # Validation checks
-po_validation
-clang-tidy.log
+/po_validation
+/clang-tidy.log
+/clangtidy
+
+# Saveloading compatibility test cases
+/test/save/*

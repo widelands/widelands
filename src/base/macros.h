@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -94,6 +93,9 @@
 #define FORMAT_WARNINGS_ON GCC_DIAG_ON("-Wformat")
 #endif
 
+// Couldn't we use `check_cxx_compiler_flag` in the cmake file instead?
+// https://cmake.org/cmake/help/latest/module/CheckCXXCompilerFlag.html
+
 // Older clang versions don't have "-Wreserved-identifier" either
 #define CLANG_DIAG_RESERVED_IDENTIFIER_OFF
 #define CLANG_DIAG_RESERVED_IDENTIFIER_ON
@@ -117,7 +119,7 @@
 
 // consistency check for printf arguments
 #ifdef __GNUC__
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(__clang__)
 #define PRINTF_FORMAT(b, c) __attribute__((__format__(gnu_printf, b, c)))
 #else
 #define PRINTF_FORMAT(b, c) __attribute__((__format__(__printf__, b, c)))
@@ -126,6 +128,9 @@
 #define PRINTF_FORMAT(b, c)
 #endif
 
+#ifdef PRIuPTR
+#define PRIuS PRIuPTR
+#else
 #ifdef _WIN32
 #ifdef _WIN64
 #define PRIuS PRIu64
@@ -133,10 +138,7 @@
 #define PRIuS PRIu32
 #endif
 #else
-#if __WORDSIZE == 64
-#define PRIuS "lu"
-#else
-#if defined(__WORDSIZE32_SIZE_ULONG) && __WORDSIZE32_SIZE_ULONG
+#if SIZE_MAX == UINT64_MAX
 #define PRIuS "lu"
 #else
 #define PRIuS "u"

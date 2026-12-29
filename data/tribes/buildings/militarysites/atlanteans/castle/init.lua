@@ -54,7 +54,7 @@
 --
 --    dirname = path.dirname(__file__)
 --
---    descriptions:new_militarysite_type {
+--    wl.Descriptions():new_militarysite_type {
 --       name = "atlanteans_castle",
 --       descname = pgettext("atlanteans_building", "Castle"),
 --       animation_directory = dirname,
@@ -94,11 +94,11 @@
 --       prefer_heroes = true,
 --
 --       messages = {
---          occupied = _"Your soldiers have occupied your castle.",
---          aggressor = _"Your castle discovered an aggressor.",
---          attack = _"Your castle is under attack.",
---          defeated_enemy = _"The enemy defeated your soldiers at the castle.",
---          defeated_you = _"Your soldiers defeated the enemy at the castle."
+--          occupied = pgettext("atlanteans_building", "Your soldiers have occupied your castle."),
+--          aggressor = pgettext("atlanteans_building", "Your castle discovered an aggressor."),
+--          attack = pgettext("atlanteans_building", "Your castle is under attack."),
+--          defeated_enemy = pgettext("atlanteans_building", "The enemy defeated your soldiers at the castle."),
+--          defeated_you = pgettext("atlanteans_building", "Your soldiers defeated the enemy at the castle.")
 --       },
 --    }
 --
@@ -106,9 +106,9 @@
 
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_militarysite_type {
+wl.Descriptions():new_militarysite_type {
    name = "atlanteans_castle",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Castle"),
@@ -132,7 +132,7 @@ descriptions:new_militarysite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 91, 91 },
+         hotspot = { 101, 101 },
       }
    },
 

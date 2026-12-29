@@ -1,13 +1,13 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_immovable_type {
+wl.Descriptions():new_immovable_type {
    name = "grapevine_small",
    -- TRANSLATORS: This is an immovable name used in lists of immovables
    descname = pgettext("immovable", "Grapevine (small)"),
    icon = dirname .. "menu.png",
-   size = "medium",
+   size = "small",
    programs = {
       main = {
          "animate=idle duration:28s",
@@ -18,7 +18,7 @@ descriptions:new_immovable_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 15, 18 },
+         hotspot = { 17, 27 },
       },
    }
 }

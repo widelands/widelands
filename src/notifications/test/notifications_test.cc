@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,14 +12,12 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include <vector>
 
-#include "base/log.h"
 #include "base/test.h"
 #include "notifications/notifications.h"
 
@@ -37,9 +35,6 @@ struct SimpleNote {
 TESTSUITE_START(NotificationsTestSuite)
 
 TESTCASE(SimpleTest) {
-#ifdef _WIN32
-	set_logging_dir();
-#endif
 
 	std::vector<SimpleNote> received1;
 	auto subscriber1 = Notifications::subscribe<SimpleNote>(

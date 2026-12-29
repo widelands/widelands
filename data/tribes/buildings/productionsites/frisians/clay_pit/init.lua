@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_clay_pit",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Clay Pit"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "small",
 
@@ -20,8 +21,6 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {40, 68},
          frames = 10,
          columns = 5,
@@ -29,19 +28,21 @@ descriptions:new_productionsite_type {
          fps = 10
       },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {40, 68},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
+      },
+      build = {
+         hotspot = {40, 52},
+         frames = 3,
+         columns = 3,
+         rows = 1,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {40, 52}
       }
    },
@@ -63,9 +64,11 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start making clay because ...
-         descname = _"making clay",
+         descname = _("making clay"),
          actions = {
-
+            -- time of worker: 15.2-33.2 sec
+            -- min. time total: 15.2 + 22 + 17 + 1 = 55.2 sec
+            -- max. time total: 33.2 + 22 + 17 + 1 = 73.2 sec
             "return=skipped unless economy needs clay or economy needs fish or economy needs coal",
             -- Fish-producing aqua farms and charcoal burners houses can stop working if the clay pits do so
             "return=failed unless site has water",
@@ -80,8 +83,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- TRANSLATORS: Short for "No Level Ground" for clay pits
-      title = _"No Ground",
-      heading = _"No Level Ground",
+      title = _("No Ground"),
+      heading = _("No Level Ground"),
       message = pgettext ("frisians_building", "The clay digger working at this clay pit can’t find any level ground in his work area. Consider dismantling this clay pit and rebuilding it somewhere else."),
       productivity_threshold = 33
    },

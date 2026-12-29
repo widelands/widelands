@@ -2,7 +2,7 @@ push_textdomain("world")
 
 wl.Descriptions():new_terrain_type{
    name = "desert_water",
-   descname = _ "Water",
+   descname = _("Water"),
    is = "water",
    valid_resources = {"resource_fish"},
    default_resource = "resource_fish",
@@ -13,6 +13,7 @@ wl.Descriptions():new_terrain_type{
    temperature = 150,
    humidity = 999,
    fertility = 1,
+   enhancement = { diking = "desert_beach" }
 }
 
 pop_textdomain()

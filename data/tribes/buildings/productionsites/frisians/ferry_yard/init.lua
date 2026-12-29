@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_ferry_yard",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("frisians_building", "Ferry Yard"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
    map_check = {"waterways"},
@@ -25,19 +26,21 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {50, 75},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
+      },
+      build = {
+         hotspot = {50, 58},
+         frames = 3,
+         columns = 3,
+         rows = 1,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 58}
       }
    },
@@ -56,12 +59,15 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time of worker: 17.2-38.8 sec
+            -- min. time total: 20 + 17.2 = 37.2 sec
+            -- max. time total: 20 + 38.8 = 58.8 sec
             "sleep=duration:20s",
-            "callworker=buildferry_1",
+            "return=skipped unless fleet needs ferry",
             "consume=log:2 cloth",
-            "callworker=buildferry_2"
+            "callworker=buildferry"
          }
       },
    },

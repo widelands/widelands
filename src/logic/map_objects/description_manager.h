@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020-2021 by the Widelands Development Team
+ * Copyright (C) 2020-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -38,7 +37,7 @@ namespace Widelands {
 class DescriptionManager {
 public:
 	explicit DescriptionManager(LuaInterface* lua);
-	~DescriptionManager() = default;
+	~DescriptionManager();
 
 	enum class RegistryCallerType { kDefault, kScenario, kTribeAddon, kWorldAddon };
 	using RegistryCallerInfo = std::pair<RegistryCallerType, std::string /* add-on name */>;
@@ -64,9 +63,11 @@ public:
 	void load_description(const std::string& description_name);
 
 	/// Return the attributes registered to the given description name.
-	const std::vector<std::string>& get_attributes(const std::string& description_name) const;
+	[[nodiscard]] const std::vector<std::string>&
+	get_attributes(const std::string& description_name) const;
 
-	const RegistryCallerInfo& get_registry_caller_info(const std::string& description_name) const;
+	[[nodiscard]] const RegistryCallerInfo&
+	get_registry_caller_info(const std::string& description_name) const;
 
 	/// Deregister all scenario object descrptions
 	void clear_scenario_descriptions();
@@ -75,6 +76,14 @@ public:
 	void mark_loading_in_progress(const std::string& description_name);
 	/// Mark a description as having been loaded
 	void mark_loading_done(const std::string& description_name);
+
+	/**
+	 * The exact order in which all units have been loaded, e.g.
+	 * {"barbarians", "barbarians_ship", "barbarians_well", ...}.
+	 */
+	[[nodiscard]] const std::vector<std::string>& load_order() const {
+		return load_order_;
+	}
 
 	struct NoteMapObjectDescriptionTypeCheck {
 		CAN_BE_SENT_AS_NOTE(NoteId::MapObjectDescriptionTypeCheck)
@@ -104,6 +113,9 @@ private:
 		const std::vector<std::string> attributes;
 		const RegistryCallerInfo caller;
 	};
+
+	// The order in which all units have been loaded.
+	std::vector<std::string> load_order_;
 
 	/// A list of all available map object descriptions as <name, init script path>
 	std::map<std::string, RegisteredObject> registered_descriptions_;

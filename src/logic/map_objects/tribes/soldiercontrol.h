@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2021 by the Widelands Development Team
+ * Copyright (C) 2008-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -26,6 +25,7 @@ namespace Widelands {
 
 class EditorGameBase;
 class Soldier;
+class TribeDescr;
 
 /**
  * This interface is implemented by buildings that explicitly house soldiers.
@@ -44,30 +44,41 @@ public:
 	/**
 	 * \return a list of soldiers that are currently present in the building.
 	 */
-	virtual std::vector<Soldier*> present_soldiers() const = 0;
+	[[nodiscard]] virtual std::vector<Soldier*> present_soldiers() const = 0;
 
 	/**
 	 * \return a list of soldiers that are currently stationed in the building.
 	 */
-	virtual std::vector<Soldier*> stationed_soldiers() const = 0;
+	[[nodiscard]] virtual std::vector<Soldier*> stationed_soldiers() const = 0;
+
+	/**
+	 * \return a list of soldiers that are currently stationed in or coming to the building.
+	 */
+	[[nodiscard]] virtual std::vector<Soldier*> associated_soldiers() const = 0;
 
 	/**
 	 * \return the minimum number of soldiers that this building can be
 	 * configured to hold.
 	 */
-	virtual Quantity min_soldier_capacity() const = 0;
+	[[nodiscard]] virtual Quantity min_soldier_capacity() const = 0;
 
 	/**
 	 * \return the maximum number of soldiers that this building can be
 	 * configured to hold.
 	 */
-	virtual Quantity max_soldier_capacity() const = 0;
+	[[nodiscard]] virtual Quantity max_soldier_capacity() const = 0;
 
 	/**
 	 * \return the number of soldiers this building is configured to hold
 	 * right now.
 	 */
-	virtual Quantity soldier_capacity() const = 0;
+	[[nodiscard]] virtual Quantity soldier_capacity() const = 0;
+
+	/**
+	 * \return a richtext string for the building's status line.
+	 */
+	[[nodiscard]] std::string get_status_string(const TribeDescr& tribe,
+	                                            SoldierPreference pref) const;
 
 	/**
 	 * Sets the capacity for soldiers of this building.
@@ -101,9 +112,7 @@ public:
 		return 0;
 	}
 
-protected:
-	virtual ~SoldierControl() {
-	}
+	virtual ~SoldierControl() = default;
 };
 }  // namespace Widelands
 

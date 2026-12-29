@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -41,6 +40,9 @@ uint32_t AnimationManager::load(const LuaTable& table,
 	case Animation::Type::kSpritesheet:
 		animations_.push_back(std::unique_ptr<Animation>(
 		   new SpriteSheetAnimation(table, basename, animation_directory)));
+		break;
+	default:
+		NEVER_HERE();
 	}
 	return animations_.size();
 }
@@ -55,8 +57,8 @@ uint32_t AnimationManager::load(const std::string& map_object_name,
 }
 
 const Animation& AnimationManager::get_animation(uint32_t id) const {
-	if (!id || id > animations_.size()) {
-		throw wexception("Requested unknown animation with id: %i", id);
+	if ((id == 0u) || id > animations_.size()) {
+		throw wexception("Requested unknown animation with id: %u", id);
 	}
 	return *animations_[id - 1];
 }

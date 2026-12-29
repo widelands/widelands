@@ -1,6 +1,6 @@
 dirname = "test/maps/plain.wmf/" .. path.dirname(__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    msgctxt = "barbarians_worker",
    name = "barbarians_file_animation",
    -- TRANSLATORS: This is a worker name used in lists of workers
@@ -18,7 +18,7 @@ descriptions:new_worker_type {
          -- These won't be played in the test suite, just testing the table structure.
          sound_effect = {
             path = "sound/hammering/hammering",
-            priority = 64
+            priority = "25%"
          },
       },
       walk = {

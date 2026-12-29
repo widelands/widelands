@@ -1,6 +1,6 @@
 dirname = "test/maps/plain.wmf/" .. path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    msgctxt = "barbarians_building",
    name = "barbarians_spritesheet_animation",
    -- TRANSLATORS: This is a building name used in lists of buildings
@@ -45,7 +45,7 @@ descriptions:new_productionsite_type {
          -- These won't be played in the test suite, just testing the table structure.
          sound_effect = {
             path = "sound/hammering/hammering",
-            priority = 64
+            priority = "25%"
          },
          representative_frame = 3
       }
@@ -68,7 +68,7 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
             "callworker=show_idle",
             "animate=working duration:17s",

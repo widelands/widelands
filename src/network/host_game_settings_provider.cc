@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 by the Widelands Development Team
+ * Copyright (C) 2021-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -38,7 +37,8 @@ bool HostGameSettingsProvider::can_change_player_state(uint8_t const number) {
 	}
 	if (host_settings.savegame) {
 		return host_settings.players.at(number).state != PlayerSettings::State::kClosed;
-	} else if (host_settings.scenario) {
+	}
+	if (host_settings.scenario) {
 		return host_settings.players.at(number).state != PlayerSettings::State::kComputer;
 	}
 	return true;
@@ -184,18 +184,18 @@ void HostGameSettingsProvider::set_win_condition_script(const std::string& wc) {
 	host_->set_win_condition_script(wc);
 }
 
-void HostGameSettingsProvider::set_peaceful_mode(bool peace) {
-	host_->set_peaceful_mode(peace);
+int32_t HostGameSettingsProvider::get_win_condition_duration() {
+	return host_->settings().win_condition_duration;
 }
 
-bool HostGameSettingsProvider::is_peaceful_mode() {
-	return HostGameSettingsProvider::settings().peaceful;
+void HostGameSettingsProvider::set_win_condition_duration(const int32_t duration) {
+	host_->set_win_condition_duration(duration);
 }
 
-void HostGameSettingsProvider::set_custom_starting_positions(bool c) {
-	host_->set_custom_starting_positions(c);
+void HostGameSettingsProvider::set_flag(GameSettings::Flags flag, bool state) {
+	host_->set_flag(flag, state);
 }
 
-bool HostGameSettingsProvider::get_custom_starting_positions() {
-	return HostGameSettingsProvider::settings().custom_starting_positions;
+bool HostGameSettingsProvider::get_flag(GameSettings::Flags flag) {
+	return (host_->settings().flags & flag) != 0;
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,17 +12,22 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #ifndef WL_SOUND_SONGSET_H
 #define WL_SOUND_SONGSET_H
 
+#include <cassert>
+#include <map>
+#include <stdexcept>
+#include <vector>
+
 #include <SDL_mixer.h>
 
 #include "io/fileread.h"
+#include "sound/song.h"
 
 /** A collection of several pieces of music meant for the same situation.
  *
@@ -42,22 +47,31 @@ struct Songset {
 	explicit Songset(const std::string& dir, const std::string& basename);
 	~Songset();
 
-	Mix_Music* get_song(uint32_t random);
+	Mix_Music* get_song(uint32_t random = 0);
+	std::string get_title();
+	bool is_song_enabled(std::string& filename);
+	void set_song_enabled(std::string& filename, bool on);
+	std::vector<Song> get_song_data();
 
 private:
-	void add_songs(const std::vector<std::string>& files);
-	void add_song(const std::string& filename);
+	Mix_Music* load_file(const std::string& filename);
+	void load_songs(const std::vector<std::string>& files);
+	void init_songs(const std::vector<std::string>& files);
+	std::map<std::string, Song> create_playlist();
 
-	/// The filenames of all configured songs
-	std::vector<std::string> songs_;
+	/// The name of this songset
+	std::string name_;
+
+	/// List of song data
+	std::map<std::string, Song> songs_;
 
 	/** Index of the song that is currently playing
-	 * (actually the one that was last started)
+	 *  relative to the playlist of user selected songs.
 	 */
-	uint32_t current_song_;
+	uint32_t current_song_ = 0;
 
 	/// The current song
-	Mix_Music* m_;
+	Mix_Music* m_{nullptr};
 
 	/** File reader object to fetch songs from disk when they start playing.
 	 * Do not create this for each load, it's a major hassle to code.
@@ -71,7 +85,7 @@ private:
 	 * \sa fr_
 	 * \sa get_song()
 	 */
-	SDL_RWops* rwops_;
+	SDL_RWops* rwops_{nullptr};
 };
 
 #endif  // end of include guard: WL_SOUND_SONGSET_H

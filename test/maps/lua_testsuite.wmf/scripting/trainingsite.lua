@@ -11,7 +11,7 @@ function _cnt(a)
    return rv
 end
 
-trainingsite_tests = lunit.TestCase("MilitarySite Tests")
+trainingsite_tests = lunit.TestCase("TrainingSite Tests")
 function trainingsite_tests:setup()
    self.f1 = map:get_field(10,10)
 
@@ -105,10 +105,18 @@ end
 function trainingsite_tests:test_set_inputs_string_arg()
    self.camp:set_inputs("fish", 3)
    assert_equal(3, self.camp:get_inputs("fish"))
+   -- check call with two arguments keeps other wares
+   self.camp:set_inputs("meat", 1)
+   assert_equal(3, self.camp:get_inputs("fish"))
+   assert_equal(1, self.camp:get_inputs("meat"))
 end
 function trainingsite_tests:test_set_inputs_array_arg()
    self.camp:set_inputs{fish=3, meat=2}
    assert_equal(3, self.camp:get_inputs("fish"))
+   assert_equal(2, self.camp:get_inputs("meat"))
+   -- check call with table keeps other wares
+   self.camp:set_inputs{fish=1}
+   assert_equal(1, self.camp:get_inputs("fish"))
    assert_equal(2, self.camp:get_inputs("meat"))
 end
 function trainingsite_tests:test_set_inputs_illegal_name()
@@ -228,10 +236,11 @@ function trainingsite_tests:test_illegal_soldier()
    end)
 end
 function trainingsite_tests:test_no_space()
+   self.camp:set_soldiers{[{0,0,0,0}] = 3}
    assert_error("no_space", function()
       self.camp:set_soldiers{[{0,0,0,0}] = 13}
-  end)
-   assert_equal(12, _cnt(self.camp:get_soldiers("all")))
+   end)
+   assert_equal(3, _cnt(self.camp:get_soldiers("all")))
 end
 function trainingsite_tests:test_foreign_trainingsite_new_tribe_fails()
    local field = map:get_field(13,13)

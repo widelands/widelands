@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -217,7 +216,7 @@ Production Sites
 
         requires_supporters = true,
 
-    For example if set for a frisian aqua farm, it will be built only if a clay pit producing the
+    For example if set for a Frisian aqua farm, it will be built only if a clay pit producing the
 ponds is nearby.
     **Note:** This hint shouldn't be used for lumberjacks due to internal AI mechanics
 
@@ -291,8 +290,9 @@ int16_t BuildingHints::get_ai_limit(const AiType ai_type) const {
 		return weak_ai_limit_;
 	case AiType::kNormal:
 		return normal_ai_limit_;
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 /// Returns the preciousness of the ware, or kInvalidWare if the tribe doesn't use the ware.
@@ -312,7 +312,8 @@ void WareWorkerHints::set_preciousness(const std::string& ware_worker,
 		   "Preciousness of %d is far too high for ware/worker '%s' and tribe '%s'. "
 		   "We recommend not going over %d.",
 		   p, ware_worker.c_str(), tribename.c_str(), kMaxRecommendedPreciousness);
-	} else if (p > kMaxRecommendedPreciousness) {
+	}
+	if (p > kMaxRecommendedPreciousness) {
 		log_warn("Preciousness of %d is a bit high for ware/worker '%s' and tribe '%s'. We "
 		         "recommend not going over %d.\n",
 		         p, ware_worker.c_str(), tribename.c_str(), kMaxRecommendedPreciousness);

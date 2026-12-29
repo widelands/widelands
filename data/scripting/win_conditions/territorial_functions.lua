@@ -18,15 +18,15 @@ include "scripting/richtext.lua"
 include "scripting/win_conditions/win_condition_functions.lua"
 include "scripting/win_conditions/win_condition_texts.lua"
 
-local team_str = _"Team %i"
-local wc_has_territory = _"%1$s has %2$3.0f%% of the land (%3$i of %4$i)."
-local wc_had_territory = _"%1$s had %2$3.0f%% of the land (%3$i of %4$i)."
+local team_str = _("Team %i")
+local wc_has_territory = _("%1$s has %2$3.0f%% of the land (%3$i of %4$i).")
+local wc_had_territory = _("%1$s had %2$3.0f%% of the land (%3$i of %4$i).")
 
 local wc_stats = "Territory percentage"
 -- This needs to be exactly like wc_stats, but localized, because wc_stats
 -- will be used as the key to fetch the translation in C++
 -- TRANSLATORS: subtext of the territorial statistics hook. Keep it short and consistent with the translation of the Win condition.
-local wc_stats_i18n = _"Territory percentage"
+local wc_stats_i18n = _("Territory percentage")
 
 -- Used by calculate_territory_points keep track of when the winner changes
 local winning_players = {}
@@ -111,7 +111,7 @@ function calculate_territory_points(fields, players)
       for tidx, teaminfo in ipairs(ranked_players) do
          remaining_points = remaining_points - teaminfo.points
       end
-      if (ranked_players[1].points - ranked_players[2].points) > remaining_points then
+      if (count_factions(plrs) == 1 or (ranked_players[1].points - ranked_players[2].points) > remaining_points) then
          winning_points = ranked_players[1].points
       end
    -- Without peaceful mode we need half the useful fields to win
@@ -232,7 +232,7 @@ function winning_status_header()
    push_textdomain("win_conditions")
    local remaining_minutes = math.max(0, math.floor(territory_points.remaining_time / 60))
 
-   local message = p(_"You own more than half of the map’s area.")
+   local message = p(_("You own more than half of the map’s area."))
    message = message .. p(ngettext("Keep it for %i more minute to win the game.",
              "Keep it for %i more minutes to win the game.",
              remaining_minutes))
@@ -261,7 +261,7 @@ function losing_status_header(players)
    end
    local remaining_minutes = math.max(0, math.floor(territory_points.remaining_time / 60))
 
-   local message = p(_"%s owns more than half of the map’s area."):format(winner_name)
+   local message = p(_("%s owns more than half of the map’s area.")):format(winner_name)
    message = message .. p(ngettext("You’ve still got %i minute to prevent a victory.",
              "You’ve still got %i minutes to prevent a victory.",
              remaining_minutes))
@@ -289,16 +289,18 @@ function territory_game_over(fields, players, wc_descname, wc_version)
    calculate_territory_points(fields, players, wc_descname, wc_version)
 
    for idx, pl in ipairs(players) do
-      local wonmsg = won_game_over.body .. game_status.body
-      local lostmsg = lost_game_over.body .. game_status.body
-      for i=1,#territory_points.points do
-         if territory_points.points[i][1] == team_str:format(pl.team) or territory_points.points[i][1] == pl.name then
-            if territory_points.points[i][2] >= territory_points.points[1][2] then
-               pl:send_to_inbox(won_game_over.title, wonmsg .. territory_status(fields, "had"))
-               wl.game.report_result(pl, 1, make_extra_data(pl, wc_descname, wc_version, {score=territory_points.all_player_points[pl.number]}))
-            else
-               pl:send_to_inbox(lost_game_over.title, lostmsg .. territory_status(fields, "had"))
-               wl.game.report_result(pl, 0, make_extra_data(pl, wc_descname, wc_version, {score=territory_points.all_player_points[pl.number]}))
+      if not pl.resigned then
+         local wonmsg = won_game_over.body .. game_status.body
+         local lostmsg = lost_game_over.body .. game_status.body
+         for i=1,#territory_points.points do
+            if territory_points.points[i][1] == team_str:format(pl.team) or territory_points.points[i][1] == pl.name then
+               if territory_points.points[i][2] >= territory_points.points[1][2] then
+                  pl:send_to_inbox(won_game_over.title, wonmsg .. territory_status(fields, "had"))
+                  wl.game.report_result(pl, 1, make_extra_data(pl, wc_descname, wc_version, {score=territory_points.all_player_points[pl.number]}))
+               else
+                  pl:send_to_inbox(lost_game_over.title, lostmsg .. territory_status(fields, "had"))
+                  wl.game.report_result(pl, 0, make_extra_data(pl, wc_descname, wc_version, {score=territory_points.all_player_points[pl.number]}))
+               end
             end
          end
       end

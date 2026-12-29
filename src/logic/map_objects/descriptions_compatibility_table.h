@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -36,35 +35,35 @@ public:
 	virtual ~DescriptionsCompatibilityTable() = default;
 
 	/// Looks up the new name for the 'resource'.
-	virtual std::string lookup_resource(const std::string& resource) const = 0;
+	[[nodiscard]] virtual std::string lookup_resource(const std::string& resource) const = 0;
 
 	/// Looks up the new name for the 'terrain'.
-	virtual std::string lookup_terrain(const std::string& terrain) const = 0;
+	[[nodiscard]] virtual std::string lookup_terrain(const std::string& terrain) const = 0;
 
 	/// Looks up the new name for the 'critter'.
-	virtual std::string lookup_critter(const std::string& critter) const = 0;
+	[[nodiscard]] virtual std::string lookup_critter(const std::string& critter) const = 0;
 
 	/// Looks up the new name for the 'immovable'.
-	virtual std::string lookup_immovable(const std::string& immovable) const = 0;
+	[[nodiscard]] virtual std::string lookup_immovable(const std::string& immovable) const = 0;
 
 	/// Looks up the new name for the 'worker'.
-	const std::string& lookup_worker(const std::string& worker) const;
+	[[nodiscard]] std::string lookup_worker(const std::string& worker) const;
 
 	/// Looks up the new name for the 'ware'.
-	const std::string& lookup_ware(const std::string& ware) const;
+	[[nodiscard]] std::string lookup_ware(const std::string& ware) const;
 
 	/// Looks up the new name for the 'building'.
-	const std::string& lookup_building(const std::string& building) const;
+	[[nodiscard]] std::string lookup_building(const std::string& building) const;
 
 	/// Looks up the new name for the 'ship'.
-	const std::string& lookup_ship(const std::string& ship) const;
+	[[nodiscard]] std::string lookup_ship(const std::string& ship) const;
 
 	/// Looks up the new name for the 'program'.
-	const std::string& lookup_program(const std::string& program) const;
+	[[nodiscard]] const std::string& lookup_program(const std::string& program) const;
 
 protected:
-	const std::string& lookup_entry(const std::string& entry,
-	                                const std::map<std::string, std::string>& table) const;
+	[[nodiscard]] std::string lookup_entry(const std::string& entry,
+	                                       const std::map<std::string, std::string>& table) const;
 
 	// <old name, new name>
 	const std::map<std::string, std::string> workers_;
@@ -84,10 +83,10 @@ public:
 	PostOneWorldLegacyLookupTable();
 
 	// Implements DescriptionsCompatibilityTable.
-	std::string lookup_resource(const std::string& resource) const override;
-	std::string lookup_terrain(const std::string& terrain) const override;
-	std::string lookup_critter(const std::string& critter) const override;
-	std::string lookup_immovable(const std::string& immovable) const override;
+	[[nodiscard]] std::string lookup_resource(const std::string& resource) const override;
+	[[nodiscard]] std::string lookup_terrain(const std::string& terrain) const override;
+	[[nodiscard]] std::string lookup_critter(const std::string& critter) const override;
+	[[nodiscard]] std::string lookup_immovable(const std::string& immovable) const override;
 
 private:
 	// <old name, new name>
@@ -102,13 +101,13 @@ public:
 	explicit OneWorldLegacyLookupTable(const std::string& old_world_name);
 
 	// Implements DescriptionsCompatibilityTable.
-	std::string lookup_resource(const std::string& resource) const override;
-	std::string lookup_terrain(const std::string& terrain) const override;
-	std::string lookup_critter(const std::string& critter) const override;
-	std::string lookup_immovable(const std::string& immovable) const override;
+	[[nodiscard]] std::string lookup_resource(const std::string& resource) const override;
+	[[nodiscard]] std::string lookup_terrain(const std::string& terrain) const override;
+	[[nodiscard]] std::string lookup_critter(const std::string& critter) const override;
+	[[nodiscard]] std::string lookup_immovable(const std::string& immovable) const override;
 
 private:
-	const std::string&
+	[[nodiscard]] std::string
 	lookup_world_entry(const std::string& entry,
 	                   const std::map<std::string, std::map<std::string, std::string>>& table) const;
 

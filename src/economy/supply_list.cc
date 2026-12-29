@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,12 +12,13 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "economy/supply_list.h"
+
+#include <algorithm>
 
 #include "base/wexception.h"
 #include "economy/request.h"
@@ -58,11 +59,8 @@ void SupplyList::remove_supply(Supply& supp) {
  * supply that can match the given request.
  */
 bool SupplyList::have_supplies(const Game& game, const Request& req) {
-	for (const Supply* supply : supplies_) {
-		if (supply->nr_supplies(game, req)) {
-			return true;
-		}
-	}
-	return false;
+	return std::any_of(supplies_.begin(), supplies_.end(), [&game, &req](const Supply* supply) {
+		return supply->nr_supplies(game, req) != 0u;
+	});
 }
 }  // namespace Widelands

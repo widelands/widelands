@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020-2021 by the Widelands Development Team
+ * Copyright (C) 2020-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,15 +12,16 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "logic/map_objects/description_manager.h"
 
 #include <cassert>
+#include <cstddef>
 #include <cstring>
+#include <list>
 #include <memory>
 
 #include "base/log.h"
@@ -29,16 +30,24 @@
 #include "scripting/lua_table.h"
 
 namespace Widelands {
+
+static std::list<DescriptionManager*> description_managers_stack_;
+
 DescriptionManager::DescriptionManager(LuaInterface* lua) : lua_(lua) {
+	description_managers_stack_.push_back(this);
 
 	map_objecttype_subscriber_ = Notifications::subscribe<NoteMapObjectDescription>(
 	   [this](const NoteMapObjectDescription& note) {
+		   if (description_managers_stack_.back() != this) {
+			   // Not meant for us
+			   return;
+		   }
 		   assert(!registered_descriptions_.empty());
 		   switch (note.type) {
 		   case NoteMapObjectDescription::LoadType::kObject:
 			   load_description_on_demand(note.name, note.allow_failure);
 			   break;
-		   case NoteMapObjectDescription::LoadType::kAttribute:
+		   case NoteMapObjectDescription::LoadType::kAttribute: {
 			   auto it = registered_attributes_.find(note.name);
 			   if (it != registered_attributes_.end()) {
 				   for (const std::string& objectname : it->second) {
@@ -48,7 +57,17 @@ DescriptionManager::DescriptionManager(LuaInterface* lua) : lua_(lua) {
 			   }
 			   break;
 		   }
+		   default:
+			   NEVER_HERE();
+		   }
 	   });
+}
+
+DescriptionManager::~DescriptionManager() {
+	auto it =
+	   std::find(description_managers_stack_.begin(), description_managers_stack_.end(), this);
+	assert(it != description_managers_stack_.end());
+	description_managers_stack_.erase(it);
 }
 
 /// Walk given directory and register descriptions
@@ -93,7 +112,8 @@ void DescriptionManager::register_directory(const std::string& dirname,
 				           nr_registered_items > 1) {
 					std::string all;
 					/* Arbitrary estimate to reduce number of memory reallocations */
-					all.reserve(nr_registered_items * 20);
+					all.reserve(static_cast<std::basic_string<char>::size_type>(nr_registered_items) *
+					            20);
 					for (const std::string& str : all_registered_items) {
 						all += ' ';
 						all += str;
@@ -134,11 +154,14 @@ void DescriptionManager::register_description(const std::string& description_nam
 	case RegistryCallerType::kTribeAddon:
 	case RegistryCallerType::kWorldAddon:
 		if (!skip && !replace) {
-			throw GameDataError("DescriptionManager::register_description %s: add-on entities must "
-			                    "define either '__skip_if_exists' or '__replace_if_exists'",
-			                    description_name.c_str());
+			log_warn("DescriptionManager::register_description %s: add-on entities "
+			         "should define '__skip_if_exists' or '__replace_if_exists'",
+			         description_name.c_str());
+			replace = true;
 		}
 		break;
+	default:
+		NEVER_HERE();
 	}
 
 	if (registered_descriptions_.count(description_name) == 1) {
@@ -154,13 +177,15 @@ void DescriptionManager::register_description(const std::string& description_nam
 			skip = std::find(registered_attributes.begin(), registered_attributes.end(),
 			                 "__replace_if_exists") != registered_attributes.end();
 			assert(!(replace && skip));
+			replace |= !skip;  // Default to replace if policy is not set.
 		}
 		if (skip) {
 			verb_log_info("%s: using '%s' instead of '%s'", description_name.c_str(),
 			              registered_descriptions_.at(description_name).script_path.c_str(),
 			              script_path.c_str());
 			return;
-		} else if (replace) {
+		}
+		if (replace) {
 			verb_log_info("%s: using '%s' instead of '%s'", description_name.c_str(),
 			              script_path.c_str(),
 			              registered_descriptions_.at(description_name).script_path.c_str());
@@ -232,11 +257,12 @@ void DescriptionManager::load_description(const std::string& description_name) {
 	}
 
 	// Load it - scenario descriptions take precedence
+	load_order_.push_back(description_name);
 	const RegisteredObject* object = nullptr;
 
-	if (registered_scenario_descriptions_.count(description_name)) {
+	if (registered_scenario_descriptions_.count(description_name) != 0u) {
 		object = &registered_scenario_descriptions_.at(description_name);
-	} else if (registered_descriptions_.count(description_name)) {
+	} else if (registered_descriptions_.count(description_name) != 0u) {
 		object = &registered_descriptions_.at(description_name);
 	} else {
 		throw GameDataError("DescriptionManager::load_description: Object '%s' was not registered",
@@ -262,8 +288,8 @@ DescriptionManager::get_attributes(const std::string& description_name) const {
 	       registered_descriptions_.count(description_name) == 1);
 
 	return registered_scenario_descriptions_.count(description_name) == 1 ?
-             registered_scenario_descriptions_.at(description_name).attributes :
-             registered_descriptions_.at(description_name).attributes;
+	          registered_scenario_descriptions_.at(description_name).attributes :
+	          registered_descriptions_.at(description_name).attributes;
 }
 
 const DescriptionManager::RegistryCallerInfo&
@@ -271,8 +297,8 @@ DescriptionManager::get_registry_caller_info(const std::string& description_name
 	assert(registered_scenario_descriptions_.count(description_name) == 1 ||
 	       registered_descriptions_.count(description_name) == 1);
 	return registered_scenario_descriptions_.count(description_name) == 1 ?
-             registered_scenario_descriptions_.at(description_name).caller :
-             registered_descriptions_.at(description_name).caller;
+	          registered_scenario_descriptions_.at(description_name).caller :
+	          registered_descriptions_.at(description_name).caller;
 }
 
 void DescriptionManager::clear_scenario_descriptions() {

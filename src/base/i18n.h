@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -23,10 +22,22 @@
 #include <string>
 #include <vector>
 
-#include "third_party/gettext/gettext.h"  // For ngettext and pgettext.
+// Prevent namespace clashes with this system include
+#if __has_include(<libintl.h>)
+#include <libintl.h>
+#endif
 
-// prevent defining snprintf / vsnprintf to libintl_snprintf / libintl_vsnprintf in libintl.h
-// libintl.h is included by getext.h
+#include "base/macros.h"
+#include "base/mutex.h"
+#include "config.h"
+
+// Prevent even more symbol clashes with libintl.h
+#ifdef fprintf
+#undef fprintf
+#endif
+#ifdef sprintf
+#undef sprintf
+#endif
 #ifdef snprintf
 #undef snprintf
 #endif
@@ -34,11 +45,8 @@
 #undef vsnprintf
 #endif
 
-#include "base/macros.h"
-#include "base/multithreading.h"
-#include "config.h"
-
 /// Some macros to make i18n more readable and aid in tagging strings for translation
+// NOLINTNEXTLINE(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
 #define _(str) i18n::translate(str)
 
 #undef pgettext
@@ -50,19 +58,33 @@
 #define npgettext(c, s, p, n) i18n::npgettext_wrapper(c, s, p, n)
 #endif
 
+inline const char* gettext_noop(const char* str) {
+	return str;
+}
+inline std::string gettext_noop(std::string str) {
+	return str;
+}
+
 namespace i18n {
 
 // Make every call to translate log the string for debugging.
 void enable_verbose_i18n();
 
-char const* translate(char const*) __attribute__((format_arg(1)));
-char const* translate(const std::string&);
-char const* ngettext_wrapper(const char* singular, const char* plural, int n);
-char const* pgettext_wrapper(const char* msgctxt, const char* msgid);
-char const* npgettext_wrapper(const char* msgctxt, const char* singular, const char* plural, int n);
+const char* translate(const char*) __attribute__((format_arg(1)));
+const std::string& translate(const std::string&);
+const char* ngettext_wrapper(const char* singular, const char* plural, int n);
+const std::string& ngettext_wrapper(const std::string& singular, const std::string& plural, int n);
+const char* pgettext_wrapper(const char* msgctxt, const char* msgid);
+const std::string& pgettext_wrapper(const std::string& msgctxt, const std::string& msgid);
+const char* npgettext_wrapper(const char* msgctxt, const char* singular, const char* plural, int n);
+const std::string& npgettext_wrapper(const std::string& msgctxt,
+                                     const std::string& singular,
+                                     const std::string& plural,
+                                     int n);
 
-void grab_textdomain(const std::string&, const char* localedir);
+void grab_textdomain(const std::string& domain, const std::string& ldir);
 void release_textdomain();
+void clear_addon_translations_cache(const std::string& addon);
 
 void init_locale();
 void set_locale(const std::string&);
@@ -95,7 +117,7 @@ struct Textdomain : GenericTextdomain {
 };
 struct AddOnTextdomain : GenericTextdomain {
 	// For strings defined in an add-on
-	explicit AddOnTextdomain(std::string addon, int i18n_version);
+	explicit AddOnTextdomain(const std::string& addon);
 };
 
 enum class ConcatenateWith { AND, OR, AMPERSAND, COMMA };
@@ -103,13 +125,22 @@ enum class ConcatenateWith { AND, OR, AMPERSAND, COMMA };
  * Localize a list of 'items'. The last 2 items are concatenated with "and" or
  * "or" etc, depending on 'concatenate_with'.
  */
-std::string localize_list(const std::vector<std::string>& items, ConcatenateWith concatenate_with);
+std::string localize_list(const std::vector<std::string>& items, ConcatenateWith listtype);
 
 /**
  * Joins 2 sentences together. Use this rather than manually concatenating
  * a blank space, because some languages don't use blank spaces.
  */
 std::string join_sentences(const std::string& sentence1, const std::string& sentence2);
+
+/**
+ * Checks whether 'input' is the translation of 'base'. Also returns true if
+ * 'input' is the same as 'base'. If 'textdomain_name' is given, then uses that
+ * textdomain, otherwise the current one.
+ */
+bool is_translation_of(const std::string& input,
+                       const std::string& base,
+                       const std::string& textdomain_name = "");
 
 }  // namespace i18n
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -25,6 +24,7 @@
 
 #include "base/i18n.h"
 #include "base/log.h"
+#include "base/warning.h"
 #include "graphic/animation/animation.h"
 #include "graphic/image_cache.h"
 #include "graphic/image_io.h"
@@ -46,12 +46,10 @@ TerrainDescription::Is terrain_type_from_string(const std::string& type) {
 		return TerrainDescription::Is::kWalkable;
 	}
 	if (type == "water") {
-		return static_cast<TerrainDescription::Is>(TerrainDescription::Is::kWater |
-		                                           TerrainDescription::Is::kUnwalkable);
+		return (TerrainDescription::Is::kWater | TerrainDescription::Is::kUnwalkable);
 	}
 	if (type == "unreachable") {
-		return static_cast<TerrainDescription::Is>(TerrainDescription::Is::kUnreachable |
-		                                           TerrainDescription::Is::kUnwalkable);
+		return (TerrainDescription::Is::kUnreachable | TerrainDescription::Is::kUnwalkable);
 	}
 	if (type == "mineable") {
 		return TerrainDescription::Is::kMineable;
@@ -59,7 +57,7 @@ TerrainDescription::Is terrain_type_from_string(const std::string& type) {
 	if (type == "unwalkable") {
 		return TerrainDescription::Is::kUnwalkable;
 	}
-	throw LuaError(bformat("Invalid terrain \"is\" value '%s'", type));
+	throw LuaError(format("Invalid terrain \"is\" value '%s'", type));
 }
 
 }  // namespace
@@ -96,6 +94,8 @@ TerrainDescription::Type::Type(TerrainDescription::Is init_is) : is(init_is) {
 		descname = _("unwalkable");
 		icon = g_image_cache->get("images/wui/editor/terrain_unwalkable.png");
 		break;
+	default:
+		NEVER_HERE();
 	}
 }
 
@@ -116,12 +116,7 @@ TerrainDescription::TerrainDescription(const LuaTable& table,
 		                 name_.c_str(), dither_layer_disambiguator, kMaxDitherLayerDisambiguator);
 	}
 
-	if (table.has_key("tooltips")) {
-		// TODO(GunChleoc): Compatibility, remove after v1.0
-		log_warn("Terrain '%s' contains obsolete 'tooltips' table", name().c_str());
-	}
-
-	for (DescriptionIndex di = descriptions.nr_terrains(); di; --di) {
+	for (DescriptionIndex di = descriptions.nr_terrains(); di != 0u; --di) {
 		const TerrainDescription* t = descriptions.get_terrain_descr(di - 1);
 		if (t->dither_layer_ == dither_layer_) {
 			throw GameDataError("Terrain %s has the same dither layer %i as %s", name_.c_str(),
@@ -136,10 +131,10 @@ TerrainDescription::TerrainDescription(const LuaTable& table,
 		}
 	}
 
-	if (!(0 < fertility_ && fertility_ < 1000)) {
+	if (fertility_ <= 0 || fertility_ >= 1000) {
 		throw GameDataError("%s: fertility is not in (0, 1000).", name_.c_str());
 	}
-	if (!(0 < humidity_ && humidity_ < 1000)) {
+	if (humidity_ <= 0 || humidity_ >= 1000) {
 		throw GameDataError("%s: humidity is not in (0, 1000).", name_.c_str());
 	}
 	if (temperature_ < 0) {
@@ -153,8 +148,8 @@ TerrainDescription::TerrainDescription(const LuaTable& table,
 
 	const std::string default_resource(table.get_string("default_resource"));
 	default_resource_index_ = !default_resource.empty() ?
-                                descriptions.load_resource(default_resource) :
-                                Widelands::INVALID_INDEX;
+	                             descriptions.load_resource(default_resource) :
+	                             Widelands::INVALID_INDEX;
 
 	if (default_resource_amount_ > 0 && !is_resource_valid(default_resource_index_)) {
 		throw GameDataError("Default resource is not in valid resources.\n");
@@ -181,28 +176,50 @@ void TerrainDescription::replace_textures(const LuaTable& table) {
 		frame_length_ = 1000 / get_positive_int(table, "fps");
 	}
 
-	for (size_t j = 0; j < texture_paths().size(); ++j) {
-		// Set the minimap color on the first loaded image.
-		if (j == 0) {
-			SDL_Surface* sdl_surface = load_image_as_sdl_surface(texture_paths()[j]);
-			uint8_t top_left_pixel = static_cast<uint8_t*>(sdl_surface->pixels)[0];
-			const SDL_Color top_left_pixel_color =
-			   sdl_surface->format->palette->colors[top_left_pixel];
-			set_minimap_color(
-			   RGBColor(top_left_pixel_color.r, top_left_pixel_color.g, top_left_pixel_color.b));
-			SDL_FreeSurface(sdl_surface);
+	// Set the minimap color on the first loaded image.
+	try {
+		SDL_Surface* sdl_surface = load_image_as_sdl_surface(texture_paths()[0]);
+		if (sdl_surface == nullptr) {
+			throw WLWarning("", "Could not load texture");
 		}
-		add_texture(g_image_cache->get(texture_paths()[j]));
+		// 8 and 16 bit pixels could also be read by pointer type casting, but SDL_GetRGB() needs
+		// uint32, so let's not risk endianness issues, when 24 bits would be better off with
+		// conversion anyway
+		if (sdl_surface->format->BitsPerPixel != 32) {
+			SDL_Surface* converted =
+			   SDL_ConvertSurfaceFormat(sdl_surface, SDL_PIXELFORMAT_RGBA8888, 0);
+			SDL_FreeSurface(sdl_surface);
+			if (converted == nullptr) {
+				throw WLWarning("", "Could not convert texture to 32bit RGB");
+			}
+			sdl_surface = converted;
+		}
+		uint8_t red;
+		uint8_t green;
+		uint8_t blue;
+		SDL_GetRGB(
+		   static_cast<uint32_t*>(sdl_surface->pixels)[0], sdl_surface->format, &red, &green, &blue);
+		set_minimap_color(RGBColor(red, green, blue));
+		SDL_FreeSurface(sdl_surface);
+	} catch (const WLWarning& e) {
+		log_warn("Could not determine minimap color for texture %s: %s", texture_paths()[0].c_str(),
+		         e.what());
+		static constexpr uint8_t kTone = 128;
+		set_minimap_color(RGBColor(kTone, kTone, kTone));
+	}
+
+	for (const auto& tp : texture_paths()) {
+		add_texture(g_image_cache->get(tp));
 	}
 }
 
-void TerrainDescription::set_enhancement(const std::string& cat, const std::string& e) {
-	if (e == name_) {
+void TerrainDescription::set_enhancement(const std::string& category, const std::string& terrain) {
+	if (terrain == name_) {
 		throw GameDataError("%s: a terrain cannot be enhanced to itself", name_.c_str());
 	}
 
-	if (e.empty()) {
-		auto it = enhancement_.find(cat);
+	if (terrain.empty()) {
+		auto it = enhancement_.find(category);
 		if (it != enhancement_.end()) {
 			enhancement_.erase(it);
 		}
@@ -210,10 +227,10 @@ void TerrainDescription::set_enhancement(const std::string& cat, const std::stri
 	}
 
 	// Ensure terrain exists and is loaded
-	enhancement_[cat] = e;
-	if (!e.empty()) {
+	enhancement_[category] = terrain;
+	if (!terrain.empty()) {
 		Notifications::publish(
-		   NoteMapObjectDescription(e, NoteMapObjectDescription::LoadType::kObject));
+		   NoteMapObjectDescription(terrain, NoteMapObjectDescription::LoadType::kObject));
 	}
 }
 
@@ -240,22 +257,22 @@ const std::vector<TerrainDescription::Type> TerrainDescription::get_types() cons
 	std::vector<TerrainDescription::Type> terrain_types;
 
 	if (is_ == Widelands::TerrainDescription::Is::kArable) {
-		terrain_types.push_back(TerrainDescription::Type(TerrainDescription::Is::kArable));
+		terrain_types.emplace_back(TerrainDescription::Is::kArable);
 	}
-	if (is_ & Widelands::TerrainDescription::Is::kWalkable) {
-		terrain_types.push_back(TerrainDescription::Type(TerrainDescription::Is::kWalkable));
+	if ((is_ & Widelands::TerrainDescription::Is::kWalkable) != 0) {
+		terrain_types.emplace_back(TerrainDescription::Is::kWalkable);
 	}
-	if (is_ & Widelands::TerrainDescription::Is::kWater) {
-		terrain_types.push_back(TerrainDescription::Type(TerrainDescription::Is::kWater));
+	if ((is_ & Widelands::TerrainDescription::Is::kWater) != 0) {
+		terrain_types.emplace_back(TerrainDescription::Is::kWater);
 	}
-	if (is_ & Widelands::TerrainDescription::Is::kUnreachable) {
-		terrain_types.push_back(TerrainDescription::Type(TerrainDescription::Is::kUnreachable));
+	if ((is_ & Widelands::TerrainDescription::Is::kUnreachable) != 0) {
+		terrain_types.emplace_back(TerrainDescription::Is::kUnreachable);
 	}
-	if (is_ & Widelands::TerrainDescription::Is::kMineable) {
-		terrain_types.push_back(TerrainDescription::Type(TerrainDescription::Is::kMineable));
+	if ((is_ & Widelands::TerrainDescription::Is::kMineable) != 0) {
+		terrain_types.emplace_back(TerrainDescription::Is::kMineable);
 	}
-	if (is_ & Widelands::TerrainDescription::Is::kUnwalkable) {
-		terrain_types.push_back(TerrainDescription::Type(TerrainDescription::Is::kUnwalkable));
+	if ((is_ & Widelands::TerrainDescription::Is::kUnwalkable) != 0) {
+		terrain_types.emplace_back(TerrainDescription::Is::kUnwalkable);
 	}
 	return terrain_types;
 }
@@ -281,12 +298,9 @@ std::vector<DescriptionIndex> TerrainDescription::valid_resources() const {
 }
 
 bool TerrainDescription::is_resource_valid(const DescriptionIndex res) const {
-	for (const DescriptionIndex resource_index : valid_resources_) {
-		if (resource_index == res) {
-			return true;
-		}
-	}
-	return false;
+	return std::any_of(
+	   valid_resources_.begin(), valid_resources_.end(),
+	   [res](const DescriptionIndex resource_index) { return resource_index == res; });
 }
 
 DescriptionIndex TerrainDescription::get_default_resource() const {
@@ -313,8 +327,8 @@ int TerrainDescription::fertility() const {
 	return fertility_;
 }
 
-std::string TerrainDescription::enhancement(const std::string& key) const {
-	const auto it = enhancement_.find(key);
+std::string TerrainDescription::enhancement(const std::string& category) const {
+	const auto it = enhancement_.find(category);
 	return it == enhancement_.end() ? "" : it->second;
 }
 

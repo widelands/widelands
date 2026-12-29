@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -31,12 +30,12 @@ namespace math {
 		try {                                                                                        \
 			return function(str);                                                                     \
 		} catch (...) {                                                                              \
-			throw WLWarning("", "Expected a " #type ", received: %s", str.c_str());                   \
+			throw WLWarning("", "Expected a " #type ", received: '%s'", str.c_str());                 \
 		}                                                                                            \
 	}
 
 TO_NUMBER(to_int, int, stoi)
-TO_NUMBER(to_long, long long, stoll)
+TO_NUMBER(to_long, int64_t, stoll)
 #undef TO_NUMBER
 
 // This function has RST documentation in logic/map_objects/map_object_program
@@ -51,7 +50,7 @@ unsigned read_percent_to_int(const std::string& input) {
 		                  // (\\d{1,2}) here, which is match[2].
 		                  (match[2].str().empty()     ? 0U :
 		                   match[2].str().size() == 1 ? 10U * std::stoul(match[2]) :
-                                                      std::stoul(match[2]));
+		                                                std::stoul(match[2]));
 
 		if (result > k100PercentAsInt) {
 			throw wexception(

@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_hunters_hut",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Hunter’s Hut"),
@@ -54,8 +54,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start hunting because ...
-         descname = _"hunting",
+         descname = _("hunting"),
          actions = {
+            -- time of worker: 8.2-58.6 sec, min+max average 33.4 sec
+            -- min. time total: 8.2 + 35 = 43.2 sec
+            -- max. time total: 58.6 + 35 = 93.6 sec
+            -- avg. time total: 33.4 + 35 = 68.4 sec
             "callworker=hunt",
             "sleep=duration:35s"
          }
@@ -63,9 +67,9 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of Game" for a resource
-      title = _"No Game",
+      title = _("No Game"),
       -- TRANSLATORS: "Game" means animals that you can hunt
-      heading = _"Out of Game",
+      heading = _("Out of Game"),
       -- TRANSLATORS: "game" means animals that you can hunt
       message = pgettext("barbarians_building", "The hunter working out of this hunter’s hut can’t find any game in his work area. Remember that you can build a gamekeeper’s hut to release more game into the wild."),
       productivity_threshold = 33

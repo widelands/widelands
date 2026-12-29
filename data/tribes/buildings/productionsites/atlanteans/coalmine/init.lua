@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_coalmine",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Coal Mine"),
@@ -22,14 +22,14 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
       empty = {
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
    },
 
@@ -50,12 +50,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining coal because ...
-         descname = _"mining coal",
+         descname = _("mining coal"),
          actions = {
-            -- time total: 105 + 7 x 3.6
+            -- time total: 37.8 + 7 * (10 + 3.6) = 133 sec
             "return=skipped unless economy needs coal",
             "consume=smoked_fish,smoked_meat:2 atlanteans_bread:2",
-            "sleep=duration:35s",
+            "sleep=duration:37s800ms",
             -- after having the food the miners are working 7 times
             -- each cycle lasts 10 seconds for mining and producing coal
             -- and 3.6 seconds to deliver the coal to the flag
@@ -72,7 +72,7 @@ descriptions:new_productionsite_type {
          },
       },
       mine_produce = {
-         descname = _"mining coal",
+         descname = _("mining coal"),
          actions = {
             "animate=working duration:10s",
             "mine=resource_coal radius:4 yield:100% when_empty:5%",
@@ -91,8 +91,8 @@ descriptions:new_productionsite_type {
 
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Coal",
-      heading = _"Main Coal Vein Exhausted",
+      title = _("No Coal"),
+      heading = _("Main Coal Vein Exhausted"),
       message =
          pgettext("atlanteans_building", "This coal mine’s main vein is exhausted. Expect strongly diminished returns on investment. You should consider dismantling or destroying it."),
    },

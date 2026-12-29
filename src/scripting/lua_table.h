@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -24,6 +23,7 @@
 #include <memory>
 #include <set>
 
+#include "base/mutex.h"
 #include "base/string.h"
 #include "base/vector.h"
 #include "scripting/lua.h"
@@ -131,7 +131,7 @@ public:
 			lua_pop(L_, 1);
 			throw LuaError(as_string(key) + " is not a string value.");
 		}
-		const std::string rv = lua_tostring(L_, -1);
+		std::string rv = lua_tostring(L_, -1);
 		lua_pop(L_, 1);
 		return rv;
 	}
@@ -143,7 +143,7 @@ public:
 		std::unique_ptr<LuaTable> table(get_table(key));
 		std::vector<ValueType> pts = table->array_entries<ValueType>();
 		if (pts.size() != 2) {
-			throw LuaError(bformat("Expected 2 entries, but got %d.", pts.size()));
+			throw LuaError(format("Expected 2 entries, but got %d.", pts.size()));
 		}
 		result.x = pts[0];
 		result.y = pts[1];
@@ -181,6 +181,13 @@ public:
 		return static_cast<int>(value);
 	}
 
+	/// Returns the corresponding value with the given 'key' if it exists,
+	/// otherwise returns 'default_value'.
+	template <typename KeyType>
+	int get_int_with_default(const KeyType& key, const int default_value) const {
+		return has_key(key) ? get_int(key) : default_value;
+	}
+
 	template <typename KeyType> bool get_bool(const KeyType& key) const {
 		get_existing_table_value(key);
 		if (!lua_isboolean(L_, -1)) {
@@ -190,6 +197,13 @@ public:
 		const bool rv = lua_toboolean(L_, -1);
 		lua_pop(L_, 1);
 		return rv;
+	}
+
+	/// Returns the corresponding value with the given 'key' if it exists,
+	/// otherwise returns 'default_value'.
+	template <typename KeyType>
+	bool get_bool_with_default(const KeyType& key, const bool default_value) const {
+		return has_key(key) ? get_bool(key) : default_value;
 	}
 
 	template <typename KeyType>
@@ -223,9 +237,12 @@ private:
 	// Get a lua value of the specific type. See template specializations.
 	template <typename T> T get_value() const;
 
+	// TODO(tothxa): kObjects before kLua is needed because of Panel::do_run() and plugin actions
+	MutexLock objects_lock_;
+	MutexLock lua_lock_;
 	lua_State* L_;
 	mutable std::set<std::string> accessed_keys_;
-	bool warn_about_unaccessed_keys_;
+	bool warn_about_unaccessed_keys_{true};
 };
 
 template <> std::string LuaTable::get_value<std::string>() const;

@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    name = "amazons_gold_smelter",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext ("amazons_worker", "Gold Smelter"),
@@ -11,7 +11,8 @@ descriptions:new_worker_type {
 
    buildcost = {
       amazons_carrier = 1,
-      stone_bowl = 1
+      stone_bowl = 1,
+      firestones = 1,
    },
 
    animation_directory = dirname,

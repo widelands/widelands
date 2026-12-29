@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -35,7 +34,7 @@ namespace Widelands {
 /**
  * Most of the actual work is done in init.
  */
-RoadBase::RoadBase(const RoadBaseDescr& d) : PlayerImmovable(d), idle_index_(0) {
+RoadBase::RoadBase(const RoadBaseDescr& d) : PlayerImmovable(d) {
 	flags_[0] = flags_[1] = nullptr;
 	flagidx_[0] = flagidx_[1] = -1;
 	cost_[0] = cost_[1] = 0;
@@ -67,6 +66,9 @@ BaseImmovable::PositionList RoadBase::get_positions(const EditorGameBase& egbase
 }
 
 Flag& RoadBase::base_flag() {
+	return *flags_[FlagStart];
+}
+const Flag& RoadBase::base_flag() const {
 	return *flags_[FlagStart];
 }
 
@@ -187,7 +189,7 @@ bool RoadBase::init(EditorGameBase& egbase) {
  * we needed to have this road already registered
  * as Map Object, thats why this is moved
  */
-void RoadBase::link_into_flags(EditorGameBase& egbase, bool) {
+void RoadBase::link_into_flags(EditorGameBase& egbase, bool /* loading */) {
 	assert(path_.get_nsteps() >= 2);
 
 	// Link into the flags (this will also set our economy)
@@ -230,17 +232,17 @@ void RoadBase::cleanup(EditorGameBase& egbase) {
  * the new flag initializes. We remove markings to avoid interference with the
  * flag.
  */
-void RoadBase::presplit(Game& game, Coords) {
+void RoadBase::presplit(Game& game, Coords /* c */) {
 	unmark_map(game);
 }
 
-void RoadBase::postsplit(Game&, Flag&) {
+void RoadBase::postsplit(Game& /* game */, Flag& /* flag */) {
 }
 
-void RoadBase::assign_carrier(Carrier&, uint8_t) {
+void RoadBase::assign_carrier(Carrier& /* carrier */, uint8_t /* slot */) {
 }
 
-bool RoadBase::notify_ware(Game&, FlagId) {
+bool RoadBase::notify_ware(Game& /* game */, FlagId /* flag */) {
 	return false;
 }
 

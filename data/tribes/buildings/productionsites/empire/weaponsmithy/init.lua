@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_weaponsmithy",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Weapon Smithy"),
@@ -23,25 +23,31 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
-      idle = {
-         hotspot = { 44, 61 },
-      },
-   },
-
    spritesheets = {
+      idle = {
+         frames = 1,
+         rows = 1,
+         columns = 1,
+         hotspot = { 48, 65 },
+      },
       build = {
          frames = 4,
-         rows = 2,
-         columns = 2,
-         hotspot = { 44, 61 }
+         columns = 4,
+         rows = 1,
+         hotspot = { 48, 65 },
+      },
+      unoccupied = {
+         frames = 1,
+         rows = 1,
+         columns = 1,
+         hotspot = { 48, 65 },
       },
       working = {
          fps = 2,
          frames = 20,
-         rows = 5,
-         columns = 4,
-         hotspot = { 44, 61 }
+         columns = 10,
+         rows = 2,
+         hotspot = { 48, 65 },
       },
    },
 
@@ -63,8 +69,9 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 54 + 4 * 81 = 378 sec
             "call=produce_spear_wooden",
             "call=produce_spear",
             "call=produce_spear_advanced",
@@ -74,12 +81,12 @@ descriptions:new_productionsite_type {
       },
       produce_spear_wooden = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a wooden spear because ...
-         descname = _"forging a wooden spear",
+         descname = _("forging a wooden spear"),
          actions = {
-            -- time total: 50 + 3.6
+            -- time: 20.4 + 21 + 9 + 3.6 = 54 sec
             "return=skipped unless economy needs spear_wooden",
             "consume=planks",
-            "sleep=duration:20s",
+            "sleep=duration:20s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:21s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -89,12 +96,12 @@ descriptions:new_productionsite_type {
       },
       produce_spear = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a spear because ...
-         descname = _"forging a spear",
+         descname = _("forging a spear"),
          actions = {
-            -- time total: 77 + 3.6
+            -- time: 32.4 + 36 + 9 + 3.6 = 81 sec
             "return=skipped unless economy needs spear",
             "consume=coal iron planks",
-            "sleep=duration:32s",
+            "sleep=duration:32s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:36s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -104,12 +111,12 @@ descriptions:new_productionsite_type {
       },
       produce_spear_advanced = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging an advanced spear because ...
-         descname = _"forging an advanced spear",
+         descname = _("forging an advanced spear"),
          actions = {
-            -- time total: 77 + 3.6
+            -- time: 32.4 + 36 + 9 + 3.6 = 81 sec
             "return=skipped unless economy needs spear_advanced",
             "consume=coal iron:2 planks",
-            "sleep=duration:32s",
+            "sleep=duration:32s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:36s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -119,12 +126,12 @@ descriptions:new_productionsite_type {
       },
       produce_spear_heavy = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a heavy spear because ...
-         descname = _"forging a heavy spear",
+         descname = _("forging a heavy spear"),
          actions = {
-            -- time total: 77 + 3.6
+            -- time: 32.4 + 36 + 9 + 3.6 = 81 sec
             "return=skipped unless economy needs spear_heavy",
             "consume=coal:2 gold iron planks",
-            "sleep=duration:32s",
+            "sleep=duration:32s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:36s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -134,12 +141,12 @@ descriptions:new_productionsite_type {
       },
       produce_spear_war = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a war spear because ...
-         descname = _"forging a war spear",
+         descname = _("forging a war spear"),
          actions = {
-            -- time total: 77 + 3.6
+            -- time: 32.4 + 36 + 9 + 3.6 = 81 sec
             "return=skipped unless economy needs spear_war",
             "consume=coal:2 gold iron:2 planks",
-            "sleep=duration:32s",
+            "sleep=duration:32s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:36s",
             "playsound=sound/smiths/sharpening priority:90%",

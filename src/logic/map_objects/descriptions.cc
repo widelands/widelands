@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -37,7 +36,7 @@
 #include "logic/map_objects/tribes/market.h"
 #include "logic/map_objects/tribes/militarysite.h"
 #include "logic/map_objects/tribes/productionsite.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/soldier.h"
 #include "logic/map_objects/tribes/trainingsite.h"
 #include "logic/map_objects/tribes/tribe_basic_info.h"
@@ -67,9 +66,7 @@ Descriptions::Descriptions(LuaInterface* lua, const AddOns::AddOnsList& addons)
      workers_(new DescriptionMaintainer<WorkerDescr>()),
      tribes_(new DescriptionMaintainer<TribeDescr>()),
      compatibility_table_(new PostOneWorldLegacyLookupTable()),
-     largest_workarea_(0),
-     scenario_tribes_(nullptr),
-     tribes_have_been_registered_(false),
+
      subscriber_(Notifications::subscribe<DescriptionManager::NoteMapObjectDescriptionTypeCheck>(
         [this](DescriptionManager::NoteMapObjectDescriptionTypeCheck note) { check(note); })),
      lua_(lua),
@@ -196,6 +193,9 @@ bool Descriptions::building_exists(const std::string& buildingname) const {
 bool Descriptions::building_exists(DescriptionIndex index) const {
 	return buildings_->get_mutable(index) != nullptr;
 }
+bool Descriptions::immovable_exists(const std::string& immoname) const {
+	return immovables_->exists(immoname) != nullptr;
+}
 bool Descriptions::immovable_exists(DescriptionIndex index) const {
 	return immovables_->get_mutable(index) != nullptr;
 }
@@ -207,6 +207,12 @@ bool Descriptions::tribe_exists(const std::string& tribename) const {
 }
 bool Descriptions::tribe_exists(DescriptionIndex index) const {
 	return tribes_->get_mutable(index) != nullptr;
+}
+bool Descriptions::terrain_exists(const std::string& terrainname) const {
+	return terrains_->exists(terrainname) != nullptr;
+}
+bool Descriptions::terrain_exists(DescriptionIndex index) const {
+	return terrains_->get_mutable(index) != nullptr;
 }
 
 DescriptionIndex Descriptions::safe_building_index(const std::string& buildingname) const {
@@ -341,6 +347,9 @@ const CritterDescr* Descriptions::get_critter_descr(DescriptionIndex index) cons
 const CritterDescr* Descriptions::get_critter_descr(const std::string& name) const {
 	return critters_->exists(name);
 }
+CritterDescr* Descriptions::get_mutable_critter_descr(DescriptionIndex index) const {
+	return critters_->get_mutable(index);
+}
 
 const ImmovableDescr* Descriptions::get_immovable_descr(DescriptionIndex index) const {
 	return immovables_->get_mutable(index);
@@ -358,6 +367,9 @@ const ResourceDescription* Descriptions::get_resource_descr(DescriptionIndex con
 }
 
 const ShipDescr* Descriptions::get_ship_descr(DescriptionIndex index) const {
+	return ships_->get_mutable(index);
+}
+ShipDescr* Descriptions::get_mutable_ship_descr(DescriptionIndex index) const {
 	return ships_->get_mutable(index);
 }
 
@@ -398,9 +410,8 @@ TribeDescr* Descriptions::get_mutable_tribe_descr(DescriptionIndex index) const 
 void Descriptions::register_scenario_tribes(FileSystem* filesystem) {
 	// If the map is a scenario with custom tribe entites, load them.
 	if (filesystem->file_exists("scripting/tribes")) {
-		scenario_tribes_.reset(nullptr);
 		description_manager_->clear_scenario_descriptions();
-		if (filesystem->file_exists("scripting/tribes/init.lua")) {
+		if (scenario_tribes_ == nullptr && filesystem->file_exists("scripting/tribes/init.lua")) {
 			scenario_tribes_ = lua_->run_script("map:scripting/tribes/init.lua");
 		}
 		description_manager_->register_directory(
@@ -413,12 +424,6 @@ void Descriptions::register_scenario_tribes(FileSystem* filesystem) {
 void Descriptions::add_object_description(const LuaTable& table, MapObjectType type) {
 	const std::string& type_name = table.get_string("name");
 	const std::string& type_descname = table.get_string("descname");
-
-	// TODO(GunChleoc): Compatibility, remove after v1.0
-	if (table.has_key<std::string>("msgctxt")) {
-		log_warn(
-		   "The 'msgctxt' entry is no longer needed in '%s', please remove it", type_name.c_str());
-	}
 
 	description_manager_->mark_loading_in_progress(type_name);
 
@@ -435,47 +440,60 @@ void Descriptions::add_object_description(const LuaTable& table, MapObjectType t
 		add_terrain_description(type_name, table);
 		break;
 	case MapObjectType::CARRIER:
-		workers_->add(new CarrierDescr(type_descname, table, *this));
+		workers_->add(new CarrierDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::CONSTRUCTIONSITE:
-		buildings_->add(new ConstructionSiteDescr(type_descname, table, *this));
+		buildings_->add(new ConstructionSiteDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::DISMANTLESITE:
-		buildings_->add(new DismantleSiteDescr(type_descname, table, *this));
+		buildings_->add(new DismantleSiteDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::FERRY:
-		workers_->add(new FerryDescr(type_descname, table, *this));
+		workers_->add(new FerryDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::IMMOVABLE:
 		immovables_->add(new ImmovableDescr(
 		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::MARKET:
-		buildings_->add(new MarketDescr(type_descname, table, *this));
+		buildings_->add(new MarketDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::MILITARYSITE:
-		buildings_->add(new MilitarySiteDescr(type_descname, table, *this));
+		buildings_->add(new MilitarySiteDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::PRODUCTIONSITE:
-		buildings_->add(new ProductionSiteDescr(type_descname, table, *this));
+		buildings_->add(new ProductionSiteDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::SHIP:
-		ships_->add(new ShipDescr(type_descname, table));
+		ships_->add(
+		   new ShipDescr(type_descname, table, description_manager_->get_attributes(type_name)));
 		break;
 	case MapObjectType::SOLDIER:
-		workers_->add(new SoldierDescr(type_descname, table, *this));
+		workers_->add(new SoldierDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::TRAININGSITE:
-		buildings_->add(new TrainingSiteDescr(type_descname, table, *this));
+		buildings_->add(new TrainingSiteDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::WARE:
-		wares_->add(new WareDescr(type_descname, table));
+		wares_->add(
+		   new WareDescr(type_descname, table, description_manager_->get_attributes(type_name)));
 		break;
 	case MapObjectType::WAREHOUSE:
-		buildings_->add(new WarehouseDescr(type_descname, table, *this));
+		buildings_->add(new WarehouseDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	case MapObjectType::WORKER:
-		workers_->add(new WorkerDescr(type_descname, table, *this));
+		workers_->add(new WorkerDescr(
+		   type_descname, table, description_manager_->get_attributes(type_name), *this));
 		break;
 	default:
 		NEVER_HERE();
@@ -530,17 +548,22 @@ void Descriptions::add_tribe(const LuaTable& table) {
 	description_manager_->mark_loading_done(name);
 }
 
+void Descriptions::ensure_tribes_are_registered() {
+	if (tribes_have_been_registered_) {
+		return;
+	}
+	description_manager_->register_directory(
+	   "tribes", g_fs,
+	   DescriptionManager::RegistryCallerInfo(
+	      DescriptionManager::RegistryCallerType::kDefault, std::string()));
+	tribes_have_been_registered_ = true;
+}
+
 DescriptionIndex Descriptions::load_tribe(const std::string& tribename) {
 	try {
 		// Register tribes on demand for better performance during mapselect, for the editor and for
 		// the website tools
-		if (!tribes_have_been_registered_) {
-			description_manager_->register_directory(
-			   "tribes", g_fs,
-			   DescriptionManager::RegistryCallerInfo(
-			      DescriptionManager::RegistryCallerType::kDefault, std::string()));
-			tribes_have_been_registered_ = true;
-		}
+		ensure_tribes_are_registered();
 		description_manager_->load_description(tribename);
 	} catch (WException& e) {
 		throw GameDataError("Error while loading tribe '%s': %s", tribename.c_str(), e.what());
@@ -652,12 +675,17 @@ void Descriptions::set_old_world_name(const std::string& name) {
 	}
 }
 
+void Descriptions::finalize_loading() {
+	postload_immovable_relations();
+	scenario_tribes_.reset();
+}
+
 void Descriptions::add_immovable_relation(const std::string& a, const std::string& b) {
-	immovable_relations_.push_back(std::make_pair(a, b));
+	immovable_relations_.emplace_back(a, b);
 }
 void Descriptions::postload_immovable_relations() {
 	for (const auto& pair : immovable_relations_) {
-		get_mutable_immovable_descr(load_immovable(pair.second))->add_became_from(pair.first);
+		get_mutable_immovable_descr(load_immovable(pair.second))->add_became_from(*this, pair.first);
 	}
 	immovable_relations_.clear();
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -23,14 +22,15 @@
 #include <memory>
 
 #include "base/i18n.h"
-#include "base/log.h"
 #include "base/macros.h"
 #include "base/math.h"
 #include "base/wexception.h"
 #include "config.h"
 #include "economy/economy.h"
+#include "economy/ferry_fleet.h"
 #include "economy/flag.h"
 #include "economy/input_queue.h"
+#include "economy/ship_fleet.h"
 #include "economy/wares_queue.h"
 #include "io/filesystem/layered_filesystem.h"
 #include "logic/game.h"
@@ -83,7 +83,7 @@ this::
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
             <list of actions>
          }
@@ -109,7 +109,7 @@ A program can call another program, for example::
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
             "call=produce_ration",
             "call=produce_snack",
@@ -118,14 +118,14 @@ A program can call another program, for example::
       },
       produce_ration = {
          -- TRANSLATORS: Completed/Skipped/Did not start preparing a ration because ...
-         descname = _"preparing a ration",
+         descname = _("preparing a ration"),
          actions = {
             <list of actions>
          }
       },
       produce_snack = {
          -- TRANSLATORS: Completed/Skipped/Did not start preparing a snack because ...
-         descname = _"preparing a snack",
+         descname = _("preparing a snack"),
          actions = {
             <list of actions>
          }
@@ -137,7 +137,7 @@ A program consists of a sequence of actions. An action is written as
 
    produce_snack = {
       -- TRANSLATORS: Completed/Skipped/Did not start preparing a snack because ...
-      descname = _"preparing a snack",
+      descname = _("preparing a snack"),
       actions = {
          "return=skipped unless economy needs snack",
          "sleep=duration:2s500ms",
@@ -156,26 +156,28 @@ For general information about the format, see :ref:`map_object_programs_syntax`.
 
 Available actions are:
 
-- `animate`_
+- `return`_
 - `call`_
 - `callworker`_
-- `checksoldier`_
-- `construct`_
-- `consume`_
-- `mine`_
-- `playsound`_
-- `recruit`_
-- `produce`_
-- `return`_
 - `sleep`_
+- `animate`_
+- `consume`_
+- `produce`_
+- `recruit`_
+- `mine`_
+- `checksoldier`_
 - `train`_
+- `playsound`_
+- `script`_
+- `construct`_
 */
 
 ProductionProgram::ActReturn::Condition* create_economy_condition(
-   const std::string& item, const ProductionSiteDescr& descr, const Descriptions& descriptions) {
+   const std::string& item, ProductionSiteDescr& descr, const Descriptions& descriptions) {
 	try {
 		const std::pair<WareWorker, DescriptionIndex> wareworker =
 		   descriptions.load_ware_or_worker(item);
+		descr.set_infinite_production_useful(true);
 		switch (wareworker.first) {
 		case WareWorker::wwWARE: {
 			descr.ware_demand_checks()->insert(wareworker.second);
@@ -185,38 +187,24 @@ ProductionProgram::ActReturn::Condition* create_economy_condition(
 			descr.worker_demand_checks()->insert(wareworker.second);
 			return new ProductionProgram::ActReturn::EconomyNeedsWorker(wareworker.second);
 		}
+		default:
+			NEVER_HERE();
 		}
-		NEVER_HERE();
 	} catch (const GameDataError& e) {
 		throw GameDataError("economy condition: %s", e.what());
 	}
 }
-
-// TODO(GunChleoc): Incorporate this into TrainingParameters constructor when we drop compatibility
-// after v1.0
-TrainingAttribute parse_training_attribute(const std::string& argument) {
-	if (argument == "health") {
-		return TrainingAttribute::kHealth;
-	}
-	if (argument == "attack") {
-		return TrainingAttribute::kAttack;
-	}
-	if (argument == "defense") {
-		return TrainingAttribute::kDefense;
-	}
-	if (argument == "evade") {
-		return TrainingAttribute::kEvade;
-	}
-	throw GameDataError(
-	   "Expected health|attack|defense|evade after 'soldier' but found '%s'", argument.c_str());
-}
 }  // namespace
 
-bool ProductionProgram::Action::get_building_work(Game&, ProductionSite&, Worker&) const {
+bool ProductionProgram::Action::get_building_work(Game& /* game */,
+                                                  ProductionSite& /* site */,
+                                                  Worker& /* worker */) const {
 	return false;
 }
 
-void ProductionProgram::Action::building_work_failed(Game&, ProductionSite&, Worker&) const {
+void ProductionProgram::Action::building_work_failed(Game& /* game */,
+                                                     ProductionSite& /* site */,
+                                                     Worker& /* worker */) const {
 }
 
 ProductionProgram::Groups
@@ -274,7 +262,7 @@ ProductionProgram::parse_ware_type_groups(std::vector<std::string>::const_iterat
 			ware_worker_names.insert(std::make_pair(item_index, type));
 		}
 		// Add set
-		result.push_back(std::make_pair(ware_worker_names, amount));
+		result.emplace_back(ware_worker_names, amount);
 	}
 	if (result.empty()) {
 		throw GameDataError("No wares or workers found");
@@ -289,31 +277,40 @@ BillOfMaterials ProductionProgram::parse_bill_of_materials(
 		const std::pair<std::string, std::string> produceme = read_key_value_pair(argument, ':', "1");
 
 		const DescriptionIndex index = ww == WareWorker::wwWARE ?
-                                        descriptions.load_ware(produceme.first) :
-                                        descriptions.load_worker(produceme.first);
+		                                  descriptions.load_ware(produceme.first) :
+		                                  descriptions.load_worker(produceme.first);
 
-		result.push_back(std::make_pair(index, read_positive(produceme.second)));
+		result.emplace_back(index, read_positive(produceme.second));
 	}
 	return result;
 }
 
-ProductionProgram::Action::TrainingParameters
-ProductionProgram::Action::TrainingParameters::parse(const std::vector<std::string>& arguments,
-                                                     const std::string& action_name) {
-	ProductionProgram::Action::TrainingParameters result;
+ProductionProgram::Action::TrainingParameters::TrainingParameters(
+   const std::vector<std::string>& arguments, const std::string& action_name) {
 	for (const std::string& argument : arguments) {
 		const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
 		if (item.first == "soldier") {
-			result.attribute = parse_training_attribute(item.second);
+			if (item.second == "health") {
+				attribute = TrainingAttribute::kHealth;
+			} else if (item.second == "attack") {
+				attribute = TrainingAttribute::kAttack;
+			} else if (item.second == "defense") {
+				attribute = TrainingAttribute::kDefense;
+			} else if (item.second == "evade") {
+				attribute = TrainingAttribute::kEvade;
+			} else {
+				throw GameDataError(
+				   "Expected health|attack|defense|evade after 'soldier' but found '%s'",
+				   argument.c_str());
+			}
 		} else if (item.first == "level") {
-			result.level = read_int(item.second, 0);
+			level = read_int(item.second, 0);
 		} else {
 			throw GameDataError(
 			   "Unknown argument '%s'. Usage: %s=soldier:attack|defense|evade|health level:<number>",
 			   item.first.c_str(), action_name.c_str());
 		}
 	}
-	return result;
 }
 
 /* RST
@@ -402,7 +399,7 @@ Examples for ``return=skipped``:
    -- If the economy has sufficient 'coal', run anyway even if none of these two wares are needed.
    return=skipped unless economy needs iron or economy needs gold or not economy needs coal
 
-   -- If the building has no 'fur_garment_old' in its input queues, skip running this progam.
+   -- If the building has no 'fur_garment_old' in its input queues, skip running this program.
    return=skipped unless site has fur_garment_old
 
    -- If the building has 'wheat' in its input queue and if the economy needs the ware
@@ -424,7 +421,7 @@ Examples for ``return=skipped``:
 ProductionProgram::ActReturn::Negation::Negation(const std::vector<std::string>& arguments,
                                                  std::vector<std::string>::const_iterator& begin,
                                                  std::vector<std::string>::const_iterator& end,
-                                                 const ProductionSiteDescr& descr,
+                                                 ProductionSiteDescr& descr,
                                                  const Descriptions& descriptions)
    : operand(create_condition(arguments, begin, end, descr, descriptions)) {
 }
@@ -448,11 +445,12 @@ ProductionProgram::ActReturn::Negation::description_negation(const Descriptions&
 }
 
 bool ProductionProgram::ActReturn::EconomyNeedsWare::evaluate(const ProductionSite& ps) const {
-	return ps.get_economy(wwWARE)->needs_ware_or_worker(ware_type);
+	return ps.infinite_production() ||
+	       ps.get_economy(wwWARE)->needs_ware_or_worker(ware_type, &ps.base_flag());
 }
 std::string ProductionProgram::ActReturn::EconomyNeedsWare::description(
    const Descriptions& descriptions) const {
-	std::string result = bformat(
+	std::string result = format(
 	   /** TRANSLATORS: e.g. Completed/Skipped/Did not start ... because the economy needs the ware
 	    * '%s' */
 	   _("the economy needs the ware ‘%s’"), descriptions.get_ware_descr(ware_type)->descname());
@@ -462,20 +460,21 @@ std::string ProductionProgram::ActReturn::EconomyNeedsWare::description_negation
    const Descriptions& descriptions) const {
 	/** TRANSLATORS: e.g. Completed/Skipped/Did not start ... because the economy doesn't need the
 	 * ware '%s' */
-	std::string result = bformat(_("the economy doesn’t need the ware ‘%s’"),
-	                             descriptions.get_ware_descr(ware_type)->descname());
+	std::string result = format(_("the economy doesn’t need the ware ‘%s’"),
+	                            descriptions.get_ware_descr(ware_type)->descname());
 	return result;
 }
 
 bool ProductionProgram::ActReturn::EconomyNeedsWorker::evaluate(const ProductionSite& ps) const {
-	return ps.get_economy(wwWORKER)->needs_ware_or_worker(worker_type);
+	return ps.infinite_production() ||
+	       ps.get_economy(wwWORKER)->needs_ware_or_worker(worker_type, &ps.base_flag());
 }
 std::string ProductionProgram::ActReturn::EconomyNeedsWorker::description(
    const Descriptions& descriptions) const {
 	/** TRANSLATORS: e.g. Completed/Skipped/Did not start ... because the economy needs the worker
 	 * '%s' */
-	std::string result = bformat(_("the economy needs the worker ‘%s’"),
-	                             descriptions.get_worker_descr(worker_type)->descname());
+	std::string result = format(_("the economy needs the worker ‘%s’"),
+	                            descriptions.get_worker_descr(worker_type)->descname());
 	return result;
 }
 
@@ -483,8 +482,8 @@ std::string ProductionProgram::ActReturn::EconomyNeedsWorker::description_negati
    const Descriptions& descriptions) const {
 	/** TRANSLATORS: e.g. Completed/Skipped/Did not start ... */
 	/** TRANSLATORS:      ... because the economy doesn’t need the worker '%s' */
-	std::string result = bformat(_("the economy doesn’t need the worker ‘%s’"),
-	                             descriptions.get_worker_descr(worker_type)->descname());
+	std::string result = format(_("the economy doesn’t need the worker ‘%s’"),
+	                            descriptions.get_worker_descr(worker_type)->descname());
 	return result;
 }
 
@@ -520,11 +519,12 @@ bool ProductionProgram::ActReturn::SiteHas::evaluate(const ProductionSite& ps) c
 
 std::string
 ProductionProgram::ActReturn::SiteHas::description(const Descriptions& descriptions) const {
-	std::vector<std::string> condition_list;
+	std::vector<std::string> condition_list(group.first.size());
+	size_t i = 0;
 	for (const auto& entry : group.first) {
-		condition_list.push_back(entry.second == wwWARE ?
-                                  descriptions.get_ware_descr(entry.first)->descname() :
-                                  descriptions.get_worker_descr(entry.first)->descname());
+		condition_list.at(i++) =
+		   (entry.second == wwWARE ? descriptions.get_ware_descr(entry.first)->descname() :
+		                             descriptions.get_worker_descr(entry.first)->descname());
 	}
 	std::string condition = i18n::localize_list(condition_list, i18n::ConcatenateWith::AND);
 	if (1 < group.second) {
@@ -532,22 +532,23 @@ ProductionProgram::ActReturn::SiteHas::description(const Descriptions& descripti
 		   /** TRANSLATORS: This is an item in a list of wares, e.g. "3x water": */
 		   /** TRANSLATORS:    %1$i = "3" */
 		   /** TRANSLATORS:    %2$s = "water" */
-		   bformat(_("%1$ix %2$s"), static_cast<unsigned int>(group.second), condition);
+		   format(_("%1$ix %2$s"), static_cast<unsigned int>(group.second), condition);
 	}
 
 	std::string result =
 	   /** TRANSLATORS: %s is a list of wares*/
-	   bformat(_("the building has the following wares: %s"), condition);
+	   format(_("the building has the following wares: %s"), condition);
 	return result;
 }
 
 std::string ProductionProgram::ActReturn::SiteHas::description_negation(
    const Descriptions& descriptions) const {
-	std::vector<std::string> condition_list;
+	std::vector<std::string> condition_list(group.first.size());
+	size_t i = 0;
 	for (const auto& entry : group.first) {
-		condition_list.push_back(entry.second == wwWARE ?
-                                  descriptions.get_ware_descr(entry.first)->descname() :
-                                  descriptions.get_worker_descr(entry.first)->descname());
+		condition_list.at(i++) =
+		   (entry.second == wwWARE ? descriptions.get_ware_descr(entry.first)->descname() :
+		                             descriptions.get_worker_descr(entry.first)->descname());
 	}
 	std::string condition = i18n::localize_list(condition_list, i18n::ConcatenateWith::AND);
 	if (1 < group.second) {
@@ -555,41 +556,77 @@ std::string ProductionProgram::ActReturn::SiteHas::description_negation(
 		   /** TRANSLATORS: This is an item in a list of wares, e.g. "3x water": */
 		   /** TRANSLATORS:    %1$i = "3" */
 		   /** TRANSLATORS:    %2$s = "water" */
-		   bformat(_("%1$ix %2$s"), static_cast<unsigned int>(group.second), condition);
+		   format(_("%1$ix %2$s"), static_cast<unsigned int>(group.second), condition);
 	}
 
 	std::string result =
 	   /** TRANSLATORS: %s is a list of wares*/
-	   bformat(_("the building doesn’t have the following wares: %s"), condition);
+	   format(_("the building doesn’t have the following wares: %s"), condition);
 	return result;
 }
 
 bool ProductionProgram::ActReturn::WorkersNeedExperience::evaluate(const ProductionSite& ps) const {
 	const std::vector<ProductionSite::WorkingPosition>& wp = ps.working_positions_;
-	for (uint32_t i = ps.descr().nr_working_positions(); i;) {
+	for (uint32_t i = ps.descr().nr_working_positions(); i != 0u;) {
 		if (wp.at(--i).worker.get(ps.get_owner()->egbase())->needs_experience()) {
 			return true;
 		}
 	}
 	return false;
 }
-std::string
-ProductionProgram::ActReturn::WorkersNeedExperience::description(const Descriptions&) const {
+std::string ProductionProgram::ActReturn::WorkersNeedExperience::description(
+   const Descriptions& /* descriptions */) const {
 	/** TRANSLATORS: 'Completed/Skipped/Did not start ... because a worker needs experience'. */
 	return _("a worker needs experience");
 }
 
 std::string ProductionProgram::ActReturn::WorkersNeedExperience::description_negation(
-   const Descriptions&) const {
+   const Descriptions& /* descriptions */) const {
 	/** TRANSLATORS: 'Completed/Skipped/Did not start ... because the workers need no experience'. */
 	return _("the workers need no experience");
+}
+
+bool ProductionProgram::ActReturn::FleetNeeds::evaluate(const ProductionSite& ps) const {
+	if (type_ == Type::kShip) {
+		for (ShipFleetYardInterface* interface : ps.get_ship_fleet_interfaces()) {
+			if (interface->get_fleet()->lacks_ship() || ps.infinite_production()) {
+				BaseImmovable* immo = interface->get_position().field->get_immovable();
+				if (immo == nullptr || immo->get_size() == BaseImmovable::Size::NONE) {
+					return true;
+				}
+			}
+		}
+	} else {
+		for (FerryFleetYardInterface* interface : ps.get_ferry_fleet_interfaces()) {
+			if (interface->get_fleet()->lacks_ferry() || ps.infinite_production()) {
+				BaseImmovable* immo = interface->get_position().field->get_immovable();
+				if (immo == nullptr || immo->get_size() == BaseImmovable::Size::NONE) {
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+std::string ProductionProgram::ActReturn::FleetNeeds::description(
+   const Descriptions& /* descriptions */) const {
+	/** TRANSLATORS: 'Completed/Skipped/Did not start ... because the fleet needs a ship/ferry'. */
+	return type_ == Type::kShip ? _("the fleet needs a ship") : _("the fleet needs a ferry");
+}
+
+std::string ProductionProgram::ActReturn::FleetNeeds::description_negation(
+   const Descriptions& /* descriptions */) const {
+	/** TRANSLATORS: 'Completed/Skipped/Did not start ... because the fleet needs no ships/ferries'.
+	 */
+	return type_ == Type::kShip ? _("the fleet needs no ships") : _("the fleet needs no ferries");
 }
 
 ProductionProgram::ActReturn::Condition*
 ProductionProgram::ActReturn::create_condition(const std::vector<std::string>& arguments,
                                                std::vector<std::string>::const_iterator& begin,
                                                std::vector<std::string>::const_iterator& end,
-                                               const ProductionSiteDescr& descr,
+                                               ProductionSiteDescr& descr,
                                                const Descriptions& descriptions) {
 	if (begin == end) {
 		throw GameDataError("Expected a condition after '%s'", (begin - 1)->c_str());
@@ -621,6 +658,25 @@ ProductionProgram::ActReturn::create_condition(const std::vector<std::string>& a
 			}
 			return new ProductionProgram::ActReturn::WorkersNeedExperience();
 		}
+		if (match_and_skip(arguments, begin, "fleet")) {
+			if (!match_and_skip(arguments, begin, "needs")) {
+				throw GameDataError(
+				   "Expected 'needs ship|ferry' after 'fleet' but found '%s'", begin->c_str());
+			}
+			descr.set_infinite_production_useful(true);
+			if (match_and_skip(arguments, begin, "ship")) {
+				descr.has_ship_fleet_check_ = true;
+				return new ProductionProgram::ActReturn::FleetNeeds(
+				   ProductionProgram::ActReturn::FleetNeeds::Type::kShip);
+			}
+			if (match_and_skip(arguments, begin, "ferry")) {
+				descr.has_ferry_fleet_check_ = true;
+				return new ProductionProgram::ActReturn::FleetNeeds(
+				   ProductionProgram::ActReturn::FleetNeeds::Type::kFerry);
+			}
+			throw GameDataError("Expected 'ship' or 'ferry' after 'fleet needs' but found '%s'",
+			                    begin == end ? "" : begin->c_str());
+		}
 		throw GameDataError("Expected not|economy|site|workers after '%s' but found '%s'",
 		                    (begin - 1)->c_str(), begin->c_str());
 	} catch (const WException& e) {
@@ -629,7 +685,7 @@ ProductionProgram::ActReturn::create_condition(const std::vector<std::string>& a
 }
 
 ProductionProgram::ActReturn::ActReturn(const std::vector<std::string>& arguments,
-                                        const ProductionSiteDescr& descr,
+                                        ProductionSiteDescr& descr,
                                         const Descriptions& descriptions) {
 	if (arguments.empty()) {
 		throw GameDataError("Usage: return=failed|completed|skipped [when|unless <conditions>]");
@@ -712,24 +768,23 @@ void ProductionProgram::ActReturn::execute(Game& game, ProductionSite& ps) const
 		switch (result_) {
 		case ProgramResult::kFailed: {
 			/** TRANSLATORS: "Did not start working because the economy needs the ware '%s'" */
-			result_string = bformat(_("Did not start %1$s because %2$s"),
-			                        ps.top_state().program->descname(), condition_string);
+			result_string = format(_("Did not start %1$s because %2$s"),
+			                       ps.top_state().program->descname(), condition_string);
 		} break;
 		case ProgramResult::kCompleted: {
-			result_string = bformat(
+			result_string = format(
 			   /** TRANSLATORS: "Completed working because the economy needs the ware '%s'" */
 			   _("Completed %1$s because %2$s"), ps.top_state().program->descname(), condition_string);
 		} break;
-		case ProgramResult::kSkipped: {
-			result_string = bformat(
+		case ProgramResult::kSkipped:
+		case ProgramResult::kNone: {
+			// TODO(GunChleoc): kNone same as kSkipped - is this on purpose?
+			result_string = format(
 			   /** TRANSLATORS: "Skipped working because the economy needs the ware '%s'" */
 			   _("Skipped %1$s because %2$s"), ps.top_state().program->descname(), condition_string);
 		} break;
-		case ProgramResult::kNone: {
-			// TODO(GunChleoc): Same as skipped - is this on purpose?
-			result_string = bformat(
-			   _("Skipped %1$s because %2$s"), ps.top_state().program->descname(), condition_string);
-		}
+		default:
+			NEVER_HERE();
 		}
 		if (ps.production_result() != ps.descr().out_of_resource_heading() ||
 		    ps.descr().out_of_resource_heading().empty()) {
@@ -764,7 +819,7 @@ Calls another program of the same productionsite. Example:
       programs = {
          main = {
             -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-            descname = _"working",
+            descname = _("working"),
             actions = {
                "call=mine_granite on failure fail",
                "call=mine_granite on failure fail",
@@ -773,7 +828,7 @@ Calls another program of the same productionsite. Example:
          },
          mine_granite = {
             -- TRANSLATORS: Completed/Skipped/Did not start quarrying granite because ...
-            descname = _"quarrying granite",
+            descname = _("quarrying granite"),
             actions = {
                "callworker=cut_granite",
                "sleep=duration:17s500ms"
@@ -781,7 +836,7 @@ Calls another program of the same productionsite. Example:
          },
          mine_marble = {
             -- TRANSLATORS: Completed/Skipped/Did not start quarrying marble because ...
-            descname = _"quarrying marble",
+            descname = _("quarrying marble"),
             actions = {
                "callworker=cut_marble",
                "sleep=duration:17s500ms"
@@ -874,6 +929,8 @@ void ProductionProgram::ActCall::execute(Game& game, ProductionSite& ps) const {
 		ps.program_timer_ = true;
 		ps.program_time_ = ps.schedule_act(game, Duration(10));
 		break;
+	default:
+		NEVER_HERE();
 	}
 }
 
@@ -916,8 +973,7 @@ Calls a program of the productionsite's main worker. Example:
 ProductionProgram::ActCallWorker::ActCallWorker(const std::vector<std::string>& arguments,
                                                 const std::string& production_program_name,
                                                 ProductionSiteDescr* descr,
-                                                const Descriptions& descriptions)
-   : on_failure_(ProgramResult::kFailed) {
+                                                const Descriptions& descriptions) {
 	const size_t nr_args = arguments.size();
 	if (nr_args != 1 && nr_args != 4) {
 		throw GameDataError(
@@ -991,6 +1047,33 @@ ProductionProgram::ActCallWorker::ActCallWorker(const std::vector<std::string>& 
 	for (const std::string& bobname : workerprogram->created_bobs()) {
 		descr->add_created_bob(bobname);
 	}
+
+	const DescriptionMaintainer<ImmovableDescr>& all_immovables = descriptions.immovables();
+
+	for (const auto& object_info : workerprogram->needed_named_map_objects()) {
+		// Add needed entities
+		if (object_info.first == MapObjectType::IMMOVABLE) {
+			descr->add_needed_immovable(object_info.second);
+		}
+	}
+	for (const auto& object_info : workerprogram->collected_named_map_objects()) {
+		const MapObjectType mapobjecttype = object_info.first;
+
+		// Add collected entities
+		switch (mapobjecttype) {
+		case MapObjectType::IMMOVABLE: {
+			descr->add_collected_immovable(object_info.second);
+			const Widelands::DescriptionIndex immo_id = all_immovables.get_index(object_info.second);
+			const ImmovableDescr& immovable_descr = all_immovables.get(immo_id);
+			const_cast<ImmovableDescr&>(immovable_descr).add_collected_by(descriptions, descr->name());
+		} break;
+		case MapObjectType::BOB: {
+			descr->add_collected_bob(object_info.second);
+		} break;
+		default:
+			NEVER_HERE();
+		}
+	}
 }
 
 void ProductionProgram::ActCallWorker::execute(Game& game, ProductionSite& ps) const {
@@ -1004,7 +1087,7 @@ bool ProductionProgram::ActCallWorker::get_building_work(Game& game,
 	ProductionSite::State& state = psite.top_state();
 	if (state.phase == ProgramResult::kNone) {
 		worker.start_task_program(game, program());
-		if (state.flags & ProductionSite::State::StateFlags::kStateFlagHasExtraData) {
+		if ((state.flags & ProductionSite::State::StateFlags::kStateFlagHasExtraData) != 0u) {
 			worker.top_state().objvar1 = state.objvar;
 		}
 		state.phase = ProgramResult::kFailed;
@@ -1016,7 +1099,7 @@ bool ProductionProgram::ActCallWorker::get_building_work(Game& game,
 
 void ProductionProgram::ActCallWorker::building_work_failed(Game& game,
                                                             ProductionSite& psite,
-                                                            Worker&) const {
+                                                            Worker& /* worker */) const {
 	psite.program_end(game, on_failure_);
 }
 
@@ -1040,20 +1123,13 @@ Blocks the execution of the program for the specified duration. Example:
          "callworker=scout"
       }
 */
-ProductionProgram::ActSleep::ActSleep(const std::vector<std::string>& arguments,
-                                      const ProductionSiteDescr& psite) {
+ProductionProgram::ActSleep::ActSleep(const std::vector<std::string>& arguments) {
 	if (arguments.size() != 1) {
 		throw GameDataError("Usage: sleep=duration:<duration>");
 	}
 	const std::pair<std::string, std::string> item = read_key_value_pair(arguments.front(), ':');
 	if (item.first == "duration") {
-		duration_ = read_duration(item.second, psite);
-	} else if (item.second.empty()) {
-		// TODO(GunChleoc): Compatibility, remove after v1.0
-		duration_ = read_duration(item.first, psite);
-		log_warn("'sleep' program without parameter name is deprecated, please use "
-		         "'sleep=duration:<duration>' in %s\n",
-		         psite.name().c_str());
+		duration_ = read_duration(item.second);
 	} else {
 		throw GameDataError(
 		   "Unknown argument '%s'. Usage: duration:<duration>", arguments.front().c_str());
@@ -1061,7 +1137,8 @@ ProductionProgram::ActSleep::ActSleep(const std::vector<std::string>& arguments,
 }
 
 void ProductionProgram::ActSleep::execute(Game& game, ProductionSite& ps) const {
-	return ps.program_step(game, duration_.get() ? duration_ : Duration(0), ps.top_state().phase);
+	return ps.program_step(
+	   game, duration_.get() != 0u ? duration_ : Duration(0), ps.top_state().phase);
 }
 
 /* RST
@@ -1076,8 +1153,8 @@ ProductionProgram::ActAnimate::ActAnimate(const std::vector<std::string>& argume
 
 void ProductionProgram::ActAnimate::execute(Game& game, ProductionSite& ps) const {
 	ps.start_animation(game, parameters.animation);
-	return ps.program_step(
-	   game, parameters.duration.get() ? parameters.duration : Duration(0), ps.top_state().phase);
+	return ps.program_step(game, parameters.duration.get() != 0u ? parameters.duration : Duration(0),
+	                       ps.top_state().phase);
 }
 
 /* RST
@@ -1205,11 +1282,12 @@ void ProductionProgram::ActConsume::execute(Game& game, ProductionSite& ps) cons
 		for (const auto& group : l_groups) {
 			assert(!group.first.empty());
 
-			std::vector<std::string> ware_list;
+			std::vector<std::string> ware_list(group.first.size());
+			size_t i = 0;
 			for (const auto& entry : group.first) {
-				ware_list.push_back(entry.second == wwWARE ?
-                                   tribe.get_ware_descr(entry.first)->descname() :
-                                   tribe.get_worker_descr(entry.first)->descname());
+				ware_list.at(i++) =
+				   (entry.second == wwWARE ? tribe.get_ware_descr(entry.first)->descname() :
+				                             tribe.get_worker_descr(entry.first)->descname());
 			}
 			std::string ware_string = i18n::localize_list(ware_list, i18n::ConcatenateWith::OR);
 
@@ -1221,7 +1299,7 @@ void ProductionProgram::ActConsume::execute(Game& game, ProductionSite& ps) cons
 				   /** TRANSLATORS: For this example, this is what's in the place holders: */
 				   /** TRANSLATORS:    %1$i = "3" */
 				   /** TRANSLATORS:    %2$s = "water" */
-				   bformat(_("%1$ix %2$s"), static_cast<unsigned int>(count), ware_string);
+				   format(_("%1$ix %2$s"), static_cast<unsigned int>(count), ware_string);
 			}
 			group_list.push_back(ware_string);
 		}
@@ -1230,8 +1308,8 @@ void ProductionProgram::ActConsume::execute(Game& game, ProductionSite& ps) cons
 		   /** TRANSLATORS: e.g. 'Did not start working because 3x water and 3x wheat are missing' */
 		   /** TRANSLATORS: e.g. 'Did not start working because fish, meat or pitta bread is missing'
 		    */
-		   bformat(ngettext("%s is missing", "%s are missing", nr_missing_groups),
-		           i18n::localize_list(group_list, i18n::ConcatenateWith::AND));
+		   format(ngettext("%s is missing", "%s are missing", nr_missing_groups),
+		          i18n::localize_list(group_list, i18n::ConcatenateWith::AND));
 
 		std::string result_string =
 		   /** TRANSLATORS: e.g. 'Did not start working because 3x water and 3x wheat are missing' */
@@ -1243,8 +1321,8 @@ void ProductionProgram::ActConsume::execute(Game& game, ProductionSite& ps) cons
 		   /** TRANSLATORS: on a development build if you can, and let us know if there are any issues
 		    */
 		   /** TRANSLATORS: we need to address for your language. */
-		   bformat(_("Did not start %1$s because %2$s"), ps.top_state().program->descname(),
-		           is_missing_string);
+		   format(_("Did not start %1$s because %2$s"), ps.top_state().program->descname(),
+		          is_missing_string);
 
 		if (ps.production_result() != ps.descr().out_of_resource_heading() ||
 		    ps.descr().out_of_resource_heading().empty()) {
@@ -1322,11 +1400,11 @@ void ProductionProgram::ActProduce::execute(Game& game, ProductionSite& ps) cons
 		count += item_pair.second;
 		std::string ware_descname = tribe.get_ware_descr(item_pair.first)->descname();
 		if (1 < item_pair.second || 1 < produced_wares_.size()) {
-			ware_descname = bformat(
+			ware_descname = format(
 			   /** TRANSLATORS: This is an item in a list of wares, e.g. "Produced 2x Coal": */
 			   /** TRANSLATORS:    %1$i = "2" */
 			   /** TRANSLATORS:    %2$s = "Coal" */
-			   _("%1$ix %2$s"), static_cast<unsigned int>(item_pair.second), ware_descname);
+			   _("%1$i× %2$s"), static_cast<unsigned int>(item_pair.second), ware_descname);
 		}
 		ware_descnames.push_back(ware_descname);
 	}
@@ -1335,7 +1413,7 @@ void ProductionProgram::ActProduce::execute(Game& game, ProductionSite& ps) cons
 	const std::string result_string =
 	   /** TRANSLATORS: %s is a list of wares. String is fetched according to total amount of
 	      wares. */
-	   bformat(ngettext("Produced %s", "Produced %s", count), ware_list);
+	   format(ngettext("Produced %s", "Produced %s", count), ware_list);
 	if (ps.production_result() != ps.descr().out_of_resource_heading() ||
 	    ps.descr().out_of_resource_heading().empty()) {
 		ps.set_production_result(result_string);
@@ -1404,7 +1482,7 @@ void ProductionProgram::ActRecruit::execute(Game& game, ProductionSite& ps) cons
 		count += item_pair.second;
 		std::string worker_descname = tribe.get_worker_descr(item_pair.first)->descname();
 		if (1 < item_pair.second || 1 < recruited_workers_.size()) {
-			worker_descname = bformat(
+			worker_descname = format(
 			   /** TRANSLATORS: This is an item in a list of workers, e.g. "Recruited 2x Ox": */
 			   /** TRANSLATORS:    %1$i = "2" */
 			   /** TRANSLATORS:    %2$s = "Ox" */
@@ -1417,7 +1495,7 @@ void ProductionProgram::ActRecruit::execute(Game& game, ProductionSite& ps) cons
 	const std::string result_string =
 	   /** TRANSLATORS: %s is a list of workers. String is fetched according to total amount of
 	      workers. */
-	   bformat(ngettext("Recruited %s", "Recruited %s", count), unit_string);
+	   format(ngettext("Recruited %s", "Recruited %s", count), unit_string);
 	ps.set_production_result(result_string);
 }
 
@@ -1477,50 +1555,34 @@ mine
 ProductionProgram::ActMine::ActMine(const std::vector<std::string>& arguments,
                                     Descriptions& descriptions,
                                     const std::string& production_program_name,
-                                    ProductionSiteDescr* descr)
-   : resource_(INVALID_INDEX), notify_on_failure_(true) {
+                                    ProductionSiteDescr* descr) {
 	if (arguments.size() > 6 || arguments.size() < 4) {
 		throw GameDataError("Usage: mine=<resource name> radius:<number> yield:<percent> "
 		                    "when_empty:<percent> [experience:<percent>] [no_notify]");
 	}
 	experience_chance_ = 0U;
 
-	if (read_key_value_pair(arguments.at(2), ':').second.empty()) {
-		// TODO(GunChleoc): Savegame compatibility, remove after v1.0
-		log_warn("Using old syntax in %s. Please use 'mine=<resource name> radius:<number> "
-		         "yield:<percent> when_empty:<percent> [experience_on_fail:<percent>] [no_notify]'",
-		         descr->name().c_str());
-		resource_ = descriptions.load_resource(arguments.front());
-		workarea_ = read_positive(arguments.at(1));
-		max_resources_ = read_positive(arguments.at(2)) * 100U;
-		depleted_chance_ = read_positive(arguments.at(3)) * 100U;
-		if (arguments.size() == 5) {
-			experience_chance_ = read_positive(arguments.at(4)) * 100U;
-		}
-	} else {
-		for (const std::string& argument : arguments) {
-			const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
-			if (item.second.empty()) {
-				// The safeguard is for the case that someone creates a resource called "no_notify"
-				if (item.first == "no_notify" && resource_ != INVALID_INDEX) {
-					notify_on_failure_ = false;
-				} else {
-					resource_ = descriptions.load_resource(item.first);
-				}
-			} else if (item.first == "radius") {
-				workarea_ = read_positive(item.second);
-			} else if (item.first == "yield") {
-				max_resources_ = math::read_percent_to_int(item.second);
-			} else if (item.first == "when_empty") {
-				depleted_chance_ = math::read_percent_to_int(item.second);
-			} else if (item.first == "experience_on_fail") {
-				experience_chance_ = math::read_percent_to_int(item.second);
+	for (const std::string& argument : arguments) {
+		const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
+		if (item.second.empty()) {
+			// The safeguard is for the case that someone creates a resource called "no_notify"
+			if (item.first == "no_notify" && resource_ != INVALID_INDEX) {
+				notify_on_failure_ = false;
 			} else {
-				throw GameDataError(
-				   "Unknown argument '%s'. Usage: mine=<resource name> radius:<number> "
-				   "yield:<percent> when_empty:<percent> [experience_on_fail:<percent>]",
-				   item.first.c_str());
+				resource_ = descriptions.load_resource(item.first);
 			}
+		} else if (item.first == "radius") {
+			workarea_ = read_positive(item.second);
+		} else if (item.first == "yield") {
+			max_resources_ = math::read_percent_to_int(item.second);
+		} else if (item.first == "when_empty") {
+			depleted_chance_ = math::read_percent_to_int(item.second);
+		} else if (item.first == "experience_on_fail") {
+			experience_chance_ = math::read_percent_to_int(item.second);
+		} else {
+			throw GameDataError("Unknown argument '%s'. Usage: mine=<resource name> radius:<number> "
+			                    "yield:<percent> when_empty:<percent> [experience_on_fail:<percent>]",
+			                    item.first.c_str());
 		}
 	}
 
@@ -1573,10 +1635,10 @@ void ProductionProgram::ActMine::execute(Game& game, ProductionSite& ps) const {
 
 	//  how much is dug
 	unsigned dug_percentage = math::k100PercentAsInt;
-	if (totalstart) {
+	if (totalstart != 0u) {
 		dug_percentage = (totalstart - totalres) * math::k100PercentAsInt / totalstart;
 	}
-	if (!totalres) {
+	if (totalres == 0u) {
 		dug_percentage = math::k100PercentAsInt;
 	}
 
@@ -1672,7 +1734,7 @@ Example:
 
       upgrade_soldier_attack_3 = {
          -- TRANSLATORS: Completed/Skipped/Did not start upgrading ... because ...
-         descname = _"upgrading soldier attack from level 3 to level 4",
+         descname = _("upgrading soldier attack from level 3 to level 4"),
          actions = {
             -- Fails when there aren't any soldiers with attack level 3
             "checksoldier=soldier:attack level:3",
@@ -1695,70 +1757,25 @@ ProductionProgram::ActCheckSoldier::ActCheckSoldier(const std::vector<std::strin
 		                    "only available to trainingsites.",
 		                    descr.name().c_str());
 	}
-	if (arguments.size() != 2 && arguments.size() != 3) {
+	if (arguments.size() != 2) {
 		throw GameDataError("Usage: checksoldier=soldier:attack|defense|evade|health level:<number>");
 	}
 
-	if (arguments.size() == 3) {
-		// TODO(GunChleoc): Savegame compatibility, remove after v1.0
-		log_warn("Using old syntax in %s. Please use "
-		         "'checksoldier=soldier:attack|defense|evade|health level:<number>'\n",
-		         descr.name().c_str());
-
-		if (arguments.front() != "soldier") {
-			throw GameDataError("Expected 'soldier' but found '%s'", arguments.front().c_str());
-		}
-		training_.attribute = parse_training_attribute(arguments.at(1));
-		training_.level = read_int(arguments.at(2), 0);
-	} else {
-		training_ = TrainingParameters::parse(arguments, "checksoldier");
-	}
+	training_ = TrainingParameters(arguments, "checksoldier");
 }
 
 void ProductionProgram::ActCheckSoldier::execute(Game& game, ProductionSite& ps) const {
 	assert(ps.descr().type() == MapObjectType::TRAININGSITE);
-	const SoldierControl* ctrl = ps.soldier_control();
-	assert(ctrl != nullptr);
-	const std::vector<Soldier*> soldiers = ctrl->present_soldiers();
-
 	upcast(TrainingSite, ts, &ps);
-
-	if (soldiers.empty()) {
-		ps.set_production_result(ts->descr().no_soldier_to_train_message());
-		return ps.program_end(game, ProgramResult::kSkipped);
-	}
-	ps.molog(game.get_gametime(), "  Checking soldier (%u) level %d)\n",
+	ps.molog(game.get_gametime(), "  Checking soldier (%u) level %u)\n",
 	         static_cast<unsigned int>(training_.attribute), training_.level);
 
-	const std::vector<Soldier*>::const_iterator soldiers_end = soldiers.end();
-	for (std::vector<Soldier*>::const_iterator it = soldiers.begin();; ++it) {
-		if (it == soldiers_end) {
-			ps.set_production_result(ts->descr().no_soldier_for_training_level_message());
-			return ps.program_end(game, ProgramResult::kSkipped);
-		}
-
-		if (training_.attribute == TrainingAttribute::kHealth) {
-			if ((*it)->get_health_level() == training_.level) {
-				break;
-			}
-		} else if (training_.attribute == TrainingAttribute::kAttack) {
-			if ((*it)->get_attack_level() == training_.level) {
-				break;
-			}
-		} else if (training_.attribute == TrainingAttribute::kDefense) {
-			if ((*it)->get_defense_level() == training_.level) {
-				break;
-			}
-		} else if (training_.attribute == TrainingAttribute::kEvade) {
-			if ((*it)->get_evade_level() == training_.level) {
-				break;
-			}
-		}
+	if (ts->get_selected_soldier(game, training_.attribute, training_.level) == nullptr) {
+		ps.set_production_result(ts->descr().no_soldier_for_training_level_message());
+		return ps.program_end(game, ProgramResult::kSkipped);
 	}
+
 	ps.molog(game.get_gametime(), "    okay\n");  // okay, do nothing
-
-	ts->training_attempted(training_.attribute, training_.level);
-
 	ps.molog(game.get_gametime(), "  Check done!\n");
 
 	return ps.program_step(game);
@@ -1803,90 +1820,63 @@ ProductionProgram::ActTrain::ActTrain(const std::vector<std::string>& arguments,
 		                    descr.name().c_str());
 	}
 
-	if (arguments.size() != 2 && arguments.size() != 4) {
+	if (arguments.size() != 2) {
 		throw GameDataError("Usage: train=soldier:attack|defense|evade|health level:<number>");
 	}
 
-	if (arguments.size() == 4) {
-		// TODO(GunChleoc): Savegame compatibility, remove after v1.0
-		log_warn("Using old syntax in %s. Please use train=soldier:attack|defense|evade|health "
-		         "level:<number>\n",
-		         descr.name().c_str());
-
-		if (arguments.front() != "soldier") {
-			throw GameDataError("Expected 'soldier' but found '%s'", arguments.front().c_str());
-		}
-
-		training_.attribute = parse_training_attribute(arguments.at(1));
-		training_.level = read_positive(arguments.at(3));
-	} else {
-		training_ = TrainingParameters::parse(arguments, "train");
-	}
+	training_ = TrainingParameters(arguments, "train");
 }
 
 void ProductionProgram::ActTrain::execute(Game& game, ProductionSite& ps) const {
 	assert(ps.descr().type() == MapObjectType::TRAININGSITE);
 	TrainingSite& ts = dynamic_cast<TrainingSite&>(ps);
-	const SoldierControl* ctrl = ps.soldier_control();
-	const std::vector<Soldier*> soldiers = ctrl->present_soldiers();
-	const std::vector<Soldier*>::const_iterator soldiers_end = soldiers.end();
 
-	const unsigned current_level = ts.checked_soldier_training().level;
-	assert(current_level != INVALID_INDEX);
+	const unsigned current_level = ts.current_training_level();
 
-	ps.molog(game.get_gametime(), "  Training soldier's %u (%d to %d)",
+	ps.molog(game.get_gametime(), "  Training soldier's %u (%u to %u)",
 	         static_cast<unsigned int>(training_.attribute), current_level, training_.level);
 
-	assert(current_level < training_.level);
-	assert(ts.checked_soldier_training().attribute == training_.attribute);
+	assert(current_level == training_.level - 1);
+	assert(ts.current_training_attribute() == training_.attribute);
 
-	bool training_done = false;
-	for (auto it = soldiers.begin(); !training_done; ++it) {
-		if (it == soldiers_end) {
-			ps.set_production_result(_("No soldier found for this training level!"));
-			return ps.program_end(game, ProgramResult::kSkipped);
+	Soldier* soldier = ts.get_selected_soldier(game, training_.attribute, current_level);
+	if (soldier == nullptr) {
+		ps.set_production_result(ts.descr().no_soldier_for_training_level_message());
+		return ps.program_end(game, ProgramResult::kSkipped);
+	}
+
+	try {
+		switch (training_.attribute) {
+		case TrainingAttribute::kHealth:
+			assert(soldier->get_health_level() == current_level);
+			soldier->set_health_level(training_.level);
+			break;
+		case TrainingAttribute::kAttack:
+			assert(soldier->get_attack_level() == current_level);
+			soldier->set_attack_level(training_.level);
+			break;
+		case TrainingAttribute::kDefense:
+			assert(soldier->get_defense_level() == current_level);
+			soldier->set_defense_level(training_.level);
+			break;
+		case TrainingAttribute::kEvade:
+			assert(soldier->get_evade_level() == current_level);
+			soldier->set_evade_level(training_.level);
+			break;
+		case TrainingAttribute::kTotal:
+			throw wexception("'total' training attribute can't be trained");
+		default:
+			NEVER_HERE();
 		}
-		try {
-			switch (training_.attribute) {
-			case TrainingAttribute::kHealth:
-				if ((*it)->get_health_level() == current_level) {
-					(*it)->set_health_level(training_.level);
-					training_done = true;
-				}
-				break;
-			case TrainingAttribute::kAttack:
-				if ((*it)->get_attack_level() == current_level) {
-					(*it)->set_attack_level(training_.level);
-					training_done = true;
-				}
-				break;
-			case TrainingAttribute::kDefense:
-				if ((*it)->get_defense_level() == current_level) {
-					(*it)->set_defense_level(training_.level);
-					training_done = true;
-				}
-				break;
-			case TrainingAttribute::kEvade:
-				if ((*it)->get_evade_level() == current_level) {
-					(*it)->set_evade_level(training_.level);
-					training_done = true;
-				}
-				break;
-			case TrainingAttribute::kTotal:
-				throw wexception("'total' training attribute can't be trained");
-			}
-		} catch (...) {
-			throw wexception("Fail training soldier!!");
-		}
+	} catch (...) {
+		throw wexception("Fail training soldier!!");
 	}
 
 	ps.molog(game.get_gametime(), "  Training done!\n");
 	ps.set_production_result(
 	   /** TRANSLATORS: Success message of a trainingsite '%s' stands for the description of the
 	    * training program, e.g. Completed upgrading soldier evade from level 0 to level 1 */
-	   bformat(_("Completed %s"), ps.top_state().program->descname()));
-
-	ts.training_successful(training_.attribute, current_level);
+	   format(_("Completed %s"), ps.top_state().program->descname()));
 
 	return ps.program_step(game);
 }
@@ -1896,14 +1886,27 @@ playsound
 ---------
 Plays a sound effect. See :ref:`map_object_programs_playsound`.
 */
-ProductionProgram::ActPlaySound::ActPlaySound(const std::vector<std::string>& arguments,
-                                              const ProductionSiteDescr& descr)
-   : parameters(MapObjectProgram::parse_act_play_sound(arguments, descr)) {
+ProductionProgram::ActPlaySound::ActPlaySound(const std::vector<std::string>& arguments)
+   : parameters(MapObjectProgram::parse_act_play_sound(arguments)) {
 }
 
 void ProductionProgram::ActPlaySound::execute(Game& game, ProductionSite& ps) const {
 	Notifications::publish(NoteSound(SoundType::kAmbient, parameters.fx, ps.position_,
 	                                 parameters.priority, parameters.allow_multiple));
+	return ps.program_step(game);
+}
+
+/* RST
+script
+------
+Runs a Lua function. See :ref:`map_object_programs_script`.
+*/
+ProductionProgram::ActRunScript::ActRunScript(const std::vector<std::string>& arguments)
+   : parameters(MapObjectProgram::parse_act_script(arguments)) {
+}
+
+void ProductionProgram::ActRunScript::execute(Game& game, ProductionSite& ps) const {
+	MapObjectProgram::do_run_script(game.lua(), &ps, parameters.function);
 	return ps.program_step(game);
 }
 
@@ -1952,28 +1955,18 @@ ProductionProgram::ActConstruct::ActConstruct(const std::vector<std::string>& ar
 		   "Usage: construct=<immovable_name> worker:<program_name> radius:<number>");
 	}
 
-	if (read_key_value_pair(arguments.at(2), ':').second.empty()) {
-		// TODO(GunChleoc): Compatibility, remove this argument option after v1.0
-		log_warn("'construct' program without parameter names is deprecated, please use "
-		         "'construct=<immovable_name> worker:<program_name> radius:<number>' in %s\n",
-		         descr->name().c_str());
-		objectname = arguments.at(0);
-		workerprogram = arguments.at(1);
-		radius = read_positive(arguments.at(2));
-	} else {
-		for (const std::string& argument : arguments) {
-			const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
-			if (item.first == "worker") {
-				workerprogram = item.second;
-			} else if (item.first == "radius") {
-				radius = read_positive(item.second);
-			} else if (item.second.empty()) {
-				objectname = item.first;
-			} else {
-				throw GameDataError("Unknown parameter '%s'. Usage: construct=<immovable_name> "
-				                    "worker:<program_name> radius:<number>",
-				                    item.first.c_str());
-			}
+	for (const std::string& argument : arguments) {
+		const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
+		if (item.first == "worker") {
+			workerprogram = item.second;
+		} else if (item.first == "radius") {
+			radius = read_positive(item.second);
+		} else if (item.second.empty()) {
+			objectname = item.first;
+		} else {
+			throw GameDataError("Unknown parameter '%s'. Usage: construct=<immovable_name> "
+			                    "worker:<program_name> radius:<number>",
+			                    item.first.c_str());
 		}
 	}
 
@@ -1988,13 +1981,14 @@ ProductionProgram::ActConstruct::ActConstruct(const std::vector<std::string>& ar
 	     main_worker_descr.get_program(workerprogram)->created_attributes()) {
 		descr->add_created_attribute(attribute_info);
 	}
+	descr->has_ship_fleet_check_ = true;
 }
 
 const ImmovableDescr&
 ProductionProgram::ActConstruct::get_construction_descr(const Descriptions& descriptions) const {
 	const ImmovableDescr* descr =
 	   descriptions.get_immovable_descr(descriptions.immovable_index(objectname));
-	if (!descr) {
+	if (descr == nullptr) {
 		throw wexception("ActConstruct: immovable '%s' does not exist", objectname.c_str());
 	}
 
@@ -2010,7 +2004,7 @@ void ProductionProgram::ActConstruct::execute(Game& game, ProductionSite& psite)
 	DescriptionIndex available_resource = INVALID_INDEX;
 
 	for (const auto& item : buildcost) {
-		if (psite.inputqueue(item.first, wwWARE, nullptr).get_filled() > 0) {
+		if (psite.inputqueue(item.first, wwWARE, nullptr, 0).get_filled() > 0) {
 			available_resource = item.first;
 			break;
 		}
@@ -2026,8 +2020,11 @@ void ProductionProgram::ActConstruct::execute(Game& game, ProductionSite& psite)
 	std::vector<ImmovableFound> immovables;
 	CheckStepWalkOn cstep(MOVECAPS_WALK, true);
 	Area<FCoords> area(map.get_fcoords(psite.get_position()), radius);
-	if (map.find_reachable_immovables(game, area, &immovables, cstep, FindImmovableByDescr(descr))) {
-		state.objvar = immovables[0].object;
+	FindImmovableAnd finder;
+	finder.add(FindImmovableByDescr(descr));
+	finder.add(FindImmovableNotReserved());
+	if (map.find_reachable_immovables(game, area, &immovables, cstep, finder) != 0U) {
+		state.objvar = immovables.at(game.logic_rand() % immovables.size()).object;
 
 		psite.working_positions_.at(psite.main_worker_)
 		   .worker.get(game)
@@ -2035,46 +2032,31 @@ void ProductionProgram::ActConstruct::execute(Game& game, ProductionSite& psite)
 		return;
 	}
 
-	// No object found, look for a field where we can build
-	std::vector<Coords> fields;
-	FindNodeAnd fna;
-	// 10 is custom value to make sure the "water" is at least 10 nodes big
-	fna.add(FindNodeShore(10));
-	fna.add(FindNodeImmovableSize(FindNodeImmovableSize::sizeNone));
-	if (map.find_reachable_fields(game, area, &fields, cstep, fna)) {
-		// Testing received fields to get one with less immovables nearby
-		Coords best_coords = fields.back();  // Just to initialize it
-		uint32_t best_score = std::numeric_limits<uint32_t>::max();
-		while (!fields.empty()) {
-			Coords coords = fields.back();
-
-			// Counting immovables nearby
-			std::vector<ImmovableFound> found_immovables;
-			const uint32_t imm_count =
-			   map.find_immovables(game, Area<FCoords>(map.get_fcoords(coords), 2), &found_immovables);
-			if (best_score > imm_count) {
-				best_score = imm_count;
-				best_coords = coords;
+	std::vector<ShipFleetYardInterface*> candidates;
+	bool ships_needed = false;
+	for (ShipFleetYardInterface* interface : psite.get_ship_fleet_interfaces()) {
+		if (interface->get_fleet()->lacks_ship()) {
+			ships_needed = true;
+			BaseImmovable* immo = interface->get_position().field->get_immovable();
+			if (immo == nullptr || immo->get_size() == BaseImmovable::Size::NONE) {
+				candidates.push_back(interface);
 			}
-
-			// No need to go on, it cannot be better
-			if (imm_count == 0) {
-				break;
-			}
-
-			fields.pop_back();
 		}
+	}
 
-		state.coord = best_coords;
-
-		psite.working_positions_.at(psite.main_worker_)
-		   .worker.get(game)
-		   ->update_task_buildingwork(game);
+	if (candidates.empty()) {
+		if (ships_needed || psite.get_ship_fleet_interfaces().empty()) {
+			psite.molog(game.get_gametime(), "construct: no space for ships\n");
+			psite.program_end(game, ProgramResult::kFailed);
+		} else {
+			psite.molog(game.get_gametime(), "construct: no ships needed\n");
+			psite.program_end(game, ProgramResult::kSkipped);
+		}
 		return;
 	}
 
-	psite.molog(game.get_gametime(), "construct: no object or buildable field\n");
-	psite.program_end(game, ProgramResult::kFailed);
+	state.coord = candidates.at(game.logic_rand() % candidates.size())->get_position();
+	psite.working_positions_.at(psite.main_worker_).worker.get(game)->update_task_buildingwork(game);
 }
 
 bool ProductionProgram::ActConstruct::get_building_work(Game& game,
@@ -2091,8 +2073,8 @@ bool ProductionProgram::ActConstruct::get_building_work(Game& game,
 	WaresQueue* wq = nullptr;
 
 	Immovable* construction = dynamic_cast<Immovable*>(state.objvar.get(game));
-	if (construction) {
-		if (!construction->construct_remaining_buildcost(game, &remaining)) {
+	if (construction != nullptr) {
+		if (!construction->construct_remaining_buildcost(&remaining)) {
 			psite.molog(game.get_gametime(), "construct: immovable %u not under construction",
 			            construction->serial());
 			psite.program_end(game, ProgramResult::kFailed);
@@ -2104,14 +2086,15 @@ bool ProductionProgram::ActConstruct::get_building_work(Game& game,
 	}
 
 	for (Buildcost::const_iterator it = remaining.begin(); it != remaining.end(); ++it) {
-		WaresQueue& thiswq = dynamic_cast<WaresQueue&>(psite.inputqueue(it->first, wwWARE, nullptr));
+		WaresQueue& thiswq =
+		   dynamic_cast<WaresQueue&>(psite.inputqueue(it->first, wwWARE, nullptr, 0));
 		if (thiswq.get_filled() > 0) {
 			wq = &thiswq;
 			break;
 		}
 	}
 
-	if (!wq) {
+	if (wq == nullptr) {
 		psite.program_end(game, ProgramResult::kFailed);
 		return false;
 	}
@@ -2127,6 +2110,9 @@ bool ProductionProgram::ActConstruct::get_building_work(Game& game,
 	worker.start_task_program(game, workerprogram);
 	worker.top_state().objvar1 = construction;
 	worker.top_state().coords = state.coord;
+	if (construction != nullptr) {
+		construction->set_reserved_by_worker(true);
+	}
 
 	state.phase = ProgramResult::kFailed;
 	return true;
@@ -2134,7 +2120,7 @@ bool ProductionProgram::ActConstruct::get_building_work(Game& game,
 
 void ProductionProgram::ActConstruct::building_work_failed(Game& game,
                                                            ProductionSite& psite,
-                                                           Worker&) const {
+                                                           Worker& /* worker */) const {
 	psite.program_end(game, ProgramResult::kFailed);
 }
 
@@ -2160,8 +2146,8 @@ ProductionProgram::ProductionProgram(const std::string& init_name,
 				actions_.push_back(
 				   std::unique_ptr<ProductionProgram::Action>(new ActCall(parseinput.arguments)));
 			} else if (parseinput.name == "sleep") {
-				actions_.push_back(std::unique_ptr<ProductionProgram::Action>(
-				   new ActSleep(parseinput.arguments, *building)));
+				actions_.push_back(
+				   std::unique_ptr<ProductionProgram::Action>(new ActSleep(parseinput.arguments)));
 			} else if (parseinput.name == "animate") {
 				actions_.push_back(std::unique_ptr<ProductionProgram::Action>(
 				   new ActAnimate(parseinput.arguments, building)));
@@ -2187,8 +2173,11 @@ ProductionProgram::ProductionProgram(const std::string& init_name,
 				actions_.push_back(std::unique_ptr<ProductionProgram::Action>(
 				   new ActTrain(parseinput.arguments, *building)));
 			} else if (parseinput.name == "playsound") {
-				actions_.push_back(std::unique_ptr<ProductionProgram::Action>(
-				   new ActPlaySound(parseinput.arguments, *building)));
+				actions_.push_back(
+				   std::unique_ptr<ProductionProgram::Action>(new ActPlaySound(parseinput.arguments)));
+			} else if (parseinput.name == "script") {
+				actions_.push_back(
+				   std::unique_ptr<ProductionProgram::Action>(new ActRunScript(parseinput.arguments)));
 			} else if (parseinput.name == "construct") {
 				actions_.push_back(std::unique_ptr<ProductionProgram::Action>(
 				   new ActConstruct(parseinput.arguments, name(), building, descriptions)));
@@ -2218,6 +2207,23 @@ ProductionProgram::ProductionProgram(const std::string& init_name,
 				} else {
 					recruited_workers_.insert(worker);
 				}
+			}
+			// Add trained attributes
+			if (upcast(const ActCheckSoldier, act_cs, &action)) {
+				const auto& train = act_cs->training();
+				train_from_level_ = train.level;
+				if (train.attribute == Widelands::TrainingAttribute::kHealth) {
+					trained_attribute_ = "Health";
+				} else if (train.attribute == Widelands::TrainingAttribute::kAttack) {
+					trained_attribute_ = "Attack";
+				} else if (train.attribute == Widelands::TrainingAttribute::kDefense) {
+					trained_attribute_ = "Defense";
+				} else if (train.attribute == Widelands::TrainingAttribute::kEvade) {
+					trained_attribute_ = "Evade";
+				}
+			} else if (upcast(const ActTrain, act_tr, &action)) {
+				const auto& train = act_tr->training();
+				train_to_level_ = train.level;
 			}
 		} catch (const std::exception& e) {
 			throw GameDataError("Error reading line '%s': %s", line.c_str(), e.what());

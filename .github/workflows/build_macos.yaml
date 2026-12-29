@@ -1,0 +1,53 @@
+name: build - macos
+on:
+  workflow_call:
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [debug, release]
+        compiler: [clang]
+        osver: [15, 26]
+        arch: [arm64]
+        # Check https://github.com/actions/runner-images#available-images
+    name: macOS${{ matrix.osver }}_${{ matrix.arch }} ${{ matrix.config }} 
+    # ${{ matrix.compiler }}
+    runs-on: macos-${{ matrix.osver }}
+    env:
+      osname: macOS${{ matrix.osver }}_${{ matrix.arch }}
+      dmg_export: ${{ github.workspace }}/Widelands-${{ github.sha }}-macOS${{ matrix.osver }}_${{ matrix.arch }}-${{ matrix.config }}-${{ matrix.compiler }}.dmg
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+      with:
+        fetch-depth: 1
+    - name: Installing dependencies
+      run: |
+        export ICU_ROOT="$(brew --prefix icu4c)"
+        # Suppress warnings about installing formulas instead of casks. Casks would raise another
+        # warning about disabling macos gatekeeper.
+        ./install-dependencies.sh homebrew --formula
+    - name: Building
+      env:
+        # Exports for build_app.sh
+        MATRIX_OS: ${{ matrix.osver }}
+        TYPE: ${{ matrix.config }}
+        COMPILER: ${{ matrix.compiler }}
+      run: |
+        # Building even the debug builds without asan is a temporary workaround for https://github.com/libsdl-org/sdl2-compat/issues/610
+        mkdir build_wl
+        cd build_wl/
+        ../utils/macos/build_app.sh "--${{ matrix.config }}" "--${{ matrix.compiler }}" "--no-website" "--no-asan"
+        grep -v REVDETECT-BROKEN ../build/VERSION
+        DMGPATH="$(pwd)"
+        DMGFILE="$(ls *.dmg)"
+        echo "DMG file is: $DMGPATH/$DMGFILE"
+        mv "$DMGFILE" "${{ env.dmg_export }}"
+
+    - name: Uploading DMG
+      uses: actions/upload-artifact@v7
+      with:
+        name: Widelands ${{ matrix.config }} ${{ matrix.compiler }} ${{ env.osname }} DiskImage
+        path: "${{ env.dmg_export }}"

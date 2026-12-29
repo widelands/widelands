@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_berry_farm",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Berry Farm"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "small",
 
@@ -21,19 +22,21 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {40, 73},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
+      },
+      build = {
+         hotspot = {40, 55},
+         frames = 3,
+         columns = 3,
+         rows = 1,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {40, 55}
       }
    },
@@ -50,8 +53,11 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start planting bushes because ...
-         descname = _"planting bushes",
+         descname = _("planting bushes"),
          actions = {
+            -- time of worker: 12.2-30.2 sec
+            -- min. time total: 12.2 + 21 = 33.2 sec
+            -- max. time total: 30.2 + 21 = 51.2 sec
             "callworker=plant",
             "sleep=duration:21s"
          }

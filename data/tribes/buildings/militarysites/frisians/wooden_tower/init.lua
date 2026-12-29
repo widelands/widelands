@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_militarysite_type {
+wl.Descriptions():new_militarysite_type {
    name = "frisians_wooden_tower",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Wooden Tower"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "small",
    vision_range = 14,
@@ -31,19 +32,21 @@ descriptions:new_militarysite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {22, 69},
-         frames = 4,
-         columns = 2,
+         frames = 10,
+         columns = 5,
          rows = 2,
          fps = 10
+      },
+      build = {
+         hotspot = {22, 69},
+         frames = 3,
+         columns = 3,
+         rows = 1,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {22, 69}
       }
    },
@@ -60,7 +63,7 @@ descriptions:new_militarysite_type {
 
    messages = {
       -- TRANSLATORS: Message sent by a Frisian military site
-      occupied = pgettext("frisians_building", "Your soldiers have occupied your wooden tower."),
+      occupied = pgettext("frisians_building", "Your soldier has occupied your wooden tower."),
       -- TRANSLATORS: Message sent by a Frisian military site
       aggressor = pgettext("frisians_building", "Your wooden tower discovered an aggressor."),
       -- TRANSLATORS: Message sent by a Frisian military site

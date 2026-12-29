@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -53,8 +52,7 @@ public:
 
 	LUNA_CLASS_HEAD(LuaPlayer);
 
-	LuaPlayer() : LuaBases::LuaPlayerBase() {
-	}
+	LuaPlayer() = default;
 	explicit LuaPlayer(Widelands::PlayerNumber n) : LuaBases::LuaPlayerBase(n) {
 	}
 	explicit LuaPlayer(lua_State* L) {
@@ -68,6 +66,8 @@ public:
 	int get_allowed_buildings(lua_State* L);
 	int get_objectives(lua_State* L);
 	int get_defeated(lua_State* L);
+	int get_resigned(lua_State* L);
+	int get_end_result(lua_State* L);
 	int get_messages(lua_State* L);
 	int get_inbox(lua_State* L);
 	int get_color(lua_State* L);
@@ -80,6 +80,7 @@ public:
 	int set_allow_additional_expedition_items(lua_State* L);
 	int get_hidden_from_general_statistics(lua_State* L);
 	int set_hidden_from_general_statistics(lua_State* L);
+	int get_ai_type(lua_State* L);
 
 	/*
 	 * Lua methods
@@ -110,6 +111,13 @@ public:
 	int get_produced_wares_count(lua_State* L);
 	int set_attack_forbidden(lua_State* L);
 	int is_attack_forbidden(lua_State* L);
+	int cancel_trade(lua_State* L);
+	int reject_trade(lua_State* L);
+	int retract_trade(lua_State* L);
+	int propose_trade_extension(lua_State* L);
+	int accept_trade_extension(lua_State* L);
+	int reject_trade_extension(lua_State* L);
+	int retract_trade_extension(lua_State* L);
 
 	/*
 	 * C methods
@@ -128,10 +136,9 @@ class LuaObjective : public LuaGameModuleClass {
 public:
 	LUNA_CLASS_HEAD(LuaObjective);
 
-	~LuaObjective() override {
-	}
+	~LuaObjective() override = default;
 
-	explicit LuaObjective(const Widelands::Objective& n);
+	explicit LuaObjective(const Widelands::Objective& o);
 	LuaObjective() = default;
 	explicit LuaObjective(lua_State* L) {
 		report_error(L, "Cannot instantiate a '%s' directly!", className);
@@ -160,6 +167,7 @@ public:
 	 */
 	int remove(lua_State* L);
 	CLANG_DIAG_RESERVED_IDENTIFIER_OFF
+	// NOLINTNEXTLINE(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
 	int __eq(lua_State* L);
 	CLANG_DIAG_RESERVED_IDENTIFIER_ON
 
@@ -170,17 +178,15 @@ public:
 };
 
 class LuaInboxMessage : public LuaGameModuleClass {
-	Widelands::PlayerNumber player_number_;
-	Widelands::MessageId message_id_;
+	Widelands::PlayerNumber player_number_{0U};
+	Widelands::MessageId message_id_{0U};
 
 public:
 	LUNA_CLASS_HEAD(LuaInboxMessage);
-	~LuaInboxMessage() override {
-	}
+	~LuaInboxMessage() override = default;
 
 	explicit LuaInboxMessage(uint8_t, Widelands::MessageId);
-	LuaInboxMessage() : player_number_(0), message_id_(0) {
-	}
+	LuaInboxMessage() = default;
 	explicit LuaInboxMessage(lua_State* L) {
 		report_error(L, "Cannot instantiate a '%s' directly!", className);
 	}
@@ -206,17 +212,18 @@ public:
 	 * Lua Methods
 	 */
 	CLANG_DIAG_RESERVED_IDENTIFIER_OFF
+	// NOLINTNEXTLINE(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
 	int __eq(lua_State* L);
 	CLANG_DIAG_RESERVED_IDENTIFIER_ON
 
 	/*
 	 * C Methods
 	 */
-	Widelands::Player& get_plr(lua_State* L, const Widelands::Game& game);
+	Widelands::Player& get_plr(lua_State* L, const Widelands::Game& game) const;
 	const Widelands::Message& get(lua_State* L, Widelands::Game& game);
 };
 
 void luaopen_wlgame(lua_State*);
 
 #endif  // end of include guard: WL_SCRIPTING_LUA_GAME_H
-}
+}  // namespace LuaGame

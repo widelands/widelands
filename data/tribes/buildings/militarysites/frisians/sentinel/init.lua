@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_militarysite_type {
+wl.Descriptions():new_militarysite_type {
    name = "frisians_sentinel",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Sentinel"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "small",
    vision_range = 8,
@@ -22,19 +23,21 @@ descriptions:new_militarysite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {28, 45},
          frames = 4,
          columns = 2,
          rows = 2,
          fps = 10
+      },
+      build = {
+         hotspot = {28, 45},
+         frames = 3,
+         columns = 3,
+         rows = 1,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {28, 45}
       }
    },

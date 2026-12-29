@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_trainingsite_type {
+wl.Descriptions():new_trainingsite_type {
    name = "frisians_training_camp",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Training Camp"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
 
@@ -26,8 +27,6 @@ descriptions:new_trainingsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {50, 79},
          frames = 10,
          columns = 5,
@@ -35,19 +34,21 @@ descriptions:new_trainingsite_type {
          fps = 10
       },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {50, 79},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
+      },
+      build = {
+         hotspot = {50, 60},
+         frames = 3,
+         columns = 3,
+         rows = 1,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 60}
       }
    },
@@ -74,41 +75,14 @@ descriptions:new_trainingsite_type {
       { name = "fur_garment_studded", amount = 2 },
    },
 
-   ["soldier attack"] = {
-      food = {
-         {"smoked_fish", "smoked_meat"},
-         {"beer"},
-         {"bread_frisians"},
-      },
-      weapons = {
-         "sword_long",
-         "sword_broad",
-         "sword_double",
-      }
-   },
-   ["soldier health"] = {
-      food = {
-         {"bread_frisians", "beer"},
-         {"smoked_fish", "smoked_meat"},
-      },
-      weapons = {
-         "helmet",
-      }
-   },
-   ["soldier defense"] = {
-      food = {
-         {"bread_frisians", "beer"},
-         {"smoked_fish", "smoked_meat"},
-      },
-      weapons = {
-         "fur_garment_studded",
-      }
-   },
-
    programs = {
+      -- Calculation of complete training of one soldier:
+      -- each partial training takes additional 6 sec - see TrainingSite::TrainingSite()
+      -- according to measurements, additional 4*6 seconds are spent for 4 events "no_soldier_for_level"
+      -- time total: 4 * 6 + 5 * 36 = 204 sec
       sleep = {
          -- TRANSLATORS: Completed/Skipped/Did not start sleeping because ...
-         descname = _"sleeping",
+         descname = _("sleeping"),
          actions = {
             "sleep=duration:5s",
             "return=skipped",
@@ -118,6 +92,7 @@ descriptions:new_trainingsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start upgrading ... because ...
          descname = pgettext ("frisians_building", "upgrading soldier attack from level 0 to level 1"),
          actions = {
+            -- time: 12.4 + 14 + 3.6 + 6 = 36 sec
             "checksoldier=soldier:attack level:0", -- Fails when aren't any soldier of level 0 attack
             "return=failed unless site has sword_long",
             "return=failed unless site has bread_frisians,beer,smoked_fish,smoked_meat",
@@ -133,6 +108,7 @@ descriptions:new_trainingsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start upgrading ... because ...
          descname = pgettext ("frisians_building", "upgrading soldier attack from level 1 to level 2"),
          actions = {
+            -- time: 10.8 + 12 + 2 * 3.6 + 6 = 36 sec
             "checksoldier=soldier:attack level:1",
             "return=failed unless site has sword_broad",
             "return=failed unless site has bread_frisians",
@@ -149,6 +125,7 @@ descriptions:new_trainingsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start upgrading ... because ...
          descname = pgettext ("frisians_building", "upgrading soldier attack from level 2 to level 3"),
          actions = {
+            -- time: 10.8 + 12 + 2 * 3.6 + 6 = 36 sec
             "checksoldier=soldier:attack level:2",
             "return=failed unless site has sword_double",
             "return=failed unless site has beer",
@@ -165,6 +142,7 @@ descriptions:new_trainingsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start upgrading ... because ...
          descname = pgettext ("frisians_building", "upgrading soldier health from level 0 to level 1"),
          actions = {
+            -- time: 15 + 15 + 6 = 36 sec
             "checksoldier=soldier:health level:0",
             "return=failed unless site has helmet",
             "return=failed unless site has bread_frisians,beer",
@@ -180,6 +158,7 @@ descriptions:new_trainingsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start upgrading ... because ...
          descname = pgettext ("frisians_building", "upgrading soldier defense from level 0 to level 1"),
          actions = {
+            -- time: 12.4 + 14 + 3.6 + 6 = 36 sec
             "checksoldier=soldier:defense level:0",
             "return=failed unless site has fur_garment_studded",
             "return=failed unless site has bread_frisians,beer",
@@ -201,7 +180,7 @@ descriptions:new_trainingsite_type {
       -- TRANSLATORS: Frisian training site tooltip when it has no soldiers assigned
       no_soldier = pgettext("frisians_building", "No soldier to train!"),
       -- TRANSLATORS: Frisian training site tooltip when none of the present soldiers match the current training program
-      no_soldier_for_level = pgettext("frisians_building", "No soldier found for this training level!"),
+      no_soldier_for_level = pgettext("frisians_building", "No soldier found for the possible training levels!"),
    },
 }
 

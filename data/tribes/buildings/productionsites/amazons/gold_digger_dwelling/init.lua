@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "amazons_gold_digger_dwelling",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("amazons_building", "Gold Digger Dwelling"),
@@ -24,6 +24,12 @@ descriptions:new_productionsite_type {
       unoccupied = {hotspot = {39, 46}},
    },
    spritesheets = {
+      build = {
+         hotspot = {39, 46},
+         frames = 3,
+         columns = 3,
+         rows = 1
+      },
       working = {
          hotspot = {39, 46},
          fps = 15,
@@ -49,11 +55,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining gold because ...
-         descname = _"mining gold",
+         descname = _("mining gold"),
          actions = {
+            -- time total: 45.4 + 20 + 3.6 = 69 sec
             "return=skipped unless economy needs gold_dust",
             "consume=ration water:5",
-            "sleep=duration:45s",
+            "sleep=duration:45s400ms",
             "animate=working duration:20s",
             "mine=resource_gold radius:1 yield:100% when_empty:5%",
             "produce=gold_dust"
@@ -62,8 +69,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Gold",
-      heading = _"Main Gold Vein Exhausted",
+      title = _("No Gold"),
+      heading = _("Main Gold Vein Exhausted"),
       message =
          pgettext("amazons_building", "This gold digger dwelling’s main vein is exhausted. Expect strongly diminished returns on investment. You should consider dismantling or destroying it."),
    },

@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_militarysite_type {
+wl.Descriptions():new_militarysite_type {
    name = "amazons_warriors_dwelling",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Warriors’ Dwelling"),
@@ -11,13 +11,12 @@ descriptions:new_militarysite_type {
    vision_range = 11,
 
    buildcost = {
-      ironwood = 2,
-      granite = 3,
+      ironwood = 3,
+      granite = 4,
    },
    return_on_dismantle = {
-      ironwood = 1,
+      ironwood = 2,
       granite = 2,
-
    },
 
    animation_directory = dirname,

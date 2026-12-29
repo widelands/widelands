@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_shipyard",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Shipyard"),
@@ -26,24 +26,24 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 53, 66 },
+         hotspot = { 56, 72 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 53, 66 },
+         hotspot = { 56, 72 },
       },
       unoccupied = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 53, 66 },
+         hotspot = { 56, 72 },
       }
    },
 
    spritesheets = {
       build = {
          frames = 5,
-         rows = 3,
-         columns = 2,
-         hotspot = { 52, 66 }
+         columns = 5,
+         rows = 1,
+         hotspot = { 56, 72 },
       },
    },
 
@@ -66,22 +66,28 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- steps from building to ship: 2-9
+            -- worker time: 5.5 sec
+            -- number of wares to carry: 10 + 2 + 4 = 16
+            -- (see data/tribes/immovables/shipconstruction_atlanteans/init.lua)
+            -- min. time total: 16 * (2 * 2 * 1.8 + 5.5 + 20 + 35) = 1083.2 sec
+            -- max. time total: 16 * (2 * 9 * 1.8 + 5.5 + 20 + 35) = 1486.4 sec
             "call=ship on failure fail",
             "call=ship_preparation",
          }
       },
       ship = {
          -- TRANSLATORS: Completed/Skipped/Did not start constructing a ship because ...
-         descname = _"constructing a ship",
+         descname = _("constructing a ship"),
          actions = {
             "construct=atlanteans_shipconstruction worker:buildship radius:6",
             "sleep=duration:20s",
          }
       },
       ship_preparation = {
-         descname = _"working",
+         descname = _("working"),
          actions = {
             "animate=working duration:35s",
          }

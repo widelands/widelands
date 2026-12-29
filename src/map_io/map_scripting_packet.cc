@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -35,7 +34,7 @@
 namespace Widelands {
 
 namespace {
-constexpr uint32_t kCurrentPacketVersion = 5;
+constexpr uint32_t kCurrentPacketVersion = 5;  // since v1.0
 
 // Write all .lua files that exist in the given 'path' in 'map_fs' to the 'target_fs'.
 void write_lua_dir(FileSystem& target_fs, FileSystem* map_fs, const std::string& path) {
@@ -62,16 +61,14 @@ void write_tribes_dir(FileSystem& target_fs, FileSystem* map_fs, const std::stri
 		} else {
 			// Write file
 			const std::string filename(FileSystem::fs_filename(file.c_str()));
-			// TODO(GunChleoc): Savegame compatibility, forbid "helptexts.lua" after v1.0
-			if (filename == "init.lua" || filename == "register.lua" || filename == "helptexts.lua" ||
-			    ends_with(filename, ".png")) {
+			if (filename == "init.lua" || filename == "register.lua" || ends_with(filename, ".png")) {
 				size_t length;
 				void* input_data = map_fs->load(file, length);
 				target_fs.write(file, input_data, length);
 				free(input_data);
 			} else {
 				log_warn("File name '%s' is not allowed in scenario tribes – expecting "
-				         "'init.lua', 'register.lua', 'helptexts.lua' or a *.png file\n",
+				         "'init.lua', 'register.lua' or a *.png file\n",
 				         file.c_str());
 			}
 		}
@@ -79,7 +76,7 @@ void write_tribes_dir(FileSystem& target_fs, FileSystem* map_fs, const std::stri
 }
 }  // namespace
 
-[[noreturn]] static void abort_handler(int) {
+[[noreturn]] static void abort_handler(int /* signal */) {
 	throw wexception(_("The engine received a SIGABRT signal which was most likely triggered by a "
 	                   "corrupted savegame. No solution for this bug has been implemented yet. We "
 	                   "are sorry, but this savegame seems to be broken beyond repair."));
@@ -90,7 +87,10 @@ void write_tribes_dir(FileSystem& target_fs, FileSystem* map_fs, const std::stri
  *            PUBLIC IMPLEMENTATION
  * ========================================================================
  */
-void MapScriptingPacket::read(FileSystem& fs, EditorGameBase& egbase, bool, MapObjectLoader& mol) {
+void MapScriptingPacket::read(FileSystem& fs,
+                              EditorGameBase& egbase,
+                              bool /* skip */,
+                              MapObjectLoader& mol) {
 	// Always try to load the global State: even in a normal game, some lua
 	// coroutines could run. But make sure that this is really a game, other
 	// wise this makes no sense.
@@ -98,13 +98,10 @@ void MapScriptingPacket::read(FileSystem& fs, EditorGameBase& egbase, bool, MapO
 	if (egbase.is_game() && fr.try_open(fs, "scripting/globals.dump")) {
 		try {
 			const uint32_t packet_version = fr.unsigned_32();
-			if (packet_version >= 4 && packet_version <= kCurrentPacketVersion) {
+			if (packet_version >= 5 && packet_version <= kCurrentPacketVersion) {
 				upcast(LuaGameInterface, lgi, &egbase.lua());
 				signal(SIGABRT, &abort_handler);
-				if (packet_version >= 5) {
-					// TODO(Nordfriese): Savegame compatibility)
-					lgi->read_textdomain_stack(fr);
-				}
+				lgi->read_textdomain_stack(fr);
 				lgi->read_global_env(fr, mol, fr.unsigned_32());
 				signal(SIGABRT, SIG_DFL);
 			} else {
@@ -121,7 +118,7 @@ void MapScriptingPacket::read(FileSystem& fs, EditorGameBase& egbase, bool, MapO
 void MapScriptingPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObjectSaver& mos) {
 	// Write any scenario scripting files in the map's basic scripting dir
 	FileSystem* map_fs = egbase.map().filesystem();
-	if (map_fs) {
+	if (map_fs != nullptr) {
 		write_lua_dir(fs, map_fs, "scripting");
 		// Write any custom scenario tribe entities
 		if (map_fs->file_exists("scripting/tribes")) {

@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_immovable_type {
+wl.Descriptions():new_immovable_type {
    name = "wheatfield_small",
    -- TRANSLATORS: This is an immovable name used in lists of immovables
    descname = pgettext("immovable", "Wheat Field (small)"),
@@ -19,9 +19,9 @@ descriptions:new_immovable_type {
    spritesheets = {
       idle = {
          frames = 5,
-         rows = 3,
-         columns = 2,
-         hotspot = { 31, 24 }
+         rows = 1,
+         columns = 5,
+         hotspot = { 36, 27 }
       },
    }
 }

@@ -1,15 +1,22 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_ship_type {
+wl.Descriptions():new_ship_type {
    name = "barbarians_ship",
-   -- TRANSLATORS: This is the Barbarians' ship's name used in lists of units
+   -- TRANSLATORS: This is the Barbarians’ ship’s name used in lists of units
    descname = pgettext("barbarians_ship", "Ship"),
    animation_directory = dirname,
    icon = dirname .. "menu.png",
    capacity = 30,
    vision_range = 4,
+
+   hitpoints    = 50000,
+   min_attack   =   100,
+   max_attack   = 10000,
+   defense         =  5,
+   attack_accuracy = 60,
+   heal_per_second = 100,
 
    spritesheets = {
       idle = {
@@ -40,6 +47,8 @@ descriptions:new_ship_type {
       pgettext("shipname", "Bear"),
       -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Beowulf"),
+      -- TRANSLATORS: This a Barbarian ship name
+      pgettext("shipname", "Bison"),
       -- TRANSLATORS: This Barbarian ship is named after an in-game character
       pgettext("shipname", "Boldreth"),
       -- TRANSLATORS: This Barbarian ship is named after an in-game character
@@ -47,11 +56,15 @@ descriptions:new_ship_type {
       -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Dellingr"),
       -- TRANSLATORS: This a Barbarian ship name
+      pgettext("shipname", "Eagle"),
+      -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Fulla"),
       -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Gersemi"),
       -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Hagbard"),
+      -- TRANSLATORS: This Barbarian ship is named after a barbarian bard
+      pgettext("shipname", "Hakhor"),
       -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Heidrek"),
       -- TRANSLATORS: This a Barbarian ship name
@@ -96,6 +109,10 @@ descriptions:new_ship_type {
       pgettext("shipname", "Volf"),
       -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Wild Boar"),
+      -- TRANSLATORS: This a Barbarian ship name
+      pgettext("shipname", "Valkyrie"),
+      -- TRANSLATORS: This a Barbarian ship name
+      pgettext("shipname", "Wisent"),
       -- TRANSLATORS: This a Barbarian ship name
       pgettext("shipname", "Wolverine"),
       -- TRANSLATORS: This a Barbarian ship name

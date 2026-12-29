@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 by the Widelands Development Team
+ * Copyright (C) 2021-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -26,9 +25,7 @@
 #include <string>
 #include <vector>
 
-#include <boost/format.hpp>
-
-#include "base/log.h"
+#include "base/format/tree.h"
 
 /** Split a string into substrings at all occurrences of any of the given delimiters. */
 void split(std::vector<std::string>& result, const std::string&, const std::set<char>&);
@@ -85,7 +82,7 @@ std::string join(const Container& words, const std::string& separator) {
 }
 
 /** Convert various types to string. Useful in templates where the parameter type is not fixed. */
-inline const std::string& as_string(const std::string& str) {
+inline std::string as_string(std::string str) {
 	return str;
 }
 inline std::string as_string(const char* str) {
@@ -94,31 +91,31 @@ inline std::string as_string(const char* str) {
 inline std::string as_string(const int8_t t) {
 	return std::to_string(static_cast<int>(t));
 }
-inline std::string as_string(const signed short t) {
+inline std::string as_string(const signed short t) {  // NOLINT suppress google-runtime-int
 	return std::to_string(static_cast<int>(t));
 }
-inline std::string as_string(const signed int t) {
+inline std::string as_string(const signed int t) {  // NOLINT suppress google-runtime-int
 	return std::to_string(t);
 }
-inline std::string as_string(const signed long t) {
-	return std::to_string(static_cast<long long>(t));
+inline std::string as_string(const signed long t) {   // NOLINT suppress google-runtime-int
+	return std::to_string(static_cast<long long>(t));  // NOLINT suppress google-runtime-int
 }
-inline std::string as_string(const signed long long t) {
+inline std::string as_string(const signed long long t) {  // NOLINT suppress google-runtime-int
 	return std::to_string(t);
 }
-inline std::string as_string(const uint8_t t) {
+inline std::string as_string(const uint8_t t) {  // NOLINT suppress google-runtime-int
 	return std::to_string(static_cast<unsigned>(t));
 }
-inline std::string as_string(const unsigned short t) {
+inline std::string as_string(const unsigned short t) {  // NOLINT suppress google-runtime-int
 	return std::to_string(static_cast<unsigned>(t));
 }
-inline std::string as_string(const unsigned int t) {
+inline std::string as_string(const unsigned int t) {  // NOLINT suppress google-runtime-int
 	return std::to_string(t);
 }
-inline std::string as_string(const unsigned long t) {
-	return std::to_string(static_cast<unsigned long long>(t));
+inline std::string as_string(const unsigned long t) {          // NOLINT suppress google-runtime-int
+	return std::to_string(static_cast<unsigned long long>(t));  // NOLINT suppress google-runtime-int
 }
-inline std::string as_string(const unsigned long long t) {
+inline std::string as_string(const unsigned long long t) {  // NOLINT suppress google-runtime-int
 	return std::to_string(t);
 }
 inline std::string as_string(const float t) {
@@ -131,31 +128,23 @@ inline std::string as_string(const char c) {
 	return {c};
 }
 
-// @CodeCheck allow boost::format
-// @CodeCheck allow boost::format
-// @CodeCheck allow boost::format
-// @CodeCheck allow boost::format
+/** String formatting function, without or with localized substitutions. */
+template <typename... Args>
+inline std::string format(const std::string& format_string, Args... args) {
+	return format_impl::format(false, format_string, args...);
+}
+template <typename... Args>
+inline std::string format_l(const std::string& format_string, Args... args) {
+	return format_impl::format(true, format_string, args...);
+}
 
-/** Wrapper functions for boost::format with better exception handling. */
-template <typename T0> void bformat_helper(boost::format& f, const T0& arg0) {
-	f % arg0;
-}
-template <typename T0, typename... T>
-void bformat_helper(boost::format& f, const T0& arg0, T... args) {
-	f % arg0;
-	bformat_helper(f, args...);
-}
-template <typename... T> std::string bformat(const std::string& format_string, T... args) {
-	try {
-		boost::format f(format_string);
-		bformat_helper(f, args...);
-		return f.str();
-	} catch (const std::exception& e) {
-		log_err("bformat error: A string contains invalid printf placeholders");
-		log_err("Error: %s", e.what());
-		log_err("String: %s", format_string.c_str());
-		throw;
-	}
+/**
+ * Count the required arguments to a format string.
+ * @param format_string String to analyze.
+ * @return Number of formatting placeholders.
+ */
+inline unsigned format_arguments_count(const std::string& format_string) {
+	return format_impl::format_arguments_count(format_string);
 }
 
 #endif  // end of include guard: WL_BASE_STRING_H

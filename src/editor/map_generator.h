@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -82,10 +81,10 @@ private:
 	                   RNG&,
 	                   MapGenAreaInfo::Terrain terrType);
 
-	void generate_resources(uint32_t const* const random1,
-	                        uint32_t const* const random2,
-	                        uint32_t const* const random3,
-	                        uint32_t const* const random4,
+	void generate_resources(uint32_t const* random1,
+	                        uint32_t const* random2,
+	                        uint32_t const* random3,
+	                        uint32_t const* random4,
 	                        const FCoords& fc);
 
 	uint8_t make_node_elevation(double elevation, const Coords&);
@@ -98,9 +97,9 @@ private:
 	                                    const Coords& c0,
 	                                    const Coords& c1,
 	                                    const Coords& c2,
-	                                    uint32_t const h1,
-	                                    uint32_t const h2,
-	                                    uint32_t const h3,
+	                                    uint32_t h1,
+	                                    uint32_t h2,
+	                                    uint32_t h3,
 	                                    RNG& rng,
 	                                    MapGenAreaInfo::Terrain& terrType);
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 # Tries to find out the repository revision of the current working directory
@@ -53,6 +53,14 @@ def detect_debian_version():
     return version
 
 
+def detect_directory_version():
+    dirname = os.path.basename(base_path)
+    result = re.fullmatch('^widelands[-_]([0-9][-+.~0-9a-zA-Z]+)$', dirname)
+    if result:
+        return result.group(1)
+    return None
+
+
 def detect_git_revision():
     try:
         stdout = _communicate_utf8(
@@ -65,8 +73,8 @@ def detect_git_revision():
             ['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=base_path)
         git_abbrev = stdout.rstrip()
         if git_count and git_revnum and git_abbrev:
-            # 1.0~git34567[abc0123@master]
-            return '%s~git%s[%s@%s]' % (next_stable_version, git_count, git_revnum, git_abbrev)
+            # 1.0~git34567 (abc0123@master)
+            return '%s~git%s (%s@%s)' % (next_stable_version, git_count, git_revnum, git_abbrev)
     except Exception as e:
         pass
     return None
@@ -77,6 +85,7 @@ def check_for_explicit_version():
 
     It then defaults to this version without further trying to find
     which revision we're on
+
     """
     fname = p.join(base_path, 'WL_RELEASE')
     if os.path.exists(fname):
@@ -101,8 +110,8 @@ def detect_bzr_revision():
             commit_message = b.repository.get_revision(
                 b.last_revision()).message
             git_hash = extract_git_hash(commit_message)
-            # 1.0~bzr9876[abc0123@trunk]
-            return '{nsv}~bzr{revno}[{git_hash}@{nick}]'.format(
+            # 1.0~bzr9876 (abc0123@trunk)
+            return '{nsv}~bzr{revno} ({git_hash}@{nick})'.format(
                 nsv=next_stable_version, revno=revno, git_hash=git_hash, nick=nick)
         except:
             return None
@@ -116,8 +125,8 @@ def detect_bzr_revision():
             nick = run_bzr(['nick'])
             commit_message = run_bzr(['log', '--limit=1', '--short'])
             git_hash = extract_git_hash(commit_message)
-            # 1.0~bzr9876[abc0123@trunk]
-            return '{nsv}~bzr{revno}[{git_hash}@{nick}]'.format(
+            # 1.0~bzr9876 (abc0123@trunk)
+            return '{nsv}~bzr{revno} ({git_hash}@{nick})'.format(
                 nsv=next_stable_version, revno=revno, git_hash=git_hash, nick=nick)
         except (OSError, subprocess.CalledProcessError, IndexError):
             return None
@@ -129,7 +138,8 @@ def detect_revision():
             check_for_explicit_version,
             detect_git_revision,
             detect_bzr_revision,
-            detect_debian_version):
+            detect_debian_version,
+            detect_directory_version):
         rv = func()
         if rv:
             return rv

@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_armor_smithy_small",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("frisians_building", "Small Armor Smithy"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
 
@@ -37,17 +38,19 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {50, 73},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
       },
+      build = {
+         hotspot = {50, 58},
+         frames = 3,
+         columns = 3,
+         rows = 1,
+      },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {50, 73},
          frames = 10,
          columns = 5,
@@ -57,8 +60,6 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 58}
       }
    },
@@ -79,23 +80,25 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
-            "call=produce_s1",
-            "call=produce_s2",
-            "call=produce_h",
-            "call=produce_s2",
+            -- "return=skipped" causes 10 sec delay
+            -- time total: 58 + 58 + 68 + 58 + 10 = 252 sec
+            "call=produce_sword_short",
+            "call=produce_sword_long",
+            "call=produce_helmet",
+            "call=produce_sword_long",
             "return=skipped"
          },
       },
-      produce_s1 = {
+      produce_sword_short = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a short sword because ...
-         descname = _"forging a short sword",
+         descname = _("forging a short sword"),
          actions = {
-            -- time total: 57 + 3.6
+            -- time: 21.4 + 24 + 9 + 3.6 = 58 sec
             "return=skipped unless economy needs sword_short",
             "consume=coal iron",
-            "sleep=duration:24s",
+            "sleep=duration:21s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:24s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -103,14 +106,14 @@ descriptions:new_productionsite_type {
             "produce=sword_short"
          },
       },
-      produce_s2 = {
+      produce_sword_long = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a long sword because ...
-         descname = _"forging a long sword",
+         descname = _("forging a long sword"),
          actions = {
-            -- time total: 57 + 3.6
+            -- time: 21.4 + 24 + 9 + 3.6 = 58 sec
             "return=skipped unless economy needs sword_long",
             "consume=coal iron:2",
-            "sleep=duration:24s",
+            "sleep=duration:21s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:24s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -118,14 +121,14 @@ descriptions:new_productionsite_type {
             "produce=sword_long"
          },
       },
-      produce_h = {
+      produce_helmet = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a helmet because ...
-         descname = _"forging a helmet",
+         descname = _("forging a helmet"),
          actions = {
-            -- time total: 67 + 3.6
+            -- time: 27.4 + 37 + 3.6 = 68 sec
             "return=skipped unless economy needs helmet",
             "consume=coal iron",
-            "sleep=duration:30s",
+            "sleep=duration:27s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:37s",
             "produce=helmet"

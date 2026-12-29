@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -37,6 +36,15 @@ const std::string kCampaignsDir = "campaigns";
 const std::string kWidelandsMapExtension = ".wmf";
 const std::string kS2MapExtension1 = ".swd";
 const std::string kS2MapExtension2 = ".wld";
+const std::string kMyMapsDir = "My_Maps";
+const std::string kMyMapsDirFull = kMapsDir + "/" + kMyMapsDir;
+const std::string kDownloadedMapsDir = "Downloaded";
+const std::string kDownloadedMapsDirFull = kMapsDir + "/" + kDownloadedMapsDir;
+const std::string kAddOnMapsDir = "AddOn_Maps";
+const std::string kSinglePlayerScenarioDir = "SP_Scenarios";
+const std::string kSinglePlayerScenarioDirFull = kMapsDir + "/" + kSinglePlayerScenarioDir;
+const std::string kMultiPlayerScenarioDir = "MP_Scenarios";
+const std::string kMultiPlayerScenarioDirFull = kMapsDir + "/" + kMultiPlayerScenarioDir;
 
 /// Filesystem names for temp files holding static data that needs to be accessible via filesystem
 /// Kept in a separate dir to avoid filesystem conflicts
@@ -52,12 +60,9 @@ constexpr double kTempBackupsKeepAroundTime = 24 * 60 * 60;
 
 /// Filesystem names and timeouts for replays
 const std::string kReplayDir = "replays";
-const std::string kReplayExtension = ".wrpl";
+const std::string kReplayExtension = ".wry";
 const std::string kSyncstreamExtension = ".wss";
 const std::string kSyncstreamExcerptExtension = ".wse";
-// The time in seconds for how long old replays/syncstreams should be kept
-// around, in seconds. Right now this is 4 weeks.
-constexpr double kReplayKeepAroundTime = 4 * 7 * 24 * 60 * 60;
 
 /// Filesystem names and intervals for savegames
 const std::string kSaveDir = "save";
@@ -81,13 +86,23 @@ const std::string kAddOnMainFile = "addon";
 const std::string kAddOnIconFile = "icon.png";
 const std::string kAddOnLocaleDir = "addons_i18n";
 const std::string kAddOnLocaleVersions = "addons_i18n_versions";
+const std::string kAddOnKeyboardShortcutsFile = "shortcuts.lua";
 
 /// Filesystem names for screenshots
 const std::string kScreenshotsDir = "screenshots";
+
+/// Filesystem names for crash reports
+const std::string kCrashDir = "crash";
+const std::string kCrashExtension = ".txt";
+const std::string kOldCrashExtension = ".stale";
+constexpr double kCrashFilesKeepAroundTime = 8 * 7 * 24 * 60 * 60;  // 8 weeks
 
 /// Filesystem names for config
 const std::string kConfigFile = "config";
 
 const std::string kEconomyProfilesDir = "tribes/economy_profiles";
+
+const std::string kCustomShipNamesFile = "ship_names";
+const std::string kCustomWarehouseNamesFile = "warehouse_names";
 
 #endif  // end of include guard: WL_LOGIC_FILESYSTEM_CONSTANTS_H

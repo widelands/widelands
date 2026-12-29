@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_fishers_hut",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Fisher’s Hut"),
@@ -49,8 +49,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start fishing because ...
-         descname = _"fishing",
+         descname = _("fishing"),
          actions = {
+            -- time of worker: 17.7-46.5 sec, min+max average 32.1 sec
+            -- min. time total: 17.7 + 10.5 = 28.2 sec
+            -- max. time total: 46.5 + 10.5 = 57 sec
+            -- avg. time total: 32.1 + 10.5 = 42.6 sec
             "callworker=fish",
             "sleep=duration:10s500ms"
          }
@@ -58,8 +62,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Fish",
-      heading = _"Out of Fish",
+      title = _("No Fish"),
+      heading = _("Out of Fish"),
       message = pgettext("barbarians_building", "The fisher working out of this fisher’s hut can’t find any fish in his work area."),
    },
 }

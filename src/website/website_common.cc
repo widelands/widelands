@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018-2021 by the Widelands Development Team
+ * Copyright (C) 2018-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -32,7 +31,7 @@
 // Setup the static objects Widelands needs to operate and initializes systems.
 void initialize() {
 	set_initializer_thread();
-	i18n::set_locale("en");
+	g_verbose = true;
 
 	if (SDL_Init(SDL_INIT_VIDEO) != 0) {
 		// We sometimes run into a missing video driver in our CI environment, so we exit 0 to prevent
@@ -42,22 +41,30 @@ void initialize() {
 	}
 
 	g_fs = new LayeredFileSystem();
-	g_fs->add_file_system(&FileSystem::create(INSTALL_DATADIR));
+	FileSystem& fs = FileSystem::create(INSTALL_DATADIR);
+	g_fs->add_file_system(&fs);
+
+	i18n::set_localedir(fs.canonicalize_name("i18n/translations"));
+	i18n::init_locale();
+	i18n::set_locale("en");
+	i18n::grab_textdomain("widelands", i18n::get_localedir());
 
 	// We don't really need graphics here, but we will get error messages
 	// when they aren't initialized
 	g_gr = new Graphic();
-	g_gr->initialize(Graphic::TraceGl::kNo, 1, 1, false, false);
+	g_gr->initialize(Graphic::TraceGl::kNo, 0, 1, 1, false, false);
 }
 
 // Cleanup before program end
 void cleanup() {
-	if (g_gr) {
+	if (g_gr != nullptr) {
 		delete g_gr;
 		g_gr = nullptr;
 	}
 
-	if (g_fs) {
+	i18n::release_textdomain();
+
+	if (g_fs != nullptr) {
 		delete g_fs;
 		g_fs = nullptr;
 	}

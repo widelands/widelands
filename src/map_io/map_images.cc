@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -41,7 +40,7 @@ void load_map_images(FileSystem& fs) {
 }
 
 void save_map_images(FileSystem* new_fs, FileSystem* map_fs) {
-	if (!map_fs || !map_fs->file_exists("pics") || !map_fs->is_directory("pics")) {
+	if ((map_fs == nullptr) || !map_fs->file_exists("pics") || !map_fs->is_directory("pics")) {
 		return;
 	}
 	new_fs->ensure_directory_exists("pics");

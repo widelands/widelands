@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "amazons_rope_weaver_booth",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Rope Weaver Booth"),
@@ -49,10 +49,11 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start weaving cloth because ...
-         descname = _"making a rope",
+         descname = _("making a rope"),
          actions = {
+            -- time total: 20.4 + 35 + 3.6 = 59 sec
             "consume=liana:2",
-            "sleep=duration:20s",
+            "sleep=duration:20s400ms",
             "animate=working duration:35s",
             "produce=rope"
          },

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -32,7 +31,7 @@ RGBColor::RGBColor(const uint32_t hex)
 }
 
 std::string RGBColor::hex_value() const {
-	return bformat("%02x%02x%02x", int(r), int(g), int(b));
+	return format("%02x%02x%02x", int(r), int(g), int(b));
 }
 
 uint32_t RGBColor::map(const SDL_PixelFormat& fmt) const {
@@ -71,7 +70,7 @@ RGBAColor::RGBAColor(uint32_t hex)
 }
 
 std::string RGBAColor::hex_value() const {
-	return bformat("%02x%02x%02x%02x>", int(r), int(g), int(b), int(a));
+	return format("%02x%02x%02x%02x>", int(r), int(g), int(b), int(a));
 }
 
 uint32_t RGBAColor::map(const SDL_PixelFormat& fmt) const {

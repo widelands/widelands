@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2007-2021 by the Widelands Development Team
+ * Copyright (C) 2007-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -30,9 +29,8 @@
 
 #include <string>
 
+#include "base/crypto.h"
 #include "base/times.h"
-
-struct Md5Checksum;
 
 class StreamRead;
 class StreamWrite;
@@ -68,13 +66,33 @@ public:
 	~ReplayWriter();
 
 	void send_player_command(PlayerCommand*);
-	void send_sync(const Md5Checksum&);
+	void send_sync(const crypto::MD5Checksum& hash);
 
 private:
 	Game& game_;
 	StreamWrite* cmdlog_;
 	std::string filename_;
 };
+
+/** Extract the savegame from a replay to a temporary file. */
+struct ReplayfileSavegameExtractor {
+	explicit ReplayfileSavegameExtractor(const std::string& gamefilename);
+	~ReplayfileSavegameExtractor();
+
+	[[nodiscard]] inline const std::string& file() const {
+		return temp_file_.empty() ? source_file_ : temp_file_;
+	}
+
+	[[nodiscard]] bool is_replay() const {
+		return is_replay_;
+	}
+
+private:
+	const std::string& source_file_;
+	std::string temp_file_;
+	bool is_replay_{false};
+};
+
 }  // namespace Widelands
 
 #endif  // end of include guard: WL_LOGIC_REPLAY_H

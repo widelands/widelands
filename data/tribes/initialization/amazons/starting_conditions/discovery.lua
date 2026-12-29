@@ -8,9 +8,9 @@ push_textdomain("tribes")
 
 init = {
    -- TRANSLATORS: This is the name of a starting condition
-   descname = _ "Discovery",
+   descname = _("Discovery"),
    -- TRANSLATORS: This is the tooltip for the "Discovery" starting condition
-   tooltip = _"Start the game with three ships on the ocean and only a handful of supplies",
+   tooltip = _("Start the game with three ships on the ocean and only a handful of supplies"),
    map_tags = {"seafaring"},
    incompatible_wc = {"scripting/win_conditions/hq_hunter.lua"},
    uses_map_starting_position = false,
@@ -38,6 +38,7 @@ init = {
       {
          log = 6,
          granite = 4,
+         quartz = 1,
          rope = 2,
          amazons_stonecutter = 2,
          amazons_soldier = 1,
@@ -51,6 +52,7 @@ init = {
          amazons_stone_carver = 2,
          amazons_liana_cutter = 2,
          amazons_cassava_farmer = 1,
+         amazons_charcoal_burner = 1,
          amazons_cook = 2,
          amazons_hunter_gatherer = 1,
          amazons_woodcutter = 1,

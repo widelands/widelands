@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2011-2021 by the Widelands Development Team
+ * Copyright (C) 2011-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -31,8 +30,9 @@ bool FindBobAttribute::accept(Bob* const bob) const {
 
 bool FindBobEnemySoldier::accept(Bob* const imm) const {
 	if (upcast(Soldier, soldier, imm)) {
-		if (soldier->is_on_battlefield() && (!player || soldier->owner().is_hostile(*player)) &&
-		    soldier->get_current_health()) {
+		if (soldier->is_on_battlefield() &&
+		    ((player == nullptr) || soldier->owner().is_hostile(*player)) &&
+		    (soldier->get_current_health() != 0u)) {
 			return true;
 		}
 	}
@@ -45,6 +45,14 @@ bool FindBobShip::accept(Bob* bob) const {
 
 bool FindBobCritter::accept(Bob* bob) const {
 	return bob->descr().type() == MapObjectType::CRITTER;
+}
+
+bool FindBobSoldierAttackingPlayer::accept(Bob* const bob) const {
+	if (upcast(Soldier, soldier, bob)) {
+		return (soldier->get_current_health() != 0u) && soldier->is_attacking_player(game, player) &&
+		       soldier->owner().is_hostile(player);
+	}
+	return false;
 }
 
 }  // namespace Widelands

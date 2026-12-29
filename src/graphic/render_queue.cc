@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -76,11 +75,6 @@ make_key_blended(const uint64_t program_id, const uint64_t z_value, const uint64
 	return (z_value << 40) | (program_id << 36) | extra_value;
 }
 
-inline void from_item(const RenderQueue::Item& item, FillRectProgram::Arguments* args) {
-	args->color = item.rect_arguments.color;
-	args->destination_rect = item.rect_arguments.destination_rect;
-}
-
 inline void from_item(const RenderQueue::Item& item, BlitProgram::Arguments* args) {
 	args->texture = item.blit_arguments.texture;
 	args->blend = item.blit_arguments.blend;
@@ -115,6 +109,25 @@ std::vector<T> batch_up(const RenderQueue::Program program_id,
 	}
 	return all_args;
 }
+template <>
+std::vector<FillRectProgram::Arguments> batch_up(const RenderQueue::Program program_id,
+                                                 const std::vector<RenderQueue::Item>& items,
+                                                 size_t* index) {
+	std::vector<FillRectProgram::Arguments> all_args;
+	while (*index < items.size()) {
+		const RenderQueue::Item& current_item = items.at(*index);
+		if (current_item.program_id != program_id) {
+			break;
+		}
+		std::vector<FillRectProgram::Arguments> insert_args =
+		   FillRectProgram::make_arguments_for_rect(
+		      current_item.rect_arguments.destination_rect, current_item.z_value,
+		      current_item.rect_arguments.color, current_item.blend_mode);
+		all_args.insert(all_args.end(), insert_args.begin(), insert_args.end());
+		++(*index);
+	}
+	return all_args;
+}
 
 // Calls glScissor for the given 'rect' and enables GL_SCISSOR_TEST at
 // creation. Disables GL_SCISSOR_TEST at desctruction again.
@@ -139,8 +152,7 @@ ScopedScissor::~ScopedScissor() {
 }  // namespace
 
 RenderQueue::RenderQueue()
-   : next_z_(1),
-     terrain_program_(new TerrainProgram()),
+   : terrain_program_(new TerrainProgram()),
      dither_program_(new DitherProgram()),
      workarea_program_(new WorkareaProgram()),
      grid_program_(new GridProgram()),
@@ -151,6 +163,10 @@ RenderQueue::RenderQueue()
 RenderQueue& RenderQueue::instance() {
 	static RenderQueue render_queue;
 	return render_queue;
+}
+
+void RenderQueue::set_dither_mask(const std::string& filepath) {
+	dither_program_->set_dither_mask(filepath);
 }
 
 void RenderQueue::enqueue(const Item& given_item) {
@@ -165,7 +181,7 @@ void RenderQueue::enqueue(const Item& given_item) {
 	case Program::kLine:
 	case Program::kRect:
 	case Program::kTerrainBase:
-	case Program::kTerrainDither:
+	case Program::kTerrainDitherOrHeightHeatMap:
 	case Program::kTerrainWorkarea:
 	case Program::kTerrainGrid:
 	case Program::kTerrainRoad:
@@ -253,11 +269,16 @@ void RenderQueue::draw_items(const std::vector<Item>& items) {
 			++i;
 		} break;
 
-		case Program::kTerrainDither: {
+		case Program::kTerrainDitherOrHeightHeatMap: {
 			ScopedScissor scoped_scissor(item.terrain_arguments.destination_rect);
-			dither_program_->draw(item.terrain_arguments.gametime, *item.terrain_arguments.terrains,
-			                      *item.terrain_arguments.fields_to_draw, item.z_value,
-			                      item.terrain_arguments.player);
+			if (item.terrain_arguments.height_heat_map) {
+				FillRectProgram::instance().draw_height_heat_map_overlays(
+				   *item.terrain_arguments.fields_to_draw, item.z_value);
+			} else {
+				dither_program_->draw(item.terrain_arguments.gametime, *item.terrain_arguments.terrains,
+				                      *item.terrain_arguments.fields_to_draw, item.z_value,
+				                      item.terrain_arguments.player);
+			}
 			++i;
 		} break;
 
@@ -275,7 +296,8 @@ void RenderQueue::draw_items(const std::vector<Item>& items) {
 			ScopedScissor scoped_scissor(item.terrain_arguments.destination_rect);
 			grid_program_->draw(
 			   item.terrain_arguments.terrains->get(0).get_texture(0).blit_data().texture_id,
-			   *item.terrain_arguments.fields_to_draw, item.z_value);
+			   *item.terrain_arguments.fields_to_draw, item.z_value,
+			   item.terrain_arguments.height_heat_map);
 			++i;
 		} break;
 

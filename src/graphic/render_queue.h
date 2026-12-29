@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -80,7 +79,7 @@ class RenderQueue {
 public:
 	enum Program {
 		kTerrainBase,
-		kTerrainDither,
+		kTerrainDitherOrHeightHeatMap,
 		kTerrainWorkarea,
 		kTerrainGrid,
 		kTerrainRoad,
@@ -124,6 +123,7 @@ public:
 		float scale = 1.f;
 		Rectf destination_rect = Rectf(0.f, 0.f, 0.f, 0.f);
 		const Widelands::Player* player = nullptr;
+		bool height_heat_map = false;
 	};
 
 	// The union of all possible program arguments represents an Item that is
@@ -173,6 +173,8 @@ public:
 	// Clear the render queue without drawing anything.
 	void clear();
 
+	void set_dither_mask(const std::string& filepath);
+
 private:
 	RenderQueue();
 
@@ -180,7 +182,7 @@ private:
 
 	// The z value that should be used for the next draw, so that it is on top
 	// of everything before.
-	int next_z_;
+	int next_z_{1};
 
 	std::unique_ptr<TerrainProgram> terrain_program_;
 	std::unique_ptr<DitherProgram> dither_program_;

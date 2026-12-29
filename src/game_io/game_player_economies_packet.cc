@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -27,7 +26,7 @@
 #include "io/filewrite.h"
 #include "logic/game.h"
 #include "logic/game_data_error.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/player.h"
 #include "logic/widelands_geometry_io.h"
 #include "map_io/map_object_loader.h"
@@ -44,7 +43,7 @@ bool write_expedition_ship_economy(Economy* economy,
                                    MapObjectSaver* const mos) {
 	for (Field const* field = &map[0]; field < &map[map.max_index()]; ++field) {
 		Bob* bob = field->get_first_bob();
-		while (bob) {
+		while (bob != nullptr) {
 			if (upcast(Ship const, ship, bob)) {
 				if (ship->get_economy(economy->type()) == economy) {
 					fw->unsigned_32(mos->get_object_file_index(*ship));
@@ -73,7 +72,7 @@ void GamePlayerEconomiesPacket::read(FileSystem& fs, Game& game, MapObjectLoader
 			iterate_players_existing(p, nr_players, game, player) try {
 				const size_t num_economies = fr.unsigned_32();
 				for (uint32_t i = 0; i < num_economies; ++i) {
-					const WareWorker type = fr.unsigned_8() ? wwWORKER : wwWARE;
+					const WareWorker type = (fr.unsigned_8() != 0) ? wwWORKER : wwWARE;
 					const uint32_t serial = fr.unsigned_32();
 					const MapObject& mo = mol->get<MapObject>(serial);
 					if (upcast(const Flag, flag, &mo)) {
@@ -138,8 +137,8 @@ void GamePlayerEconomiesPacket::write(FileSystem& fs, Game& game, MapObjectSaver
 			// ships are special and have their own economy (which will not have a
 			// flag), therefore we have to special case them.
 			if (!write_expedition_ship_economy(economy.second.get(), map, &fw, mos)) {
-				throw GameDataError("Player %d: economy %d has no representative",
-				                    player->player_number(), economy.first);
+				throw GameDataError("Player %u: economy %u has no representative flag or ship",
+				                    static_cast<unsigned>(player->player_number()), economy.first);
 			}
 		}
 	}

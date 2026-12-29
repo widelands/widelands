@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -59,8 +58,8 @@ public:
 	                                        std::shared_ptr<const T> entry) = 0;
 
 protected:
-	/// Inserts this entry of type T into the cache. asserts() that there is no entry with this hash
-	/// already cached. Returns the given T for convenience.
+	/// Inserts this entry of type T into the cache if there is no entry with this hash already
+	/// cached. Returns the given T for convenience.
 	std::shared_ptr<const T> insert(const std::string& hash,
 	                                std::shared_ptr<const T> entry,
 	                                uint32_t entry_size_in_size_unit);
@@ -78,7 +77,7 @@ private:
 	};
 
 	uint32_t max_size_in_size_unit_;
-	uint32_t size_in_size_unit_;
+	uint32_t size_in_size_unit_{0U};
 	std::map<std::string, Entry> entries_;
 	AccessHistory access_history_;
 
@@ -89,7 +88,7 @@ private:
 
 template <typename T>
 TransientCache<T>::TransientCache(uint32_t max_size_in_arbitrary_unit)
-   : max_size_in_size_unit_(max_size_in_arbitrary_unit), size_in_size_unit_(0) {
+   : max_size_in_size_unit_(max_size_in_arbitrary_unit) {
 }
 template <typename T> TransientCache<T>::~TransientCache() {
 	flush();
@@ -119,7 +118,9 @@ template <typename T>
 std::shared_ptr<const T> TransientCache<T>::insert(const std::string& hash,
                                                    std::shared_ptr<const T> entry,
                                                    uint32_t entry_size_in_size_unit) {
-	assert(entries_.find(hash) == entries_.end());
+	if (entries_.find(hash) != entries_.end()) {  // Should happen only in race conditions
+		return entry;
+	}
 
 	while (!entries_.empty() &&
 	       size_in_size_unit_ + entry_size_in_size_unit > max_size_in_size_unit_) {

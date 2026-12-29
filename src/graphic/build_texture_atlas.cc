@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -55,7 +54,7 @@ void find_images(const std::string& directory,
 			find_images(filename, images, ordered_images);
 			continue;
 		}
-		if (is_image(filename) && !images->count(filename)) {
+		if (is_image(filename) && (images->count(filename) == 0u)) {
 			images->insert(filename);
 			ordered_images->push_back(filename);
 		}
@@ -82,7 +81,7 @@ pack_images(const std::vector<std::string>& filenames,
 	for (const auto& filename : filenames) {
 		std::unique_ptr<Texture> image;
 		if (should_be_packed(filename, &image)) {
-			to_be_packed.push_back(std::make_pair(filename, std::move(image)));
+			to_be_packed.emplace_back(filename, std::move(image));
 		}
 	}
 
@@ -145,6 +144,11 @@ build_texture_atlas(const int max_size,
 		} catch (const std::exception& e) {
 			log_warn("Ignoring unreadable add-ons profile %s: %s", file.c_str(), e.what());
 		}
+	}
+
+	// …and similar for scenario-specific terrains.
+	for (const std::string& dir : g_fs->list_directory("campaigns")) {
+		find_images(dir + "/scripting/tribes", &all_images, &first_atlas_images);
 	}
 
 	auto first_texture_atlas = pack_images(first_atlas_images, max_size, textures_in_atlas);

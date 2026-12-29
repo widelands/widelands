@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_militarysite_type {
+wl.Descriptions():new_militarysite_type {
    name = "atlanteans_tower",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Tower"),
@@ -43,7 +43,7 @@ descriptions:new_militarysite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 46, 58 },
+         hotspot = { 53, 85 },
       }
    },
 

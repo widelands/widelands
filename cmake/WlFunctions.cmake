@@ -1,21 +1,22 @@
 # Utilize cmake_parse_arguments standard function to parse for common arguments.
-include(CMakeParseArguments)
 macro(_parse_common_args ARGS)
   set(OPTIONS
     THIRD_PARTY  # Is a third party lib. Less warnings, no codecheck.
+    THIRD_PARTY_WITH_INCLUDES
     C_LIBRARY # Pure C library. No CXX flags.
     WIN32 # Windows binary/library.
     USES_ATOMIC
-    USES_BOOST_LIBRARIES
-    USES_INTL
+    USES_ICU
+    USES_MINIZIP
     USES_OPENGL
     USES_PNG
     USES_SDL2
     USES_SDL2_IMAGE
     USES_SDL2_MIXER
     USES_SDL2_TTF
+    USES_STD_FS
+    USES_TINYGETTEXT
     USES_ZLIB
-    USES_ICU
   )
   set(ONE_VALUE_ARG )
   set(MULTI_VALUE_ARGS SRCS DEPENDS)
@@ -43,6 +44,32 @@ function(wl_include_system_directories TARGET DIR)
   _include_directories_internal(${TARGET} ${DIR} TRUE)
 endfunction(wl_include_system_directories TARGET DIR)
 
+# Search the given libraries and write their paths into VAR_NAME.
+function(wl_add_static_libs VAR_NAME)
+    set(STATIC_LIBS ${${VAR_NAME}})
+    foreach(LIB IN ITEMS ${ARGN})
+        find_library(${LIB}_STATIC NAMES ${LIB} REQUIRED)
+        list(APPEND STATIC_LIBS ${${LIB}_STATIC})
+    endforeach()
+    # Make it known to caller
+    set(${VAR_NAME} ${STATIC_LIBS} PARENT_SCOPE)
+endfunction()
+
+# Append the static link dependencies of pkg-config MODULE to VAR_NAME, in the link order
+# given by "pkg-config --static --libs".
+function(wl_add_pkgconfig_static_libs VAR_NAME MODULE)
+    find_package(PkgConfig REQUIRED)
+    string(MAKE_C_IDENTIFIER "WL_PC_${MODULE}" PC_PREFIX)
+    pkg_check_modules(${PC_PREFIX} REQUIRED ${MODULE})
+    set(PC_DEPS ${${PC_PREFIX}_STATIC_LDFLAGS})
+    # Inherited from SDL; would turn the console test executables into GUI ones.
+    list(REMOVE_ITEM PC_DEPS "-mwindows")
+    # The static sdl2-compat libSDL2.a contains a complete copy of SDL3, so any member pulled
+    # from libSDL3.a collides with it. Nothing else in the dependency graph uses SDL3 symbols.
+    list(REMOVE_ITEM PC_DEPS "-lSDL3")
+    set(${VAR_NAME} ${${VAR_NAME}} ${PC_DEPS} PARENT_SCOPE)
+endfunction()
+
 # Add common compile tasks, like includes and libraries to link against for third party
 # libraries, and codecheck hook for sources.
 macro(_common_compile_tasks)
@@ -52,6 +79,9 @@ macro(_common_compile_tasks)
     # This is needed for header only libraries. While they do not really mean
     # anything for cmake, they are useful to make dependencies explicit.
     set_target_properties(${NAME} PROPERTIES LINKER_LANGUAGE CXX)
+  else()
+    set(TARGET_COMPILE_FLAGS "${TARGET_COMPILE_FLAGS} ${WL_GENERIC_C_LIBRARY_FLAGS}")
+    set_target_properties(${NAME} PROPERTIES LINKER_LANGUAGE C)
   endif()
 
   set(TARGET_COMPILE_FLAGS "${TARGET_COMPILE_FLAGS} ${WL_OPTIMIZE_FLAGS} ${WL_DEBUG_FLAGS}")
@@ -59,7 +89,7 @@ macro(_common_compile_tasks)
     set(TARGET_LINK_FLAGS "-static")
   endif()
 
-  if(ARG_THIRD_PARTY)
+  if(ARG_THIRD_PARTY OR ARG_THIRD_PARTY_WITH_INCLUDES)
     # Disable all warnings for third_party.
     set(TARGET_COMPILE_FLAGS "${TARGET_COMPILE_FLAGS} -w")
   else()
@@ -76,13 +106,33 @@ macro(_common_compile_tasks)
     # src/ is the base for all of our includes. The binary one is for generated files.
     wl_include_directories(${NAME} ${CMAKE_SOURCE_DIR}/src)
     wl_include_directories(${NAME} ${CMAKE_BINARY_DIR}/src)
-
-    # Boost is practically the standard library, so we always add a search path
-    # to include it easily. Except for third party.
-    wl_include_system_directories(${NAME} ${Boost_INCLUDE_DIR})
+    if(MINIZIP_STATIC_LIBRARIES)
+      wl_include_directories(${NAME} ${MINIZIP_INCLUDE_DIRS})
+      target_compile_options(${NAME} PUBLIC ${MINIZIP_CFLAGS})
+      if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+        include(CheckCXXCompilerFlag)
+        check_cxx_compiler_flag("-Wno-reserved-id-macro" HAVE_FLAG)
+        if (HAVE_FLAG)
+          target_compile_options(${NAME} PUBLIC "-Wno-reserved-id-macro")
+        endif()
+      endif()
+    else()
+      wl_include_directories(${NAME} ${CMAKE_SOURCE_DIR}/src/third_party/minizip)
+    endif()
   endif()
 
-  if(ARG_USES_ATOMIC AND NOT APPLE AND ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang"))
+  if(ARG_USES_MINIZIP)
+      if(MINIZIP_STATIC_LIBRARIES)
+          target_link_libraries(${NAME} ${MINIZIP_LINK_LIBRARIES})
+          message(STATUS "Link ${NAME} with ${MINIZIP_LINK_LIBRARIES}")
+      else()
+          target_link_libraries(${NAME} third_party_minizip)
+          message(STATUS "Link ${NAME} with third_party_minizip")
+      endif()
+  endif()
+
+  if(ARG_USES_ATOMIC AND CMAKE_SYSTEM MATCHES "Linux"
+     AND ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang"))
     # clang on linux needs explicit linkage against standard library atomic
     target_link_libraries(${NAME} atomic)
   endif()
@@ -97,8 +147,6 @@ macro(_common_compile_tasks)
   # And a few -D do not hurt anything.
   if(OPTION_USE_GLBINDING)
     add_definitions("-DUSE_GLBINDING")
-  elseif(${CMAKE_VERSION} VERSION_LESS 3.9.0)
-    add_definitions(${GLEW_EXTRA_DEFINITIONS})
   endif()
 
   if(ARG_USES_OPENGL)
@@ -112,21 +160,13 @@ macro(_common_compile_tasks)
         target_link_libraries(${NAME} glbinding::glbinding)
       endif()
     else()
-      if(${CMAKE_VERSION} VERSION_LESS 3.9.0)
-        wl_include_system_directories(${NAME} ${GLEW_INCLUDE_DIR})
-        target_link_libraries(${NAME} ${GLEW_LIBRARY})
-        target_link_libraries(${NAME} ${OPENGL_gl_LIBRARY})
+      if (OPTION_BUILD_WINSTATIC)
+        target_link_libraries(${NAME} GLEW::glew_s)
       else()
-        if (OPTION_BUILD_WINSTATIC)
-          target_link_libraries(${NAME} GLEW::glew_s)
-        else()
-          target_link_libraries(${NAME} GLEW::GLEW)
-        endif()
+        target_link_libraries(${NAME} GLEW::GLEW)
       endif()
     endif()
-    if(NOT ${CMAKE_VERSION} VERSION_LESS 3.9.0)
-      target_link_libraries(${NAME} OpenGL::GL)
-    endif()
+    target_link_libraries(${NAME} OpenGL::GL)
   endif()
 
   if(ARG_USES_PNG)
@@ -134,73 +174,37 @@ macro(_common_compile_tasks)
   endif()
 
   if(ARG_USES_SDL2)
-    if (OPTION_BUILD_WINSTATIC)
-      target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::Main ${SDL_EXTRA_LIBS} intl iconv dinput8 shell32 setupapi advapi32 uuid version oleaut32 ole32 imm32 winmm gdi32 user32 ${BROTLI} ${ZSTD})
-    else()
-      target_link_libraries(${NAME} SDL2::Main)
-    endif()
+    target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::Main ${SDL_STATIC_LIBS})
   endif()
 
   if(ARG_USES_SDL2_MIXER)
-    if (OPTION_BUILD_WINSTATIC)
-      target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::Mixer opusfile opus FLAC vorbisfile vorbis ogg mpg123 shlwapi ${SDL_MIXER_EXTRA_LIBS})
-    else()
-      target_link_libraries(${NAME} SDL2::Mixer)
-    endif()
+    target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::Mixer ${SDL_MIXER_STATIC_LIBS})
   endif()
 
   if(ARG_USES_SDL2_IMAGE)
-    if (OPTION_BUILD_WINSTATIC)
-      target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::Image jpeg tiff webp lzma ${SDL_IMG_EXTRA_LIBS})
-    else()
-      target_link_libraries(${NAME} SDL2::Image)
-    endif()
+    target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::Image ${SDL_IMG_STATIC_LIBS})
   endif()
 
   if(ARG_USES_SDL2_TTF)
-    if (OPTION_BUILD_WINSTATIC)
-      target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::TTF freetype bz2 graphite2 usp10 dwrite harfbuzz ${ZSTD} freetype rpcrt4)
-    else()
-      target_link_libraries(${NAME} SDL2::TTF)
-    endif()
+    target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} SDL2::TTF ${SDL_TTF_STATIC_LIBS})
   endif()
 
-  if (ARG_USES_INTL)
-    # libintl is not used on all systems, so only include it, when we actually
-    # found it.
-    if (Intl_FOUND)
-      wl_include_system_directories(${NAME} ${Intl_INCLUDE_DIRS})
-      if (OPTION_BUILD_WINSTATIC)
-        target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} ${Intl_LIBRARIES} iconv)
-      else()
-        target_link_libraries(${NAME} ${Intl_LIBRARIES})
-      endif()
-    endif()
+  if(ARG_USES_STD_FS)
+    if(NEEDS_EXTERNAL_FILESYSTEM)
+      target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} stdc++fs)
+    endif(NEEDS_EXTERNAL_FILESYSTEM)
   endif()
 
-  if (ARG_USES_BOOST_LIBRARIES)
-    if (OPTION_BUILD_WINSTATIC)
-      target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} ${Boost_LIBRARIES})
-    else()
-      target_link_libraries(${NAME} ${Boost_LIBRARIES})
-    endif()
+  if(ARG_USES_TINYGETTEXT)
+    target_link_libraries(${NAME} tinygettext)
   endif()
 
   if(ARG_USES_ICU)
-    if(${CMAKE_VERSION} VERSION_LESS 3.9.0)
-      wl_include_system_directories(${NAME} ${ICU_INCLUDE_DIRS})
-      target_link_libraries(${NAME} ${ICU_LIBRARIES})
-    else()
-      target_link_libraries(${NAME} ICU::uc ICU::dt)
-    endif()
+    target_link_libraries(${NAME} ICU::uc ICU::dt)
   endif()
 
   foreach(DEPENDENCY ${ARG_DEPENDS})
-  if (OPTION_BUILD_WINSTATIC)
     target_link_libraries(${NAME} ${TARGET_LINK_FLAGS} ${DEPENDENCY})
-  else()
-  target_link_libraries(${NAME} ${DEPENDENCY})
-  endif()
   endforeach(DEPENDENCY)
 endmacro(_common_compile_tasks)
 
@@ -261,7 +265,7 @@ function(wl_run_codecheck NAME SRC)
         ${OUTPUT_FILE}
       COMMAND
         ${CMAKE_COMMAND}
-        -DPYTHON_EXECUTABLE=${PYTHON_EXECUTABLE}
+        -DPython3_EXECUTABLE=${Python3_EXECUTABLE}
         -DWL_SOURCE_CHECKER=${CMAKE_SOURCE_DIR}/cmake/codecheck/CodeCheck.py
         -DSRC=${ABSOLUTE_SRC}
         -DOUTPUT_FILE=${OUTPUT_FILE}
@@ -315,5 +319,5 @@ function(wl_binary NAME)
 
   #Quoting the CMake documentation on DESTINATION:
   #"If a relative path is given it is interpreted relative to the value of CMAKE_INSTALL_PREFIX"
-  install(TARGETS ${NAME} DESTINATION "." COMPONENT ExecutableFiles)
+  install(TARGETS ${NAME} DESTINATION "${WL_INSTALL_BINDIR}" COMPONENT ExecutableFiles)
 endfunction()

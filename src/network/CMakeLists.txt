@@ -1,3 +1,5 @@
+add_subdirectory(test)
+
 wl_library(network
   SRCS
     bufferedconnection.cc
@@ -38,28 +40,26 @@ wl_library(network
     relay_protocol.h
     participantlist.cc
     participantlist.h
-  USES_BOOST_LIBRARIES
   USES_SDL2
   DEPENDS
     ai
+    base
+    base_crypto
     base_exceptions
-    base_i18n
-    base_log
     base_macros
     base_math
-    base_md5
     base_random
-    base_string
+    base_time_string
     build_info
     chat
     game_io
-    graphic_image_cache
+    graphic
     io_fileread
     io_filesystem
     io_stream
     logic
     logic_addons
-    logic_commands
+    commands
     logic_constants
     logic_filesystem_constants
     logic_game_controller
@@ -69,10 +69,9 @@ wl_library(network
     notifications
     scripting_lua_interface
     scripting_lua_table
-    third_party_sha1
     ui_basic
     ui_fsmenu
     widelands_ball_of_mud
     widelands_options
-    wui
+    wui_interactive
 )

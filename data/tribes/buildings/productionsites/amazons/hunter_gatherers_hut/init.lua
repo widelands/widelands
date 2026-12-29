@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "amazons_hunter_gatherers_hut",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Hunter-Gatherer’s Hut"),
@@ -19,6 +19,14 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
+   spritesheets = {
+      build = {
+         hotspot = {39, 46},
+         frames = 3,
+         columns = 3,
+         rows = 1
+      },
+   },
    animations = {
       idle = {hotspot = {39, 46}},
       unoccupied = {hotspot = {39, 46}}
@@ -26,8 +34,7 @@ descriptions:new_productionsite_type {
 
    aihints = {
       needs_water = true,
-      requires_supporters = true,
-      --basic_amount = 1,
+      requires_supporters = true
    },
 
    working_positions = {
@@ -37,24 +44,35 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start hunting because ...
-         descname = _"gathering",
+         descname = _("gathering"),
          actions = {
+            -- min. time total: 2 * 42.2 = 84.4 sec
+            -- max. time total: 2 * 96.2 = 192.4 sec
+            -- avg. time total: 2 * 69.2 = 138.4 sec
             "call=hunt",
             "call=fish",
          }
       },
       hunt = {
          -- TRANSLATORS: Completed/Skipped/Did not start hunting because ...
-         descname = _"gathering meat",
+         descname = _("gathering meat"),
          actions = {
+            -- time of worker: 8.2-62.2 sec, min+max average 35.2 sec
+            -- min. time: 8.2 + 34 = 42.2 sec
+            -- max. time: 62.2 + 34 = 96.2 sec
+            -- avg. time: 35.2 + 34 = 69.2 sec
             "callworker=hunt",
             "sleep=duration:34s",
          }
       },
       fish = {
          -- TRANSLATORS: Completed/Skipped/Did not start hunting because ...
-         descname = _"gathering fish",
+         descname = _("gathering fish"),
          actions = {
+            -- time of worker: 8.2-62.2 sec, min+max average 35.2 sec
+            -- min. time: 8.2 + 34 = 42.2 sec
+            -- max. time: 62.2 + 34 = 96.2 sec
+            -- avg. time: 35.2 + 34 = 69.2 sec
             "callworker=fish",
             "sleep=duration:34s",
          }
@@ -62,9 +80,9 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of Game and out of fish" for a resource
-      title = _"No Game, No Fish",
+      title = _("No Game, No Fish"),
       -- TRANSLATORS: "Game" means animals that you can hunt
-      heading = _"Out of Game and Fish",
+      heading = _("Out of Game and Fish"),
       -- TRANSLATORS: "game" means animals that you can hunt
       message = pgettext("amazons_building", "The hunter-gatherer working out of this hunter-gatherer’s hut can’t find any game or fish in her work area."),
       productivity_threshold = 33

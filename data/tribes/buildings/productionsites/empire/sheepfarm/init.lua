@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_sheepfarm",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Sheep Farm"),
@@ -20,13 +20,19 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
+   spritesheets = {
       idle = {
-         hotspot = { 73, 60 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 89, 82 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 73, 60 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 89, 82 },
       },
    },
 
@@ -48,11 +54,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start breeding sheep because ...
-         descname = _"breeding sheep",
+         descname = _("breeding sheep"),
          actions = {
+            -- time total: 25.4 + 30 + 3.6 = 59 sec
             "return=skipped unless economy needs wool",
             "consume=water wheat",
-            "sleep=duration:25s",
+            "sleep=duration:25s400ms",
             "playsound=sound/farm/sheep priority:50% allow_multiple",
             "animate=working duration:30s",
             "produce=wool"

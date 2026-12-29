@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "amazons_woodcutters_hut",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Woodcutter’s Hut"),
@@ -30,6 +30,14 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
+   spritesheets = {
+      build = {
+         hotspot = {39, 46},
+         frames = 3,
+         columns = 3,
+         rows = 1
+      },
+   },
    animations = {
       idle = { hotspot = {41, 46}},
       unoccupied = { hotspot = {39, 46}}
@@ -44,8 +52,16 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start felling trees because ...
-         descname = _"felling trees",
+         descname = _("felling trees"),
          actions = {
+            -- time of woodcutter: 39.2-78.8 sec, min+max average 59 sec
+            -- min. time total: 39.2 + 10 = 49.2 sec
+            -- max. time total: 78.8 + 10 = 88.8 sec
+            -- avg. time total: 59 + 10 = 69 sec
+            -- time of master woodcutter: 34.2-73.8, min+max average 54 sec
+            -- min. time total: 34.2 + 10 = 44.2 sec
+            -- max. time total: 73.8 + 10 = 83.8 sec
+            -- avg. time total: 54 + 10 = 64 sec
             "return=skipped unless economy needs log",
             "callworker=harvest",
             "sleep=duration:10s"
@@ -54,8 +70,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Trees",
-      heading = _"Out of Trees",
+      title = _("No Trees"),
+      heading = _("Out of Trees"),
       message = pgettext("amazons_building", "The woodcutter working at this woodcutter’s hut can’t find any trees in her work area. You should consider dismantling or destroying the building or building a jungle preserver’s hut."),
       productivity_threshold = 66
    },

@@ -1,8 +1,8 @@
-dirname = "campaigns/emp04.wmf/" .. path.dirname (__file__)
+local dirname = "campaigns/emp04.wmf/" .. path.dirname (__file__)
 
 push_textdomain("scenario_emp04.wmf")
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_lumberjacks_house1",
    descname = pgettext("empire_building", "Lumberjack’s House"),
    icon = dirname .. "menu.png",
@@ -21,7 +21,7 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 40, 59 },
+         hotspot = { 42, 57 },
       },
    },
 
@@ -36,8 +36,9 @@ descriptions:new_productionsite_type {
       main = {
          descname = pgettext("empire_building", "felling trees"),
          actions = {
-            "sleep=duration:6m40s",
-            "callworker=harvest"
+            "sleep=duration:6m30s",
+            "callworker=harvest",
+            "return=failed"
          }
       },
    },

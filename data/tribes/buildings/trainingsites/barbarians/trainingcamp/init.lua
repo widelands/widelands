@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_trainingsite_type {
+wl.Descriptions():new_trainingsite_type {
    name = "barbarians_trainingcamp",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Training Camp"),
@@ -70,35 +70,14 @@ descriptions:new_trainingsite_type {
       { name = "helmet_warhelm", amount = 2 }
    },
 
-   ["soldier attack"] = {
-      food = {
-         {"fish", "meat"},
-         {"barbarians_bread"}
-      },
-      weapons = {
-         "ax_sharp",
-         "ax_broad",
-         "ax_bronze",
-         "ax_battle",
-         "ax_warriors"
-      }
-   },
-   ["soldier health"] = {
-      food = {
-         {"fish", "meat"},
-         {"barbarians_bread"}
-      },
-      weapons = {
-         "helmet",
-         "helmet_mask",
-         "helmet_warhelm"
-      }
-   },
-
    programs = {
+      -- Calculation of complete training of one soldier:
+      -- each partial training takes additional 6 sec - see TrainingSite::TrainingSite()
+      -- according to measurements, additional 2*5 sec are spent for sleeping + 2*6 sec for post_timer
+      -- time total: 2 * 5 + 2 * 6 + 8 * 36 = 310 sec
       sleep = {
          -- TRANSLATORS: Completed/Skipped/Did not start sleeping because ...
-         descname = _"sleeping",
+         descname = _("sleeping"),
          actions = {
             "sleep=duration:5s",
             "return=skipped",
@@ -224,7 +203,7 @@ descriptions:new_trainingsite_type {
       -- TRANSLATORS: Barbarian training site tooltip when it has no soldiers assigned
       no_soldier = pgettext("barbarians_building", "No soldier to train!"),
       -- TRANSLATORS: Barbarian training site tooltip when none of the present soldiers match the current training program
-      no_soldier_for_level = pgettext("barbarians_building", "No soldier found for this training level!"),
+      no_soldier_for_level = pgettext("barbarians_building", "No soldier found for the possible training levels!"),
    },
 }
 

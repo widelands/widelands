@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -76,6 +75,7 @@ Graphic::Graphic() {
  * Initialize the SDL video mode.
  */
 void Graphic::initialize(const TraceGl& trace_gl,
+                         int display,
                          int window_mode_w,
                          int window_mode_h,
                          bool init_fullscreen,
@@ -87,19 +87,30 @@ void Graphic::initialize(const TraceGl& trace_gl,
 		throw wexception("SDL_GL_LoadLibrary failed: %s", SDL_GetError());
 	}
 
-	log_info("Graphics: Try to set Videomode %ux%u\n", window_mode_width_, window_mode_height_);
+	log_info("Graphics: Try to set Videomode %dx%d\n", window_mode_width_, window_mode_height_);
+
+	if (display < 0 || display >= SDL_GetNumVideoDisplays()) {
+		// Find the display, the mouse pointer is on.
+		int mouse_x;
+		int mouse_y;
+		SDL_GetGlobalMouseState(&mouse_x, &mouse_y);
+		display = get_display_at(mouse_x, mouse_y);
+	}
+	int window_x = SDL_WINDOWPOS_UNDEFINED;
+	int window_y = SDL_WINDOWPOS_UNDEFINED;
+	if (display >= 0 && display < SDL_GetNumVideoDisplays()) {
+		window_x = window_y = SDL_WINDOWPOS_CENTERED_DISPLAY(display);
+	}
+
 	uint32_t window_flags = SDL_WINDOW_OPENGL;
 #ifdef RESIZABLE_WINDOW
 	window_flags |= SDL_WINDOW_RESIZABLE;
 #endif
-	sdl_window_ =
-	   SDL_CreateWindow("Widelands Window", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-	                    window_mode_width_, window_mode_height_, window_flags);
+	sdl_window_ = SDL_CreateWindow("Widelands Window", window_x, window_y, window_mode_width_,
+	                               window_mode_height_, window_flags);
 	SDL_SetWindowMinimumSize(sdl_window_, kMinimumResolutionW, kMinimumResolutionH);
 
 	GLint max;
-	// LeakSanitizer reports a memory leak which is triggered somewhere in this function call,
-	// probably coming from the gaphics drivers
 	gl_context_ = Gl::initialize(
 	   trace_gl == TraceGl::kYes ? Gl::Trace::kYes : Gl::Trace::kNo, sdl_window_, &max);
 
@@ -111,7 +122,7 @@ void Graphic::initialize(const TraceGl& trace_gl,
 	}
 	resolution_changed();
 
-	SDL_SetWindowTitle(sdl_window_, ("Widelands " + build_id() + '(' + build_type() + ')').c_str());
+	SDL_SetWindowTitle(sdl_window_, ("Widelands " + build_ver_details()).c_str());
 	set_icon(sdl_window_);
 
 	SDL_GL_SwapWindow(sdl_window_);
@@ -133,16 +144,16 @@ void Graphic::initialize(const TraceGl& trace_gl,
 			log_warn("Couldn't get display mode for display #%d: %s\n", i, SDL_GetError());
 		}
 	}
-	verb_log_info("**** END GRAPHICS REPORT ****\n");
-	rebuild_texture_atlas();
+	log_info("**** END GRAPHICS REPORT ****\n");
 }
 
-void Graphic::rebuild_texture_atlas() {
+void Graphic::rebuild_texture_atlas() const {
 	verb_log_info("Rebuilding texture atlas");
 	std::map<std::string, std::unique_ptr<Texture>> textures_in_atlas;
 	auto texture_atlases = build_texture_atlas(max_texture_size_, &textures_in_atlas);
 	g_image_cache->fill_with_texture_atlases(
 	   std::move(texture_atlases), std::move(textures_in_atlas));
+	verb_log_info("Texture atlas rebuilt");
 }
 
 Graphic::~Graphic() {
@@ -150,14 +161,35 @@ Graphic::~Graphic() {
 	g_animation_manager = nullptr;
 	delete g_image_cache;
 	g_image_cache = nullptr;
-	if (sdl_window_) {
+	if (sdl_window_ != nullptr) {
 		SDL_DestroyWindow(sdl_window_);
 		sdl_window_ = nullptr;
 	}
-	if (gl_context_) {
+	if (gl_context_ != nullptr) {
 		SDL_GL_DeleteContext(gl_context_);
 		gl_context_ = nullptr;
 	}
+	SDL_GL_UnloadLibrary();
+}
+
+int Graphic::get_display_at(int x, int y) const {
+	for (int i = 0; i < SDL_GetNumVideoDisplays(); ++i) {
+		SDL_Rect r;
+		if (SDL_GetDisplayBounds(i, &r) == 0 && r.x <= x && x < r.x + r.w && r.y <= y &&
+		    y < r.y + r.h) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+void Graphic::move_to_display(int display) {
+	if (display < 0 || display >= SDL_GetNumVideoDisplays()) {
+		return;
+	}
+
+	SDL_SetWindowPosition(sdl_window_, SDL_WINDOWPOS_CENTERED_DISPLAY(display),
+	                      SDL_WINDOWPOS_CENTERED_DISPLAY(display));
 }
 
 /**
@@ -211,7 +243,8 @@ void Graphic::resolution_changed() {
 	int old_w = screen_ ? screen_->width() : 0;
 	int old_h = screen_ ? screen_->height() : 0;
 
-	int new_w, new_h;
+	int new_w;
+	int new_h;
 	SDL_GetWindowSize(sdl_window_, &new_w, &new_h);
 
 	if (old_w == new_w && old_h == new_h) {
@@ -241,19 +274,37 @@ int Graphic::max_texture_size_for_font_rendering() const {
 #endif
 }
 
-bool Graphic::maximized() const {
-	uint32_t flags = SDL_GetWindowFlags(sdl_window_);
-	return flags & SDL_WINDOW_MAXIMIZED;
+int Graphic::get_display() const {
+	int x;
+	int y;
+	int w;
+	int h;
+	SDL_GetWindowPosition(sdl_window_, &x, &y);
+	SDL_GetWindowSize(sdl_window_, &w, &h);
+	return get_display_at(x + w / 2, y + h / 2);
 }
 
-void Graphic::set_maximized(const bool to_maximize) {
+bool Graphic::maximized() const {
+	uint32_t flags = SDL_GetWindowFlags(sdl_window_);
+	return (flags & SDL_WINDOW_MAXIMIZED) != 0u;
+}
+
+void Graphic::set_maximized(const bool to_maximize, int to_display) {
 	window_mode_maximized_ = to_maximize;
-	if (fullscreen() || maximized() == to_maximize) {
+	int display = get_display();
+	if (to_display < 0) {
+		to_display = display;
+	}
+	if (fullscreen() || (maximized() == to_maximize && display == to_display)) {
 		return;
 	}
 	if (to_maximize) {
 		// Maximizing only works if the window is resizable.
 		SDL_SetWindowResizable(sdl_window_, SDL_TRUE);
+		if (display != to_display) {
+			SDL_RestoreWindow(sdl_window_);
+			move_to_display(to_display);
+		}
 		SDL_MaximizeWindow(sdl_window_);
 	} else {
 		// Avoid glitches. See the comment in set_window_size().
@@ -264,11 +315,16 @@ void Graphic::set_maximized(const bool to_maximize) {
 
 bool Graphic::fullscreen() const {
 	uint32_t flags = SDL_GetWindowFlags(sdl_window_);
-	return (flags & SDL_WINDOW_FULLSCREEN) || (flags & SDL_WINDOW_FULLSCREEN_DESKTOP);
+	return ((flags & SDL_WINDOW_FULLSCREEN) != 0u) ||
+	       ((flags & SDL_WINDOW_FULLSCREEN_DESKTOP) != 0u);
 }
 
-void Graphic::set_fullscreen(const bool value) {
-	if (value == fullscreen()) {
+void Graphic::set_fullscreen(const bool value, int to_display) {
+	int display = get_display();
+	if (to_display < 0) {
+		to_display = display;
+	}
+	if (value == fullscreen() && display == to_display) {
 		return;
 	}
 
@@ -279,6 +335,12 @@ void Graphic::set_fullscreen(const bool value) {
 	// SDL will resize the window for us.
 	if (value) {
 		window_mode_maximized_ = maximized();
+		if (display != to_display) {
+			SDL_SetWindowFullscreen(sdl_window_, 0);
+			SDL_SetWindowResizable(sdl_window_, SDL_TRUE);
+			SDL_RestoreWindow(sdl_window_);
+			move_to_display(to_display);
+		}
 		SDL_SetWindowFullscreen(sdl_window_, SDL_WINDOW_FULLSCREEN_DESKTOP);
 	} else {
 		SDL_SetWindowFullscreen(sdl_window_, 0);
@@ -295,7 +357,8 @@ void Graphic::refresh() {
 	if (!fullscreen()) {
 		// Set the window to our preferred size if it goes out of sync.
 		// Not sure if this is still needed, leaving it just in case.
-		int true_width, true_height;
+		int true_width;
+		int true_height;
 		SDL_GetWindowSize(sdl_window_, &true_width, &true_height);
 
 		if (true_width != window_mode_width_ || true_height != window_mode_height_) {

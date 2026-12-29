@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,7 +33,7 @@ constexpr int kPadding = 1;
 
 }  // namespace
 
-TextureAtlas::Node::Node(const Recti& init_r) : used(false), r(init_r) {
+TextureAtlas::Node::Node(const Recti& init_r) : r(init_r) {
 }
 
 void TextureAtlas::Node::split(int item_w, int item_h) {
@@ -47,9 +46,6 @@ void TextureAtlas::Node::split(int item_w, int item_h) {
 	// Note: we do not change the size of the root. It is not needed
 	// for the remaining algorithm, but we use it to remember the
 	// size of the full canvas.
-}
-
-TextureAtlas::TextureAtlas() : next_index_(0) {
 }
 
 void TextureAtlas::add(const Image& texture) {
@@ -96,7 +92,8 @@ std::unique_ptr<Texture> TextureAtlas::pack_as_many_as_possible(
 		root = std::move(new_root);
 	};
 
-	std::vector<Block> packed, not_packed;
+	std::vector<Block> packed;
+	std::vector<Block> not_packed;
 	for (Block& block : blocks_) {
 		const int block_width = block.texture->width() + kPadding;
 		const int block_height = block.texture->height() + kPadding;
@@ -124,7 +121,7 @@ std::unique_ptr<Texture> TextureAtlas::pack_as_many_as_possible(
 			}
 			fitting_node = find_node(root.get(), block_width, block_height);
 		}
-		if (fitting_node) {
+		if (fitting_node != nullptr) {
 			fitting_node->split(block_width, block_height);
 			block.node = fitting_node;
 			packed.push_back(block);

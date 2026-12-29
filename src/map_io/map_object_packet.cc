@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2007-2021 by the Widelands Development Team
+ * Copyright (C) 2007-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -28,8 +27,11 @@
 #include "logic/editor_game_base.h"
 #include "logic/map.h"
 #include "logic/map_objects/immovable.h"
+#include "logic/map_objects/pinned_note.h"
 #include "logic/map_objects/tribes/battle.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/naval_invasion_base.h"
+#include "logic/map_objects/tribes/ship/ship.h"
+#include "logic/map_objects/tribes/soldier.h"
 #include "logic/map_objects/tribes/worker.h"
 #include "logic/map_objects/world/critter.h"
 #include "map_io/map_object_loader.h"
@@ -70,6 +72,10 @@ void MapObjectPacket::read(FileSystem& fs, EditorGameBase& egbase, MapObjectLoad
 				loaders.insert(Critter::load(egbase, mol, fr));
 				break;
 
+			case MapObject::HeaderPinnedNote:
+				loaders.insert(PinnedNote::load(egbase, mol, fr));
+				break;
+
 			case MapObject::HeaderWorker:
 				// We can't use the worker's savegame version, because some stuff is loaded before
 				// that
@@ -95,6 +101,18 @@ void MapObjectPacket::read(FileSystem& fs, EditorGameBase& egbase, MapObjectLoad
 
 			case MapObject::HeaderFerryFleet:
 				loaders.insert(FerryFleet::load(egbase, mol, fr));
+				break;
+
+			case MapObject::HeaderShipFleetInterface:
+				loaders.insert(ShipFleetYardInterface::load(egbase, mol, fr));
+				break;
+
+			case MapObject::HeaderFerryFleetInterface:
+				loaders.insert(FerryFleetYardInterface::load(egbase, mol, fr));
+				break;
+
+			case MapObject::HeaderNavalInvasionBase:
+				loaders.insert(NavalInvasionBase::load(egbase, mol, fr));
 				break;
 
 			default:

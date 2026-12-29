@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -29,13 +28,21 @@
 #include "logic/filesystem_constants.h"
 #include "logic/map_objects/checkstep.h"
 #include "logic/map_objects/descriptions.h"
+#include "logic/map_objects/pinned_note.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
 #include "logic/map_objects/tribes/ware_descr.h"
 #include "logic/player.h"
 #include "scripting/factory.h"
 #include "scripting/globals.h"
-#include "scripting/lua_map.h"
-#include "ui_basic/progresswindow.h"
+#include "scripting/map/lua_field.h"
+#include "scripting/map/lua_flag.h"
+#include "scripting/map/lua_map.h"
+#include "scripting/map/lua_resource_description.h"
+#include "scripting/map/lua_road.h"
+#include "scripting/map/lua_terrain_description.h"
+#include "scripting/map/lua_tribe_description.h"
+#include "ui/basic/progresswindow.h"
 
 namespace LuaBases {
 
@@ -146,7 +153,7 @@ int LuaEditorGameBase::get_players(lua_State* L) {
 	uint32_t idx = 1;
 	for (Widelands::PlayerNumber i = 1; i <= kMaxPlayers; i++) {
 		Widelands::Player* rv = egbase.get_player(i);
-		if (!rv) {
+		if (rv == nullptr) {
 			continue;
 		}
 
@@ -203,8 +210,8 @@ int LuaEditorGameBase::immovable_exists(lua_State* L) {
 	const std::string immovable_name = luaL_checkstring(L, 2);
 	Notifications::publish(Widelands::NoteMapObjectDescription(
 	   immovable_name, Widelands::NoteMapObjectDescription::LoadType::kObject));
-	lua_pushboolean(
-	   L, get_egbase(L).descriptions().immovable_index(immovable_name) != Widelands::INVALID_INDEX);
+	lua_pushboolean(L, static_cast<int>(get_egbase(L).descriptions().immovable_index(
+	                                       immovable_name) != Widelands::INVALID_INDEX));
 	return 1;
 }
 
@@ -533,7 +540,7 @@ static void push_table_recursively(lua_State* L,
 		const std::string type = type_section->get_string(key_key);
 
 		if (type == "boolean") {
-			lua_pushboolean(L, data_section->get_bool(key_key));
+			lua_pushboolean(L, static_cast<int>(data_section->get_bool(key_key)));
 		} else if (type == "number") {
 			lua_pushinteger(L, data_section->get_int(key_key));
 		} else if (type == "string") {
@@ -623,11 +630,17 @@ PlayerBase
 
 const char LuaPlayerBase::className[] = "PlayerBase";
 const MethodType<LuaPlayerBase> LuaPlayerBase::Methods[] = {
-   METHOD(LuaPlayerBase, __eq),        METHOD(LuaPlayerBase, __tostring),
-   METHOD(LuaPlayerBase, conquer),     METHOD(LuaPlayerBase, get_wares),
-   METHOD(LuaPlayerBase, get_workers), METHOD(LuaPlayerBase, place_building),
-   METHOD(LuaPlayerBase, place_flag),  METHOD(LuaPlayerBase, place_road),
-   METHOD(LuaPlayerBase, place_ship),  {nullptr, nullptr},
+   METHOD(LuaPlayerBase, __eq),
+   METHOD(LuaPlayerBase, __tostring),
+   METHOD(LuaPlayerBase, conquer),
+   METHOD(LuaPlayerBase, get_wares),
+   METHOD(LuaPlayerBase, get_workers),
+   METHOD(LuaPlayerBase, place_building),
+   METHOD(LuaPlayerBase, place_flag),
+   METHOD(LuaPlayerBase, place_road),
+   METHOD(LuaPlayerBase, place_ship),
+   METHOD(LuaPlayerBase, place_pinned_note),
+   {nullptr, nullptr},
 };
 const PropertyType<LuaPlayerBase> LuaPlayerBase::Properties[] = {
    PROP_RO(LuaPlayerBase, number),
@@ -652,7 +665,7 @@ void LuaPlayerBase::__unpersist(lua_State* L) {
 
       (RO) The number of this Player.
 */
-int LuaPlayerBase::get_number(lua_State* L) {
+int LuaPlayerBase::get_number(lua_State* L) {  // NOLINT - can not be made const
 	lua_pushuint32(L, player_number_);
 	return 1;
 }
@@ -662,7 +675,7 @@ int LuaPlayerBase::get_number(lua_State* L) {
 
       (RO) The name of the tribe of this player.
 */
-int LuaPlayerBase::get_tribe_name(lua_State* L) {
+int LuaPlayerBase::get_tribe_name(lua_State* L) {  // NOLINT - can not be made const
 	lua_pushstring(L, get(L, get_egbase(L)).tribe().name());
 	return 1;
 }
@@ -672,18 +685,18 @@ int LuaPlayerBase::get_tribe_name(lua_State* L) {
  LUA METHODS
  ==========================================================
  */
-int LuaPlayerBase::__eq(lua_State* L) {
+int LuaPlayerBase::__eq(lua_State* L) {  // NOLINT - can not be made const
 	Widelands::EditorGameBase& egbase = get_egbase(L);
 	const Widelands::Player& me = get(L, egbase);
 	const Widelands::Player& you = (*get_base_user_class<LuaPlayerBase>(L, 2))->get(L, egbase);
 
-	lua_pushboolean(L, (me.player_number() == you.player_number()));
+	lua_pushboolean(L, static_cast<int>(me.player_number() == you.player_number()));
 	return 1;
 }
 
-int LuaPlayerBase::__tostring(lua_State* L) {
+int LuaPlayerBase::__tostring(lua_State* L) {  // NOLINT - can not be made const
 	const std::string pushme =
-	   bformat("Player(%i)", static_cast<unsigned int>(get(L, get_egbase(L)).player_number()));
+	   format("Player(%i)", static_cast<unsigned int>(get(L, get_egbase(L)).player_number()));
 	lua_pushstring(L, pushme.c_str());
 	return 1;
 }
@@ -707,7 +720,7 @@ int LuaPlayerBase::__tostring(lua_State* L) {
       :type force: :class:`boolean`
       :returns: The :class:`~wl.map.Flag` object created or :const:`nil`.
 */
-int LuaPlayerBase::place_flag(lua_State* L) {
+int LuaPlayerBase::place_flag(lua_State* L) {  // NOLINT - can not be made const
 	uint32_t n = lua_gettop(L);
 	LuaMaps::LuaField* c = *get_user_class<LuaMaps::LuaField>(L, 2);
 	bool force = false;
@@ -718,7 +731,7 @@ int LuaPlayerBase::place_flag(lua_State* L) {
 	Widelands::Flag* f;
 	if (!force) {
 		f = get(L, get_egbase(L)).build_flag(c->fcoords(L));
-		if (!f) {
+		if (f == nullptr) {
 			report_error(L, "Couldn't build flag!");
 		}
 	} else {
@@ -729,18 +742,18 @@ int LuaPlayerBase::place_flag(lua_State* L) {
 }
 
 /* RST
-   .. method:: place_road(roadtype, start_field, dirs, ...[, force=false])
+   .. method:: place_road(roadtype, start_flag, dirs, ...[, force=false])
 
-      Start a road or waterway at the given field, then walk the **dirs**
+      Start a road or waterway at the given flag, then walk the **dirs**
       given. Places a flag at the last field.
 
       See also the convenience function :meth:`connected_road` in *infrastructure.lua*.
 
       :arg roadtype: One of: :const:`"normal"`, :const:`"busy"`, or :const:`"waterway"`.
       :type roadtype: :class:`string`
-      :arg start_field: The field where to start the road.
-      :type start_field: :class:`~wl.map.Field`
-      :arg dirs: Comma separated list of directions of the road. Allowed values for each
+      :arg start_flag: The flag where to start the road.
+      :type start_flag: :class:`~wl.map.Flag`
+      :arg dirs: Comma separated directions of the road. Allowed values for each
         direction are either:
 
                * directions: :const:`"r"`, :const:`"l"`, :const:`"br"`, :const:`"bl"`,
@@ -752,8 +765,18 @@ int LuaPlayerBase::place_flag(lua_State* L) {
          in the way are removed and land is conquered. Defaults to :const:`false`.
       :type force: :class:`boolean`
       :returns: The :class:`~wl.map.Road` created.
+
+      Example:
+
+      .. code-block:: lua
+
+         local plr = wl.Game().players[1]
+         local start_field = wl.Game().map:get_field(20,10)
+         local start_flag = pl:place_flag(start_field, true)
+         plr:place_road("normal", start_flag, "br", "br", "r", "r", true)
+
 */
-int LuaPlayerBase::place_road(lua_State* L) {
+int LuaPlayerBase::place_road(lua_State* L) {  // NOLINT - can not be made const
 	Widelands::EditorGameBase& egbase = get_egbase(L);
 	const Widelands::Map& map = egbase.map();
 
@@ -823,12 +846,12 @@ int LuaPlayerBase::place_road(lua_State* L) {
 		}
 	} else {
 		Widelands::BaseImmovable* bi = map.get_immovable(current);
-		if (!bi || bi->descr().type() != Widelands::MapObjectType::FLAG) {
-			if (!get(L, egbase).build_flag(current)) {
+		if ((bi == nullptr) || bi->descr().type() != Widelands::MapObjectType::FLAG) {
+			if (get(L, egbase).build_flag(current) == nullptr) {
 				report_error(L, "Could not place end flag!");
 			}
 		}
-		if (bi && bi == starting_flag) {
+		if ((bi != nullptr) && bi == starting_flag) {
 			report_error(L, "Cannot build a closed loop!");
 		}
 
@@ -837,7 +860,7 @@ int LuaPlayerBase::place_road(lua_State* L) {
 		} else {
 			Widelands::Road* road = get(L, egbase).build_road(path);
 			if (roadtype == "busy") {
-				if (road) {
+				if (road != nullptr) {
 					road->set_busy(egbase, true);
 				}
 			} else if (roadtype != "normal") {
@@ -849,7 +872,7 @@ int LuaPlayerBase::place_road(lua_State* L) {
 		}
 	}
 
-	if (!r) {
+	if (r == nullptr) {
 		report_error(L, "Error while creating Road. May be: something is in "
 		                "the way or you do not own the territory where you want to build "
 		                "the road");
@@ -882,8 +905,8 @@ int LuaPlayerBase::place_road(lua_State* L) {
 
       :returns: The object of the building created.
 */
-int LuaPlayerBase::place_building(lua_State* L) {
-	const std::string& name = luaL_checkstring(L, 2);
+int LuaPlayerBase::place_building(lua_State* L) {  // NOLINT - can not be made const
+	const std::string name = luaL_checkstring(L, 2);
 	LuaMaps::LuaField* c = *get_user_class<LuaMaps::LuaField>(L, 3);
 	bool constructionsite = false;
 	bool force = false;
@@ -903,36 +926,49 @@ int LuaPlayerBase::place_building(lua_State* L) {
 		// If the building belongs to a tribe that no player is playing, we need to load it now
 		const Widelands::DescriptionIndex building_index =
 		   egbase.mutable_descriptions()->load_building(name);
+		const Widelands::BuildingDescr* building_description =
+		   descriptions.get_building_descr(building_index);
 
 		if (!player.tribe().has_building(building_index) &&
-		    descriptions.get_building_descr(building_index)->type() !=
-		       Widelands::MapObjectType::MILITARYSITE) {
+		    building_description->type() != Widelands::MapObjectType::MILITARYSITE) {
 			report_error(L, "Building: '%s' is not available for Player %d's tribe '%s'", name.c_str(),
 			             player.player_number(), player.tribe().name().c_str());
 		}
 
 		Widelands::FormerBuildings former_buildings;
 		find_former_buildings(descriptions, building_index, &former_buildings);
+		Widelands::DescriptionIndex base_building = former_buildings.front().first;
+		uint8_t steps = former_buildings.size() - 1;
 		if (constructionsite) {
-			former_buildings.pop_back();
+			former_buildings.clear();
+			if (building_description->is_buildable()) {
+				steps = 0;
+				base_building = building_index;
+			}
 		}
 
 		Widelands::Building* b = nullptr;
 		if (force) {
 			if (constructionsite) {
-				b = &player.force_csite(c->coords(), building_index, former_buildings);
+				b = &player.force_csite(c->coords(), base_building, former_buildings);
 			} else {
 				b = &player.force_building(c->coords(), former_buildings);
 			}
 		} else {
 			b = player.build(c->coords(), building_index, constructionsite, former_buildings);
 		}
-		if (!b) {
+		if (b == nullptr) {
 			const std::string tempname(force ? constructionsite ? "force constructionsite" :
-                                                               "force building" :
-                                            "place building");
+			                                                      "force building" :
+			                                   "place building");
 			report_error(L, "Couldn't %s '%s' at (%d, %d)!", tempname.c_str(), name.c_str(),
 			             c->coords().x, c->coords().y);
+		}
+		if (constructionsite && steps > 0) {
+			Widelands::ConstructionSite* cs = dynamic_cast<Widelands::ConstructionSite*>(b);
+			for (uint8_t i = 0; i < steps; ++i) {
+				cs->enhance(egbase);
+			}
 		}
 
 		LuaMaps::upcasted_map_object_to_lua(L, b);
@@ -944,27 +980,81 @@ int LuaPlayerBase::place_building(lua_State* L) {
 }
 
 /* RST
-   .. method:: place_ship(field)
+   .. method:: place_ship(field[, type = "transport"])
+
+      .. versionchanged:: 1.4  Added parameter ``type``
 
       Places a ship for the player's tribe, which will be
       owned by the player.
 
       :arg field: The field where the ship should be placed.
       :type field: :class:`~wl.map.Field`
+      :arg transport: The type of ship; can be ``"transport"`` or ``"warship"``.
+      :type transport: :class:`string`
 
       :returns: The new :class:`~wl.map.Ship` that was created.
 */
 // UNTESTED
-int LuaPlayerBase::place_ship(lua_State* L) {
+int LuaPlayerBase::place_ship(lua_State* L) {  // NOLINT - can not be made const
 	LuaMaps::LuaField* c = *get_user_class<LuaMaps::LuaField>(L, 2);
+
+	const std::string ship_type = lua_gettop(L) < 3 ? "transport" : luaL_checkstring(L, 3);
 
 	Widelands::EditorGameBase& egbase = get_egbase(L);
 	Widelands::Player& player = get(L, egbase);
 
 	const Widelands::ShipDescr* descr = egbase.descriptions().get_ship_descr(player.tribe().ship());
-	Widelands::Bob& ship = egbase.create_ship(c->coords(), descr->name(), &player);
+	Widelands::Ship& ship =
+	   dynamic_cast<Widelands::Ship&>(egbase.create_ship(c->coords(), descr->name(), &player));
+
+	if (ship_type == "warship") {
+		ship.set_ship_type(egbase, Widelands::ShipType::kWarship);
+	} else if (ship_type != "transport") {
+		report_error(L, "Invalid ship type %s", ship_type.c_str());
+	}
 
 	LuaMaps::upcasted_map_object_to_lua(L, &ship);
+
+	return 1;
+}
+
+/* RST
+   .. method:: place_pinned_note(field, text[, r, g, b])
+
+      .. versionadded:: 1.2
+
+      Place a pinned note on the map for this player.
+
+      :arg field: The field where the note should be placed.
+      :type field: :class:`~wl.map.Field`
+      :arg text: The text of the note.
+      :type text: :class:`string`
+      :arg r: The Red component of the note's color.
+      :type r: :class:`integer`
+      :arg g: The Green component of the note's color.
+      :type g: :class:`integer`
+      :arg b: The Blue component of the note's color.
+      :type b: :class:`integer`
+
+      :returns: The new :class:`~wl.map.PinnedNote` that was created.
+*/
+int LuaPlayerBase::place_pinned_note(lua_State* L) {  // NOLINT - can not be made const
+	if (lua_gettop(L) != 3 && lua_gettop(L) != 6) {
+		report_error(L, "Takes either 2 or 5 arguments");
+	}
+
+	LuaMaps::LuaField* c = *get_user_class<LuaMaps::LuaField>(L, 2);
+
+	Widelands::EditorGameBase& egbase = get_egbase(L);
+	Widelands::Player& player = get(L, egbase);
+
+	Widelands::PinnedNote& note = Widelands::PinnedNote::create(
+	   egbase, player, c->coords(), luaL_checkstring(L, 3),
+	   lua_gettop(L) < 6 ?
+	      get(L, get_egbase(L)).get_playercolor() :
+	      RGBColor(luaL_checkuint32(L, 4), luaL_checkuint32(L, 5), luaL_checkuint32(L, 6)));
+
+	LuaMaps::upcasted_map_object_to_lua(L, &note);
 
 	return 1;
 }
@@ -983,7 +1073,7 @@ int LuaPlayerBase::place_ship(lua_State* L) {
       :type radius: :class:`integer`
       :returns: :const:`nil`
 */
-int LuaPlayerBase::conquer(lua_State* L) {
+int LuaPlayerBase::conquer(lua_State* L) {  // NOLINT - can not be made const
 	uint32_t radius = 1;
 	if (lua_gettop(L) > 2) {
 		radius = luaL_checkuint32(L, 3);
@@ -1006,7 +1096,7 @@ int LuaPlayerBase::conquer(lua_State* L) {
       :returns: The number of workers.
 */
 // UNTESTED
-int LuaPlayerBase::get_workers(lua_State* L) {
+int LuaPlayerBase::get_workers(lua_State* L) {  // NOLINT - can not be made const
 	Widelands::Player& player = get(L, get_egbase(L));
 	const std::string workername = luaL_checkstring(L, -1);
 
@@ -1032,7 +1122,7 @@ int LuaPlayerBase::get_workers(lua_State* L) {
       :returns: The number of wares.
 */
 // UNTESTED
-int LuaPlayerBase::get_wares(lua_State* L) {
+int LuaPlayerBase::get_wares(lua_State* L) {  // NOLINT - can not be made const
 	Widelands::EditorGameBase& egbase = get_egbase(L);
 	Widelands::Player& player = get(L, egbase);
 	const std::string warename = luaL_checkstring(L, -1);
@@ -1054,12 +1144,12 @@ int LuaPlayerBase::get_wares(lua_State* L) {
  C METHODS
  ==========================================================
  */
-Widelands::Player& LuaPlayerBase::get(lua_State* L, const Widelands::EditorGameBase& egbase) {
+Widelands::Player& LuaPlayerBase::get(lua_State* L, const Widelands::EditorGameBase& egbase) const {
 	if (player_number_ > kMaxPlayers) {
 		report_error(L, "Illegal player number %i", player_number_);
 	}
 	Widelands::Player* rv = egbase.get_player(player_number_);
-	if (!rv) {
+	if (rv == nullptr) {
 		report_error(L, "Player with the number %i does not exist", player_number_);
 	}
 	return *rv;

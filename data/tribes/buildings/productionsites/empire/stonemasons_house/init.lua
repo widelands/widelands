@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_stonemasons_house",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Stonemason’s House"),
@@ -21,13 +21,19 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
+   spritesheets = {
       idle = {
-         hotspot = { 58, 61 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 63, 64 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 58, 61 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 63, 64 },
       },
    },
 
@@ -48,11 +54,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start sculpting a marble column because ...
-         descname = _"sculpting a marble column",
+         descname = _("sculpting a marble column"),
          actions = {
+            -- time total: 50.4 + 32 + 3.6 = 86 sec
             "return=skipped unless economy needs marble_column",
             "consume=marble:2",
-            "sleep=duration:50s",
+            "sleep=duration:50s400ms",
             "playsound=sound/stonecutting/stonemason priority:50% allow_multiple",
             "animate=working duration:32s",
             "produce=marble_column"

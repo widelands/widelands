@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_goldmine_deeper",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Deeper Gold Mine"),
@@ -49,11 +49,13 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining gold because ...
-         descname = _"mining gold",
+         descname = _("mining gold"),
          actions = {
+            -- "return=skipped" causes 10 sec delay
+            -- time total: 27.6 + 4 * (9 + 3.6) + 10 = 88 sec
             "return=skipped unless economy needs gold_ore",
             "consume=meal",
-            "sleep=duration:38s",
+            "sleep=duration:27s600ms",
             "call=mine_produce",
             "call=mine_produce",
             "call=mine_produce",
@@ -62,7 +64,7 @@ descriptions:new_productionsite_type {
          }
       },
       mine_produce = {
-         descname = _"mining gold",
+         descname = _("mining gold"),
          actions = {
             "animate=working duration:9s",
             "mine=resource_gold radius:2 yield:100% when_empty:10% experience_on_fail:2%",
@@ -80,8 +82,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Gold",
-      heading = _"Main Gold Vein Exhausted",
+      title = _("No Gold"),
+      heading = _("Main Gold Vein Exhausted"),
       message =
          pgettext("barbarians_building", "This gold mine’s main vein is exhausted. Expect strongly diminished returns on investment. This mine can’t be enhanced any further, so you should consider dismantling or destroying it."),
    },

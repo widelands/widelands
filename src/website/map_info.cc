@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -35,10 +34,8 @@
 #include "website/website_common.h"
 
 int main(int argc, char** argv) {
-#ifdef _WIN32
-	set_logging_dir();
-#endif
-	if (!(2 <= argc && argc <= 3)) {
+	set_testcase_logging_dir();
+	if (argc < 2 || argc > 3) {
 		log_err("Usage: %s <map file>\n", argv[0]);
 		return 1;
 	}
@@ -94,6 +91,11 @@ int main(int argc, char** argv) {
 			json->add_int("nr_players", map->get_nrplayers());
 			json->add_string(
 			   "minimum_required_widelands_version", map->minimum_required_widelands_version());
+
+			JSON::Array* tags_array = json->add_array("tags");
+			for (const std::string& tag : map->get_tags()) {
+				tags_array->add_empty(tag);
+			}
 
 			const std::string world_name =
 			   dynamic_cast<Widelands::WidelandsMapLoader*>(ml.get())->old_world_name();

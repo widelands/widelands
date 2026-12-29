@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_shipyard",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Shipyard"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
    map_check = {"seafaring"},
@@ -25,19 +26,21 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
-         hotspot = {50, 78},
+         hotspot = {50, 76},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
+      },
+      build = {
+         hotspot = {50, 58},
+         frames = 3,
+         columns = 3,
+         rows = 1,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 58}
       }
    },
@@ -61,22 +64,28 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- steps from building to ship: 2-9
+            -- worker time: 5.5 sec
+            -- number of wares to carry: 10 + 2 + 6 = 18
+            -- (see data/tribes/immovables/shipconstruction_frisians/init.lua)
+            -- min. time total: 18 * (2 * 2 * 1.8 + 5.5 + 20 + 35) = 1218.6 sec
+            -- max. time total: 18 * (2 * 9 * 1.8 + 5.5 + 20 + 35) = 1672.2 sec
             "call=ship on failure fail",
             "call=ship_preparation",
          }
       },
       ship = {
          -- TRANSLATORS: Completed/Skipped/Did not start constructing a ship because ...
-         descname = _"constructing a ship",
+         descname = _("constructing a ship"),
          actions = {
             "construct=frisians_shipconstruction worker:buildship radius:6",
             "sleep=duration:20s",
          }
       },
       ship_preparation = {
-         descname = _"working",
+         descname = _("working"),
          actions = {
             "sleep=duration:35s",
             -- no working animation yet

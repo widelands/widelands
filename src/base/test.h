@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 by the Widelands Development Team
+ * Copyright (C) 2021-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -23,11 +22,13 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
 #include <iostream>
 #include <map>
 #include <sstream>
 #include <string>
 
+#include "base/log.h"
 #include "base/string.h"
 #include "base/wexception.h"
 
@@ -115,34 +116,52 @@ inline void log_value(std::ostringstream& oss, char* str) {
 	}                                                                                               \
 	}
 
-template <typename T1, typename T2> inline bool compare(const T1 a, const T2 b) {
+template <typename T1, typename T2>
+inline bool compare(const T1 a,
+                    const T2 b) {  // NOLINT false-positive readability-avoid-const-params-in-decls
 	return a == b;
 }
-template <typename T> inline bool compare(const char* a, const T b) {
+template <typename T>
+inline bool compare(const char* a,
+                    const T b) {  // NOLINT false-positive readability-avoid-const-params-in-decls
 	return std::string(a) == b;
 }
-template <typename T> inline bool compare(char* a, const T b) {
+template <typename T>
+inline bool compare(char* a,
+                    const T b) {  // NOLINT false-positive readability-avoid-const-params-in-decls
 	return std::string(a) == b;
 }
-inline bool compare(const unsigned a, const int b) {
-	return static_cast<long>(a) == b;
+inline bool compare(const unsigned a,
+                    const int b) {    // NOLINT false-positive
+	                                   // readability-avoid-const-params-in-decls, google-runtime-int
+	return static_cast<long>(a) == b;  // NOLINT suppress google-runtime-int
 }
-inline bool compare(const unsigned long a, const int b) {
-	return static_cast<long long>(a) == b;
+inline bool compare(const unsigned long a,  // NOLINT suppress google-runtime-int
+                    const int b) {          // NOLINT false-positive
+	                                 // readability-avoid-const-params-in-decls, google-runtime-int
+	return static_cast<long long>(a) == b;  // NOLINT suppress google-runtime-int
 }
-inline bool compare(const unsigned long long a, const int b) {
-	return static_cast<long long>(a) == b;
+inline bool compare(const unsigned long long a,  // NOLINT suppress google-runtime-int
+                    const int b) {               // NOLINT false-positive
+	                                 // readability-avoid-const-params-in-decls, google-runtime-int
+	return static_cast<long long>(a) == b;  // NOLINT suppress google-runtime-int
 }
-template <typename T> inline bool compare(const float a, const T b) {
+template <typename T>
+inline bool compare(const float a,
+                    const T b) {  // NOLINT false-positive readability-avoid-const-params-in-decls,
+	                               // google-runtime-int
 	return std::fabs(a - b) < 0.001f;
 }
-template <typename T> inline bool compare(const double a, const T b) {
+template <typename T>
+inline bool compare(const double a,
+                    const T b) {  // NOLINT false-positive readability-avoid-const-params-in-decls
 	return std::fabs(a - b) < 0.001;
 }
 
 #define check_equal(a, b) do_check_equal(__FILE__, __LINE__, a, b)
 template <typename T1, typename T2>
 inline void do_check_equal(const char* f, uint32_t l, const T1& a, const T2& b) {
+	log_info("Running testcase %s:%u\n", f, l);
 	if (!compare(a, b)) {
 		std::ostringstream oss;
 		oss << "Check failed: (";
@@ -154,22 +173,43 @@ inline void do_check_equal(const char* f, uint32_t l, const T1& a, const T2& b) 
 		throw WException(f, l, "%s", str.c_str());
 	}
 }
+
+#define check_error(type, what, fn) do_check_error<type>(__FILE__, __LINE__, #type, what, fn)
+template <typename ExceptionType>
+inline void do_check_error(const char* f,
+                           uint32_t l,
+                           const char* err_type,
+                           const std::string& what,
+                           const std::function<void()>& fn) {
+	log_info("Running testcase %s:%u\n", f, l);
+	try {
+		fn();
+	} catch (const ExceptionType& e) {
+		if (!contains(e.what(), what, false)) {
+			throw WException(f, l, "Error of type %s with wrong message: Expected '%s', received '%s'",
+			                 err_type, what.c_str(), e.what());
+		}
+		return;
+	}
+	throw WException(f, l, "Error of type %s not detected: %s", err_type, what.c_str());
+}
 }  // namespace WLTestsuite
 
 #define TEST_EXECUTABLE(name)                                                                      \
 	namespace WLTestsuite {                                                                         \
 	namespace WLTestsuite_##name {                                                                  \
 		static int main() {                                                                          \
+			set_testcase_logging_dir();                                                               \
 			bool errors = false;                                                                      \
 			for (const auto& suite : all_testsuites()) {                                              \
 				for (const auto& test : suite.second) {                                                \
 					try {                                                                               \
-						std::cout << "Running " << suite.first << "::" << test.first << std::endl;       \
+						log_info("Running %s::%s\n", suite.first.c_str(), test.first.c_str());           \
 						test.second();                                                                   \
 					} catch (const std::exception& e) {                                                 \
 						errors = true;                                                                   \
-						std::cout << "Error in " << suite.first << "::" << test.first << ": "            \
-						          << e.what() << std::endl;                                              \
+						log_info(                                                                        \
+						   "Error in %s::%s: %s\n", suite.first.c_str(), test.first.c_str(), e.what());  \
 					}                                                                                   \
 				}                                                                                      \
 			}                                                                                         \

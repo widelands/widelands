@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -31,6 +30,9 @@
 #include "base/string.h"
 #include "base/warning.h"
 #include "base/wexception.h"
+#include "commands/cmd_delete_message.h"
+#include "commands/cmd_luacoroutine.h"
+#include "commands/cmd_pick_custom_starting_position.h"
 #include "economy/economy.h"
 #include "economy/expedition_bootstrap.h"
 #include "economy/flag.h"
@@ -38,27 +40,27 @@
 #include "economy/waterway.h"
 #include "io/fileread.h"
 #include "io/filewrite.h"
-#include "logic/cmd_delete_message.h"
-#include "logic/cmd_luacoroutine.h"
 #include "logic/game.h"
 #include "logic/game_data_error.h"
 #include "logic/map_objects/checkstep.h"
 #include "logic/map_objects/findimmovable.h"
+#include "logic/map_objects/pinned_note.h"
 #include "logic/map_objects/tribes/building.h"
 #include "logic/map_objects/tribes/constructionsite.h"
 #include "logic/map_objects/tribes/dismantlesite.h"
+#include "logic/map_objects/tribes/market.h"
 #include "logic/map_objects/tribes/militarysite.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/soldier.h"
 #include "logic/map_objects/tribes/soldiercontrol.h"
 #include "logic/map_objects/tribes/trainingsite.h"
 #include "logic/map_objects/tribes/tribe_basic_info.h"
 #include "logic/map_objects/tribes/warehouse.h"
 #include "logic/mapregion.h"
-#include "logic/playercommand.h"
 #include "scripting/lua_table.h"
 #include "sound/note_sound.h"
 #include "sound/sound_handler.h"
-#include "wui/interactive_player.h"
+#include "ui/wui/interactive_player.h"
 
 namespace {
 
@@ -69,25 +71,55 @@ void terraform_for_building(Widelands::EditorGameBase& egbase,
 	const Widelands::Map& map = egbase.map();
 	Widelands::FCoords c[4];  //  Big buildings occupy 4 locations.
 	c[0] = map.get_fcoords(location);
-	map.get_brn(c[0], &c[1]);
-	if (Widelands::BaseImmovable* const immovable = c[0].field->get_immovable()) {
-		immovable->remove(egbase);
+
+	Widelands::DescriptionIndex const required_immovable_attr = descr->get_built_over_immovable();
+	Widelands::BaseImmovable* main_immovable = c[0].field->get_immovable();
+
+	// Remove blocking immovable
+	if (main_immovable != nullptr && (required_immovable_attr == Widelands::INVALID_INDEX ||
+	                                  !main_immovable->has_attribute(required_immovable_attr))) {
+		main_immovable->remove(egbase);
+		main_immovable = nullptr;
+	}
+
+	// Place required immovable if not present
+	if (required_immovable_attr != Widelands::INVALID_INDEX && main_immovable == nullptr) {
+		for (Widelands::DescriptionIndex i = 0; i < egbase.descriptions().nr_immovables(); ++i) {
+			const Widelands::ImmovableDescr* imdesc = egbase.descriptions().get_immovable_descr(i);
+			if (imdesc->has_attribute(required_immovable_attr)) {
+				main_immovable = &egbase.create_immovable(c[0], i, nullptr);
+				break;
+			}
+		}
+		if (main_immovable == nullptr) {
+			throw wexception("Attempting to build %s at %dx%d - cannot place any immovable with "
+			                 "required attribute %i",
+			                 descr->name().c_str(), location.x, location.y, required_immovable_attr);
+		}
 	}
 
 	size_t nr_locations = 1;
 	if ((descr->get_size() & Widelands::BUILDCAPS_SIZEMASK) == Widelands::BUILDCAPS_BIG) {
+		// Fortunately we don't have any big buildings that are built over immovables,
+		// so we can just clear the other fields.
+		assert(required_immovable_attr == Widelands::INVALID_INDEX);
 		nr_locations = 4;
 		map.get_trn(c[0], &c[1]);
 		map.get_tln(c[0], &c[2]);
 		map.get_ln(c[0], &c[3]);
 	}
+
 	for (size_t i = 0; i < nr_locations; ++i) {
 		//  Make sure that the player owns the area around.
 		egbase.conquer_area_no_building(Widelands::PlayerArea<Widelands::Area<Widelands::FCoords>>(
 		   player_number, Widelands::Area<Widelands::FCoords>(c[i], 1)));
 
-		if (Widelands::BaseImmovable* const immovable = c[i].field->get_immovable()) {
-			immovable->remove(egbase);
+		// We've just made sure that the main field is as the building needs it, so skip it.
+		// Only big buildings have more.
+		if (i > 0) {
+			if (Widelands::BaseImmovable* const immovable = c[i].field->get_immovable()) {
+				immovable->remove(egbase);
+			}
 		}
 	}
 }
@@ -116,7 +148,7 @@ void find_former_buildings(const Descriptions& descriptions,
                            const Widelands::DescriptionIndex bi,
                            Widelands::FormerBuildings* former_buildings) {
 	assert(former_buildings && former_buildings->empty());
-	former_buildings->push_back(std::make_pair(bi, true));
+	former_buildings->emplace_back(bi, true);
 
 	for (;;) {
 		Widelands::DescriptionIndex oldest_idx = former_buildings->front().first;
@@ -141,27 +173,15 @@ Player::Player(EditorGameBase& the_egbase,
                const TribeDescr& tribe_descr,
                const std::string& name)
    : egbase_(the_egbase),
-     initialization_index_(initialization_index),
-     playercolor_(pc),
-     team_number_(0),
-     see_all_(false),
-     player_number_(plnum),
      tribe_(tribe_descr),
-     random_tribe_(false),
-     casualties_(0),
-     kills_(0),
-     msites_lost_(0),
-     msites_defeated_(0),
-     civil_blds_lost_(0),
-     civil_blds_defeated_(0),
-     ship_name_counter_(0),
-     fields_(nullptr),
-     is_picking_custom_starting_position_(false),
-     allow_additional_expedition_items_(true),
-     hidden_from_general_statistics_(false),
+
      message_fx_(SoundHandler::register_fx(SoundType::kMessage, "sound/message")),
      attack_fx_(SoundHandler::register_fx(SoundType::kMessage, "sound/military/under_attack")),
-     occupied_fx_(SoundHandler::register_fx(SoundType::kMessage, "sound/military/site_occupied")) {
+     occupied_fx_(SoundHandler::register_fx(SoundType::kMessage, "sound/military/site_occupied")),
+
+     playercolor_(pc),
+     player_number_(plnum),
+     initialization_index_(initialization_index) {
 	set_name(name);
 
 	init_statistics();
@@ -189,16 +209,18 @@ Player::Player(EditorGameBase& the_egbase,
 	// Subscribe to NoteFieldTerrainChanged.
 	field_terrain_changed_subscriber_ = Notifications::subscribe<NoteFieldTerrainChanged>(
 	   [this](const NoteFieldTerrainChanged& note) {
-		   if (fields_[note.map_index].vision == VisibleState::kVisible) {
+		   if (fields_[note.map_index].vision.state() == VisibleState::kVisible) {
 			   rediscover_node(egbase().map(), note.fc);
 		   }
 	   });
 
-	// Populating remaining_shipnames vector
-	for (const std::string& shipname :
-	     egbase_.descriptions().get_ship_descr(tribe().ship())->get_ship_names()) {
-		remaining_shipnames_.push_back(shipname);
-	}
+	// Populating list of remaining ship/port names
+	const Widelands::ShipDescr& ship = *egbase_.descriptions().get_ship_descr(tribe().ship());
+	remaining_shipnames_.insert(
+	   remaining_shipnames_.begin(), ship.get_ship_names().begin(), ship.get_ship_names().end());
+	remaining_warehousenames_.insert(remaining_warehousenames_.begin(),
+	                                 tribe().get_warehouse_names().begin(),
+	                                 tribe().get_warehouse_names().end());
 
 	update_team_players();
 }
@@ -208,7 +230,7 @@ void Player::create_default_infrastructure() {
 		return;
 	}
 	const Map& map = egbase().map();
-	if (map.get_starting_pos(player_number_)) {
+	if (map.get_starting_pos(player_number_).valid()) {
 		const Widelands::TribeBasicInfo::Initialization& initialization =
 		   tribe().initialization(initialization_index_);
 
@@ -259,6 +281,7 @@ bool Player::pick_custom_starting_position(const Coords& c) {
 	if (!get_starting_position_suitability(c)) {
 		return false;
 	}
+	local_player_starting_position_is_pending_ = true;
 	dynamic_cast<Game&>(egbase()).send_player_command(
 	   new CmdPickCustomStartingPosition(egbase().get_gametime(), player_number(), c));
 	return true;
@@ -269,6 +292,7 @@ void Player::do_pick_custom_starting_position(const Coords& c) {
 		return;
 	}
 	is_picking_custom_starting_position_ = false;
+	local_player_starting_position_is_pending_ = false;
 	egbase().mutable_map()->set_starting_pos(player_number(), c);
 	create_default_infrastructure();
 }
@@ -282,12 +306,12 @@ bool Player::get_starting_position_suitability(const Coords& c) const {
 	}
 
 	const Widelands::Field& neighbour = map[map.br_n(c)];
-	if (neighbour.get_owned_by() != 0 || !(neighbour.nodecaps() & BUILDCAPS_FLAG)) {
+	if (neighbour.get_owned_by() != 0 || ((neighbour.nodecaps() & BUILDCAPS_FLAG) == 0)) {
 		return false;
 	}
 
 	bool is_starting_position = false;
-	for (unsigned p = map.get_nrplayers(); p; --p) {
+	for (unsigned p = map.get_nrplayers(); p != 0u; --p) {
 		if (map.get_starting_pos(p) == c) {
 			is_starting_position = true;
 			break;
@@ -299,10 +323,10 @@ bool Player::get_starting_position_suitability(const Coords& c) const {
 		unsigned obstacles_nearby = 0;
 		MapRegion<Area<FCoords>> mr(map, Area<FCoords>(f, 4));
 		do {
-			if (mr.location().field->get_owned_by()) {
+			if (mr.location().field->get_owned_by() != 0u) {
 				return false;
 			}
-			if (!(mr.location().field->nodecaps() & BUILDCAPS_FLAG)) {
+			if ((mr.location().field->nodecaps() & BUILDCAPS_FLAG) == 0) {
 				++obstacles_nearby;
 				if (obstacles_nearby > 3) {
 					return false;
@@ -314,7 +338,7 @@ bool Player::get_starting_position_suitability(const Coords& c) const {
 	// Check for enemy players nearby
 	MapRegion<Area<FCoords>> mr(map, Area<FCoords>(f, kMinSpaceAroundPlayers));
 	do {
-		if (mr.location().field->get_owned_by()) {
+		if (mr.location().field->get_owned_by() != 0u) {
 			return false;
 		}
 	} while (mr.advance(map));
@@ -332,12 +356,33 @@ void Player::set_team_number(TeamNumber team) {
 	update_team_players();
 }
 
+bool Player::may_approve_request(DiplomacyAction action, PlayerNumber from, PlayerNumber to) const {
+	if (from == player_number()) {
+		return false;
+	}
+	if (to == player_number()) {
+		return true;
+	}
+
+	switch (action) {
+	case DiplomacyAction::kInvite:
+		return false;  // Only the invited player may do that.
+
+	case DiplomacyAction::kJoin:
+		/* If we are on the same team as the recipient, we may decide this too. */
+		return team_number() != 0 && team_number() == egbase().player(to).team_number();
+
+	default:
+		NEVER_HERE();
+	}
+}
+
 /**
  * Returns whether this player and the given other player can attack
  * each other.
  */
 bool Player::is_hostile(const Player& other) const {
-	return &other != this && (!team_number_ || team_number_ != other.team_number_) &&
+	return &other != this && ((team_number_ == 0u) || team_number_ != other.team_number_) &&
 	       !is_attack_forbidden(other.player_number());
 }
 
@@ -389,7 +434,7 @@ void Player::update_team_players() {
 	team_players_ = {};
 
 	// …and tell our new allies to note us
-	if (team_number_) {
+	if (team_number_ != 0u) {
 		for (PlayerNumber p = 1; p <= kMaxPlayers; ++p) {
 			if (p != player_number()) {
 				if (Player* player = egbase().get_player(p)) {
@@ -418,7 +463,7 @@ void Player::show_watch_window(Game& game, Bob& b) {
  * Plays the corresponding sound when a message is received and if sound is
  * enabled.
  */
-void Player::play_message_sound(const Message* message) {
+void Player::play_message_sound(const Message* message) const {
 	if (g_sh->is_sound_enabled(SoundType::kMessage)) {
 		FxId fx;
 		switch (message->type()) {
@@ -443,11 +488,11 @@ MessageId Player::add_message(Game& game, std::unique_ptr<Message> new_message, 
 	// MapObject connection
 	if (message->serial() > 0) {
 		MapObject* mo = egbase().objects().get_object(message->serial());
-		mo->removed.connect([this, id](unsigned) { message_object_removed(id); });
+		mo->removed.connect([this, id](unsigned /* serial */) { message_object_removed(id); });
 		if (mo->descr().type() >= MapObjectType::BUILDING) {
 			upcast(Building, site, mo);
 			assert(site != nullptr);
-			site->muted.connect([this, id](unsigned) { message_object_removed(id); });
+			site->muted.connect([this, id](unsigned /* serial */) { message_object_removed(id); });
 		}
 	}
 
@@ -485,7 +530,7 @@ MessageId Player::add_message_with_timeout(Game& game,
 void Player::message_object_removed(MessageId message_id) const {
 	// Send delete command
 	upcast(Game, game, &egbase_);
-	if (!game) {
+	if (game == nullptr) {
 		return;
 	}
 
@@ -516,8 +561,8 @@ NodeCaps Player::get_buildcaps(const FCoords& fc) const {
 
 	if (!fc.field->is_interior(player_number_)) {
 		buildcaps = 0;
-	} else if (buildcaps & BUILDCAPS_BUILDINGMASK) {  // Check if a building's flag can't be build
-		                                               // due to ownership
+	} else if ((buildcaps & BUILDCAPS_BUILDINGMASK) != 0) {  // Check if a building's flag can't be
+		                                                      // build due to ownership
 		FCoords flagcoords;
 		map.get_brn(fc, &flagcoords);
 		if (!flagcoords.field->is_interior(player_number_)) {
@@ -543,7 +588,7 @@ NodeCaps Player::get_buildcaps(const FCoords& fc) const {
 Flag* Player::build_flag(const Coords& c) {
 	int32_t buildcaps = get_buildcaps(egbase().map().get_fcoords(c));
 
-	if (buildcaps & BUILDCAPS_FLAG) {
+	if ((buildcaps & BUILDCAPS_FLAG) != 0) {
 		return new Flag(egbase(), this, c);
 	}
 	return nullptr;
@@ -557,8 +602,9 @@ Flag& Player::force_flag(const FCoords& c) {
 			if (existing_flag->get_owner() == this) {
 				return *existing_flag;
 			}
-		} else if (!dynamic_cast<RoadBase const*>(immovable)) {  //  A road or waterway is OK
-			immovable->remove(egbase());                          //  Make room for the flag.
+		} else if (dynamic_cast<RoadBase const*>(immovable) ==
+		           nullptr) {            //  A road or waterway is OK
+			immovable->remove(egbase());  //  Make room for the flag.
 		}
 	}
 	MapRegion<Area<FCoords>> mr(map, Area<FCoords>(c, 1));
@@ -599,7 +645,7 @@ Road* Player::build_road(const Path& path) {
 						return nullptr;
 					}
 				}
-				if (!(get_buildcaps(fc) & MOVECAPS_WALK)) {
+				if ((get_buildcaps(fc) & MOVECAPS_WALK) == 0) {
 					log_warn_time(
 					   egbase().get_gametime(), "%i: building road, unwalkable\n", player_number());
 					return nullptr;
@@ -647,7 +693,7 @@ Waterway* Player::build_waterway(const Path& path) {
 	if (path.get_nsteps() > map.get_waterway_max_length()) {
 		log_warn_time(
 		   egbase().get_gametime(),
-		   "%d: Refused to build a waterway because it is too long. Permitted length %d, actual "
+		   "%u: Refused to build a waterway because it is too long. Permitted length %u, actual "
 		   "length %" PRIuS ".",
 		   static_cast<unsigned int>(player_number()), map.get_waterway_max_length(),
 		   path.get_nsteps());
@@ -669,17 +715,17 @@ Waterway* Player::build_waterway(const Path& path) {
 				}
 				if (!CheckStepFerry(egbase()).reachable_dest(map, fc)) {
 					log_warn_time(egbase().get_gametime(),
-					              "%i: building waterway aborted, unreachable for ferries\n",
+					              "%u: building waterway aborted, unreachable for ferries\n",
 					              static_cast<unsigned int>(player_number()));
 					return nullptr;
 				}
 			}
 			return &Waterway::create(egbase(), *start, *end, path);
 		}
-		log_warn_time(egbase().get_gametime(), "%i: building waterway aborted, missing end flag\n",
+		log_warn_time(egbase().get_gametime(), "%u: building waterway aborted, missing end flag\n",
 		              static_cast<unsigned int>(player_number()));
 	} else {
-		log_warn_time(egbase().get_gametime(), "%i: building waterway aborted, missing start flag\n",
+		log_warn_time(egbase().get_gametime(), "%u: building waterway aborted, missing start flag\n",
 		              static_cast<unsigned int>(player_number()));
 	}
 	return nullptr;
@@ -770,29 +816,29 @@ bool Player::check_can_build(const BuildingDescr& descr, const FCoords& fc) cons
 	}
 
 	if (descr.get_built_over_immovable() != INVALID_INDEX &&
-	    !(fc.field->get_immovable() &&
-	      fc.field->get_immovable()->has_attribute(descr.get_built_over_immovable()))) {
+	    ((fc.field->get_immovable() == nullptr) ||
+	     !fc.field->get_immovable()->has_attribute(descr.get_built_over_immovable()))) {
 		return false;
 	}
 
 	const NodeCaps buildcaps = descr.get_built_over_immovable() == INVALID_INDEX ?
-                                 get_buildcaps(fc) :
-                                 map.get_max_nodecaps(egbase(), fc);
+	                              get_buildcaps(fc) :
+	                              map.get_max_nodecaps(egbase(), fc);
 	if (descr.get_ismine()) {
-		if (!(buildcaps & BUILDCAPS_MINE)) {
+		if ((buildcaps & BUILDCAPS_MINE) == 0) {
 			return false;
 		}
 	} else {
 		if ((buildcaps & BUILDCAPS_SIZEMASK) < descr.get_size() - BaseImmovable::SMALL + 1) {
 			return false;
 		}
-		if (descr.get_isport() && !(buildcaps & BUILDCAPS_PORT)) {
+		if (descr.get_isport() && ((buildcaps & BUILDCAPS_PORT) == 0)) {
 			return false;
 		}
 	}
 
-	return (get_buildcaps(brn) & BUILDCAPS_FLAG) ||
-	       (brn.field->get_immovable() &&
+	return ((get_buildcaps(brn) & BUILDCAPS_FLAG) != 0) ||
+	       ((brn.field->get_immovable() != nullptr) &&
 	        brn.field->get_immovable()->descr().type() == MapObjectType::FLAG);
 }
 
@@ -830,12 +876,12 @@ Bulldoze the given road, waterway, flag or building.
 */
 void Player::bulldoze(PlayerImmovable& imm, bool const recurse) {
 	std::vector<OPtr<PlayerImmovable>> bulldozelist;
-	bulldozelist.push_back(&imm);
+	bulldozelist.emplace_back(&imm);
 
 	while (!bulldozelist.empty()) {
 		PlayerImmovable* immovable = bulldozelist.back().get(egbase());
 		bulldozelist.pop_back();
-		if (!immovable) {
+		if (immovable == nullptr) {
 			continue;
 		}
 
@@ -846,7 +892,7 @@ void Player::bulldoze(PlayerImmovable& imm, bool const recurse) {
 
 		// Destroy, after extended security check
 		if (upcast(Building, building, immovable)) {
-			if (!(building->get_playercaps() & Building::PCap_Bulldoze)) {
+			if ((building->get_playercaps() & Building::PCap_Bulldoze) == 0u) {
 				return;
 			}
 
@@ -855,11 +901,11 @@ void Player::bulldoze(PlayerImmovable& imm, bool const recurse) {
 			//  Now imm and building are dangling reference/pointer! Do not use!
 
 			if (recurse && flag.is_dead_end()) {
-				bulldozelist.push_back(&flag);
+				bulldozelist.emplace_back(&flag);
 			}
 		} else if (upcast(Flag, flag, immovable)) {
 			if (Building* const flagbuilding = flag->get_building()) {
-				if (!(flagbuilding->get_playercaps() & Building::PCap_Bulldoze)) {
+				if ((flagbuilding->get_playercaps() & Building::PCap_Bulldoze) == 0u) {
 					log_warn_time(egbase().get_gametime(),
 					              "Player trying to rip flag (%u) with undestroyable "
 					              "building (%u)\n",
@@ -870,17 +916,17 @@ void Player::bulldoze(PlayerImmovable& imm, bool const recurse) {
 
 			OPtr<Flag> flagcopy = flag;
 			if (recurse) {
-				for (uint8_t primary_road_id = 6; primary_road_id; --primary_road_id) {
+				for (uint8_t primary_road_id = 6; primary_road_id != 0u; --primary_road_id) {
 					// Recursive bulldoze calls may cause flag to disappear
-					if (!flagcopy.get(egbase())) {
+					if (flagcopy.get(egbase()) == nullptr) {
 						return;
 					}
 
 					if (RoadBase* const primary_road = flag->get_roadbase(primary_road_id)) {
 						Flag& primary_start = primary_road->get_flag(RoadBase::FlagStart);
 						Flag& primary_other = flag == &primary_start ?
-                                           primary_road->get_flag(RoadBase::FlagEnd) :
-                                           primary_start;
+						                         primary_road->get_flag(RoadBase::FlagEnd) :
+						                         primary_start;
 						primary_road->destroy(egbase());
 						verb_log_info_time(egbase().get_gametime(),
 						                   "destroying road/waterway from (%i, %i) going in dir %u\n",
@@ -889,14 +935,14 @@ void Player::bulldoze(PlayerImmovable& imm, bool const recurse) {
 						//  The primary road is gone. Now see if the flag at the other
 						//  end of it is a dead-end.
 						if (primary_other.is_dead_end()) {
-							bulldozelist.push_back(&primary_other);
+							bulldozelist.emplace_back(&primary_other);
 						}
 					}
 				}
 			}
 
 			// Recursive bulldoze calls may cause flag to disappear
-			if (flagcopy.get(egbase())) {
+			if (flagcopy.get(egbase()) != nullptr) {
 				flag->destroy(egbase());
 			}
 		} else if (upcast(RoadBase, road, immovable)) {
@@ -914,12 +960,12 @@ void Player::bulldoze(PlayerImmovable& imm, bool const recurse) {
 
 				OPtr<Flag> endcopy = &end;
 				if (start.is_dead_end()) {
-					bulldozelist.push_back(&start);
+					bulldozelist.emplace_back(&start);
 				}
 				// At this point, end may have become dangling
 				if (Flag* pend = endcopy.get(egbase())) {
 					if (pend->is_dead_end()) {
-						bulldozelist.push_back(&end);
+						bulldozelist.emplace_back(&end);
 					}
 				}
 			}
@@ -946,15 +992,6 @@ void Player::start_or_cancel_expedition(const Warehouse& wh) {
 			} else {
 				pd->start_expedition();
 			}
-		}
-	}
-}
-
-void Player::military_site_set_soldier_preference(PlayerImmovable& imm,
-                                                  SoldierPreference soldier_preference) {
-	if (imm.get_owner() == this) {
-		if (upcast(MilitarySite, milsite, &imm)) {
-			milsite->set_soldier_preference(soldier_preference);
 		}
 	}
 }
@@ -1002,10 +1039,11 @@ void Player::enhance_or_dismantle(Building* building,
 			}
 		};
 
-		if (upcast(Warehouse, wh, building)) {
+		if (building->descr().type() == MapObjectType::WAREHOUSE) {
+			upcast(Warehouse, wh, building);
 			workers = wh->get_incorporated_workers();
 			if (keep_wares) {
-				for (DescriptionIndex di = wh->get_wares().get_nrwareids(); di; --di) {
+				for (DescriptionIndex di = wh->get_wares().get_nrwareids(); di != 0u; --di) {
 					wares[di - 1] = wh->get_wares().stock(di - 1);
 				}
 				if (PortDock* pd = wh->get_portdock()) {
@@ -1024,8 +1062,17 @@ void Player::enhance_or_dismantle(Building* building,
 		} else {
 			workers = building->get_workers();
 			if (keep_wares) {
-				// TODO(Nordfriese): Add support for markets?
-				if (upcast(ProductionSite, ps, building)) {
+				if (building->descr().type() == MapObjectType::MARKET) {
+					upcast(Market, market, building);
+					for (DescriptionIndex di : market->pending_dropout_wares()) {
+						auto it = wares.find(di);
+						if (it == wares.end()) {
+							wares[di] = 1;
+						} else {
+							it->second++;
+						}
+					}
+				} else if (upcast(ProductionSite, ps, building)) {
 					for (const InputQueue* q : ps->inputqueues()) {
 						if (q->get_type() == wwWARE) {
 							auto it = wares.find(q->get_index());
@@ -1126,11 +1173,13 @@ void Player::allow_building_type(DescriptionIndex const i, bool const allow) {
  * Economy stuff below
  */
 Economy* Player::create_economy(WareWorker type) {
+	MutexLock m(MutexLock::ID::kObjects);
+
 	std::unique_ptr<Economy> eco(new Economy(*this, type));
 	const Serial serial = eco->serial();
 
 	assert(economies_.count(serial) == 0);
-	economies_.emplace(std::make_pair(serial, std::move(eco)));
+	economies_.emplace(serial, std::move(eco));
 	assert(economies_.at(serial)->serial() == serial);
 	assert(economies_.count(serial) == 1);
 
@@ -1138,10 +1187,12 @@ Economy* Player::create_economy(WareWorker type) {
 }
 
 Economy* Player::create_economy(Serial serial, WareWorker type) {
+	MutexLock m(MutexLock::ID::kObjects);
+
 	std::unique_ptr<Economy> eco(new Economy(*this, serial, type));
 
 	assert(economies_.count(serial) == 0);
-	economies_.emplace(std::make_pair(serial, std::move(eco)));
+	economies_.emplace(serial, std::move(eco));
 	assert(economies_.at(serial)->serial() == serial);
 	assert(economies_.count(serial) == 1);
 
@@ -1149,6 +1200,8 @@ Economy* Player::create_economy(Serial serial, WareWorker type) {
 }
 
 void Player::remove_economy(Serial serial) {
+	MutexLock m(MutexLock::ID::kObjects);
+
 	assert(has_economy(serial));
 	economies_.erase(economies_.find(serial));
 	assert(!has_economy(serial));
@@ -1159,6 +1212,8 @@ const std::map<Serial, std::unique_ptr<Economy>>& Player::economies() const {
 }
 
 Economy* Player::get_economy(Widelands::Serial serial) const {
+	MutexLock m(MutexLock::ID::kObjects);
+
 	if (economies_.count(serial) == 0) {
 		return nullptr;
 	}
@@ -1166,23 +1221,11 @@ Economy* Player::get_economy(Widelands::Serial serial) const {
 }
 
 bool Player::has_economy(Widelands::Serial serial) const {
+	MutexLock m(MutexLock::ID::kObjects);
 	return economies_.count(serial) != 0;
 }
 
 /************  Military stuff  **********/
-
-/*
-==========
-Change the training priotity values
-==========
-*/
-void Player::change_training_options(TrainingSite& trainingsite,
-                                     TrainingAttribute attr,
-                                     int32_t const val) {
-	if (trainingsite.get_owner() == this) {
-		trainingsite.set_pri(attr, trainingsite.get_pri(attr) + val);
-	}
-}
 
 /*
 ===========
@@ -1222,7 +1265,7 @@ uint32_t Player::find_attack_soldiers(const Flag& flag,
                                       uint32_t nr_wanted) {
 	uint32_t count = 0;
 
-	if (soldiers) {
+	if (soldiers != nullptr) {
 		soldiers->clear();
 	}
 
@@ -1246,12 +1289,12 @@ uint32_t Player::find_attack_soldiers(const Flag& flag,
 		uint32_t const nr_present = present.size();
 		if (nr_staying < nr_present) {
 			uint32_t const nr_taken = std::min(nr_wanted, nr_present - nr_staying);
-			if (soldiers) {
+			if (soldiers != nullptr) {
 				soldiers->insert(soldiers->end(), present.begin(), present.begin() + nr_taken);
 			}
 			count += nr_taken;
 			nr_wanted -= nr_taken;
-			if (!nr_wanted) {
+			if (nr_wanted == 0u) {
 				break;
 			}
 		}
@@ -1260,12 +1303,10 @@ uint32_t Player::find_attack_soldiers(const Flag& flag,
 	return count;
 }
 
-// TODO(unknown): Clean this mess up. The only action we really have right now is
-// to attack, so pretending we have more types is pointless.
-void Player::enemyflagaction(const Flag& flag,
-                             PlayerNumber const attacker,
-                             const std::vector<Widelands::Soldier*>& soldiers,
-                             const bool allow_conquer) {
+void Player::attack(const Flag& flag,
+                    PlayerNumber const attacker,
+                    const std::vector<Widelands::Soldier*>& soldiers,
+                    const bool allow_conquer) {
 	if (attacker != player_number()) {
 		log_warn_time(egbase().get_gametime(), "Player (%d) is not the sender of an attack (%d)\n",
 		              attacker, player_number());
@@ -1274,21 +1315,43 @@ void Player::enemyflagaction(const Flag& flag,
 			if (const AttackTarget* attack_target = building->attack_target()) {
 				if (attack_target->can_be_attacked()) {
 					attack_target->set_allow_conquer(player_number(), allow_conquer);
+					std::map<OPtr<Ship>, std::vector<uint32_t>> soldiers_on_warships;
+
 					for (Soldier* temp_attacker : soldiers) {
-						assert(temp_attacker);
+						assert(temp_attacker != nullptr);
 						assert(temp_attacker->get_owner() == this);
-						if (upcast(MilitarySite, ms, temp_attacker->get_location(egbase()))) {
+						if (temp_attacker->is_shipping()) {
+							if (Ship* ship = dynamic_cast<Ship*>(
+							       egbase().objects().get_object(temp_attacker->get_ship_serial()));
+							    ship != nullptr) {
+								std::vector<uint32_t>& parameters_vector = soldiers_on_warships[ship];
+								if (parameters_vector.empty()) {
+									parameters_vector.push_back(building->get_position().x);
+									parameters_vector.push_back(building->get_position().y);
+								}
+								parameters_vector.push_back(temp_attacker->serial());
+							} else {
+								verb_log_warn_time(egbase().get_gametime(),
+								                   "Player(%u)::attack: Not sending soldier %u "
+								                   "because his warship has vanished\n",
+								                   player_number(), temp_attacker->serial());
+							}
+						} else if (upcast(MilitarySite, ms, temp_attacker->get_location(egbase()))) {
 							assert(ms->get_owner() == this);
 							ms->send_attacker(*temp_attacker, *building);
 						} else {
 							// The soldier may not be in a militarysite anymore if he was kicked out
 							// in the short delay between sending and executing a playercommand
 							verb_log_warn_time(egbase().get_gametime(),
-							                   "Player(%u)::enemyflagaction: Not sending soldier %u "
-							                   "because he left the "
-							                   "building\n",
+							                   "Player(%u)::attack: Not sending soldier %u "
+							                   "because he left the building\n",
 							                   player_number(), temp_attacker->serial());
 						}
+					}
+
+					for (auto& pair : soldiers_on_warships) {
+						pair.first.get(egbase())->warship_command(
+						   dynamic_cast<Game&>(egbase()), WarshipCommand::kAttack, pair.second);
 					}
 				}
 			}
@@ -1323,15 +1386,15 @@ void Player::rediscover_node(const Map& map, const FCoords& f) {
 		// right neighbour
 		const FCoords r = map.r_n(f);
 		const MapIndex r_index = map.get_index(r, mapwidth);
-		const VisibleState r_vision = fields()[r_index].vision;
+		const VisibleState r_vision = fields()[r_index].vision.state();
 		// bottom right neighbour
 		const FCoords br = map.br_n(f);
 		const MapIndex br_index = map.get_index(br, mapwidth);
-		const VisibleState br_vision = fields()[br_index].vision;
+		const VisibleState br_vision = fields()[br_index].vision.state();
 		// bottom left neighbour
 		const FCoords bl = map.bl_n(f);
 		const MapIndex bl_index = map.get_index(bl, mapwidth);
-		const VisibleState bl_vision = fields()[bl_index].vision;
+		const VisibleState bl_vision = fields()[bl_index].vision.state();
 
 		field.border = f.field->is_border();
 		// draw a border if both nodes are borders belonging to the same player for all we know
@@ -1356,7 +1419,7 @@ void Player::rediscover_node(const Map& map, const FCoords& f) {
 						map_object_descr = nullptr;
 						FCoords main_coords = map.get_fcoords(building->get_position());
 						Field& field_main = fields_[main_coords.field - &first_map_field];
-						if (field_main.vision != VisibleState::kVisible &&
+						if (field_main.vision.state() != VisibleState::kVisible &&
 						    !field_main.vision.is_hidden()) {
 							rediscover_node(map, main_coords);
 							field_main.time_node_last_unseen = egbase().get_gametime();
@@ -1380,7 +1443,7 @@ void Player::rediscover_node(const Map& map, const FCoords& f) {
 	{  //  discover the D triangle and the SW edge of the top right neighbour
 		FCoords tr = map.tr_n(f);
 		Field& tr_field = fields_[tr.field - &first_map_field];
-		if (tr_field.vision != VisibleState::kVisible) {
+		if (tr_field.vision.state() != VisibleState::kVisible) {
 			tr_field.terrains.store({tr.field->terrain_d(), tr_field.terrains.load().r});
 			tr_field.r_sw = tr.field->get_road(WALK_SW);
 			tr_field.owner = tr.field->get_owned_by();
@@ -1389,7 +1452,7 @@ void Player::rediscover_node(const Map& map, const FCoords& f) {
 	{  //  discover both triangles and the SE edge of the top left  neighbour
 		FCoords tl = map.tl_n(f);
 		Field& tl_field = fields_[tl.field - &first_map_field];
-		if (tl_field.vision != VisibleState::kVisible) {
+		if (tl_field.vision.state() != VisibleState::kVisible) {
 			tl_field.terrains = tl.field->get_terrains();
 			tl_field.r_se = tl.field->get_road(WALK_SE);
 			tl_field.owner = tl.field->get_owned_by();
@@ -1398,7 +1461,7 @@ void Player::rediscover_node(const Map& map, const FCoords& f) {
 	{  //  discover the R triangle and the  E edge of the     left  neighbour
 		FCoords l = map.l_n(f);
 		Field& l_field = fields_[l.field - &first_map_field];
-		if (l_field.vision != VisibleState::kVisible) {
+		if (l_field.vision.state() != VisibleState::kVisible) {
 			l_field.terrains.store({l_field.terrains.load().d, l.field->terrain_r()});
 			l_field.r_e = l.field->get_road(WALK_E);
 			l_field.owner = l.field->get_owned_by();
@@ -1407,7 +1470,7 @@ void Player::rediscover_node(const Map& map, const FCoords& f) {
 }
 
 VisibleState Player::get_vision(MapIndex const i) const {
-	return see_all() ? VisibleState::kVisible : fields_[i].vision;
+	return see_all() ? VisibleState::kVisible : fields_[i].vision.state();
 }
 
 bool Player::is_seeing(MapIndex const i) const {
@@ -1458,14 +1521,14 @@ void Player::unsee_node(MapIndex const i) {
 	}
 
 	if (!field.vision.is_visible()) {
-		assert(field.vision == VisibleState::kPreviouslySeen);
+		assert(field.vision.state() == VisibleState::kPreviouslySeen);
 		field.time_node_last_unseen = egbase().get_gametime();
 		rediscover_node(map, map.get_fcoords(map[i]));
 
 		for (PlayerNumber player_number : team_players_) {
 			if (Player* team_player = egbase().get_player(player_number)) {
 				team_player->force_update_team_vision(i, false);
-				assert(team_player->fields()[i].vision == VisibleState::kPreviouslySeen);
+				assert(team_player->fields()[i].vision.state() == VisibleState::kPreviouslySeen);
 			}
 		}
 	}
@@ -1530,14 +1593,14 @@ void Player::hide_or_reveal_field(const Coords& coords, HideOrRevealFieldMode mo
 			assert(!field.vision.is_seen_by_us());
 		}
 		if (!field.vision.is_visible()) {
-			assert(field.vision == VisibleState::kPreviouslySeen);
+			assert(field.vision.state() == VisibleState::kPreviouslySeen);
 			field.time_node_last_unseen = egbase().get_gametime();
 			rediscover_node(map, map.get_fcoords(map[i]));
 
 			for (PlayerNumber player_number : team_players_) {
 				if (Player* team_player = egbase().get_player(player_number)) {
 					team_player->force_update_team_vision(i, false);
-					assert(team_player->fields()[i].vision == VisibleState::kPreviouslySeen ||
+					assert(team_player->fields()[i].vision.state() == VisibleState::kPreviouslySeen ||
 					       team_player->fields()[i].vision.is_hidden());
 				}
 			}
@@ -1555,17 +1618,20 @@ void Player::hide_or_reveal_field(const Coords& coords, HideOrRevealFieldMode mo
 			}
 		}
 		assert(!field.vision.is_revealed());
-		assert(field.vision == VisibleState::kUnexplored);
+		assert(field.vision.state() == VisibleState::kUnexplored);
 		break;
 
 	case HideOrRevealFieldMode::kUnexplore:
 		hide_or_reveal_field(coords, HideOrRevealFieldMode::kUnreveal);
-		if (field.vision == VisibleState::kPreviouslySeen) {
+		if (field.vision.state() == VisibleState::kPreviouslySeen) {
 			field.vision = VisibleState::kUnexplored;
 		}
 		assert(!field.vision.is_revealed());
-		assert(field.vision != VisibleState::kPreviouslySeen);
+		assert(field.vision.state() != VisibleState::kPreviouslySeen);
 		break;
+
+	default:
+		NEVER_HERE();
 	}
 }
 
@@ -1614,7 +1680,7 @@ void Player::update_team_vision(MapIndex const i) {
 	}
 
 	if (old_vision.is_visible() && !field.vision.is_visible()) {
-		assert(field.vision == VisibleState::kPreviouslySeen);
+		assert(field.vision.state() == VisibleState::kPreviouslySeen);
 		field.time_node_last_unseen = egbase().get_gametime();
 	}
 	if (field.vision != old_vision) {
@@ -1662,7 +1728,8 @@ void Player::sample_statistics() {
 	assert(worker_stocks_.size() == tribe().workers().size());
 
 	// Calculate stocks
-	std::map<DescriptionIndex, Quantity> ware_stocks, worker_stocks;
+	std::map<DescriptionIndex, Quantity> ware_stocks;
+	std::map<DescriptionIndex, Quantity> worker_stocks;
 	for (DescriptionIndex idx : tribe().wares()) {
 		ware_stocks.insert(std::make_pair(idx, 0U));
 	}
@@ -1783,7 +1850,7 @@ Player::BuildingStatsVector* Player::get_mutable_building_statistics(const Descr
 void Player::update_building_statistics(Building& building, NoteImmovable::Ownership ownership) {
 	upcast(ConstructionSite const, constructionsite, &building);
 	const std::string& building_name =
-	   constructionsite ? constructionsite->building().name() : building.descr().name();
+	   constructionsite != nullptr ? constructionsite->building().name() : building.descr().name();
 
 	const size_t nr_buildings = egbase().descriptions().nr_buildings();
 
@@ -1797,7 +1864,7 @@ void Player::update_building_statistics(Building& building, NoteImmovable::Owner
 
 	if (ownership == NoteImmovable::Ownership::GAINED) {
 		BuildingStats new_building;
-		new_building.is_constructionsite = constructionsite;
+		new_building.is_constructionsite = (constructionsite != nullptr);
 		new_building.pos = building.get_position();
 		stat.push_back(new_building);
 	} else {
@@ -1851,6 +1918,54 @@ bool Player::is_attack_forbidden(PlayerNumber who) const {
 	return forbid_attack_.find(who) != forbid_attack_.end();
 }
 
+std::multimap<uint32_t, const Market*> Player::get_markets(Coords closest_to) const {
+	std::multimap<uint32_t, const Market*> result;
+	const Widelands::Map& map = egbase().map();
+	closest_to = map.br_n(closest_to);
+
+	for (DescriptionIndex di : tribe().buildings()) {
+		if (tribe().get_building_descr(di)->type() == MapObjectType::MARKET) {
+			for (const BuildingStats& bs : get_building_statistics(di)) {
+				if (!bs.is_constructionsite) {
+					Path unused;
+					int32_t distance =
+					   map.findpath(closest_to, map.br_n(bs.pos), 0, unused,
+					                CheckStepDefault(MOVECAPS_WALK), Map::fpBidiCost, 0, wwWORKER);
+					if (distance >= 0) {
+						result.emplace(
+						   distance, dynamic_cast<const Market*>(map[bs.pos].get_immovable()));
+					}
+				}
+			}
+		}
+	}
+	return result;
+}
+
+std::vector<const Market*> Player::get_markets() const {
+	std::vector<const Market*> result;
+	const Widelands::Map& map = egbase().map();
+	for (DescriptionIndex di : tribe().buildings()) {
+		if (tribe().get_building_descr(di)->type() == MapObjectType::MARKET) {
+			for (const BuildingStats& bs : get_building_statistics(di)) {
+				if (!bs.is_constructionsite) {
+					result.emplace_back(dynamic_cast<const Market*>(map[bs.pos].get_immovable()));
+				}
+			}
+		}
+	}
+	return result;
+}
+
+void Player::register_pinned_note(PinnedNote* note) {
+	assert(pinned_notes_.count(note) == 0);
+	pinned_notes_.insert(note);
+}
+void Player::unregister_pinned_note(PinnedNote* note) {
+	assert(pinned_notes_.count(note) == 1);
+	pinned_notes_.erase(note);
+}
+
 void Player::add_soldier(unsigned h, unsigned a, unsigned d, unsigned e) {
 	SoldierStatistics ss(h, a, d, e);
 	auto it = std::find(soldier_stats_.begin(), soldier_stats_.end(), ss);
@@ -1871,6 +1986,13 @@ uint32_t Player::count_soldiers(unsigned h, unsigned a, unsigned d, unsigned e) 
 	const auto it =
 	   std::find(soldier_stats_.begin(), soldier_stats_.end(), SoldierStatistics(h, a, d, e));
 	return it == soldier_stats_.end() ? 0 : it->total;
+}
+uint32_t Player::count_soldiers() const {
+	uint32_t s = 0;
+	for (const SoldierStatistics& ss : soldier_stats_) {
+		s += ss.total;
+	}
+	return s;
 }
 uint32_t Player::count_soldiers_h(unsigned value) const {
 	uint32_t s = 0;
@@ -1930,24 +2052,143 @@ void Player::set_hidden_from_general_statistics(const bool hide) {
 /**
  * Pick random name from remaining names (if any)
  */
-const std::string Player::pick_shipname() {
+std::string Player::pick_shipname() {
 	++ship_name_counter_;
 
 	if (remaining_shipnames_.empty()) {
-		return bformat(pgettext("shipname", "Ship %d"), ship_name_counter_);
+		return format(pgettext("shipname", "Ship %d"), ship_name_counter_);
 	}
 
-	Game& game = dynamic_cast<Game&>(egbase());
-	const size_t index = game.logic_rand() % remaining_shipnames_.size();
-	auto it = remaining_shipnames_.begin();
-	std::advance(it, index);
-	std::string new_name = *it;
-	remaining_shipnames_.erase(it);
+	const size_t index =
+	   egbase().is_game() ?
+	      (dynamic_cast<Game&>(egbase()).logic_rand() % remaining_shipnames_.size()) :
+	      RNG::static_rand(remaining_shipnames_.size());
+	std::string new_name = remaining_shipnames_.at(index);
+	remaining_shipnames_.at(index) = remaining_shipnames_.back();
+	remaining_shipnames_.pop_back();
+	return new_name;
+}
+
+std::string Player::pick_warehousename(const WarehouseNameType type) {
+	++warehouse_name_counter_;
+
+	if (remaining_warehousenames_.empty()) {
+		std::string fmt;
+		switch (type) {
+		case WarehouseNameType::kPort:
+			fmt = pgettext("warehouse", "Port %d");
+			break;
+		case WarehouseNameType::kMarket:
+			fmt = pgettext("market", "Market %d");
+			break;
+		default:
+			fmt = pgettext("warehouse", "Warehouse %d");
+			break;
+		}
+		return format(fmt, warehouse_name_counter_);
+	}
+
+	const size_t index =
+	   egbase().is_game() ?
+	      (dynamic_cast<Game&>(egbase()).logic_rand() % remaining_warehousenames_.size()) :
+	      RNG::static_rand(remaining_warehousenames_.size());
+	std::string new_name = remaining_warehousenames_.at(index);
+	remaining_warehousenames_.at(index) = remaining_warehousenames_.back();
+	remaining_warehousenames_.pop_back();
 	return new_name;
 }
 
 /**
- * Read remaining ship indexes to the give file
+ * Remove name from remaining names (if present)
+ */
+void Player::reserve_shipname(const std::string& name) {
+	for (auto it = remaining_shipnames_.begin(); it != remaining_shipnames_.end(); ++it) {
+		if (*it == name) {
+			remaining_shipnames_.erase(it);
+			return;
+		}
+	}
+}
+
+void Player::reserve_warehousename(const std::string& name) {
+	for (auto it = remaining_warehousenames_.begin(); it != remaining_warehousenames_.end(); ++it) {
+		if (*it == name) {
+			remaining_warehousenames_.erase(it);
+			return;
+		}
+	}
+}
+
+void Player::set_shipnames(const CustomNamingList& names) {
+	std::vector<std::string> result;
+	if (auto it = names.find(std::string()); it != names.end()) {
+		result.insert(result.end(), it->second.begin(), it->second.end());
+	}
+	if (auto it = names.find(tribe().name()); it != names.end()) {
+		result.insert(result.end(), it->second.begin(), it->second.end());
+	}
+	if (!result.empty()) {
+		remaining_shipnames_ = result;
+	}
+}
+
+void Player::set_warehousenames(const CustomNamingList& names) {
+	std::vector<std::string> result;
+	if (auto it = names.find(std::string()); it != names.end()) {
+		result.insert(result.end(), it->second.begin(), it->second.end());
+	}
+	if (auto it = names.find(tribe().name()); it != names.end()) {
+		result.insert(result.end(), it->second.begin(), it->second.end());
+	}
+	if (!result.empty()) {
+		remaining_warehousenames_ = result;
+	}
+}
+
+DetectedPortSpace* Player::has_detected_port_space(const Coords& coords) {
+	for (auto& dps : detected_port_spaces_) {
+		if (dps->coords == coords) {
+			return dps.get();
+		}
+	}
+	return nullptr;
+}
+
+void Player::detect_port_space(std::unique_ptr<DetectedPortSpace> new_dps) {
+	detected_port_spaces_.emplace_back(std::move(new_dps));
+}
+
+const DetectedPortSpace& Player::get_detected_port_space(Serial serial) const {
+	for (const auto& dps : detected_port_spaces_) {
+		if (dps->serial == serial) {
+			return *dps;
+		}
+	}
+	throw wexception("Player %u has no detected port space with serial %u", player_number(), serial);
+}
+
+bool Player::remove_detected_port_space(const Coords& coords, PortDock* replaced_by) {
+	for (size_t i = 0; i < detected_port_spaces_.size(); ++i) {
+		if (detected_port_spaces_[i]->coords == coords) {
+			for (Serial serial : ships()) {
+				Ship* ship = dynamic_cast<Ship*>(egbase().objects().get_object(serial));
+				if (ship != nullptr &&
+				    ship->get_destination_detected_port_space() == detected_port_spaces_[i].get()) {
+					ship->set_destination(
+					   egbase(), replaced_by, ship->get_send_message_at_destination());
+				}
+			}
+
+			detected_port_spaces_[i] = std::move(detected_port_spaces_.back());
+			detected_port_spaces_.pop_back();
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Read remaining ship names from the given file
  *
  * \param fr source stream
  */
@@ -1959,6 +2200,14 @@ void Player::read_remaining_shipnames(FileRead& fr) {
 		remaining_shipnames_.push_back(fr.string());
 	}
 	ship_name_counter_ = fr.unsigned_32();
+}
+void Player::read_remaining_warehousenames(FileRead& fr) {
+	remaining_warehousenames_.clear();
+	const uint16_t count = fr.unsigned_16();
+	for (uint16_t i = 0; i < count; ++i) {
+		remaining_warehousenames_.push_back(fr.string());
+	}
+	warehouse_name_counter_ = fr.unsigned_32();
 }
 
 void Player::init_statistics() {
@@ -1985,8 +2234,10 @@ void Player::init_statistics() {
  * Read statistics data from a file.
  *
  * \param fr source stream
+ * \param packet_version from GamePlayerInfoPacket in game_io/game_player_info_packet.cc
+ *                       currently unused, but may be needed for savegame compatibility
  */
-void Player::read_statistics(FileRead& fr, const uint16_t packet_version) {
+void Player::read_statistics(FileRead& fr, const uint16_t /* packet_version */) {
 	uint16_t nr_wares = fr.unsigned_16();
 	size_t nr_entries = fr.unsigned_16();
 	assert(tribe().wares().size() >= nr_wares);
@@ -2083,9 +2334,8 @@ void Player::read_statistics(FileRead& fr, const uint16_t packet_version) {
 	}
 
 	// Read worker stock statistics
-	// TODO(Nordfriese): Savegame compatibility
-	uint16_t nr_workers = packet_version >= 29 ? fr.unsigned_16() : 0;
-	nr_entries = packet_version >= 29 ? fr.unsigned_16() : 0;
+	uint16_t nr_workers = fr.unsigned_16();
+	nr_entries = fr.unsigned_16();
 	assert(tribe().workers().size() >= nr_workers);
 
 	for (DescriptionIndex idx : tribe().workers()) {
@@ -2115,7 +2365,7 @@ void Player::read_statistics(FileRead& fr, const uint16_t packet_version) {
 }
 
 /**
- * Write remaining ship indexes to the given file
+ * Write remaining ship names to the given file
  */
 void Player::write_remaining_shipnames(FileWrite& fw) const {
 	fw.unsigned_16(remaining_shipnames_.size());
@@ -2123,6 +2373,13 @@ void Player::write_remaining_shipnames(FileWrite& fw) const {
 		fw.string(shipname);
 	}
 	fw.unsigned_32(ship_name_counter_);
+}
+void Player::write_remaining_warehousenames(FileWrite& fw) const {
+	fw.unsigned_16(remaining_warehousenames_.size());
+	for (const auto& warehousename : remaining_warehousenames_) {
+		fw.string(warehousename);
+	}
+	fw.unsigned_32(warehouse_name_counter_);
 }
 
 /**
@@ -2187,5 +2444,58 @@ void Player::write_statistics(FileWrite& fw) const {
 	}
 }
 
-constexpr Time Player::AiPersistentState::kNoExpedition;
+std::pair<Player::CustomNamingList, Player::CustomNamingList> read_custom_warehouse_ship_names() {
+	std::pair<Player::CustomNamingList, Player::CustomNamingList> result;
+
+	const std::string* filenames[2] = {&kCustomShipNamesFile, &kCustomWarehouseNamesFile};
+	Player::CustomNamingList* result_sets[2] = {&result.first, &result.second};
+
+	for (int i = 0; i < 2; ++i) {  // To deduplicate this a bit
+		if (FileRead fr; fr.try_open(*g_fs, *filenames[i])) {
+			std::set<std::set<std::string>*> current = {&(*result_sets[i])[std::string()]};
+			for (;;) {
+				const char* line = nullptr;
+				try {
+					line = fr.read_line();
+				} catch (const std::exception& e) {
+					log_warn(
+					   "Naming list in '%s' file is malformed: %s", filenames[i]->c_str(), e.what());
+					break;
+				}
+				if (line == nullptr) {
+					break;  // End of file
+				}
+
+				std::string name(line);
+
+				// Cleanup and sanitizing
+				constexpr const char kDoubleWhitespace[] = "  ";
+				replace_all(name, "\t", " ");
+				trim(name);
+				while (contains(name, kDoubleWhitespace)) {
+					replace_all(name, kDoubleWhitespace, " ");
+				}
+
+				if (!name.empty()) {
+					if (name.front() == '[' && name.back() == ']') {
+						std::vector<std::string> tribes;
+						split(tribes, name.substr(1, name.size() - 2), {','});
+						current.clear();
+						for (std::string t : tribes) {
+							trim(t);
+							current.insert(&(*result_sets[i])[t]);
+						}
+					} else {
+						for (auto* set : current) {
+							set->insert(name);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return result;
+}
+
 }  // namespace Widelands

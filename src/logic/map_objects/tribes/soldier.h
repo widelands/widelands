@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,15 +33,16 @@ namespace Widelands {
 
 class EditorGameBase;
 class Battle;
+class NavalInvasionBase;
 
 struct SoldierLevelRange {
-	SoldierLevelRange();
+	SoldierLevelRange() = default;
 	explicit SoldierLevelRange(const LuaTable&);
 	SoldierLevelRange(const SoldierLevelRange&) = default;
 	SoldierLevelRange& operator=(const SoldierLevelRange& other) = default;
 
 	bool matches(const Soldier* soldier) const;
-	bool matches(int32_t health, int32_t attack, int32_t defense, int32_t evade) const;
+	[[nodiscard]] bool matches(int32_t health, int32_t attack, int32_t defense, int32_t evade) const;
 
 	bool operator==(const SoldierLevelRange& other) const {
 		return min_health == other.min_health && min_attack == other.min_attack &&
@@ -51,14 +51,14 @@ struct SoldierLevelRange {
 		       max_defense == other.max_defense && max_evade == other.max_evade;
 	}
 
-	int32_t min_health;
-	int32_t min_attack;
-	int32_t min_defense;
-	int32_t min_evade;
-	int32_t max_health;
-	int32_t max_attack;
-	int32_t max_defense;
-	int32_t max_evade;
+	int32_t min_health = -1;
+	int32_t min_attack = -1;
+	int32_t min_defense = -1;
+	int32_t min_evade = -1;
+	int32_t max_health = -1;
+	int32_t max_attack = -1;
+	int32_t max_defense = -1;
+	int32_t max_evade = -1;
 };
 using SoldierAnimationsList = std::map<std::string, SoldierLevelRange>;
 
@@ -66,9 +66,11 @@ class SoldierDescr : public WorkerDescr {
 public:
 	friend class Economy;
 
-	SoldierDescr(const std::string& init_descname, const LuaTable& t, Descriptions& descriptions);
-	~SoldierDescr() override {
-	}
+	SoldierDescr(const std::string& init_descname,
+	             const LuaTable& t,
+	             const std::vector<std::string>& attribs,
+	             Descriptions& descriptions);
+	~SoldierDescr() override = default;
 
 	uint32_t get_max_health_level() const {
 		return health_.max_level;
@@ -81,6 +83,10 @@ public:
 	}
 	uint32_t get_max_evade_level() const {
 		return evade_.max_level;
+	}
+	uint32_t get_max_total_level() const {
+		return get_max_health_level() + get_max_attack_level() + get_max_defense_level() +
+		       get_max_evade_level();
 	}
 
 	uint32_t get_base_health() const {
@@ -114,24 +120,45 @@ public:
 
 	const Image* get_health_level_pic(uint32_t const level) const {
 		assert(level <= get_max_health_level());
-		return health_.images[level];
+		return health_.images.at(level).second;
 	}
 	const Image* get_attack_level_pic(uint32_t const level) const {
 		assert(level <= get_max_attack_level());
-		return attack_.images[level];
+		return attack_.images.at(level).second;
 	}
 	const Image* get_defense_level_pic(uint32_t const level) const {
 		assert(level <= get_max_defense_level());
-		return defense_.images[level];
+		return defense_.images.at(level).second;
 	}
 	const Image* get_evade_level_pic(uint32_t const level) const {
 		assert(level <= get_max_evade_level());
-		return evade_.images[level];
+		return evade_.images.at(level).second;
+	}
+
+	const std::string& get_health_level_image_filepath(uint32_t const level) const {
+		assert(level <= get_max_health_level());
+		return health_.images.at(level).first;
+	}
+	const std::string& get_attack_level_image_filepath(uint32_t const level) const {
+		assert(level <= get_max_attack_level());
+		return attack_.images.at(level).first;
+	}
+	const std::string& get_defense_level_image_filepath(uint32_t const level) const {
+		assert(level <= get_max_defense_level());
+		return defense_.images.at(level).first;
+	}
+	const std::string& get_evade_level_image_filepath(uint32_t const level) const {
+		assert(level <= get_max_evade_level());
+		return evade_.images.at(level).first;
+	}
+
+	uint16_t get_max_anim_height() const {
+		return max_anim_height_;
 	}
 
 	uint32_t get_rand_anim(Game& game, const std::string& name, const Soldier* soldier) const;
 
-	const DirAnimations& get_right_walk_anims(bool const ware, Worker* w) const override;
+	const DirAnimations& get_right_walk_anims(bool ware, Worker* w) const override;
 	uint32_t get_animation(const std::string& anim, const MapObject* mo = nullptr) const override;
 
 protected:
@@ -142,11 +169,11 @@ private:
 	struct BattleAttribute {
 		explicit BattleAttribute(std::unique_ptr<LuaTable> table);
 
-		uint32_t base;                     // Base value
-		uint32_t maximum;                  // Maximum value for randomizing attack values
-		uint32_t increase;                 // Per level increase
-		uint32_t max_level;                // Maximum level
-		std::vector<const Image*> images;  // Level images
+		uint32_t base;       // Base value
+		uint32_t maximum;    // Maximum value for randomizing attack values
+		uint32_t increase;   // Per level increase
+		uint32_t max_level;  // Maximum level
+		std::vector<std::pair<std::string, const Image*>> images;  // Level images
 	};
 
 	BattleAttribute health_;
@@ -166,6 +193,8 @@ private:
 	SoldierAnimationsList evade_success_e_name_;
 	SoldierAnimationsList evade_failure_e_name_;
 	SoldierAnimationsList die_e_name_;
+
+	uint16_t max_anim_height_{0U};
 
 	// We can have per-level walking and idle anims
 	// NOTE: I expect no soldier will ever agree to carry a ware, so we don't provide animations for
@@ -191,6 +220,8 @@ enum CombatWalkingDir {
 };
 
 enum CombatFlags {
+	/// No special commands.
+	CF_NONE = 0,
 	/// Soldier will wait enemies at his building flag. Only for defenders.
 	CF_DEFEND_STAYHOME = 1,
 	/// When current health points drop below a fixed percentage, soldier will flee
@@ -199,6 +230,9 @@ enum CombatFlags {
 	/// Attackers would try avoid entering combat with others soldiers but 'flag
 	/// defenders'.
 	CF_AVOID_COMBAT = 4,
+	/// Allow longer detours for pathfinding. Used by naval invasion when we know
+	/// that the target is reachable.
+	CF_ALLOW_LONG_WALK = 8,
 };
 
 class Soldier : public Worker {
@@ -207,6 +241,9 @@ class Soldier : public Worker {
 
 public:
 	enum class InfoMode { kWalkingAround, kInBuilding };
+
+	static constexpr int kRetreatWhenHealthDropsBelowThisPercentage = 50;
+	static constexpr int kPortSpaceRadius = 2;
 
 	explicit Soldier(const SoldierDescr&);
 
@@ -240,12 +277,12 @@ public:
 	void init_auto_task(Game&) override;
 
 	Vector2f
-	calc_drawpos(const EditorGameBase& game, const Vector2f& field_on_dst, const float scale) const;
+	calc_drawpos(const EditorGameBase& game, const Vector2f& field_on_dst, float scale) const;
 
 	/// Draw this soldier
 	void draw(const EditorGameBase&,
 	          const InfoToDraw& info_to_draw,
-	          const Vector2f& point_on_dst,
+	          const Vector2f& field_on_dst,
 	          const Widelands::Coords& coords,
 	          float scale,
 	          RenderTarget* dst) const override;
@@ -256,9 +293,9 @@ public:
 	// true, the icon is drawn horizontally centered above Otherwise, the icon
 	// is drawn below and right of 'draw_position'.
 	void draw_info_icon(Vector2i draw_position,
-	                    const float scale,
-	                    const InfoMode draw_mode,
-	                    const InfoToDraw info_to_draw,
+	                    float scale,
+	                    InfoMode draw_mode,
+	                    InfoToDraw info_to_draw,
 	                    RenderTarget*) const;
 
 	unsigned get_current_health() const {
@@ -309,11 +346,12 @@ public:
 
 	void set_battle(Game&, Battle*);
 
-	void start_task_attack(Game& game, Building&);
+	void start_task_attack(Game& game, Building&, CombatFlags flags);
 	void start_task_defense(Game& game, bool stayhome);
 	void start_task_battle(Game&);
 	void start_task_move_in_battle(Game&, CombatWalkingDir);
 	void start_task_die(Game&);
+	void start_task_naval_invasion(Game& game, NavalInvasionBase* camp);
 
 	std::pair<std::unique_ptr<SoldierLevelRange>, std::unique_ptr<DirAnimations>>&
 	get_walking_animations_cache() {
@@ -330,6 +368,7 @@ private:
 	void move_in_battle_update(Game&, State&);
 	void die_update(Game&, State&);
 	void die_pop(Game&, State&);
+	void naval_invasion_update(Game&, State&);
 
 	void send_space_signals(Game&);
 	bool stay_home();
@@ -337,13 +376,14 @@ private:
 	// Pop the current task or, if challenged, start the fighting task.
 	void pop_task_or_fight(Game&);
 
-protected:
+public:
 	static Task const taskAttack;
 	static Task const taskDefense;
 	static Task const taskBattle;
 	static Task const taskMoveInBattle;
 	// May be this can be moved this to bob when finished
 	static Task const taskDie;
+	static Task const taskNavalInvasion;
 
 	bool is_evict_allowed() override;
 
@@ -381,7 +421,7 @@ private:
 protected:
 	struct Loader : public Worker::Loader {
 	public:
-		Loader();
+		Loader() = default;
 
 		void load(FileRead&) override;
 		void load_pointers() override;
@@ -390,7 +430,7 @@ protected:
 		const Task* get_task(const std::string& name) override;
 
 	private:
-		uint32_t battle_;
+		uint32_t battle_{0U};
 	};
 
 	Loader* create_loader() override;
@@ -398,6 +438,7 @@ protected:
 public:
 	void do_save(EditorGameBase&, MapObjectSaver&, FileWrite&) override;
 };
+
 }  // namespace Widelands
 
 #endif  // end of include guard: WL_LOGIC_MAP_OBJECTS_TRIBES_SOLDIER_H

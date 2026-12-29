@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -68,9 +67,9 @@ void MapWaterwaydataPacket::read(FileSystem& fs,
 						throw GameDataError("already loaded");
 					}
 					PlayerNumber player_index = fr.unsigned_8();
-					if (!(0 < player_index && player_index <= nr_players)) {
+					if (0 >= player_index || player_index > nr_players) {
 						throw GameDataError(
-						   "Invalid player number: %i.", static_cast<unsigned int>(player_index));
+						   "Invalid player number: %u.", static_cast<unsigned int>(player_index));
 					}
 
 					ww.set_owner(egbase.get_player(player_index));
@@ -96,11 +95,11 @@ void MapWaterwaydataPacket::read(FileSystem& fs,
 					ww.cost_[0] = fr.unsigned_32();
 					ww.cost_[1] = fr.unsigned_32();
 					Path::StepVector::size_type const nr_steps = fr.unsigned_16();
-					if (!nr_steps) {
+					if (nr_steps == 0u) {
 						throw GameDataError("nr_steps = 0");
 					}
 					Path p(ww.flags_[0]->get_position());
-					for (Path::StepVector::size_type i = nr_steps; i; --i) {
+					for (Path::StepVector::size_type i = nr_steps; i != 0u; --i) {
 						try {
 							p.append(map, read_direction_8(&fr));
 						} catch (const WException& e) {
@@ -187,9 +186,9 @@ void MapWaterwaydataPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObj
 				}
 
 				FerryFleet* fleet = r->fleet_.get(egbase);
-				fw.unsigned_32(fleet ? mos.get_object_file_index(*fleet) : 0);
+				fw.unsigned_32(fleet != nullptr ? mos.get_object_file_index(*fleet) : 0);
 				Ferry* ferry = r->ferry_.get(egbase);
-				fw.unsigned_32(ferry ? mos.get_object_file_index(*ferry) : 0);
+				fw.unsigned_32(ferry != nullptr ? mos.get_object_file_index(*ferry) : 0);
 
 				mos.mark_object_as_saved(*r);
 			}

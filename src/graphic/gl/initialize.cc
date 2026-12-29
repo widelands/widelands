@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -36,7 +35,7 @@ SDL_GLContext initialize(
 #ifdef USE_GLBINDING
    const Trace& trace,
 #else
-   const Trace&,
+   const Trace& /* trace */,
 #endif
    SDL_Window* sdl_window,
    GLint* max_texture_size) {
@@ -131,13 +130,19 @@ SDL_GLContext initialize(
 	// See graphic/gl/system_headers.h for an explanation of the next line.
 	glewExperimental = GL_TRUE;
 	GLenum err = glewInit();
-	// LeakSanitizer reports a memory leak which is triggered somewhere above this line, probably
-	// coming from the gaphics drivers
 
-	if (err != GLEW_OK) {
-		log_err("glewInit returns %i\nYour OpenGL installation must be __very__ broken. %s\n", err,
+#ifdef GLEW_ERROR_NO_GLX_DISPLAY
+	// err == GLEW_ERROR_NO_GLX_DISPLAY is a workaround for crash on wayland
+	// https://github.com/nigels-com/glew/issues/172
+	if (err == GLEW_ERROR_NO_GLX_DISPLAY &&
+	    std::strcmp(SDL_GetCurrentVideoDriver(), "wayland") == 0) {
+		log_info("Using glewInit workaround for Wayland\n");
+	} else
+#endif
+	   if (err != GLEW_OK) {
+		log_err("glewInit returns %u\nYour OpenGL installation must be __very__ broken. %s\n", err,
 		        glewGetErrorString(err));
-		throw wexception("glewInit returns %i: Broken OpenGL installation.", err);
+		throw wexception("glewInit returns %u: Broken OpenGL installation.", err);
 	}
 #endif
 
@@ -150,8 +155,8 @@ SDL_GLContext initialize(
 			display_message += "\n\n";
 			display_message +=
 			   (i18n::has_rtl_character(localized_message.c_str()) ?
-                i18n::line2bidi(i18n::make_ligatures(localized_message.c_str()).c_str()) :
-                localized_message);
+			       i18n::line2bidi(i18n::make_ligatures(localized_message.c_str()).c_str()) :
+			       localized_message);
 		}
 
 		log_err("%s\n", display_message.c_str());
@@ -166,28 +171,28 @@ SDL_GLContext initialize(
 		show_opengl_error_and_exit(
 		   "Widelands won't work because we were unable to detect the shading language version.\n"
 		   "There is an unknown problem with reading the information from the graphics driver.",
-		   bformat("%s\n%s",
-		           /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
-		              support is limited here, so do not use advanced typography **/
-		           _("Widelands won't work because we were unable to detect the shading language "
-		             "version."),
-		           /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
-		              support is limited here, so do not use advanced typography **/
-		           _("There is an unknown problem with reading the information from the graphics "
-		             "driver.")));
+		   format("%s\n%s",
+		          /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
+		             support is limited here, so do not use advanced typography **/
+		          _("Widelands won't work because we were unable to detect the shading language "
+		            "version."),
+		          /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
+		             support is limited here, so do not use advanced typography **/
+		          _("There is an unknown problem with reading the information from the graphics "
+		            "driver.")));
 	};
 	auto handle_unreadable_opengl_version = [show_opengl_error_and_exit]() {
 		show_opengl_error_and_exit(
 		   "Widelands won't work because we were unable to detect the OpenGL version.\n"
 		   "There is an unknown problem with reading the information from the graphics driver.",
-		   bformat("%s\n%s",
-		           /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
-		              support is limited here, so do not use advanced typography **/
-		           _("Widelands won't work because we were unable to detect the OpenGL version."),
-		           /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
-		              support is limited here, so do not use advanced typography **/
-		           _("There is an unknown problem with reading the information from the graphics "
-		             "driver.")));
+		   format("%s\n%s",
+		          /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
+		             support is limited here, so do not use advanced typography **/
+		          _("Widelands won't work because we were unable to detect the OpenGL version."),
+		          /** TRANSLATORS: Basic error message when we can't handle the graphics driver. Font
+		             support is limited here, so do not use advanced typography **/
+		          _("There is an unknown problem with reading the information from the graphics "
+		            "driver.")));
 	};
 	auto check_version = [show_opengl_error_and_exit](
 	                        const std::string& version_string, const std::string& name,
@@ -196,7 +201,8 @@ SDL_GLContext initialize(
 		std::vector<std::string> version_vector;
 		split(version_vector, version_string, {'.', ' '});
 		if (version_vector.size() >= 2) {
-			int major_version = 0, minor_version = 0;
+			int major_version = 0;
+			int minor_version = 0;
 			try {
 				major_version = std::stoi(version_vector[0]);
 				minor_version = std::stoi(version_vector[1]);
@@ -207,18 +213,17 @@ SDL_GLContext initialize(
 			if (major_version < required_major_version ||
 			    (major_version == required_major_version && minor_version < required_minor_version)) {
 				show_opengl_error_and_exit(
-				   bformat("Widelands won’t work because your graphics driver is too old.\n"
-				           "The %u version needs to be version %u.%u or newer.",
-				           name, required_major_version, required_minor_version),
-				   bformat(
-				      "%s\n%s",
-				      /** TRANSLATORS: Basic error message when we can't handle the graphics driver.
-				         Font support is limited here, so do not use advanced typography **/
-				      _("Widelands won’t work because your graphics driver is too old."),
-				      /** TRANSLATORS: Basic error message when we can't handle the graphics driver.
-				         Font support is limited here, so do not use advanced typography **/
-				      bformat(_("The %1$u version needs to be version %2$u.%3$u or newer."), descname,
-				              required_major_version, required_minor_version)));
+				   format("Widelands won’t work because your graphics driver is too old.\n"
+				          "The %s version needs to be version %u.%u or newer.",
+				          name, required_major_version, required_minor_version),
+				   format("%s\n%s",
+				          /** TRANSLATORS: Basic error message when we can't handle the graphics driver.
+				             Font support is limited here, so do not use advanced typography **/
+				          _("Widelands won’t work because your graphics driver is too old."),
+				          /** TRANSLATORS: Basic error message when we can't handle the graphics driver.
+				             Font support is limited here, so do not use advanced typography **/
+				          format(_("The %1$s version needs to be version %2$u.%3$u or newer."),
+				                 descname, required_major_version, required_minor_version)));
 			}
 		} else {
 			// We don't have a minor version. Ensure that the string to compare is a valid integer
@@ -227,18 +232,18 @@ SDL_GLContext initialize(
 			if (std::regex_match(version_string, re)) {
 				if (std::stol(version_string) < required_major_version + 1) {
 					show_opengl_error_and_exit(
-					   bformat("Widelands won’t work because your graphics driver is too old.\n"
-					           "The %s needs to be version %u.%u or newer.",
-					           name, required_major_version, required_minor_version),
-					   bformat(
+					   format("Widelands won’t work because your graphics driver is too old.\n"
+					          "The %s needs to be version %u.%u or newer.",
+					          name, required_major_version, required_minor_version),
+					   format(
 					      "%s\n%s",
 					      /** TRANSLATORS: Basic error message when we can't handle the graphics driver.
 					         Font support is limited here, so do not use advanced typography **/
 					      _("Widelands won’t work because your graphics driver is too old."),
 					      /** TRANSLATORS: Basic error message when we can't handle the graphics driver.
 					         Font support is limited here, so do not use advanced typography **/
-					      bformat(_("The %1$s needs to be version %2$u.%3$u or newer."), descname,
-					              required_major_version, required_minor_version)));
+					      format(_("The %1$s needs to be version %2$u.%3$u or newer."), descname,
+					             required_major_version, required_minor_version)));
 				}
 			} else {
 				// We don't know how to interpret the version info
@@ -259,7 +264,7 @@ SDL_GLContext initialize(
 	{                                                                                               \
 		int value;                                                                                   \
 		SDL_GL_GetAttribute(x, &value);                                                              \
-		log_info("Graphics: %s is %d\n", #x, value);                                                 \
+		verb_log_info("Graphics: %s is %d\n", #x, value);                                            \
 	}
 
 	LOG_SDL_GL_ATTRIBUTE(SDL_GL_RED_SIZE)
@@ -292,7 +297,7 @@ SDL_GLContext initialize(
 	   "Graphics: OpenGL: Double buffering %s\n", (glBool == GL_TRUE) ? "enabled" : "disabled");
 
 	glGetIntegerv(GL_MAX_TEXTURE_SIZE, max_texture_size);
-	log_info("Graphics: OpenGL: Max texture size: %u\n", *max_texture_size);
+	log_info("Graphics: OpenGL: Max texture size: %d\n", *max_texture_size);
 
 	const char* const shading_language_version_string =
 	   reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION));

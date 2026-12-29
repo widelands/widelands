@@ -12,7 +12,7 @@ wl_library(logic_map_objects_description_manager
     description_manager.cc
     description_manager.h
   DEPENDS
-    base_log
+    base
     base_macros
     io_filesystem
     logic_exceptions
@@ -27,8 +27,7 @@ wl_library(logic_tribe_basic_info
     tribes/tribe_basic_info.cc
     tribes/tribe_basic_info.h
   DEPENDS
-    base_i18n
-    base_log
+    base
     io_filesystem
     logic_addons
     logic_exceptions
@@ -66,6 +65,8 @@ wl_library(logic_map_objects
     map_object.h
     map_object_program.cc
     map_object_program.h
+    pinned_note.cc
+    pinned_note.h
     terrain_affinity.cc
     terrain_affinity.h
     tribes/attack_target.h
@@ -88,6 +89,8 @@ wl_library(logic_map_objects
     tribes/market.h
     tribes/militarysite.cc
     tribes/militarysite.h
+    tribes/naval_invasion_base.cc
+    tribes/naval_invasion_base.h
     tribes/partially_finished_building.cc
     tribes/partially_finished_building.h
     tribes/production_program.cc
@@ -99,11 +102,26 @@ wl_library(logic_map_objects
     tribes/requirements.h
     tribes/road_textures.cc
     tribes/road_textures.h
-    tribes/ship.cc
-    tribes/ship.h
+    tribes/ship/battle.cc
+    tribes/ship/destination.cc
+    tribes/ship/draw.cc
+    tribes/ship/expedition.cc
+    tribes/ship/onboard_soldiers.cc
+    tribes/ship/saveload.cc
+    tribes/ship/ship.cc
+    tribes/ship/ship.h
+    tribes/ship/shipstates.h
+    tribes/ship/task_expedition.cc
+    tribes/ship/task_idle.cc
+    tribes/ship/task_movement.cc
+    tribes/ship/task_ship.cc
+    tribes/ship/task_transport.cc
+    tribes/ship/warship.cc
     tribes/soldier.cc
     tribes/soldier.h
+    tribes/soldiercontrol.cc
     tribes/soldiercontrol.h
+    tribes/soldier_distance.h
     tribes/training_attribute.h
     tribes/trainingsite.cc
     tribes/trainingsite.h
@@ -123,6 +141,50 @@ wl_library(logic_map_objects
     tribes/worker_descr.h
     tribes/worker_program.cc
     tribes/worker_program.h
+    tribes/worker_programs/animate.cc
+    tribes/worker_programs/breed.cc
+    tribes/worker_programs/callobject.cc
+    tribes/worker_programs/construct.cc
+    tribes/worker_programs/createbob.cc
+    tribes/worker_programs/createware.cc
+    tribes/worker_programs/findobject.cc
+    tribes/worker_programs/findresources.cc
+    tribes/worker_programs/findspace.cc
+    tribes/worker_programs/mine.cc
+    tribes/worker_programs/plant.cc
+    tribes/worker_programs/playsound.cc
+    tribes/worker_programs/removeobject.cc
+    tribes/worker_programs/repeatsearch.cc
+    tribes/worker_programs/return.cc
+    tribes/worker_programs/scout.cc
+    tribes/worker_programs/script.cc
+    tribes/worker_programs/terraform.cc
+    tribes/worker_programs/walk.cc
+    tribes/worker_tasks/buildingwork.cc
+    tribes/worker_tasks/carrier_road.cc
+    tribes/worker_tasks/carrier_transport.cc
+    tribes/worker_tasks/carrytradeitem.cc
+    tribes/worker_tasks/dropoff.cc
+    tribes/worker_tasks/ferry_row.cc
+    tribes/worker_tasks/ferry_unemployed.cc
+    tribes/worker_tasks/fetchfromflag.cc
+    tribes/worker_tasks/fugitive.cc
+    tribes/worker_tasks/geologist.cc
+    tribes/worker_tasks/gowarehouse.cc
+    tribes/worker_tasks/leavebuilding.cc
+    tribes/worker_tasks/program.cc
+    tribes/worker_tasks/releaserecruit.cc
+    tribes/worker_tasks/return.cc
+    tribes/worker_tasks/scout.cc
+    tribes/worker_tasks/shipping.cc
+    tribes/worker_tasks/soldier_attack.cc
+    tribes/worker_tasks/soldier_battle.cc
+    tribes/worker_tasks/soldier_defense.cc
+    tribes/worker_tasks/soldier_die.cc
+    tribes/worker_tasks/soldier_moveinbattle.cc
+    tribes/worker_tasks/soldier_navalinvasion.cc
+    tribes/worker_tasks/transfer.cc
+    tribes/worker_tasks/waitforcapacity.cc
     walkingdir.cc
     walkingdir.h
     world/critter.cc
@@ -138,22 +200,18 @@ wl_library(logic_map_objects
   USES_ATOMIC
   DEPENDS
     ai_hints
+    base
     base_exceptions
     base_geometry
-    base_i18n
-    base_log
     base_macros
     base_math
-    base_multithreading
     base_scoped_timer
-    base_string
     base_times
     economy
     graphic
     graphic_animation
     graphic_color
     graphic_fonthandler
-    graphic_image_cache
     graphic_image_io
     graphic_surface
     graphic_text_layout
@@ -162,7 +220,7 @@ wl_library(logic_map_objects
     io_filesystem
     logic # TODO(GunChleoc): Circular dependency
     logic_addons
-    logic_commands # TODO(GunChleoc): Circular dependency
+    commands # TODO(GunChleoc): Circular dependency
     logic_constants
     logic_exceptions
     logic_filesystem_constants
@@ -177,11 +235,14 @@ wl_library(logic_map_objects
     map_io
     note_sound
     notifications
+    scripting_logic
+    scripting_lua_interface
     scripting_lua_table
     sound_constants
     sound
     ui_basic_loading_message
-    wui_mapview_pixelconstants
+    wui_interactive
+    wui_mapviewpixelfunctions
 )
 
 wl_library(logic_map_object_type

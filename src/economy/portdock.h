@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2011-2021 by the Widelands Development Team
+ * Copyright (C) 2011-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -24,6 +23,7 @@
 
 #include "base/macros.h"
 #include "economy/shippingitem.h"
+#include "economy/soldier_request.h"
 #include "logic/map_objects/immovable.h"
 #include "logic/map_objects/tribes/wareworker.h"
 
@@ -37,9 +37,8 @@ class ExpeditionBootstrap;
 
 class PortdockDescr : public MapObjectDescr {
 public:
-	PortdockDescr(char const* const init_name, char const* const init_descname);
-	~PortdockDescr() override {
-	}
+	PortdockDescr(char const* init_name, char const* init_descname);
+	~PortdockDescr() override = default;
 
 private:
 	DISALLOW_COPY_AND_ASSIGN(PortdockDescr);
@@ -75,24 +74,25 @@ class PortDock : public PlayerImmovable {
 public:
 	const PortdockDescr& descr() const;
 
-	explicit PortDock(Warehouse* warehouse);
+	explicit PortDock(Warehouse* wh);
 	~PortDock() override;
 
 	void add_position(Widelands::Coords where);
-	Warehouse* get_warehouse() const;
+	[[nodiscard]] Warehouse* get_warehouse() const;
 
-	ShipFleet* get_fleet() const {
+	[[nodiscard]] ShipFleet* get_fleet() const {
 		return fleet_;
 	}
-	PortDock* get_dock(Flag& flag) const;
+	[[nodiscard]] PortDock* get_dock(Flag& flag) const;
 
 	void set_economy(Economy*, WareWorker) override;
 
-	int32_t get_size() const override;
-	bool get_passable() const override;
+	[[nodiscard]] int32_t get_size() const override;
+	[[nodiscard]] bool get_passable() const override;
 
-	Flag& base_flag() override;
-	PositionList get_positions(const EditorGameBase&) const override;
+	[[nodiscard]] Flag& base_flag() override;
+	[[nodiscard]] const Flag& base_flag() const override;
+	[[nodiscard]] PositionList get_positions(const EditorGameBase&) const override;
 
 	bool init(EditorGameBase&) override;
 	void cleanup(EditorGameBase&) override;
@@ -111,11 +111,11 @@ public:
 
 	void log_general_info(const EditorGameBase&) const override;
 
-	uint32_t count_waiting(WareWorker waretype, DescriptionIndex wareindex) const;
-	uint32_t count_waiting(const PortDock* = nullptr) const;
+	[[nodiscard]] uint32_t count_waiting(WareWorker waretype, DescriptionIndex wareindex) const;
+	[[nodiscard]] uint32_t count_waiting(const PortDock* = nullptr) const;
 
 	// Returns true if a expedition is started or ready to be send out.
-	bool expedition_started() const;
+	[[nodiscard]] bool expedition_started() const;
 
 	// Called when the button in the warehouse window is pressed.
 	void start_expedition();
@@ -123,16 +123,23 @@ public:
 
 	// May return nullptr when there is no expedition ongoing or if the
 	// expedition ship is already underway.
-	ExpeditionBootstrap* expedition_bootstrap() const;
+	[[nodiscard]] ExpeditionBootstrap* expedition_bootstrap() const;
 
-	bool is_expedition_ready() const {
+	[[nodiscard]] bool is_expedition_ready() const {
 		return expedition_ready_;
 	}
 
 	// Gets called by the ExpeditionBootstrap as soon as all wares and workers are available.
 	void set_expedition_bootstrap_complete(Game& game, bool complete);
 
+	[[nodiscard]] SoldierRequestManager* get_warship_request_manager(Serial ship) const;
+	SoldierRequestManager& create_warship_request_manager(Ship* ship, SoldierPreference pref);
+	void erase_warship_request_manager(Serial ship);
+	[[nodiscard]] Ship* find_ship_for_warship_request(const EditorGameBase& egbase,
+	                                                  const Request& req) const;
+
 private:
+	friend class MapBuildingdataPacket;
 	friend struct ShipFleet;
 	friend struct ShippingSchedule;
 
@@ -147,29 +154,31 @@ private:
 
 	bool load_one_item(Game&, Ship&, const PortDock& dest);
 
-	uint32_t calc_max_priority(const EditorGameBase&, const PortDock& dest) const;
+	[[nodiscard]] uint32_t calc_max_priority(const EditorGameBase&, const PortDock& dest) const;
 
-	ShipFleet* fleet_;
+	ShipFleet* fleet_{nullptr};
 	Warehouse* warehouse_;
 	PositionList dockpoints_;
 	std::list<ShippingItem> waiting_;
-	bool expedition_ready_;
-	bool expedition_cancelling_;
+	bool expedition_ready_{false};
+	bool expedition_cancelling_{false};
 
 	std::unique_ptr<ExpeditionBootstrap> expedition_bootstrap_;
+
+	std::map<Serial, std::unique_ptr<SoldierRequestManager>> warship_soldier_request_managers_;
 
 	// saving and loading
 protected:
 	class Loader : public PlayerImmovable::Loader {
 	public:
-		Loader();
+		Loader() = default;
 
 		void load(FileRead&, uint8_t packet_version);
 		void load_pointers() override;
 		void load_finish() override;
 
 	private:
-		uint32_t warehouse_;
+		uint32_t warehouse_{0U};
 		std::vector<ShippingItem::Loader> waiting_;
 	};
 

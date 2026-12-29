@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -33,8 +32,6 @@
 
 namespace Widelands {
 
-constexpr Duration DismantleSite::kDismantlesiteStepTime;
-
 /**
  * The contents of 'table' are documented in
  * /data/tribes/buildings/partially_finished/dismantlesite/init.lua
@@ -42,8 +39,9 @@ constexpr Duration DismantleSite::kDismantlesiteStepTime;
 
 DismantleSiteDescr::DismantleSiteDescr(const std::string& init_descname,
                                        const LuaTable& table,
+                                       const std::vector<std::string>& attribs,
                                        Descriptions& descriptions)
-   : BuildingDescr(init_descname, MapObjectType::DISMANTLESITE, table, descriptions),
+   : BuildingDescr(init_descname, MapObjectType::DISMANTLESITE, table, attribs, descriptions),
      creation_fx_(
         SoundHandler::register_fx(SoundType::kAmbient, "sound/create_construction_site")) {
 }
@@ -96,7 +94,7 @@ DismantleSite::DismantleSite(const DismantleSiteDescr& gdescr,
 void DismantleSite::cleanup(EditorGameBase& egbase) {
 	PartiallyFinishedBuilding::cleanup(egbase);
 
-	if (was_immovable_ && work_completed_ >= work_steps_) {
+	if ((was_immovable_ != nullptr) && work_completed_ >= work_steps_) {
 		// Put the old immovable in place again
 		for (const auto& pair : old_buildings_) {
 			// 'false' means that this was built on top of an immovable, so we reinstate that immovable
@@ -115,7 +113,7 @@ Print completion percentage.
 */
 void DismantleSite::update_statistics_string(std::string* s) {
 	unsigned int percent = (get_built_per64k() * 100) >> 16;
-	*s = StyleManager::color_tag(bformat(_("%u%% dismantled"), percent),
+	*s = StyleManager::color_tag(format(_("%u%% dismantled"), percent),
 	                             g_style_manager->building_statistics_style().construction_color());
 }
 
@@ -166,8 +164,8 @@ const Buildcost DismantleSite::count_returned_wares(Building* building) {
 		}
 		const BuildingDescr* former_descr = building->owner().tribe().get_building_descr(pair.first);
 		const Buildcost& return_wares = pair.first != first_idx ?
-                                         former_descr->enhancement_returns_on_dismantle() :
-                                         former_descr->returns_on_dismantle();
+		                                   former_descr->enhancement_returns_on_dismantle() :
+		                                   former_descr->returns_on_dismantle();
 
 		for (const auto& ware : return_wares) {
 			// TODO(GunChleoc): Once we have trading, we might want to return all wares again.
@@ -193,7 +191,7 @@ bool DismantleSite::burn_on_destroy() {
 Called by our builder to get instructions.
 ===============
 */
-bool DismantleSite::get_building_work(Game& game, Worker& worker, bool) {
+bool DismantleSite::get_building_work(Game& game, Worker& worker, bool /*success*/) {
 	if (&worker != builder_.get(game)) {
 		// Not our construction worker; e.g. a miner leaving a mine
 		// that is supposed to be enhanced. Make him return to a warehouse
@@ -208,7 +206,7 @@ bool DismantleSite::get_building_work(Game& game, Worker& worker, bool) {
 		for (size_t i = next_dropout_index_; i != next_dropout_index_ || first_round;
 		     i = (i + 1) % nr_dropout_queues, first_round = false) {
 			WaresQueue& q = *dropout_wares_[i];
-			if (q.get_filled()) {
+			if (q.get_filled() != 0u) {
 				q.set_filled(q.get_filled() - 1);
 				q.set_max_size(q.get_max_size() - 1);
 				const WareDescr& wd = *owner().tribe().get_ware_descr(q.get_index());
@@ -221,17 +219,24 @@ bool DismantleSite::get_building_work(Game& game, Worker& worker, bool) {
 		}
 	}
 
-	if (!work_steps_) {
+	if (work_steps_ == 0u) {
 		// Happens for building without buildcost. Complete the building immediately.
 		schedule_destroy(game);
 	}
 
 	// Check if one step has completed
-	if (game.get_gametime() >= work_steptime_ && working_) {
+	if (working_) {
+		if (game.get_gametime() < workstep_completiontime_) {
+			worker.start_task_idle(game, worker.descr().get_animation("work", &worker),
+			                       (workstep_completiontime_ - game.get_gametime()).get());
+			return true;
+		}
+		// TODO(hessenfarmer): cause "demolition sounds" to be played -
+		// perhaps dependent on kind of dismantled building?
 		++work_completed_;
 
 		for (WaresQueue* wq : consume_wares_) {
-			if (!wq->get_filled()) {
+			if (wq->get_filled() == 0u) {
 				continue;
 			}
 
@@ -260,7 +265,7 @@ bool DismantleSite::get_building_work(Game& game, Worker& worker, bool) {
 		   game, WALK_SE, worker.descr().get_right_walk_anims(false, &worker), true);
 		worker.set_location(nullptr);
 	} else if (!working_) {
-		work_steptime_ = game.get_gametime() + kDismantlesiteStepTime;
+		workstep_completiontime_ = game.get_gametime() + kDismantlesiteStepTime;
 		worker.start_task_idle(
 		   game, worker.descr().get_animation("work", &worker), kDismantlesiteStepTime.get());
 
@@ -283,32 +288,32 @@ void DismantleSite::draw(const Time& gametime,
 	const Time tanim((gametime - animstart_).get());
 	const RGBColor& player_color = get_owner()->get_playercolor();
 
-	if (was_immovable_) {
-		if (info_to_draw & InfoToDraw::kShowBuildings) {
+	if (was_immovable_ != nullptr) {
+		if ((info_to_draw & InfoToDraw::kShowBuildings) != 0) {
 			dst->blit_animation(
 			   point_on_dst, coords, scale, was_immovable_->main_animation(), tanim, &player_color);
 		} else {
 			dst->blit_animation(point_on_dst, coords, scale, was_immovable_->main_animation(), tanim,
-			                    nullptr, kBuildingSilhouetteOpacity);
+			                    nullptr, kImmovableSilhouetteOpacity);
 		}
 	} else {
 		// Draw the construction site marker
-		if (info_to_draw & InfoToDraw::kShowBuildings) {
+		if ((info_to_draw & InfoToDraw::kShowBuildings) != 0) {
 			dst->blit_animation(
 			   point_on_dst, Widelands::Coords::null(), scale, anim_, tanim, &player_color);
 		} else {
 			dst->blit_animation(point_on_dst, Widelands::Coords::null(), scale, anim_, tanim, nullptr,
-			                    kBuildingSilhouetteOpacity);
+			                    kImmovableSilhouetteOpacity);
 		}
 	}
 
 	// Blit bottom part of the animation according to dismantle progress
-	if (info_to_draw & InfoToDraw::kShowBuildings) {
+	if ((info_to_draw & InfoToDraw::kShowBuildings) != 0) {
 		dst->blit_animation(point_on_dst, coords, scale, building_->get_unoccupied_animation(), tanim,
 		                    &player_color, 1.f, 100 - ((get_built_per64k() * 100) >> 16));
 	} else {
 		dst->blit_animation(point_on_dst, coords, scale, building_->get_unoccupied_animation(), tanim,
-		                    nullptr, kBuildingSilhouetteOpacity,
+		                    nullptr, kImmovableSilhouetteOpacity,
 		                    100 - ((get_built_per64k() * 100) >> 16));
 	}
 

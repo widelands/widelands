@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -39,39 +38,53 @@ struct Extent {
 // TODO(sirver): This should go away and be replaced by Vector2i16.
 struct Coords {
 	Coords() = default;
-	Coords(int16_t nx, int16_t ny);
+	Coords(int16_t nx, int16_t ny) : x(nx), y(ny) {
+	}
 
 	/// Returns a special value indicating invalidity.
-	static Coords null();
+	[[nodiscard]] static Coords null() {
+		return Coords(-1, -1);
+	}
 
 	/// Unhash coordinates so they can be gotten from a container
-	static Coords unhash(uint32_t hash);
+	[[nodiscard]] static Coords unhash(uint32_t hash);
 
 	/// Hash coordinates to use them as keys in a container
-	uint32_t hash() const;
+	[[nodiscard]] uint32_t hash() const;
 
-	bool operator==(const Coords& other) const;
-	bool operator!=(const Coords& other) const;
-	bool operator<(const Coords& other) const {
+	[[nodiscard]] bool operator==(const Coords& other) const {
+		return x == other.x && y == other.y;
+	}
+
+	[[nodiscard]] bool operator!=(const Coords& other) const {
+		return !(*this == other);
+	}
+
+	[[nodiscard]] bool operator<(const Coords& other) const {
 		return std::forward_as_tuple(y, x) < std::forward_as_tuple(other.y, other.x);
 	}
 
-	// should be explicit to avoid accidental conversions to numbers
-	explicit operator bool() const;
+	[[nodiscard]] bool valid() const {
+		return *this != null();
+	}
 
 	// Move the coords to the 'new_origin'.
 	void reorigin(Coords new_origin, const Extent& extent);
 
-	int16_t x;
-	int16_t y;
+	int16_t x{0};
+	int16_t y{0};
 };
 static_assert(sizeof(Coords) == 4, "assert(sizeof(Coords) == 4) failed.");
+
+/** The total number of fields in an area with the given radius, */
+constexpr inline uint32_t calc_area_size(const uint32_t radius) {
+	return 3 * radius * (radius + 1) + 1;
+}
 
 template <typename CT = Coords, typename RT = uint16_t> struct Area : public CT {
 	using CoordsType = CT;
 	using RadiusType = RT;
-	Area() {
-	}
+	Area() = default;
 	Area(const CoordsType center, const RadiusType rad) : CoordsType(center), radius(rad) {
 	}
 
@@ -103,11 +116,10 @@ template <typename AreaType = Area<>> struct HollowArea : public AreaType {
 class Field;
 
 struct FCoords : public Coords {
-	FCoords() : field(nullptr) {
-	}
+	FCoords() = default;
 	FCoords(const Coords& nc, Field* const nf) : Coords(nc), field(nf) {
 	}
-	Field* field;
+	Field* field{nullptr};
 };
 
 enum class TriangleIndex {
@@ -148,7 +160,7 @@ struct NodeAndTriangle {
 struct HeightInterval {
 	HeightInterval(const uint8_t Min, const uint8_t Max) : min(Min), max(Max) {
 	}
-	bool valid() const {
+	[[nodiscard]] bool valid() const {
 		return min <= max;
 	}
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -35,11 +34,7 @@
 #include "io/streamwrite.h"
 
 ZipFilesystem::ZipFile::ZipFile(const std::string& zipfile)
-   : state_(State::kIdle),
-     path_(zipfile),
-     basename_(fs_filename(zipfile.c_str())),
-     write_handle_(nullptr),
-     read_handle_(nullptr) {
+   : path_(zipfile), basename_(fs_filename(zipfile.c_str())) {
 }
 
 ZipFilesystem::ZipFile::~ZipFile() {
@@ -63,7 +58,7 @@ void ZipFilesystem::ZipFile::open_for_zip() {
 	close();
 
 	write_handle_ = zipOpen(path_.c_str(), APPEND_STATUS_ADDINZIP);
-	if (!write_handle_) {
+	if (write_handle_ == nullptr) {
 		//  Couldn't open for append, so create new.
 		write_handle_ = zipOpen(path_.c_str(), APPEND_STATUS_CREATE);
 	}
@@ -79,7 +74,7 @@ void ZipFilesystem::ZipFile::open_for_unzip() {
 	close();
 
 	read_handle_ = unzOpen(path_.c_str());
-	if (!read_handle_) {
+	if (read_handle_ == nullptr) {
 		throw FileTypeError("ZipFilesystem::open_for_unzip", path_, "not a .zip file");
 	}
 
@@ -415,7 +410,7 @@ void* ZipFilesystem::load(const std::string& fname, size_t& length) {
 		}
 		if (len < 0) {
 			unzCloseCurrentFile(zip_file_->read_handle());
-			const std::string errormessage = bformat("read error %i", len);
+			const std::string errormessage = format("read error %i", len);
 			throw ZipOperationError("ZipFilesystem::load", fname, zip_file_->path(), errormessage);
 		}
 
@@ -424,7 +419,7 @@ void* ZipFilesystem::load(const std::string& fname, size_t& length) {
 	unzCloseCurrentFile(zip_file_->read_handle());
 
 	void* const result = malloc(totallen + 1);
-	if (!result) {
+	if (result == nullptr) {
 		throw std::bad_alloc();
 	}
 	unzOpenCurrentFile(zip_file_->read_handle());
@@ -469,10 +464,10 @@ void ZipFilesystem::write(const std::string& fname, void const* const data, size
 		break;
 	case ZIP_ERRNO:
 		throw FileError("ZipFilesystem::write", complete_filename,
-		                bformat("in path '%s'', Error", zip_file_->path(), strerror(errno)));
+		                format("in path '%s', Error '%s'", zip_file_->path(), strerror(errno)));
 	default:
 		throw FileError(
-		   "ZipFilesystem::write", complete_filename, bformat("in path '%s'", zip_file_->path()));
+		   "ZipFilesystem::write", complete_filename, format("in path '%s'", zip_file_->path()));
 	}
 
 	zipCloseFileInZip(zip_file_->write_handle());
@@ -519,7 +514,8 @@ StreamWrite* ZipFilesystem::open_stream_write(const std::string& fname) {
 	return new ZipStreamWrite(zip_file_);
 }
 
-void ZipFilesystem::fs_rename(const std::string&, const std::string&) {
+void ZipFilesystem::fs_rename(const std::string& /* old_name */,
+                              const std::string& /* new_name */) {
 	throw wexception("rename inside zip FS is not implemented yet");
 }
 

@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "amazons_wilderness_keepers_tent",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("amazons_building", "Wilderness Keeper’s Tent"),
@@ -18,13 +18,21 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
-   spritesheets = { idle = {
-      hotspot = {34, 38},
-      fps = 5,
-      frames = 10,
-      columns = 5,
-      rows = 2
-   }},
+   spritesheets = {
+      idle = {
+         hotspot = {34, 38},
+         fps = 5,
+         frames = 10,
+         columns = 5,
+         rows = 2
+      },
+      build = {
+         hotspot = {34, 38},
+         frames = 2,
+         columns = 2,
+         rows = 1
+      }
+   },
 
    aihints = {},
 
@@ -35,24 +43,32 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- min. time total:  72.245 +  63.881 = 136.126 sec
+            -- max. time total: 101.045 + 103.481 = 204.526 sec
             "call=breed",
             "call=release",
          },
       },
       breed = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"breeding fish",
+         descname = _("breeding fish"),
          actions = {
+            -- time of worker: 19.745-48.545 sec
+            -- min. time: 19.745 + 52.5 =  72.245 sec
+            -- max. time: 48.545 + 52.5 = 101.045 sec
             "callworker=breed_fish",
             "sleep=duration:52s500ms",
          },
       },
       release = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"releasing game",
+         descname = _("releasing game"),
          actions = {
+            -- time of worker: 11.381-50.981 sec
+            -- min. time: 11.381 + 52.5 =  63.881 sec
+            -- max. time: 50.981 + 52.5 = 103.481 sec
             "callworker=release_game",
             "sleep=duration:52s500ms",
          },

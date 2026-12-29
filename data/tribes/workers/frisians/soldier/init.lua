@@ -1,6 +1,6 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
 -- Quick overview: We use 4 sets of animations here.
 -- The default set (fri_rookie, "rookie") is for soldiers with no helmet and one sword.
@@ -20,7 +20,7 @@ dirname = path.dirname (__file__)
 -- Oh, and by the way, the soldiers' swords are not long enough to touch the opponent if the
 -- hotspot is at the soldier's feet. That's why all battle hotspots are shifted by 3 pixels.
 --
--- The above explanation refers only to frisian soldiers. Other tribes's soldiers
+-- The above explanation refers only to Frisian soldiers. Other tribes's soldiers
 -- may follow other conventions described in their respective init.lua's.
 
 spritesheets = {
@@ -622,7 +622,7 @@ fri_rookie = {
    max_evade = 0,
 }
 
-descriptions:new_soldier_type {
+wl.Descriptions():new_soldier_type {
    name = "frisians_soldier",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext ("frisians_worker", "Soldier"),

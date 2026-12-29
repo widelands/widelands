@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,14 +12,14 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "logic/map_objects/world/critter.h"
 
 #include <cmath>
+#include <cstddef>
 #include <memory>
 
 #include "base/wexception.h"
@@ -77,7 +77,7 @@ Remove this critter
 
 ==============================
 */
-bool Critter::run_remove(Game& game, State& state, const CritterAction&) {
+bool Critter::run_remove(Game& game, State& state, const CritterAction& /* action */) {
 	++state.ivar1;
 	// Bye, bye cruel world
 	schedule_destroy(game);
@@ -95,14 +95,13 @@ bool Critter::run_remove(Game& game, State& state, const CritterAction&) {
 CritterDescr::CritterDescr(const std::string& init_descname,
                            const LuaTable& table,
                            const std::vector<std::string>& attribs)
-   : BobDescr(init_descname, MapObjectType::CRITTER, MapObjectDescr::OwnerType::kWorld, table),
+   : BobDescr(
+        init_descname, MapObjectType::CRITTER, MapObjectDescr::OwnerType::kWorld, table, attribs),
      size_(table.get_int("size")),
      carnivore_(table.has_key("carnivore") && table.get_bool("carnivore")),
-     appetite_(0),
+
      reproduction_rate_(table.get_int("reproduction_rate")) {
 	assign_directional_animation(&walk_anims_, "walk");
-
-	add_attributes(attribs);
 
 	if (size_ < 1 || size_ > 10) {
 		throw GameDataError(
@@ -267,7 +266,7 @@ void Critter::roam_update(Game& game, State& state) {
 	uint32_t idle_time_min = 1000;
 	uint32_t idle_time_rnd = kCritterMaxIdleTime;
 
-	if (state.ivar1) {
+	if (state.ivar1 != 0) {
 		state.ivar1 = 0;
 		// lots of magic numbers for reasonable weighting of various nearby animals
 		uint32_t roaming_dist = 24;
@@ -327,7 +326,7 @@ void Critter::roam_update(Game& game, State& state) {
 
 	std::vector<Critter*> candidates_for_eating;
 	bool can_eat_immovable = false;
-	if (descr().is_herbivore() && get_position().field->get_immovable()) {
+	if (descr().is_herbivore() && (get_position().field->get_immovable() != nullptr)) {
 		for (uint32_t a : descr().food_plants()) {
 			if (get_position().field->get_immovable()->descr().has_attribute(a)) {
 				can_eat_immovable = true;
@@ -341,7 +340,7 @@ void Critter::roam_update(Game& game, State& state) {
 	bool foundme = false;
 	std::vector<Critter*> all_critters_on_field;
 	all_critters_on_field.push_back(this);  // not caught by the following loop
-	for (Bob* b = get_position().field->get_first_bob(); b; b = b->get_next_bob()) {
+	for (Bob* b = get_position().field->get_first_bob(); b != nullptr; b = b->get_next_bob()) {
 		assert(b);
 		if (b == this) {
 			assert(!foundme);
@@ -414,7 +413,7 @@ void Critter::roam_update(Game& game, State& state) {
 				const double weighted_success_chance =
 				   S <= -N ? 0.0 :
 				   S >= N  ? 1.0 :
-                         -(std::log(S * S + 1) - 2 * S * std::atan(S) - kPi * S -
+				             -(std::log(S * S + 1) - 2 * S * std::atan(S) - kPi * S -
                           std::log(N * N + 1) + N * (2 * std::atan(N) - kPi)) /
 				               (2 * N * kPi);
 				molog(game.get_gametime(),
@@ -462,7 +461,7 @@ void Critter::roam_update(Game& game, State& state) {
 		assert(weighted_population >= population_size_2);
 		if ((game.logic_rand() % (reproduction_rate * reproduction_rate)) *
 		       std::exp2(weighted_population - mating_partners - 1) <
-		    reproduction_rate * reproduction_rate * weighted_population) {
+		    static_cast<uint64_t>(reproduction_rate) * reproduction_rate * weighted_population) {
 			molog(game.get_gametime(), "A cute little %s cub :)\n", descr().name().c_str());
 			game.create_critter(get_position(), descr().name());
 		}

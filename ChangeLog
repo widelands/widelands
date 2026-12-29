@@ -1,6 +1,985 @@
 [TOC]
 
-## post-1.0 until [git 5b6e9ba63d4b083015f5c8f7360b96e38f607a04](https://github.com/widelands/widelands/commit/5b6e9ba63d4b083015f5c8f7360b96e38f607a04)
+## Post-1.3.1 until [git d7d7574](https://codeberg.org/wl/widelands/commit/d7d7574f504ae9327ede0b32729fca5d8b457fde)
+
+### Animations, Icons and Overlays
+
+- Build Animations for Frisian Medium Non-Enhanced Productionsites (CB #5306 / GH #6946)
+- Build Animations for Amazon Small and Big Productionsites & Mines (CB #5317 / GH #6957)
+- Pixel-correct Frisian building hotspots (CB #5348 / GH #6989)
+- Fix image icon filepath regressions (CB #5364 / GH #7005)
+
+
+### Sounds and Music
+
+- Added new song Teeming-Waltz (CB #5357 / GH #6998)
+
+
+### Tutorials and Campaigns
+
+
+
+### Scripting
+
+- Lua memory leaks: No references to temporary variables (CB #5179 / GH #6819)
+- Allow using `stable_save.lua` without lunit (CB #5299 / GH #6939)
+- Lua API for Plugin Timers (CB #5325 / GH #6965)
+- Implement `get_soldiers()` and `set_soldiers()` for LuaShip (CB #5351 / GH #6992)
+
+
+### Maps
+
+
+
+### Add-Ons
+
+- Show add-on edit timestamps in add-ons manager (CB #5316 / GH #6956)
+- Fix segfault in new add-on upload (CB #5377 / GH #7018)
+
+
+### Saveloading
+
+
+
+### AI
+
+
+
+### Gameplay
+
+- Diplomacy: Handle duplicated and mirrored actions properly (CB #5312 / GH #6952)
+- Refactor the land phase of naval invasions (CB #5303 / GH #6943)
+
+
+### User Interface
+
+- Max Zoom and Min Zoom shortcuts (CB #4661 / GH #6298)
+- Show fastplace shortcuts in fieldaction tooltip (CB #5307 / GH #6947)
+- Add fleet options button to portdock and waterway windows (CB #5324 / GH #6964)
+- Fix "Continue Playing" button in SPG (CB #5358 / GH #6999)
+- Remove redundant callback (CB #5363 / GH #7004)
+- Fix `Panel::set_border()` not triggering layout recalculation (CB #5370 / GH #7011)
+- Initial (Partial) UI Scaling Support (CB #5365 / GH #7006)
+- Make scrolling in boxes default (CB #5366 / GH #7007)
+
+
+### Internationalization
+
+- `merge_and_push_translations.sh`: Allow updating `release_urls.json` in second stage (CB #5352 / GH #6993)
+- Improvements in english texts (CB #5378 / GH #7019)
+
+
+### Help and Documentation
+
+
+
+### Editor
+
+- Editor Picker Tool (CB #5308 / GH #6948)
+- Sync "fixed height" value in "random height" and "change height" tool window (CB #5380 / GH #7021)
+
+
+### Graphics Engine
+
+- Fix graphics memory leak (CB #5371 / GH #7012)
+
+
+### Networking
+
+
+
+### Build System
+
+- Migrate Launchpad Mirror from Bazaar to Git (CB #5294 / GH #6934)
+- Update revision detection for PPA (CB #5295 / GH #6935)
+- Use asio-1.36.0 in `download_asio.sh` (GH #6921 / CB #5281)
+- `compile.sh`: clarify `-/+w` option (CB #5302 / GH #6942)
+- Set MacOS builds deployment target to 11.0 (CB #5310 / GH #6950)
+- Update and refactoring of cmake files (CB #5262 / GH #6902)
+- Fix few compiler and linker warnings (GH #6963 / CB #5323)
+- Enhance compile.sh options: disabling codecheck and enabling static linking (CB #5263 / GH #6903)
+- Enhance cross-compile-unit optimization for Linux and Windows platforms (CB #5330 / GH #6971)
+- Fix of strip arguments in MSYS2+CLANGARM64 environment (GH #6994 / CB #5353)
+- [ci] Update GitHub Actions to latest major releases (#7013)
+
+
+### Other Issues
+
+- Player commands get cleaned up at exit (CB #5232 / GH #6873)
+- Game Logic Random Seed for Templated Games (CB #5328 / GH #6968)
+- Naval Warfare Testsuite (CB #5321 / GH #6961)
+- AI Content Policy (CB #5342 / GH #6983)
+- Refactor UI Code Directory Structure (CB #5297 / GH #6937)
+
+
+
+## Release 1.3.1
+
+- Fix desync around unsafe use of `std::sort` in `Warehouse::launch_soldier` (CB #5314 / GH #6954)
+- Don't join lobby after cancelling metaserver login dialog (CB #5327 / GH #6967)
+
+
+## Release 1.3
+
+### Animations, Icons and Overlays
+
+- New icon for Frisians tribe (CB #4942 / GH #6582)
+- Fix double shadow of empire mill (GH #6650 / CB #5010)
+- Market graphics for all five tribes (CB #4998 / GH #6638, CB #5005 / GH #6645, CB #5037 / GH #6677)
+- New Frisian campaign character portraits (GH #6885 / CB #5245)
+- Build animations for most Frisian buildings (CB #5254 / GH #6894, CB #5265 / GH #6905)
+
+
+### Sounds and Music
+
+- Added the ability to skip to next music track (CB #4928 / GH #6568)
+- Musicplayer UI (CB #4945 / GH #6585)
+
+
+### Tutorials and Campaigns
+
+- bar02: Adjust check for sentry in 'basic economy' objective (GH #6482 / CB #4844)
+- Fix empire 4 starting bug (GH #6508 / CB #4869)
+- atl01: Don't eat sawdust (GH #6521 / CB #4882)
+- Allow garrison in fri03/fri04 scenario ports (GH #6627 / CB #4987)
+- Forbid markets in all scenarios and tutorials except ToF and tut04 (CB #4988 / GH #6628)
+- Trading Tutorial (CB #4999 / GH #6639, CB #5205 / GH #6846, CB #5216 / GH #6857, CB #5206 / GH #6847, CB #5215 / GH #6856, CB #5250 / GH #6890)
+- Advertise tutorial about trade in tips (CB #5214 / GH #6855)
+- Fix Lua Functions Usage in atl02 (CB #5249 / GH #6889)
+- tut04: Make `wait_for_window_and_tab_or_complain()` function more robust (CB #5252 / GH #6892)
+
+
+### Scripting
+
+- Add Lua function `play_sound` (CB #4791 / GH #6429)
+- New Map Object Program `script=<function>` (CB #4864 / GH #6503)
+- Expose more functions to Lua Dropdown and Listselect API (CB #4848 / GH #6486)
+- Make mapobjects findeable by their name from worker program findobject (CB #4855 / GH #6493)
+- Lua attribute `player.ai_type` (GH #6001 / CB #4412)
+- More functions, properties, and classes for the Lua UI API (GH #6555 / CB #4915)
+- Improvement of the Lua code of some buildings (GH #6730 / CB #5090)
+- Check in tribe loading that buildings don't have more than 3 workareas (CB #5054 / GH #6694)
+- Fix `player.end_result` (CB #5146 / GH #6786)
+- Add trade extensions to Lua interface and testsuite (CB #5140 / GH #6780)
+- Attributes for all map object descriptions (CB #4608 / GH #6269)
+- Add `"descname"` property to `modify_unit()` (CB #5143 / GH #6783)
+- Allow defining custom naming lists per tribe (CB #5042 / GH #6682)
+- Fix Lua doc errors, prevent setting soldiers via `set_workers` and ferries in warehouses (CB #5156 / GH #6796)
+- Lua API: `include()` returns the included script's return value (CB #4553 / GH #6210)
+- Fix global variable requirement in `send_to_all_inboxes` (GH #6865 / CB #5224)
+- Lua Subscribers to signals and notifications (CB #5063 / GH #6703)
+
+
+### Maps
+
+- Remove playername duplicity from Astoria map (CB #4767 / GH #6405)
+- Fix maps requiring "build 22" as minimum version (GH #6693 / CB #5053)
+- New maps 2025 (CB #5138 / GH #6778)
+    - Replaced Europa with AccurateEurope v1.2
+    - Added Amoebae
+    - Added Egyptian Mandala v1.2
+    - Added Forest Valley v2
+    - Added Tasmanian Black War
+    - Added The Islands of the Eight Tribes
+    - Removed Elven Forests
+    - Removed Twinkling Waves
+- Add balancing tag to remaining two official maps (CB #5207 / GH #6848)
+
+
+### Add-Ons
+
+- Allow plugins to define hyperlink targets (CB #4794 / GH #6432)
+- Update add-on i18n for tinygettext (CB #4815 / GH #6453)
+- Allow themes to override the dither edge mask (CB #4814 / GH #6452)
+- Ignore hidden files when uploading add-on (CB #4779 / GH #6417)
+- Make add-on upload more robust against long processing times and show better error messages (CB #4799 / GH #6437)
+- Allow changing ware and worker target quantities and preciousness in `modify_unit` (GH #6451 / CB #4813)
+- Check for illegal filenames in add-on before upload (GH #6495 / CB #4857)
+- Plugins in Main Menu (CB #4748 / GH #6386)
+- Show add-ons alpha server name earlier (CB #4911 / GH #6550)
+- Keyboard shortcuts for add-ons (CB #4889 / GH #6528)
+- Add-Ons Website Maps Integration (CB #4692 / GH #6329)
+- Refactor and speedup add-ons manager rebuild (GH #6580 / CB #4940)
+- Fix crash when uninstalling the only add-on (CB #4981 / GH #6621)
+- Translations for Website Maps (CB #4956 / GH #6596)
+- Fixes to Add-On map selection (CB #5030 / GH #6670)
+- Fix layout error in LaunchGame desyncing add-on hint (CB #5107 / GH #6747)
+- Refactor add-on comments layouting efficiently (CB #5131 / GH #6771)
+- Add note and link about GPLv2+ licensing to in-editor map publishing (CB #5153 / GH #6793)
+- Fix add-ons comment editor layout assertion (CB #5163 / GH #6803)
+- Don't overwrite add-on-defined ware and worker target quantity and preciousness (CB #5244 / GH #6884)
+- Add-Ons manager website maps: Allow unbounded filtering (CB #5255 / GH #6895)
+
+
+### Saveloading
+
+- Productionsite input queue compatibility with notification (GH #6570 / CB #4930)
+- Fix map loading compatibility (CB #4966 / GH #6606)
+- Fix division by zero in buildingdata packet (CB #5012 / GH #6652)
+- Tools for saveloading compatibility testing (CB #4859 / GH #6497)
+
+
+### AI
+
+- Update some buildings' AI hints (GH #6686 / CB #5046)
+- Implement AI response to trade extension proposals (CB #5103 / GH #6743)
+
+
+### Gameplay
+
+- Fix soldier request for expedition ships (CB #4765 / GH #6403)
+- Economic Districts (CB #4708 / GH #6345, CB #5282 / GH #6922)
+- Use silk rather than cloth for fishing nets and bows (CB #4866 / GH #6505)
+- Button to evict builder from construction-/dismantlesites (CB #4551 / GH #6208)
+- Let attacking warship decide battle positions for all participants (CB #5091 / GH #6731)
+- Trading (CB #4781 / GH #6419)
+    - Input Queue Priorities, Capacities, and Pausing (CB #5001 / GH #6641)
+    - Allow trades to run indefinitely (CB #5000 / GH #6640)
+    - Moving Trades (CB #5020 / GH #6660)
+    - Disallow recalling trade carriers underway (CB #5028 / GH #6668)
+    - Properly cancel/retract trades when destroying market (CB #5035 / GH #6675)
+    - Extending Trades (CB #5036 / GH #6676)
+    - Set buildcosts for all tribes’ markets (CB #5041 / GH #6681)
+    - Sanity-check trade batch counts and batch sizes (CB #5129 / GH #6769)
+- Fix assertion thrown by ship expedition (CB #5093 / GH #6733)
+- Adjust Frisian Honey Bread Bakery Dismantle Return Wares (GH #6772 / CB #5132)
+- Using the buildcost of the port defined in the tribe instead of the buildcost of actual portdock for expedition. (CB #5136 / GH #6776)
+- Improve warehouse soldier preference handling (CB #4952 / GH #6592)
+- Fix exception on destroying warehouses with garrisons (CB #5151 / GH #6791)
+- Fix crashes with ships finding no path to the destination (CB #5021 / GH #6661)
+- Fix incrementing `last_detectedportspace_serial_` (CB #5259 / GH #6899)
+
+
+### User Interface
+
+- Prettier long dropout queues (CB #4789 / GH #6427)
+- Add context menus to TextInput and window titlebar (CB #4790 / GH #6428)
+- Message preview archiving enhancements (CB #4735 / GH #6372)
+- Cancel roadbuilding with Esc key (GH #6456 / CB #4818)
+- Ship window improvements (GH #6422 / CB #4784)
+- Dropdown Listselect: horizontal centering of pics (CB #4845 / GH #6483)
+- Make Show/Hide buildings option in game also affect immovables (CB #4861 / GH #6499)
+- Disable objectives button if there are no current objectives (CB #4867 / GH #6506)
+- BuildingStatisticsMenu: fix update spam when minimized (CB #4873 / GH #6512)
+- Listselect: properly clear entry_cache_ (CB #4879 / GH #6518)
+- Listselect: reset/recalculate max_pic_width_ upon clear()/remove() (CB #4846 / GH #6484)
+- Improve census and status lines of warehouses (GH #6576 / CB #4936)
+- BuildingStatisticsMenu: fix mismatched logic of update_building_list() vs init() (GH #6513 / CB #4874)
+- Clear InputQueueDisplay hover marker on mouse-out (CB #4958 / GH #6598)
+- Fix in-game loadsave table selection (CB #4961 / GH #6601)
+- Trim whitespace from map author lists (GH #6646 / CB #5006)
+- Add display selection to graphics options (GH #6342 / CB #4705)
+- Let unique window close itself (CB #5029 / GH #6669)
+- Trading UI in Market windows and Diplomacy window (CB #4781 / GH #6419)
+    - Manage trade offers and proposals in market window (CB #4997 / GH #6637)
+    - Trading boxes layout improvements (CB #5043 / GH #6683)
+    - Add default fastplace binding for markets (CB #5203 / GH #6844)
+    - Market window layout fixes (CB #5253 / GH #6893)
+- Fix rendering issues in ship window pinned note destination dropdown (CB #5160 / GH #6800)
+- UI Pagination Support (GH #6779 / CB #5139)
+
+
+### Internationalization
+
+- Improvement in some english texts and localization (CB #4797 / GH #6435)
+- Update paths for `buildcat.py` (GH #6458 / CB #4820)
+- Fix Textdomains for Launch Game Checkboxes (CB #4824 / GH #6462)
+- Validate environment locale settings (CB #4817 / GH #6455)
+- Don't use whitespace-only translatable string (CB #4943 / GH #6583)
+- Tut02 string fix (CB #4959 / GH #6599)
+- Improvement in some english texts (CB #5018 / GH #6658)
+- Atlantean campaign spelling: Standardize 'Lutas’' to 'Lutas’s' (CB #5055 / GH #6695)
+- Allow separate translation of multiscreen option texts (CB #5101 / GH #6741)
+- Speed up updating translation statistics (CB #5007 / GH #6647)
+- Transifex String Fixes (CB #5130 / GH #6770)
+- Correctly ignore changes of `data/i18n/translation_stats.conf` (GH #6878 / CB #5236)
+- Fix localization markup in some translatable strings (CB #5279 / GH #6919)
+- Allow separate translations for all players and all items (CB #5247 / GH #6887)
+
+
+### Help and Documentation
+
+- Update performance helptext for comparable buildings between tribes, medium sites (GH #6460 / CB #4822)
+- Misc documentation fixes (GH #6540 / CB #4901)
+- Documentation fix and examples for `modify_unit` (CB #4932 / GH #6571)
+- Documentation fixes for `lua_global` (CB #4920 / GH #6560)
+- Encyclopedia: Show Experience chain for all workers in the chain (CB #4951 / GH #6591)
+- Update performance helptext for comparable buildings between tribes, big sites (CB #4947 / GH #6587)
+- Update performance helptext for farm-like buildings (CB #4725 / GH #6362)
+- Encyclopedia: Retrieve soldier training attribute level indicator icons via Lua (CB #5145 / GH #6785)
+- Update performance helptext for rest of missing buildings (CB #5040 / GH #6680)
+- Remove parentheses in doc about add-ons (CB #5218 / GH #6859)
+- README fixes (CB #5264 / GH #6904)
+
+
+### Editor
+
+- Fix regression: immovables show/hide in editor (CB #4870 / GH #6509)
+- Editor Show/Hide option to draw ocean overlays (CB #4821 / GH #6459)
+- Add height heat map mode to editor (CB #4410 / GH #5994)
+
+
+### Graphics Engine
+
+- Show splash screen earlier and reintroduce intro music (GH #6412 / CB #4773)
+- Remove hardcoded window border sizes (CB #4778 / GH #6416)
+- Fix format strings in gl/initialize.cc (CB #4880 / GH #6519)
+- Update window borders on theme change (CB #4885 / GH #6524)
+- Use an algorithmically generated palette for ocean colours (CB #4904 / GH #6543)
+- Fix pixel coordinate clamping in minimap (CB #4980 / GH #6620)
+
+
+### Networking
+
+- Update asio interfaces (GH #6665 / CB #5025)
+- Increase add-ons networking timeout (GH #6692 / CB #5052)
+
+
+### Build System
+
+- Fix possibility of random failure in template test (CB #4757 / GH #6395)
+- Update vcpkg for sdl2-mixer 2.8.0 (CB #4768 / GH #6406)
+- Clear misc clang-tidy-16 checks (GH #6420 / CB #4782)
+- Replace gettext with tinygettext (CB #4772 / GH #6411)
+- Update i18n.yaml for node.js 20 (CB #4834 / GH #6472)
+- Fix new compiler warning on clang-18 (CB #4827 / GH #6465)
+- Visible option of RelWithDebInfo build type (CB #4903 / GH #6542)
+- Regression test improvements (CB #4876 / GH #6515)
+- Temporary windows build fix (CB #4924 / GH #6564)
+- Mingw dependencies pin architecture (CB #4925 / GH #6565)
+- Add new modplug dependency to sdl2 mixer (GH #6573 / CB #4933)
+- Retry hdiutil with any error code (CB #4927 / GH #6567)
+- Use all workarounds for hdiutil errors from actions/runner-images#7522 (GH #6574 / CB #4934)
+- Compiler fixes for clang-19 (GH #6546 / CB #4907)
+- Preserve debug symbols in windows debug builds (GH #6563 / CB #4923)
+- Cleanup `check_vcpkg.yaml`, remove option `CMAKE_BUILD_TYPE`, ... (GH #6317 / CB #4680)
+- Workflow fixes (CB #4955 / GH #6595)
+- Use stable version of sphinx for building documentation (CB #4962 / GH #6602)
+- Set CMake policies CMP0177 and CMP0153 (CB #4965 / GH #6605)
+- Directly include cstring in machdep.h (CB #4978 / GH #6618) (CB #4979 / GH #6619)
+- install-dependencies.sh: Don't error on MacOS when all dependencies already installed. (CB #4983 / GH #6623)
+- Remove rav1e dependency for mingw32 (CB #4986 / GH #6626)
+- Update mingw sdl-mixer dependencies (CB #5039 / GH #6679)
+- Mask Eris `main()` to fix windows builds (CB #5050 / GH #6690)
+- Compile C-only libraries with c11 standard (GH #6698 / CB #5058)
+- Test checks for correct window (CB #5094 / GH #6734)
+- Fix an unused variable warning
+- Fixed linking problem under Windows for fprintf (CB #5102 / GH #6742)
+- `check_vcpkg.yaml`: refresh `vcpkg_ref` cache on every run (CB #4957 / GH #6597)
+- CMake: Added rule to use ccache by default if installed (CB #5031 / GH #6671)
+- Fix windows builds ICU dependency (CB #5141 / GH #6781)
+- Testsuite: download tests in separate step (CB #5147 / GH #6787)
+- Update list of files to check in build workflow (CB #5149 / GH #6789)
+- Test: all tribes, remove test of foreign buildings from there (CB #5157 / GH #6797)
+- Test battle (CB #5159 / GH #6799)
+- Workflow testsuite reports memory leak (CB #5165 / GH #6805)
+- Regression test: Improve LSan report (CB #5166 / GH #6806)
+- Test for aborting expedition after selecting a destination (CB #5164 / GH #6804)
+- Workflow testsuite: optimize xvfb (CB #5213 / GH #6854)
+- Doc and test for `set_wares()`, `set_workers()`, ... do to others (CB #5209 / GH #6850)
+- Test: `stable_save` with lunit warns (CB #5220 / GH #6860)
+- "Modernise" appdata.xml → metainfo.xml (CB #5161 / GH #6801)
+- Optimize `utils/build_deps.py` (CB #5228 / GH #6869)
+- Update debian packaging filepath appdata → metainfo
+- Optimize `utils/find_unused_includes.py` (CB #5229 / GH #6870)
+- Fix development version date generation in `update_metainfo.py` (CB #5233 / GH #6874)
+- PPA: Do not require license file to equal system-wide one (debian bug 1106308)
+- Testsuite skip irrelevant testruns (CB #4677 / GH #6314)
+- Testsuite: `check_error` checks exception type (CB #5231 / GH #6872)
+- Test editor tests once (CB #5148 / GH #6788)
+- Revert enabling LSAN reports until the release (CB #5261 / GH #6901)
+- Update vcpkg cache workflow: Fix storing the reference (CB #5256 / GH #6896)
+- Add macOS15 intel builds (GH #6908 / CB #5268)
+- Remove glbinding from MSYS2 dependency list (GH #6914 / CB #5274)
+- Windows ARM support with MSYS2 (CB #5271 / GH #6911)
+- Drop CI builds for MacOS 13 as it has been dropped by GH Actions (GH #6925 / CB #5285)
+- Workaround for MSVC optimizer bug in the RelWithDebInfo builds (CB #5284 / GH #6924)
+
+
+### Other Issues
+
+- Strip authors from commit messages in dev-release (CB #4762 / GH #6400)
+- Fix use of `push_back()` / `at()=` in preallocated vectors (GH #6464 / CB #4826)
+- Refactor and disallow type conversion operators (GH #6373 / CB #4736)
+- Make some rawstring in codecheck rules (CB #4828 / GH #6466)
+- Remove checking and pinning msvc toolset version in the CI (CB #4858 / GH #6496)
+- Flag: fix `nr_of_roads()` (GH #6514 / CB #4875)
+- Include missing `<cstdint>` (CB #4883 / GH #6522)
+- Remove misplaced, obsolete comment from warehouse.h (GH #6529 / CB #4890)
+- BaseListselect::draw() - code gardening (CB #4847 / GH #6485)
+- Decomission Listselect<Entry&> (CB #4895 / GH #6534)
+- Update compiler versions in CI (CB #4908 / GH #6547)
+- Temporary fix for macos CI builds (CB #4912 / GH #6552)
+- Update macOS versions in the CI (CB #4809 / GH #6447)
+- Split LuaMap into smaller files (GH #6431 / CB #4793)
+- Split LuaUi into smaller files (CB #4946 / GH #6586)
+- Revert clang-tidy CI to Ubuntu 22.04 with clang-tidy-14 (GH #6603 / CB #4963)
+- Run Launchpad mirror CI under 22.04 again
+- Split PlayerCommand into smaller files (CB #4786 / GH #6424)
+- Splitup worker tasks and programs (GH #6589 / CB #4949)
+- Make serial counters for `Economy` and `DetectedPortSpace` properties of `Game` (GH #6611 / CB #4971)
+- Fix or categorize new checks in clang-tidy-19 (CB #5011 / GH #6651)
+- Remove duplicate clang-tidy checks (CB #5014 / GH #6654)
+- Bump AppImage and compiler targets in the CI to Ubuntu Jammy (GH #6673 / CB #5033, CB #5034 / GH #6674)
+- Fix error format string in ZipFilesystem (GH #6736 / CB #5096)
+- Use 32-bit integer for trade batch counts (CB #5027 / GH #6667)
+- Utils: lua style checker, ignore config and fix SyntaxWarning (CB #5221 / GH #6862)
+- Threading and locking fixes (CB #5251 / GH #6891)
+- Don't use the setup-python workflow action (CB #5269 / GH #6909)
+
+
+## Release 1.2.1
+
+- Skip invalid map files in editor Load/Save map window (CB #4795 / GH #6433)
+- Fix memory leaks in main menu Watch Last Replay (CB #4788 / GH #6426)
+- Game setup: Unselect incompatible starting conditions when changing win condition (CB #4777 / GH #6415)
+- Add thread identifier to crash reports (CB #4801 / GH #6439)
+- Check for invalid combination before calling DefaultAI::expedition_management() (CB #4800 / GH #6438)
+- Territorial Lua error fix (CB #4805 / GH #6443)
+- Remove AV1 decoder dependency in mingw-64 (CB #4837 / GH #6474)
+- Patches to support netbsd-pkgsrc (CB #4851 / GH #6489)
+- Keep vcpkg_ref in a repository variable instead of a file (CB #4860 / GH #6498)
+- vcpkg workflow fix for v1.2.1
+- Fix RelWithDebInfo build type (CB #4854 / GH #6492)
+- Fix out-of-bounds memory access when using `--editor` without filename (CB #4894 / GH #6533)
+- MacOS and other CI improvements (CB #4899 / GH #6538)
+- Temporary fixes for MinGW and MacOS CI builds
+- Fix for GH#6444 using mac dylibbundler to packe the .app Bundle (CB #4910 / GH #6549)
+- Re-add gettext ubuntu package
+- Update translations for v1.2.1 (CB #4916 / GH #6556)
+- Replace MD5 checksumming code with `libmd` (CB #4831 / GH #6469)
+- Fix LaunchMPG map seafaring check for naval warfare (CB #4918 / GH #6558)
+- Fix anchored ship trying to swim towards buffer-underflow (CB #4921 / GH #6561)
+- Fix desync in Discovery/New World starting conditions (CB #4926 / GH #6566)
+
+
+## Release 1.2
+
+### Animations, Icons and Overlays
+
+- Remove leftover individual animation frames of buildings (#5269)
+- Upscaled editor splash image (#5634)
+- Move empty sign on Atlantean mines to make it visible when status labels are shown (#5642)
+- Redesigned Amazon frontiers and flags with more visible playercolour (#5714)
+- Updated Frisian Campaign Portraits (#5737)
+- Add high resolution images for Empire ship (#5950)
+- More playercolour for amazon ship (#6109)
+- Add high resolution images for most tribe immovables (#6137)
+- High resolution images of basic wares from blender models (CB #4576 / GH #6235)
+- Bigger `menu.png` for Amazon ship (#6143)
+- Optimize images with PNGQuant (CB #4754 / GH #6392)
+
+
+### Tutorials and Campaigns
+
+- Minor tweaks in emp03 to reflect user comments in #5478 (#5648)
+- Fri05 (#5712)
+- Scenario "Island hopping" fix (#5746)
+- Carry over ship names in Atlantean campaign (#5781)
+- Tutorial 01 fixes (#5909)
+- Fix Food Production objective in first atlantean campaign (#6081)
+- Fix changed tab name in encyclopedia tutorial (CB #4707 / GH #6344)
+- Fix building window name and translation regressions in emp04 and tut01 (GH #6380 / CB #4743)
+- Make open building window checks in campaigns saveloading resistant and other campaign fixes (CB #4747 / GH #6385)
+- Campaign consistency fixes (CB #4755 / GH #6393)
+
+
+### Scripting
+
+- Limit `set_soldiers` to 10000 soldiers (#5568)
+- Add function `LuaMap::wrap_field` with wraparound (#5739)
+- Using helper functions in performance texts. (#5773)
+- Make Amazon treetop sentry placeable by scripts (#5821)
+- Optimize `LuaField` garbage collecting efficiency (#5839)
+- Validate that all tribes possess all special animations (#5862)
+- Fix constructionsite former buildings in Lua `place_building` (#5857)
+- Add "all" to `player:get_buildings()` and `player:get_constructionsites()` (#5988)
+- Cleanup: variable `dirname` is local in all lua files (#5986)
+- Lua scripts can use `wl.Descriptions().building_descriptions` (#5993)
+- Move `lunit.lua` in `test/scripting/` (#5996)
+- Add new building type market to `is_building()` (#6015)
+- Fix upcasting map object descriptions to Lua (#5997)
+- Misc API Enhancements (#5975)
+    - Write map tags array in `wl_map_info`
+    - Add function `LuaWorker::evict`
+    - Add property `LuaMapObject.exists`
+    - Expose worker buildcost to `modify_unit`
+- UI Plugins (#5872, CB #4420 / GH #6030)
+- Lua UI API Extensions (#5933)
+    - Read+Write access to most properties of all kinds of UI elements at runtime
+    - Add support for checkboxes, radio groups, unique windows, spinboxes, sliders (all three flavours), progress bars, editboxes and multiline editboxes
+- Cleanup: Deduplicate index variables in Lua `get_x_descriptions` (#6026)
+- Cleanup: Remove last uses of deprecated `tribe.carrier2` and `tribe.carrier` (#6025)
+- Win condition artifacts minor fix (#6042)
+- Implement `walk=<direction>` in worker programs (CB #4467 / GH #6149)
+- Pass correct parameter to lua_typename() (CB #4646 / GH #6282)
+- Add Lua APIs for Missing Bob Types (#6125): `PinnedNote`, `NavalInvasionBase`, `ShipFleetYardInterface`, `FerryFleetYardInterface`
+- Clarify use of spinbox parameters from Lua (CB #4734 / GH #6371)
+- Fix icons on dropdowns in Lua API (CB #4742 / GH #6379)
+
+
+### Maps
+
+- Map Required Widelands Version Check (#5884)
+- Add a building plot to unusable port island on Calvisson (#6084)
+- Remove unwinnable-with-autocrat hint from map Crossing The Horizon
+
+
+### Add-Ons
+
+- Allow themes to replace arbitrary UI images (#5734)
+- Allow starting new game with additional world add-ons (#5718)
+- Enable World Add-Ons in Random Matches & Maps (#5753)
+- Make richtext.lua styleable and allow partial theme addons (#5748)
+- Make `modify_unit` index lookup load-order-safe (#5871)
+- Disallow add-ons which are incompatible with the current Widelands version (#5879)
+- Fix add-ons admin dialog Enter key handling (#5763)
+- Turn unguaranteed add-on dependency check assert into a conditional (#5829)
+- Add-Ons Packager: Compute Minimum Widelands Version For Maps (#5905)
+- Do not hide Add-On comment text during layout (#6032)
+- Fix false positives in add-ons packager change detection (#6033)
+- Add missing `richtext_escape` for add-ons error message (#6049)
+- Don't require World add-ons to be globally enabled for dependent Maps add-ons (#6057)
+
+
+### Saveloading
+
+- Allow loading another replay in replay mode (#5611)
+- Fix saving game with new name (#5639)
+- Replays: Single-File, Optional Writing, Autodeleting (#5645)
+- Fix Filesystem Errors from ReplayWriter (#5724)
+- Save only used terrains in terrain packet (#5803)
+- Fix Shipyard/PortDock/FleetInterface Load Order Regression (#5928)
+- Building Stats Menu checks if saveloaded selection is still available (#6050)
+- Settlers2/RTTR Map Loading Fixes (#6054)
+    - Support RTTR Maps
+    - Fixes for stones placement
+    - Allow up to 8 players
+    - More useful error messages for invalid maps
+- Fix `PlayerMessageCommand` Saveloading (#6097)
+- Fix double cleanup for direct loading of invalid replay (#6098)
+- Reinitialize forester cache when reloading (#6105)
+- Do not save partially initialized window (GH #6223 / CB #4564)
+- Save and load garrison settings (#5983)
+- Remove v1.0 compatibility code (CB #4615 / GH #6276)
+- Allow loading last savegame/replay/edited map from the command line (CB #4470 / GH #6153)
+- Remove invalid NavalInvasionBase cleanup assert (CB #4723 / GH #6360)
+
+
+### AI
+
+- Small AI Fixes (#5683)
+- AI Diplomacy (#5774)
+- Make AI supplycheck non recursive and more efficient (#5866)
+- Navalwarfare AI (CB #4441 / GH #6083)
+- Fix integer overflow in AI ship utilisation calculation (CB #4713 / GH #6350)
+- Make AI set port garrison according to soldier availability (GH #6351 / CB #4714)
+
+
+### Gameplay
+
+- Configurable Win Condition Duration (#5380)
+- Seed random number generator before starting new game (#5608)
+- Fix trainingsites' definition of when a soldier is present (#5640)
+- Fix portspace detection (#5647)
+- Cancel battles when players negotiate truce (#5665)
+- Allow letting individual productionsites produce indefinitely (#4961)
+- Naming Warehouses and Ships (#5703)
+- Forbid soldiers leaving buildings through the wall (#5728)
+- Make "Fogless" a Game Setting (#5733)
+- Fix sleep times in production buildings (#5778)
+- Fix player end status handling (#5826)
+- Refactor Game Configuration Flags (#5863)
+- Link ship/ferry yards to fleets and produce ships/ferries as needed (#5912)
+- Fix wild pointer dereference during ship removal (#5966)
+- Win condition Wood Gnome can have several winners (#5952)
+- Count trees for start conditions like Poor Hamlet (#5964)
+- Clean up legacy resource handling code (#6000)
+- Cleanup failed game state before entering menu after game error (#6004)
+- Free Unsent PlayerCommands on Cleanup (#6011)
+- Well-defined shipyards collaboration (#6070): When a shipyard has multiple shipconstructionsites nearby, then on each working cycle a random site to work on is picked.
+- Custom Ship & Warehouse Naming Lists (#6056)
+- Add mutex locks for economy creation/deletion (#6091)
+- Safeguard pathfinding with a mutex (#6104)
+- Emergency saving enhancements (#6108)
+    - Emergency saves from network games are now saved as network savegames instead of singleplayer savegames.
+    - During the emergency save, show a game saving progress screen like for manual saves.
+- More consistent worker eviction (#6136)
+- Further enhancements for ship construction (#6129)
+- Add quartz to the Amazon economy (CB #4512 / GH #6170)
+- Amazon starting conditions: Fix input quantities in stone workshop (GH #6178 / CB #4520)
+- Cancel battles only when players negotiate real truce (CB #4574 / GH #6233)
+- Fix evicting of secondary workers (CB #4657 / GH #6294)
+- Increase amount of coal in Amazon starting conditions (CB #4681 / GH #6318)
+- Make Amazons poor hamlet more forgiving with tools (CB #4554 / GH #6211)
+- Naval warfare baseplate implementation
+- Naval Warfare: Healing (#5795)
+- Naval Warfare: Onboard Soldiers Attack Bonus  (#5796)
+- Naval Warfare: Invasion Strategy (#5847)
+- Naval Warfare: Coastal Invasion (#5859)
+- Naval Warfare: Invasion Enhancements (#5869)
+- Naval Warfare: Better Invasion End Detection (#5887)
+- Naval Warfare: Make detected portspaces addressable for expeditions (#5929)
+- Garrisons for Warehouses and Warships (#5930)
+- Position attacking warships 2 nodes west of the defender (#5947)
+- Fix Warship Soldiers Capacity & Requesting Issues (#5953)
+- Fix stacking order of new ship battles (#5962)
+- Make `Game::random_location()` Normalize Coords (#5976)
+- Don't detect portspace under own port (#5974)
+- Fail safely when ship destination dock is unreachable (#5972)
+- Fix soldier request deletion when ship is destroyed (#5989)
+- Forbid soldiers boarding ships on high sea (#6006)
+- Update expedition swimmable directions on every field (#6018)
+- Forbid ships from sailing through too-narrow straits (#6013)
+- Reroute ships on the way to port-under-construction upon port completion (#6045)
+- Misc Naval Warfare Segfault/Assert Fixes (#6066)
+    - Fix assert failure during soldier swapping on a warship with maximal soldier capacity
+    - Transport ships skip updating warship soldier requests and kickouts
+- Make `SoldierList` robust against map object removal (#6087)
+- Make AttackPanel/Window robust against object deletion (#6123)
+- Fix naval battle stacking in complex situations (#6071)
+- Stop ship battles when ship is destroyed (#6099)
+- Garrisoned soldiers shouldn't count towards economy target (#6086)
+- Invasion soldiers conquer portspace for the duration of the invasion (#6115)
+- Warships don't detect own ports as portspaces (#6088)
+- Guard against invalid ship battle situations (#6140)
+- Track warship soldier requests (#6122)
+- Initialise `Game::naval_warfare_allowed_` as `false` (CB #4749 / GH #6387)
+- Fix replay desync with timed win conditions
+
+
+### User Interface
+
+- Default select the first worker to kick from a production site (#5515)
+- Do not cut filename extension for directories (#5623)
+- Consume every keydown event in editbox (#5626)
+- Show name and experience type of missing workers (#5432)
+- Delete selected text on text input (#5633)
+- Show coming and absent soldiers in building soldier list (#5437)
+- Draw Actual Game Speed (#5621)
+- Make diplomacy window available to spectators (#5609)
+- Fix cursor flashing (#5674)
+- Redesign Diplomacy Accept/Reject/Retract UI (#5670)
+    - Allow retracting your own pending invitations and join requests.
+    - Join requests may be approved or rejected by any member of the team, not just the player the request was made to.
+    - Removed the confirmation popup and instead added the buttons to the diplomacy window.
+    - Prompt for confirmation before resigning.
+- Quick Navigation GUI (#5487)
+- UI Elements Fixes And Tweaks (#5668)
+     - Allow using PageUp/PageDown and Ctrl+scroll in sliders and spinboxes to change the value faster
+     - Make sure that no slider nor spinbox can wrap around due to integer overflow
+     - Add missing changed() call in spinbox when value is set to min/max (fixes warning update in Editor/Map Options/Ferry Range)
+     - Decrease width of big step buttons of spinboxes (should help dealing with #5631)
+     - Fix updating slider position when min/max is changed (affected attack window)
+     - Add "Click to sort/reverse" to table header tooltips (requested by @frankystone for map selection)
+     - Reset sorting order when user changes column to sort by
+     - Handle big step in inputqueue
+     - Allow using Shift + arrow keys in priority slider to set all input priorities at once
+     - Stabilize selection end in editbox (fixes #5676)
+     - Handle big step in soldier capacity settings
+     - Converted all users of `get_keyboard_change()` to handle big step, remove `enable_big_step` option
+- Add shortcut keys for all menu items (#5705)
+     - add shortcut to statistics button tooltip in interactive_spectator.cc
+     - unify Load and Save hotkeys
+     - change some editor tool hotkeys and make all tools use Shift modifier
+     - editor new map window: create new map when terrain is doubleclicked
+     - editor: remove Alt modifier for third tool function (old TODO item)
+     - editor: ask for exit confirmation even if map is not modified (still skip on Ctrl+click)
+     - ask for exit confirmation in main menu (can be skipped by Ctrl+clicking)
+- Worker and Soldier Statistics Tweaks (#5607)
+    - Fix incorrect genstats labels font colour
+    - Add statistics about civil buildings defeated
+    - Workers without buildcost and soldiers now don't count for the workers graph
+    - Refactored military graph calculation
+    - Show total number of soldiers in soldier stats window
+- Pinned Notes (#5569)
+- Show flags preview in road building mode when Ctrl is held (#5557)
+- Fix SoldierList off-by-one buffer overflow (#5726)
+- Trigger `closed` signal when closing unique window (#5731)
+- Add tooltips to ItemWaresDisplay and fix icons alignment (#5729)
+- Fix heap-use-after-free in `BuildingWindow::init` (#5720)
+- Keep player colours if unchanged when changing slot (#5719)
+- Fix hang on building window warp (#5747)
+- Add Go To Road button to fieldaction roadbuild window (#5732)
+- Fix crash when dialog opens while dragging map (#5752)
+- Make Info Panel a Snap Target & Remove "Snap Only When Overlapping" Option (#5566)
+- Merge Add-On Dirnames in Map Select UIs (#5766)
+- Disable fastclick during game loading (#5780)
+- Fix collapsing input queues and other window handling fixes and enhancements (#5785)
+- Fix window Z ordering priorities (#5812)
+- Fix segfault in Panel::move_to_top() (#5824)
+- Sorting maps by size sorts by number of fields (#5842)
+- Integrate EditBox and MultilineEditbox with the primary selection buffer (#5835)
+- Watch window fixes and tweaks (#5820)
+- Improve landmark behaviour when game main window is resized (#5825)
+- Darken background behind modal windows (#5867)
+- Fix Window::move_out_of_the_way() (#5841)
+- Refine game error handling (#5735)
+- Fix modality and threading issues around `StoryMessageBox` (#5897)
+- More Editbox Accessibility (#5873): Handle double-click, triple-click, Ctrl+Backspace, Ctrl+Delete
+- Minimap Improvements (#5876)
+    - Highlight traffic jams
+    - Highlight attacks
+    - Show artifacts in editor
+    - Fix contrasts between layers
+- Make Main Menu Dropdown Entries a Bigger Click Target (#5902)
+- Unify `EditBox` and `MultilineEditbox` (#5900)
+- Layout ship window before setting fastclick target (#5942)
+- Fix regression in `EditBox::scroll_cursor_into_view` (#5946)
+- Fix Segfault in `FieldActionWindow` (#5982)
+- Revert preventing `move_inside_parent()` to move `UniqueWindow`s with saved position (#5995)
+- Name All UI Elements (#5963)
+- Remove hardcoded panel sizes in launch game window (#6016)
+- Do not layout invisible box items (#6035). Resolves game setup UI regressions.
+- Fix `Window::move_inside_parent` bottom docking (#6055)
+- Options Window Cleanup (#6059)
+    - Remove mouse grab option
+    - Make syncstream writing a command-line-only option
+    - Redesign sound options layout
+    - Fix layouting for checkboxes and translation stats text
+- User Inactivity Detection (#6048)
+    - Autosaves are skipped if the user has not been active since the last autosave,
+      or if gametime progressed by less than half of the autosave interval. Autosaves can also happen during pauses.
+      This behaviour can be toggled via an option (default: on).
+    - If the user is inactive for a configurable time span (default: disabled), the game is automatically set to paused.
+- Fix racecondition segfault when opening building window (#6065)
+- Fix editbox horizontal scrolling mouse clicks regression (#6060)
+- Fix LaunchMPG Layouting Segfault (#6079)
+- Fix more box regressions (#6101)
+    - Fix input queue priority indicators positions
+    - Fix LaunchMPG client box scrolling
+- Draw system clock also in main menu (#6103)
+- Debugconsole and input history improvements (#5944)
+- Allow saving favourite colours in colour chooser (#6124)
+- Remember more settings in stock/unique window (#6128)
+- Fix selection cursor setting after picking custom starting position (#6082, #6152)
+- Different overlay image for valid custom starting positions (#6148)
+- Refactor `WaresDisplay` ware list handling (#6144)
+- Fix comment box overflow (CB #4499 / GH #6157)
+- Do not handle_mousein in ware display (CB #4501 / GH #6159)
+- Fix heap-use-after-free in message preview drawing (CB #4511 / GH #6169)
+- Game title box (GH #6172 / CB #4514)
+- Add zero check for division in textinput (GH #6218 / CB #4559)
+- Fix duplicated richtext wrapping in messagebox (CB #4587 / GH #6246)
+- Ask for more information when reporting crashes (CB #4592 / GH #6252)
+- Fix end status text sorting in game summary window (CB #4539 / GH #6197)
+- Fix size assert for very large panels (CB #4652 / GH #6289)
+- Refactor technical info box to handle long lines better (CB #4662 / GH #6299)
+- Allow sending expeditions and warships to specific ports, ships, and notes (#5786)
+- Send message when ship arrives at player-specified destination (#5832)
+- Naval Warfare: Attack UI Refactoring (#5885)
+- Naval Warfare: Attack Anything in Range (#5908)
+- Naval Warfare: Show fleet strength in general statistics (#5926)
+- Disambiguate selectable ship click targets (#5938)
+- Don't refresh inexistent soldier box in warehouse csite window (#5968)
+- Forbid spectators setting ship destination (#6010)
+- Redesign ship healthbar/bonus rendering to fix overflow-hang (#6039)
+- Warship soldier capacity setting enhancements (#6044)
+    - Allow changing soldier capacity and preference while refitting to warship.
+    - Turn "click soldier to send away" info texts into tooltips to make windows narrower.
+- Forbid changing soldier capacity in replays (#6053)
+- Misc sea-fighting-related UI tweaks (#6142)
+    - The attack window now uses bigger icons for ships to display the health bar properly, and also draws ship icons as background.
+    - Clicking and dragging on an empty part of the soldier list drags the window now.
+    - The ship window shows the warship's health.
+    - Fixes the bug with filtering the ship destination dropdown.
+    - Sinking ships show their status text as "Sinking" and their health as zero.
+    - Added an assert so if a very weird, very rare GL race condition is encountered in a debug build we might get a helpful backtrace of all threads.
+- Make naval warfare a game flag, disabled by default (CB #4547 / GH #6205)
+- Don't send "known portspace" messages for ship underway to destination (CB #4655 / GH #6292)
+- Show total number of ships in seafaring stats menu (CB #4685 / GH #6322)
+- Fix duplicated setting name for replay shortcuts (CB #4721 / GH #6358)
+- Fix deadlock in mutex responsiveness code (CB #4726 / GH #6363)
+- Use unique names for map object windows (CB #4737 / GH #6374)
+- Speed up Wares Display Drawing (GH #6382 / CB #4744)
+
+
+### Internationalization
+
+- String Fixes (#5710, #5782, #5999, CB #4697 / GH #6334)
+- Capitalisation of tribe names (#5910, #5913, #5916)
+- Keep PO and POT files in sync in translations updates (#6027)
+- Translations update CI: Commit pure translations separately (#6064)
+- Make spinbox current value and change-by value translatable separately (CB #4612 / GH #6273)
+- Don't assemble partial string for detected portspace tooltip (CB #4718 / GH #6355)
+- Turn confusing translators comment into helpful (CB #4728 / GH #6364)
+
+
+### Help and Documentation
+
+- Encyclopedia Hyperlinks (#5533)
+- Fix buildings help button (#5661)
+- Explain clearer what an economy is (#5630)
+- Trainingsite encyclopedia enhancements (#5673)
+- Further fixes of economy gametips (#5711)
+- Fix performance text in encyclopedia and sleep times in production buildings where the workers need some experience (#5768)
+- Update keyboard controls help and generate it semi-automatically (#5717)
+- Follow links in building help window (#6003)
+- Helptexts about roads blocking shorelines for workers (#6014)
+- Update performance helptext for buildings producing more wares (#5861)
+- Some documentation rephrasings (#6041)
+- Documentation: attribute name with underline (and not space) (CB #4536 / GH #6194)
+- Doc Lua API: current examples for get_build_id() (GH #6209 / CB #4552)
+- Update performance helptext for comparable buildings between tribes, small sites (GH #6068 / CB #4435)
+- Fix documentation for workers (GH #6244 / CB #4585)
+- Doc for lua function update_toolbar() matches code (CB #4594 / GH #6254)
+- Extend documentation about attributes of units (GH #6195 / CB #4537)
+- Documentation: place_road() needs a flag, not a field (GH #6262 / CB #4601)
+- Fix documentation of the objectives lua interface (CB #4613 / GH #6274)
+- Lua doc: explain `wl.Game().real_speed` a bit better (CB #4665 / GH #6302)
+- Lua styles documentation (CB #4704 / GH #6341)
+- Add images to theme documentation for fonts and buttons (CB #4695 / GH #6332)
+- Lua doc about playernumber fixed (CB #4535 / GH #6193)
+- Turn function mentions into links in richtext.lua examples section (CB #4738 / GH #6375)
+
+
+### Editor
+
+- Explain waterway setting in Editor Map Options and add toolips to all map tags (#5653)
+- Map Generator Add-Ons & Map Generating Dialog Accessibility Tweaks (#5537)
+- Editor: Show Starting Positions on Minimap (#5704)
+- Fix segfault in multiselect editor tools (#5708)
+- 3-Click Map Publishing as Add-On Inside the Editor (#5635)
+- Fix Editor Add-Ons Postloading (#5783)
+- Editor immovables menu: Added size to tooltip (#5849)
+- Editor Automatic Tree Placement Tool (#5848)
+- Fix editor painting mode regression (#5856)
+- Z-Order Map Options Window Above Save Map Window (#5956)
+- Editor Tool Random Gap (#5864)
+- Select info tool after opening history window (#6002)
+- Sanitize suggested teams lineups (CB #4673 / GH #6310)
+
+
+### Graphics Engine
+
+- Show chat with customized player colours (#5671)
+- Indicate soldier preference in milsite stats string (#5730)
+- Fix map pixel to triangle computation regression (#5740)
+- Work around `glewInit` crash on Wayland (#5784)
+- Fix undefined `GLEW_ERROR_NO_GLX_DISPLAY` (#5804)
+- Replace directory with animation_directory in animations (#5519)
+- Linkify URLs in Rendered Text (#5870)
+- Scalable Buildhelp Overlays (#5868)
+- Implement padding numbers with digit width space UTF-8 characters (#5883)
+- Remove superfluous `SDL_GetModState()` calls (#5945)
+- Allow lookup of richtext inline images without specifying scale suffix (#5935)
+- Continuous Bob Animations (#5954)
+- Force all textures to 32bit for Mesa 23.x (#6072)
+- Correct float-int type mismatch in fragment shader's alpha calculation (CB #4586 / GH #6245)
+
+
+### Networking
+
+- Networking log output and formatting usage cleanups (#5560)
+- Prevent spectating host from changing game speed (#5604)
+- Show enabled game-relevant add-ons before hosting (#5599)
+- Disambiguate temporary savegame for multiple LAN games (#5875)
+- Show error message immediately when host leaves metaserver game (#6012)
+- Game client win condition duration bugfixes (#6073): The duration spinbox is disabled for the gameclient, and an update from the host triggers no `changed()` signals on the client.
+- Fix chat player color indices if some players are not in the game (#6069)
+- Fail gracefully in LAN setup when network access restricted (#6076)
+- Fix custom naming lists for spectators (#6107)
+- Game Chat Accessibility Tweaks (#6127)
+- Sanitize network game player names more thoroughly (#6132)
+- Fix calling emergency save from GameHost::disconnect_client() (CB #4597 / GH #6258)
+- Set timeout for add-ons network I/O (CB #4739 / GH #6376)
+
+
+### Build System
+
+- Fix undefined `PATH_MAX` (#5615)
+- Drop support for g++-5 and g++-6 (#5541)
+- Require libpng >= 1.6 (#5625)
+- Fix Clang15 Compiler Warnings (#5629)
+- Replace `sprintf` with `snprintf` (#5651)
+- Switch to C++17 (#5672)
+- CI enhancements (#5682, #5750, #5759. #5761, #5772, #5794, #5799, #5831, #5837, #5845, GH #6352 / CB #4715)
+- Fix more clang-tidy checks (#5679, #5689, #5696, #5684, #5695, #5693, #5690, #5694, #5692, #5685, #5688, #5698, #5697, #5686, #5699, #5687, #5691, #5681, #5709)
+- Fix member initializer ambiguity regression
+- Added sharpyuv as new SDL_Image extra lib (#5756)
+- Fix build with gcc 13 by including `<cstdint>` (#5765)
+- Support compilation with musl libc (#5764)
+- Fix Windows Logging for Unit Tests (#5877)
+- Update SDL versioning check scheme
+- Fix Compilation with GCC 13.1 and AppleClang (#5903)
+    - Add missing `#include <cstdint>`
+    - Ignore new false-positive compiler warnings
+    - Fix CMake version check warning
+- Resolve static libraries during configuration (#5914)
+- Disable ignored clang-tidy checks in the config file (#5917)
+- Build vcpkg packages weekly (#5904)
+- Remove hard-coded library paths for MinGW builds (#5921)
+- Cache clang-tidy output (#5922)
+- Enforce use of global vcpkg in CI (#5934)
+- CMakeLists Cleanups for RelWithDebInfo (#5943)
+- CI: Push vcpkg ref only to main repo (#5977)
+- Define `PRIuS` using `PRIuPTR` if available (#5979)
+- Set fixed MSVC toolset version (#6007, #6147)
+- Resolve compiler warnings (#6021)
+    - Re-enable `-Werror` for GCC 13.1.1+
+    - Update Clang version in CI
+    - Resolved most GCC warnings
+    - Resolved warnings in MinGW builds
+- Fix documentation CI workflow (#6062, #6089)
+- Fix MinGW library linking order (#6111)
+- Report all validation errors by update_appdata.py (#6116)
+- Remove formatting workarounds (fixes GH #5221)
+- Rename brotli static dependency (GH #6177 / CB #4519)
+- Improve vcpkg update check (GH #6181 / CB #4523)
+- Use cmakes newer FindPython module (CB #4525 / GH #6183)
+- Python files require python3 explicitly (CB #4529 / GH #6187)
+- Fix vcpkg cache restore (GH #6198 / CB #4540)
+- Fix revision detection, bump cmake version (CB #4550 / GH #6207)
+- `update_authors` minor enhancement (GH #6117 / CB #4453)
+- Update toolset.json path (GH #6234 / CB #4575)
+- Improve update translations stats (GH #6120 / CB #4456)
+- Fix msys2 Windows builds (GH #6265 / CB #4604, GH #6278 / CB #4617)
+- Fix building on FreeBSD / OpenBSD (CB #4600 / GH #6261)
+- Fix error detected by shellcheck in compile.sh (GH #6268 / CB #4607)
+- Install fixed version of 32bit glbinding (GH #6287 / CB #4650)
+- Fix building with external minizip (GH #6279 / CB #4618)
+- New Msys dependencies (GH #6281 / CB #4645)
+- Update `download_asio.sh` to asio version 1.28.0 (CB #4616 / GH #6277)
+- MinGW dependency system (CB #4653 / GH #6290)
+- Skip CI workflows where nothing changed (CB #4644 / GH #6257, CB #4672 / GH #6309, GH #6320 / CB #4683)
+- Speed up all_tribes tests in the testsuite (GH #6353 / CB #4716)
+- Update MacOS CI (CB #4719 / GH #6356)
+- Regression tests for start and win conditions, fix race regressions (CB #4524 / GH #6182)
+- Add gettext tools to vcpkg dependencies (GH #6389 / CB #4751)
+- Suppress unsafe buffer usage warning on Clang (CB #4770 / GH #6408)
+
+
+### Other Issues
+
+- Caret-escape control characters in strings (#5496)
+- Add pull request template
+- Call `SDL_PumpEvents` from main thread only (#5656)
+- Add mutexes for Notifications backend (#5715)
+- Add timeout support to regression_test.py and improve output (#5806)
+- Add amazons all buildings test to test suite (#5817)
+- Make `WLApplication::get()` return reference (#5906)
+- Support `SIGUSR1` to toggle verbose output (#5911)
+- Increase regression test suite sleep times (#5918)
+- Translations sync workflow updates:
+    - Disable single-line-diff-skipping in translations update because Transifex timestamps no longer get updated reliably
+    - Skip timestamp-only POT changes during translations update (#5937)
+    - Skip POT-Creation-Date only changes in PO files too (#5941)
+    - Translation update: Exit cleanly when nothing needs to be committed (#5959)
+- Remove unused code from regression_test.py (#5987)
+- Self-diagnose crashes (#6100)
+- Add `.editorconfig` for automatic indentation in many editors (CB #4415 / GH #6019)
+- Update copyright end year to 2024
+- Fix title in test of `string_bformat.lua` of `lua_testsuite.wmf` (CB #4647 / GH #6283)
+- Logic exception handling fixes (#6053): Forward logic thread exceptions to main thread's handler
+- Fix some segfaults related to `Map::calc_distance` (#6135)
+- Deadlock-related improvements (#6139)
+    - Detect and break deadlocks
+    - Refactor NoteThreadSafeFunction handling
+- Correct naval warfare rebasing artifacts (CB #4699)
+- Refactor commandline handling (CB #4471 / GH #6154)
+
+
+## Release 1.1
 
 ### Animations, Icons and Overlays
 
@@ -8,27 +987,107 @@
 - Create spritesheets (#4935)
 - Spritesheet cleanup & campaigns (#4974)
 - Updated barbarian barracks graphics by DragonAtma (#4977)
+- Spritesheets fixes and cleanups (#5049)
+- Upscaled Splashscreen (#5183)
+- Optimize images with PNGQuant (#5204)
+- Fix pause and jump in empire mill animation (#5270)
+- Add high resolution images for Empire buildings (#5376)
+- Add high resolution images for Atlantean buildings (#5384)
+- Add some new main menu background images (#5606)
 
 
 ### Sounds and Music
 
 - Write config after sound initialization (#4940)
+- Enable custom in-game music (#5138)
 
 
 ### Tutorials and Campaigns
 
-
+- Emp02: Allow sheep farm and weaving mill with barracks (#5048)
+- Add "Along the river" scenario (#5062)
+- Trident of Fire Fixes (#5198)
+    - Fix player detection and slot usage
+    - Fix shipyard wasting a ware and therefore not providing a ship for AI
+    - Fixes workerpart of #2933
+    - Fixed flooding and foresting functions
+    - Changed the map slightly to fix #3878
+    - Fixed starting position
+    - Changed Player positions for balance
+    - Fixed accessibility of volcano craters
+    - Fixed lua volcano scripting
+    - No remains of lava after eruption is gone
+    - Rocks are not removed by lava anymore
+    - For each lava field a region of radius 1 is considered for removal
+- Basic control tutorial: only show first object once (#5338)
+- Fix legacy scenario units load order (#5350)
+- Atlantean02 (#5196)
+- Fri04 (#5104)
+- Fri03 Tweaks (#5104)
 
 
 ### Scripting
 
 - Replenish reed in Frisian trading outpost (#4955)
 - Add enhancement method for buildings to Lua (#4989)
+- Added more ship names for Amazon tribes (#5034)
+- Amazon encyclopedia enhancements (#5037)
+    - Added lore for Dressmakery
+    - Added help text and lore for liana cutter's hut
+    - Added tips for amazons
+        - Tips on liana cutters, wilderness keepers, water gatherers, ropes, jungle masters, rare wood plantations and gold mines.
+        - Last change for now, to add info for plantations to close off #4981.
+        - Added extra note to wilderness keeper as that is necessary info not covered elsewhere.
+- Atlantean and Amazon soldier prefs (#5047): Sets military sites with 4+ soldiers to request heroes by default, and Atlantean small tower now requests rookies by default.
+- Support more properties in `modify_unit` (#4866)
+- Extend productionsite/worker program failure handling (#5146)
+    - Allow specifying `callworker` failure handling method
+    - Allow suppressing sending out-of-resource notifications in programs
+- Decouple Registries (#5169)
+- Add script to check for optional Lua parentheses (#4787, #5225, #5226)
+- Clean up `descriptions` vs `wl.Descriptions()` in init.lua files (#5296)
+- Restore global descriptions for savegame compatibility (#5393)
+- Fix Lua Scripting Multithreading (#5475)
+- Fixes in dump- and load economy scripts (#5601)
 
 
 ### Maps
 
+- Fix map preview heights rendering (#5488)
+- Optimized height calculation for map preview (#5492)
 
+
+
+### Add-Ons
+
+- Use shared_ptr for AddOnInfo (#4747)
+- Fix duplicate description registries by add-ons (#4760)
+- Add-Ons Webserver (#4934)
+- Add-ons: Disambiguations for dither layers and registries (#4936)
+- Fix add-on translation handling glitches (#4976)
+- Refactor `ui_fsmenu/addons.*` (#5012)
+- Add-On UI Tweaks (#5061)
+    - Fix add-on comment layouting glitch
+    - Make dependency checking more clever
+    - Packager enhancements
+    - Fix multiple-dependency logic
+- Add-Ons Packager File Name Handling (#5074)
+    - Fix invalid file/dir names in the packager
+    - Add UI to set dirnames
+    - Enable save/discard buttons after editing displayname
+- Allow loading add-ons with unit replacements first (#5141)
+- Update Add-Ons Manager for Protocol Version 5 (#5039)
+- Speed up add-on remote interaction window (#5076)
+- Add-Ons Protocol Version 6 (#5092)
+- Show server name and check add-on version before upload (#5234)
+- Disable add-ons manager autoconnect and autologin (#5245)
+- Update Add-On Upload to Command Version 2 (#5231)
+- Fix Add-Ons Admin Menu Visibility (#5266)
+- Refactor Add-Ons Postloading (#5286)
+- Fix tribes postloading again and add regression test (#5323)
+- v1.0 backwards compatibility for world/tribe add-ons (#5353)
+- Fix too-early add-on descriptions registries & legacy scenario units loading (#5480)
+- Remove outdated info that add-on maps should not be zipped (#5538)
 
 
 ### Saveloading
@@ -41,21 +1100,76 @@
 - Reset Lua interface when loading games in-game (#4954)
 - Fix invalid resource loading (#4918)
 - Fix replay writing in savegames created from replays (#4972)
+- Implement saveloading unique windows (#4823)
+- Fix immovable savegame compatibility Long Long Way (#5060)
+- Cleanup player end statuses on loading (#5070)
+- Fix `DescriptionManager` Stacking (#5386)
+- Saveload `destruction_blocked` Property (#5450)
+- Relax Invalid Assumption in AttackWindow Saveloading (#5597)
+- Fix fri03 v1.0 Saveloading Compatibility (#5510)
 
 
 ### AI
 
-
+- Miscellaneous AI Fixes (#4995)
+- Fix auto speed (#5149)
+    - Moved autospeed detection to defaultai.cc
+    - Changed the documentation of the commandline option --auto_speed
+    - Added some debug log
+- Adding performance statistics for AI tasks (#5156)
+- AI improvements - change of scoring, training (#5168)
+- Update_all_bfCheck bf redesign (#5171)
+- Introducing limit for fields to be updated (#5173)
+    - Introducing limit for fields to be updated
+    - Increasing number of checked unusable fields
+    - Adding expiration info, increasing max fields to check
+- Training of AI (#5213, #5278)
+- AI: Update bf redesign (#5216): Perfomance improvement of buildable fields check in AI code
+- Considering distance to warehouse when starting new buildings (#5229)
+    - Malus variable introduced
+    - Considering only connected flags
+    - Training
+- Misc AI Fixes (#5263)
+    - Fix basic_amount handling of wells, hunters and fishers
+    - Deduplicated magic numbers
+    - Made the well necessity more generic algorithm susceptible
+    - Moved detection of neededness by stocklevel to the appropriate part of the code
+    - Tried to delay first warehouse a bit
+    - Prioritized fruit collectors if supporter nearby
+    - Insert a safeguard bonus for basic wells
+- Fixing wrong initialization of AI `last_seen_time` (#5284)
+- Refactoring of `construct_building` (#5282)
+- Fixing bug #5375 - update buildable fields crash (#5378)
+- Stop loop after iterator is invalidated in defaultai (#5401)
+- Remove NOCOM comments (#5430)
+- AI Training (#5439)
+- Improving building and dismantling mil. sites (#5446)
+- Add AI Basic Decision Algorithm For Accepting Diplomacy (#5457)
+- Rework AI Military Site Dismantlement (#5449)
 
 
 ### Gameplay
 
 - Fixed the `SupplyList::remove_supply` crash (#4913)
 - Multiplayer template game (#4884)
-- Fix duplicate description registries by add-ons (#4760)
 - Fix constructionsite enhancement race condition (#5002)
 - Catch invalid cast in `Carrier::transport_update` (#5009)
 - Fix race condition when changing military-constructionsite soldier capacity (#5007)
+- Fix another race condition in constructionsite enhancing (#5033)
+- Support having more than 2 carriers on a road (#4938)
+- Intelligent worker reordering (#5099)
+- Remove messages of muted buildings (#5109)
+- Fix worker reordering stack overflow (#5125)
+- Remove messages when muting building via "mute all" (#5130)
+- Fix Port Paths Reordering On Port Removal (#5154)
+- Check for unknown wares/workers when loading economy profiles (#5215)
+- Ensure Notifications only reach the topmost DescriptionManager (#5184)
+- Unmark Amazons as Experimental (#5442)
+- Diplomacy (#5091)
+- Made diking part of the official tribe (#5104)
+- Fix Segfault on Building Dismantle (#5482)
+- Do not delete units during random game loading (#5590)
+- Prevent shipwright from building ferries where no ferry can live (#5534)
 
 
 ### User Interface
@@ -72,6 +1186,58 @@
 - Change tab panel hotkeys to `CTRL+<num>` (#4993)
 - Fix richtext escape issues in message boxes (#4879)
 - Fastplace Shortcuts (#4849)
+- Mousewheel and key fixes (#5053)
+- Allow textually filtering dropdowns (#5040)
+- Unify arrow and +/- handling for spinbox and slider (#5054)
+    - Also refactors hardcoded key scancode detection
+- Disable keys for fullscreen and screenshot when changing shortcuts (#5066)
+- Only handle textinput when dropdown is expanded (#5065)
+- Add technical info to About window (#5071)
+- Add more uses for mousewheel scrolling (#5068)
+- Fix race condition when resizing game window (#5067)
+- Allow the same fastplace shortcut for different tribes' buildings (#5073)
+- Fix segfault when no modal panel exists (#5093)
+- Fix Save Game Window Layout Issues (#5105)
+- Fix mouse fastclick offset for construction site windows (#5107)
+- Convert Attack Box to Window (#5094)
+- Fastplace Groups (#5110)
+- Use `unique_ptr` for settings box in construction site window (#5116)
+- Hide Empty Input Queue Displays (#5139)
+- Protect map object drawing with a mutex (#5147)
+- Fix spacing in warehouse window soldiers tab (#5185)
+- Fix `nullptr` dereference in `BaseListselect::handle_key()` (#5212)
+- Window Clicking Behaviour Fixes (#5219): Fix clicking a window not changing tool in editor. Also make the window focused.
+- Keep progress window open until game is ready (#5191)
+- Use correct mechanism to hide dropdown list (#5237)
+- Enable Hotkeys in Dropdowns (#5238)
+- Fix Race Condition in Attack Window (#5235)
+- Dropdown shortcuts for ingame and editor (#5261)
+- Remove OK button in non-modal story boxes (#5292)
+- Fix texthandling for dropdowns (#5281)
+- Show port space hint in buildhelp (#5267)
+- Ships on minimap (#5297)
+- No hotkey for empty dropdown entry (#5320)
+- Fix Sound Options Panel Styling (#5372)
+- Fix Duplicated Workareas Display Bug (#5371)
+- Pan map view to keep it centered when resizing game window (#5388)
+- Fix collapsing permanently collapsed input queues (#5426)
+- Fix infinite loop at startup map panning (#5429)
+- Add highlighting of filter text in dropdown list (#5443)
+- Fix save dialog and debug window text input bug (#5421)
+- Workaround for inverted horizontal scrolling bug in SDL (#5394, #5543)
+- Fix fake-modal in-game load dialog releasing modal grab (#5454)
+- Make space available as dropdown hotkey & only trigger hotkey when not filtered (#5441)
+- Add-Ons Admin Dialog Accessibility (#5452)
+    - Enable Enter/Escape keys
+    - Focus list initially
+- Make Save/Load Game Dialog Truly Modal (#5491)
+- Warp mouse to target when launching attack (#5497)
+- Richtext-Escape Hotkey Strings (#5499)
+- Consistent UI Keyboard Selection (#5495)
+- Misc Replay Fixes (#5554)
+    - Use default display flags in replays
+    - Skip version mismatch message on Ctrl+click
+- Don't warp mouse to dropdown if it's already there (#5536)
 
 
 ### Internationalization
@@ -86,29 +1252,80 @@
 - Improved exception reporting (#5003)
     - Fix exception reporting in the game logic thread.
     - Adds `--verbose-i18n` flag.
+- Fix Transifex String Issues (#5072, #5399, #5462)
+- Fix Lua `(n|p)gettext` ignoring textdomains (#5080)
+- Properly format `size_t` type printf placeholder (#5096)
+- Tx String and CLI Help Fixes (#5179)
+- More Stringfixes (#5190)
+- Fix unhealthy usage of `split` in language menu (#5241)
+- Skip installing locales when translations are disabled (#5302)
+- Tut01 String Fix (#5327)
+- Military capacity string refactor (#5476)
+- Sort xgettext inputs in translations update
+
 
 ### Help and Documentation
 
 - Fix documentation wl (#4920)
 - Add theme image `ending.png` to themes documentation (#4945)
+- Lua doc enhancements (#4984)
+- Add produced wares and workers to productionsites encyclopedia (#5205)
+    - Pulled out code and first working solution
+    - Use visionrange only for militarysites
+    - Fixed documentation for ware_help.lua
+    - Added example fix failure for documentation
+    - Fixed documentation for format_help
+    - Added recuited workers part to Production section
+    - Fixed charcoal burner  and aqua farm help with dummy program
+- Fixed links for documentations svg-images (#5209)
+- World immovables in encyclopedia (#5077)
+    - Made all tribes available for lua
+    - Corrected grapevine size to small to be consistent with other tribe immovables
+    - Changed "Space required:" to "Size:" and added a walkability hint
+    - Cleared the list of world immovables of all immovables with size "none"
+    - Display only one entry per treetype
+    - Filter amazon tree doublettes
+    - Use species as title for trees
+    - Added menu icons for dead and felled tree to be shown as image
+    - Cleared tribes immovables that are fields from world immovables regardless of addon status
+    - Fixed Size text for immovables
+    - Fixed amazons resi menu icon size
+- Atlantean Lore (#5271)
+- `tips/singleplayer.lua`: Reduce use of "Our" (#5349)
+- Add Empire Lore Texts (#5285)
 
 
 ### Editor
 
 - Editor toolsize menu: use spinbox instead of custom dialog (#4990)
+- Add offset to editor info windows (#5145)
+- Editor: Add toggle maximum building spaces option (#5220)
+    - Convert all show/hide toggles to use display flags
+- Editor: History of last tool settings (#5365)
+- Enable Enter in Editor Map Options Window (#5503)
 
 
 ### Graphics Engine
 
-
+- Catch crash when preloading minimap (#5021)
+- Fix a texture deletion from wrong thread (#5174)
+- Fix linking the OpenGL library (#5299)
+- Calculate max battle animation height (#5381)
+- Thread safe destructor for Texture `shared_ptr` (#5436)
+- Use SDL Relative Mouse Mode (#5494)
+- Set SDL hint for relative mouse mode (#5504)
+- Support Non-Indexed Terrain Textures (#5545)
+- Use old style name for SDL pixelformat (#5547)
 
 
 ### Networking
 
-- Use shared_ptr for AddOnInfo (#4747)
 - Break mutex deadlock in GameClient (#4948)
 - Fix game client deletion crash (#4970)
-- Add-Ons Webserver (#4934)
+- Keep GameController pointer alive for template game (#5128)
+- Replace Boost::Asio → Asio (#5164, #5532)
+- Fix Description Index Misordering from UI Code (#5288)
+- Fix sync report requesting during game startup (#5382)
 
 
 ### Build System
@@ -124,6 +1341,59 @@
 - Modify compiler static dependencies (#4991, #4992)
 - Linux: only enable backtrace when using glibc (#5011)
 - cmake: add support for None build type (#5010)
+- Added missing direct include (#5025)
+- Fix clang compiler warnings (#5057)
+- Fix compiling error introduced by boost 1.77 (#5063)
+- Honour `--(no|with)-asan`-option regardless of ARGV-order (#5078)
+- Fix Brotli Windows CI Error (#5079)
+- Build System Update (#5085, #5513, #5539)
+    - Silence an undesired naming scheme warning in the SDL2 finding module
+    - Add a customized copy of CMake's deprecated Documentation module as recommended
+    - Update latest g++/clang versions in the CI
+    - Treat enabled compiler warnings as errors in debug builds
+    - Allow silencing compile.sh status messages with `-q`
+- Fix Clang 13 Warnings (#5088)
+- Handle undefined `__WORDSIZE32_SIZE_ULONG` (#5098)
+- Enable ASan in the Testsuite (#5090)
+- Allow validating `appdata.xml` with `appstream-util` if `appstreamcli` is not available (#5084)
+- `appdata.xml`: Add leading `~` to release names as necessary to force proper ordering (#5102)
+- Deprecate Boost (#5101)
+- Refactor String Assembly / Boost Format (#5081)
+- Clean some more clang-tidy checks (#5108, #5131, #5289, #5319)
+- Resolve thread sanitizer issues (#5114)
+    - Increased thread safety using atomic member variables
+    - New compile option to build with TSan
+- Replace Boost Unit Tests (#5122, #5137)
+- Compile on MacOS 11 and M1 Arm Processor (Apple Silicon) (#5112)
+- Fix Frequent Testsuite Timeouts (#5129)
+- Replace `boost::signals2` (#5133, #5144)
+- GitHub MSVC CI Action (#5132)
+- Replace Boost UUID, Boost SHA1, and `std::rand` (#5124)
+- Deploy build artifacts to automated pre-release (#5143)
+- Replace `boost::format` (#5118, #5163, #5178, #5207)
+- Remove `graphic_text_layout` dependency from `io_filesystem` (#5161)
+- Resolve MSVC warnings (#5157)
+- Fix older g++ optimization segfaults (#5176)
+- Fix -O3/-O2 typos (#5187)
+- Dependencies: Asio include handling, Solus support, installation script coverage (#5182, #5524)
+- Don't require Homebrew to be installed at `/usr/local` (#5208)
+- CMakeLists.txt: Use a list for many build flags (#5328)
+- Only use embedded minizip if not installed (#5360, #5392)
+- Put binaries in correct locations when installing (#5359)
+- Enable Include Order Codecheck on Header Files (#5373)
+- Move definition of `WL_INSTALL_BINDIR` (#5383)
+- Remove `SYSTEM` from `target_compile_options` (#5396)
+- CMakeLists.txt: add custom uninstall target (#5358)
+- Resolve relative parts before uninstalling empty dirs (#5417)
+- Reformat version string (remove markdown format) (#5385)
+- Xenial's CMake version does not know `VERSION_GREATER_EQUAL`, use `NOT VERSION_LESS` instead
+- `compile.sh` fix and tweaks (#5465)
+    - Fix non-portable globbing
+    - Add `--dry-run`
+    - Break up the CMake command line for readibility
+- Added new SDL2-image dependencies to static linking (#5472)
+- Added static SDL2 targets for transitioning (#5484)
+- Update screenshots in `appdata.xml` (#5598)
 
 
 ### Other Issues
@@ -133,6 +1403,18 @@
 - Resolve threading race conditions by assigning mutex locking priorities (#4943)
 - Fix more threading-related issues (#4966)
 - Set Windows logging dir in all website main functions (#4973)
+- Continue parsing commandline without datadir (#5134)
+- Allow using `--script` with `--new_game_from_template` (#5153)
+- Extend copyright script to update year in all files (#5188)
+- Add check for missing copyright headers (#5223)
+- Preallocate task stack before program update (#5406)
+- Fix use of vector fill constructor (#5409)
+- Update testsuite compilers and OSs for Jammy (#5415)
+- Integrate AppImage building into CI (#5377)
+- Readme Typo Fixes (#5461)
+- Fix race in use of `logic_thread_locked` (#5419)
+- Disable logging in notifications test (#5490)
+- Fix non-i18n Spelling Issues Reported by Lintian (#5502, #5512)
 
 
 
@@ -982,19 +2264,19 @@
 - Add support for spritesheets #3162 (#3489)
 - Change color code for blue and black player (#3582)
 - Add proper menu icons (#3557)
-  - added proper icons for zoom
-  - add proper sound options menu
-  - added icons for gamespeed
-  - add clock for gamespeed
+    - added proper icons for zoom
+    - add proper sound options menu
+    - added icons for gamespeed
+    - add clock for gamespeed
 - Mipmap Spritesheets for all frisian units (#3554)
 - Graphics for the stink tree shrub
 - Images for new charcoal burner animations, charcoal burner´s house, and the two new pond types
 - Add footbridge eye candy (#3610)
 - Improve soldier level graphics and chat menu code (#3479)
-  - Improve visibility of health bar graphs
-  - Add toggle for soldier level/health bar graphics
-  - Indicate in building statistics whether workers are on their way
-  - Small refactoring for chat menu code
+    - Improve visibility of health bar graphs
+    - Add toggle for soldier level/health bar graphics
+    - Indicate in building statistics whether workers are on their way
+    - Small refactoring for chat menu code
 - Spritesheet graphics for frisian ferry yard and ferry; nicer placeholders for the other tribes' ferries
 - Added 'X' signpost to frisian empty mine anims (#3676)
 - Create spritesheets for trees (#3702)
@@ -1005,19 +2287,19 @@
 ### Sounds and Music
 
 - Complete overhaul of the sound handler
-  - Categorize sound effects and overhaul the sound options to have
-    separate sliders for music, UI sounds, chat messages, game messages
-    and ambient sounds. Available both in-game and in the Fullscreen menu
-    options.
-  - Memory saver: Only load sound effects when they are played for the
-    first time and then keep them in memory until their category is
-    cleared. Clear the ambient sounds when EditorGameBase gets destroyed
-  - Implement stereo position and distance for sounds emitted by map
-    objects. This includes in-game messages to the player that have been
-    triggered by map objects.
-  - Website binaries no longer instantiate the global sound handler.
-  - Switch to ingame music set in netsetup and internet lobby, because
-    just 1 song can get annoying while waiting for other players.
+    - Categorize sound effects and overhaul the sound options to have
+      separate sliders for music, UI sounds, chat messages, game messages
+      and ambient sounds. Available both in-game and in the Fullscreen menu
+      options.
+    - Memory saver: Only load sound effects when they are played for the
+      first time and then keep them in memory until their category is
+      cleared. Clear the ambient sounds when EditorGameBase gets destroyed
+    - Implement stereo position and distance for sounds emitted by map
+      objects. This includes in-game messages to the player that have been
+      triggered by map objects.
+    - Website binaries no longer instantiate the global sound handler.
+    - Switch to ingame music set in netsetup and internet lobby, because
+      just 1 song can get annoying while waiting for other players.
 - Added sound to helmsmithy
 - Use sound handler to change music in editor (#3591)
 - Play sound on new messages when chat windows is closed (#3586)
@@ -1036,34 +2318,34 @@
 - Additional autosave in fri01 (#3567)
 - Fixed #3642: add ferries to seafaring tutorial
 - Fixes to empire scenario 4 (#3690)
-  - Fix nil index if Temple of Vesta is trying to donate but was destroyed by enemy
-  - Give farm plans if player captures the artefact before objective was triggered
+    - Fix nil index if Temple of Vesta is trying to donate but was destroyed by enemy
+    - Give farm plans if player captures the artefact before objective was triggered
 - Minimal startconditions (#3689): New hardcore and minimal starting conditions "Poor Hamlet" and "Struggling Outpost" for all tribes
 - Fixes to the economy tutorial (#3746)
-  - Fix image filepath for wheatfields
-  - Explain wares input queues for wares that are on their way
+    - Fix image filepath for wheatfields
+    - Explain wares input queues for wares that are on their way
 - Tutorial message: speed change shortcuts (#3761): Added message about keyboard shortcuts to Tutorial 1.
 - Seafaring tutorial improvements (#3782)
-  - Start the Ship Yard objective while the port is still building
-  - Add Ferry Yard objective (to make a break in ferrying tutorial text)
-  - Scroll to gold resource indicator
+    - Start the Ship Yard objective while the port is still building
+    - Add Ferry Yard objective (to make a break in ferrying tutorial text)
+    - Scroll to gold resource indicator
 - Refined text about water resources in Barbarian campaign.
 - Warfare tutorial - Teach the player about scouting (#3774)
-  - New objective "Build Scout's Hut"
-  - New objective "Explore the map"
+    - New objective "Build Scout's Hut"
+    - New objective "Explore the map"
 - More seafaring tutorial improvements (#3788)
-  - Run waterways tutorial along with shipyard objective
-  - New objective: Build an iron mine
-  - Remind player to stop ferry yard production
-  - Remind player to stop shipyard production when second ship is built
-  - Evaluate gold mine and ferries simultaneously
+    - Run waterways tutorial along with shipyard objective
+    - New objective: Build an iron mine
+    - Remind player to stop ferry yard production
+    - Remind player to stop shipyard production when second ship is built
+    - Evaluate gold mine and ferries simultaneously
 - Difficulty stages for scenarios (#3795): Allow campaign designers to define various difficulty stages for campaigns
 - Replace deprecated `message_box_objective()` function (#3807)
-  - Replaced deprecated function `message_box_objective()`
-  - "Scolded" message box was too high
-  - Removed height properties
-  - Updated image links
-  - Move `new_objectives` over from `richtext_scenarios`
+    - Replaced deprecated function `message_box_objective()`
+    - "Scolded" message box was too high
+    - Removed height properties
+    - Updated image links
+    - Move `new_objectives` over from `richtext_scenarios`
 - Replace deprecated reveal_scenario with mark_scenario_as_solved in frisian campaign (#3825)
 - Include all scripts in scenarios from the init.lua (#3828)
 - Tutorial 01: Click-by-click demonstration of worker area (#3818)
@@ -1082,10 +2364,10 @@
   spaces via Lua
 - Allow scripts to override the hostility of each player to each other player.
 - Renamed some World and Tribes units
-  - Tribe Immovable: "field"       -> "wheat field"
-  - Tribe Immovable: "reed"        -> "reed field"
-  - Ware:            "thatch reed" -> "reed"
-  - Critter:         "elk"         -> "moose"
+    - Tribe Immovable: "field"       -> "wheat field"
+    - Tribe Immovable: "reed"        -> "reed field"
+    - Ware:            "thatch reed" -> "reed"
+    - Critter:         "elk"         -> "moose"
 - Added dropdowns to Lua interface
 - Territorial Time don't add previous message to status (#3559)
 - Allow peaceful mode for territorial time (#3587). Since the game ends after 4 hours anyway, we can also allow peacful mode here.
@@ -1100,9 +2382,9 @@
 
 - Simplifying the Fellowships map, for better playing experience. (#3792)
 - More official maps (#3773)
-  - Made Europa 1.1, Long Long Way v2, No Metal Challenge v2, Astoria 2.R (without artefacts, with ferries), and Escher_Goose_Fish official
-  - Removed Impact and Volcanic Winter
-  - Updated Dolomites
+    - Made Europa 1.1, Long Long Way v2, No Metal Challenge v2, Astoria 2.R (without artefacts, with ferries), and Escher_Goose_Fish official
+    - Removed Impact and Volcanic Winter
+    - Updated Dolomites
 
 ### Saveloading
 
@@ -1111,18 +2393,18 @@
 - New map version property "needs_widelands_version_after" for the website
 - Use legacy_lookup_table to avoid thatch_reed problem (#3549). Extend legacy_lookup_table to have consistent code.
 - Map saving critical characters (#3590)
-  - add call edit_box_changed to check for invalid characters
-  - enable ok button by default
+    - add call edit_box_changed to check for invalid characters
+    - enable ok button by default
 - More verbose progress info during saveloading (#3598)
 - Current stats value now is saved. Side effect is that Ai has current stats after saveloading as well
 - Rework GamePlayerEconomiesPacket to fix saveloading when 2 ships are on the same location
 - Make emergency saves not cause additional crashes (#3710)
 - Fix wares stuck on flag after loading (#3712). Legal values for Carrier::promised_pickup_to_ are -1 to 1. Previously values under -1 were used. This compatibility code was supposed to change them to -1 when loading saved games with the old values. Instead it changed values *over* -1 which could cause carriers to forget they acked a ware, and never go to pick it up.
 - Make inputqueue saveloading robust (#3707)
-  - Save `descr().name()` instead of `DescriptionIndex`
-  - Skip outdated wares/workers when loading `BuildingSettings`
-  - Make exception for nonexisting input queues more informative
-  - Improve performance for `BuildingSettings` by using switch statements
+    - Save `descr().name()` instead of `DescriptionIndex`
+    - Skip outdated wares/workers when loading `BuildingSettings`
+    - Make exception for nonexisting input queues more informative
+    - Improve performance for `BuildingSettings` by using switch statements
 - Rework economy savegame compatibility (#3721): Reworked the way old-style economies from b20 savegames are split into new-style economies
 - Faster game saving with endless_game_fogless win condition (#3858)
 - Fix economy mismatch in Request loading (#3870)
@@ -1147,22 +2429,22 @@
 - Limit ware/worker preciousness for the AI. (#3530): Warn if ware/worker preciousness is a bit high and throw an exception if it's over 200.
 - AI supports seafaring (#3528). This introduces new ai_hint "supports_seafaring", that will be used to boost building score for particular building when on seafaring map.
 - AI fixes (#3602)
-  - fixed crude percent to prevent overflow
-  - AI worker management
-  - implemented a worker management for AI Productionsites and mines.
-  - added a malus for unoccupied sites to the build decisions.
-  - some small improvements for upgradehandling of buildings
+    - fixed crude percent to prevent overflow
+    - AI worker management
+    - implemented a worker management for AI Productionsites and mines.
+    - added a malus for unoccupied sites to the build decisions.
+    - some small improvements for upgradehandling of buildings
 - Added 1 empire toolsmithy to basic economy
 - Added barbarian charcoal kiln to basic economy
 - Allow ware preciousness of 50 in AI hints. (#3725)
 - Remove unused AI properties + some improvements (#3681)
-  - Remove 'refinedlog', 'rawlog', 'ironore' and granite' parameters
-    from Ai Code and TribeDescr
-  - improve AI mines handling
-  - Make the Ai build mines as needed
-  - Fix an issue where trainingsite proportion was not taken into account
-    when upgrading a trainingsite
-  - Attempt to fix Ai unnecessary dismantling Militarysites
+    - Remove 'refinedlog', 'rawlog', 'ironore' and granite' parameters
+      from Ai Code and TribeDescr
+    - improve AI mines handling
+    - Make the Ai build mines as needed
+    - Fix an issue where trainingsite proportion was not taken into account
+      when upgrading a trainingsite
+    - Attempt to fix Ai unnecessary dismantling Militarysites
 - Fixed bugs in the AI's attack decision algorithm and exposed some weighting factors to the genetic algorithm (#3873)
 - preventing zero division in Check_building_necesity (#3910)
 
@@ -1187,10 +2469,10 @@
 - Added a new option "swim" to the "findspace" worker program that will detect
   coastal nodes
 - Implemented terraforming:
-  - Added a new parameter "terraform" to the "findspace" worker program that
-    will detect nodes where terrains can be terraformed
-  - Added new optional parameter "enhancement" to terrains for defining
-    terraforming targets
+    - Added a new parameter "terraform" to the "findspace" worker program that
+      will detect nodes where terrains can be terraformed
+    - Added new optional parameter "enhancement" to terrains for defining
+      terraforming targets
 - Allow constructing buildings over immovables with building parameter
   "built_over_immovable" = <immovable attribute>
 - Fixed bug #1642882: Port should clear enough land to build
@@ -1200,52 +2482,52 @@
 - When enhancing constructionsite, soldier and inptqueue capacities are subtracted instead of preserved (#3593)
 - Ferry (#3481): Rowboats to transport wares over streams
 - Balancing tweaks:
-  - Change Barbarian evade increase per level from 15 to 16.
-  - Make Empire Piggery work 20% faster
-  - Empire Vineyards plant a bit faster
-  - Made piggeries work as fast as donkeybreeders
-  - Sped up empire vineyard to deliver approx every 40 secs
-  - Increased basic amount of vineyards to 2
-  - Made empire weaving mill and weapon smith medium buildings
-  - Reduced evade trainingcosts from 2 to 1 for empire
-  - Reduced barbarian evade 2 costs by 1 bread
-  - Made barbarian farmer as fast as empire and atlantean
-  - Increased barbarian conquer radius of tower and barrier from 8 to 9
-  - Adapted frisian farming cycle to match the other tribes
-  - Reduced frisian food cost for training
-  - Reduced frisian blacksmithy inputs
-  - sped up honeybread baking: only 5 secs more than normal bread
-  - spead up mead brewing by 5 secs (same sleeptime as for beer)
-  - reduced input of aqua farm
-  - sped up barbarians smelting works.
-  - sped up frisian ironsmelting
-  - reduced buildcost for several buildings
-  - removed superfluous "remove= chance" commands from berry bushes
-  - made new frisian small charcoal kiln using ponds of claydigger
-  - created Stink tree as bush suited for blackland.
+    - Change Barbarian evade increase per level from 15 to 16.
+    - Make Empire Piggery work 20% faster
+    - Empire Vineyards plant a bit faster
+    - Made piggeries work as fast as donkeybreeders
+    - Sped up empire vineyard to deliver approx every 40 secs
+    - Increased basic amount of vineyards to 2
+    - Made empire weaving mill and weapon smith medium buildings
+    - Reduced evade trainingcosts from 2 to 1 for empire
+    - Reduced barbarian evade 2 costs by 1 bread
+    - Made barbarian farmer as fast as empire and atlantean
+    - Increased barbarian conquer radius of tower and barrier from 8 to 9
+    - Adapted frisian farming cycle to match the other tribes
+    - Reduced frisian food cost for training
+    - Reduced frisian blacksmithy inputs
+    - sped up honeybread baking: only 5 secs more than normal bread
+    - spead up mead brewing by 5 secs (same sleeptime as for beer)
+    - reduced input of aqua farm
+    - sped up barbarians smelting works.
+    - sped up frisian ironsmelting
+    - reduced buildcost for several buildings
+    - removed superfluous "remove= chance" commands from berry bushes
+    - made new frisian small charcoal kiln using ponds of claydigger
+    - created Stink tree as bush suited for blackland.
 - Reduce default target quantity of planks for empire from 40 to 20.
 - Improved ferries buildcost and ferry yard working radius
 - Productionsite performance (#3645): Changes Productionsite Productivity from attempt based to time based
-  - made it reach 100 %
-  - based the statistics period on average working time
-  - switched back to common time base
-  - fixed 3 program cycles
-  - Quarry Productivity Drop Fix (#3933)
+    - made it reach 100 %
+    - based the statistics period on average working time
+    - switched back to common time base
+    - fixed 3 program cycles
+    - Quarry Productivity Drop Fix (#3933)
 - Tribes fixes (#3682)
-  - increased starting hammers for frisians to 10
-  - charcoal burner consumes before making a stack, searches for a pond first.
-  - Collects coal always only making stacks is dependend on economy
-  - frisian tavern prefers berries over bread
-  - changed ware order for frisians
-  - deleted default_target_quantitiy for blacckroot flour
-  - removed superfluous Ai hints
+    - increased starting hammers for frisians to 10
+    - charcoal burner consumes before making a stack, searches for a pond first.
+    - Collects coal always only making stacks is dependend on economy
+    - frisian tavern prefers berries over bread
+    - changed ware order for frisians
+    - deleted default_target_quantitiy for blacckroot flour
+    - removed superfluous Ai hints
 - Remove experimental mark from Frisians. (#3703)
 - Interpolate linear when applying building settings (#3735) (preserve proportions rather than absolute numbers). Fixes #3734, improves the fix for #3592.
 - Consistent farmers (#3749): Made farmers consistently use space. they can plant between buildings but not on shore now
 - Quickfix for shippingitems without destination (#3751)
 - Configurable expeditions & Discovery starting condition (#3692)
-  - New starting condition Discovery: Start with three expedition ships on the ocean and a handful of starting wares and workers.
-  - Allow selecting additional wares to take on the expedition in the portdock.
+    - New starting condition Discovery: Start with three expedition ships on the ocean and a handful of starting wares and workers.
+    - Allow selecting additional wares to take on the expedition in the portdock.
 - Soldier healing (#3736): Military sites start healing their soldiers when they're on their way home
 - Fix huge soldier healing in the field (#3797): Healing was higher than intended because of min() and max() mix-up.
 - Tweaked builtin economy profiles (#3787)
@@ -1281,9 +2563,9 @@
 - On an input queue, hold down Ctrl to allow/disallow all of its ware
 - Allow the player to choose the soldiers to send in the attack box
 - Indicate overlapping work areas when placing buildings
-  - Added the hotkey W to enable/disable highlighting workarea overlaps
-  - Productionsite overlaps are only shown for certain building types
-    of interest by using the table "indicate_workarea_overlaps"
+    - Added the hotkey W to enable/disable highlighting workarea overlaps
+    - Productionsite overlaps are only shown for certain building types
+      of interest by using the table "indicate_workarea_overlaps"
 - Except for scenario and win condition messages, define all font styles via Lua
 - Users can define and save their own profiles of economy target quantities
 - Don't show % for trend in building statistics overlay
@@ -1312,79 +2594,79 @@
 - Display seafaring buildings at the end of the list (#3566)
 - Press Ctrl + F to toggle Fullscreen (#3606)
 - make game speed more fine grained (#3611)
-  - SHIFT + PAGE UP/DOWN = +/- .25x
-  - CTRL + PAGE UP/DOWN = +/- 10x
-  - This also works with the menus buttons.
-  - SHIFT + PAUSE Resets the speed to 1x
+    - SHIFT + PAGE UP/DOWN = +/- .25x
+    - CTRL + PAGE UP/DOWN = +/- 10x
+    - This also works with the menus buttons.
+    - SHIFT + PAUSE Resets the speed to 1x
 - Implemented diagonal scrolling:
-  - Number pad is now dedicated for map scrolling.
-  - Number pad: 1/3/7/9 scrolls diagonal.
-  - 5 works like pressing HOME.
-  - Arrow keys: LEFT/UP, LEFT/DOWN, RIGHT/UP & RIGHT/DOWN scrolls diagonal
-  - Scrolling distance is 1/8, with CTRL 1/4 and with SHIFT 1/16 of the screen resolution in x/y-direction and set to smooth.
+    - Number pad is now dedicated for map scrolling.
+    - Number pad: 1/3/7/9 scrolls diagonal.
+    - 5 works like pressing HOME.
+    - Arrow keys: LEFT/UP, LEFT/DOWN, RIGHT/UP & RIGHT/DOWN scrolls diagonal
+    - Scrolling distance is 1/8, with CTRL 1/4 and with SHIFT 1/16 of the screen resolution in x/y-direction and set to smooth.
 - MiniMap overhaul (#3616)
-  - buttons for the MiniMap are in one row
-  - MiniMap zoom limited to 600px
-  - MiniMap tries to scale up to 300px/400px in normal mode
-  - when map has a width of more than 300, zoom is disabled
-  - disable zoom if the MiniMap height gets greater than the game's
-  - check size when switching into window mode
-  - redraw viewport window after resolution change
-  - MiniMap renderer: tiny refactoring
+    - buttons for the MiniMap are in one row
+    - MiniMap zoom limited to 600px
+    - MiniMap tries to scale up to 300px/400px in normal mode
+    - when map has a width of more than 300, zoom is disabled
+    - disable zoom if the MiniMap height gets greater than the game's
+    - check size when switching into window mode
+    - redraw viewport window after resolution change
+    - MiniMap renderer: tiny refactoring
 - Add new Options (#3614)
-  - add option to only zoom when ctrl is pressed
-  - read/write sound settings to config on start (fixes #3507)
-  - add option to disable game clock
-  - add missing game options to UI
-  - add a little more spacing for wares decription
+    - add option to only zoom when ctrl is pressed
+    - read/write sound settings to config on start (fixes #3507)
+    - add option to disable game clock
+    - add missing game options to UI
+    - add a little more spacing for wares decription
 - Fix Multiplayer Setup Window (#3580)
-  - Chatpanel is now properly aligned to the ok and back button
-  - Chatpanel only has focus when clicked on it (removes cursor when not active)
-  - Peaceful Mode checkbox has fixed spacing above and below
-  - Text for missing map/savegame files has been moved to map_info_
-  - client_info_ has been remove since it does not provide any information of value and only duplicates information already available.
-  - Full width button for map select.
-  - Start Game button has been moved below the back button.
+    - Chatpanel is now properly aligned to the ok and back button
+    - Chatpanel only has focus when clicked on it (removes cursor when not active)
+    - Peaceful Mode checkbox has fixed spacing above and below
+    - Text for missing map/savegame files has been moved to map_info_
+    - client_info_ has been remove since it does not provide any information of value and only duplicates information already available.
+    - Full width button for map select.
+    - Start Game button has been moved below the back button.
 - Disable start attack button when zero soldiers are selected
 - Progress UI issues (#3644)
-  - Placeholders in saveloading progress messages
-  - Wider progress window bar
+    - Placeholders in saveloading progress messages
+    - Wider progress window bar
 - FullscreenMenuNetSetupLAN now relayouts itself for resolution switches (#3632)
 - Display workarea to illustrate waterway length limit in waterwaybuildingmode
 - Loading map menu (#3561): Add support for subdirectories to game loading and saving
 - Use dropdowns for filtering mapselect (#3651): Redesign filters in Mapselect to use driopdowns. This saves us horizontal space for translations, and we also gain 1 row of vertical space.
-  - Add autofit text width capabilities to buttons and dropdowns
-  - Replace broken "Show all maps" checkbox with button
-  - Replace team-related checkboxes with dropdown
-  - Add dropdown for balanced/unbalanced.
-  - Add dropdown for official/unofficial
+    - Add autofit text width capabilities to buttons and dropdowns
+    - Replace broken "Show all maps" checkbox with button
+    - Replace team-related checkboxes with dropdown
+    - Add dropdown for balanced/unbalanced.
+    - Add dropdown for official/unofficial
 - Shift window positions on fullscreen toggle (#3677)
-  - Make in-game/in-editor windows fit on resolution changes:
-  - Centered windows stay centered
-  - Windows that are completely in the right/bottom half keep their relationship to the right/bottom edge
-  - Windows that don't fit any more are shifted left/up
-  - Full-size windows get resized instead of shifted (editor load/save map).
+    - Make in-game/in-editor windows fit on resolution changes:
+    - Centered windows stay centered
+    - Windows that are completely in the right/bottom half keep their relationship to the right/bottom edge
+    - Windows that don't fit any more are shifted left/up
+    - Full-size windows get resized instead of shifted (editor load/save map).
 - Typo in FieldActionWindow::building_icon_mouse_in (#3661): When placing a constructionsite for a military building or port, highlight overlapping workareas not only for nearby existing milsites & ports but also for nearby milsites & ports under construction
 - Fixing dialog for non attackable big buildings (#3684)
-  - Fixing bug that an attack window can be opened for a not attackable big building.
-  - Fixing sporadic flickering of newly opened attack window.
+    - Fixing bug that an attack window can be opened for a not attackable big building.
+    - Fixing sporadic flickering of newly opened attack window.
 - Refactor loader_ui (#3688)
-  - ProgressWindow and GameTips are now managed by EditorGameGase.
-    This avoids ownership conflicts and crashes when we run without window.
-  - Show game tips on scenarios that don't have a special background image
-  - Remove ProgressWindow as early as possible
-  - Don't show progress on autosaves and scenario objective saves
+    - ProgressWindow and GameTips are now managed by EditorGameGase.
+      This avoids ownership conflicts and crashes when we run without window.
+    - Show game tips on scenarios that don't have a special background image
+    - Remove ProgressWindow as early as possible
+    - Don't show progress on autosaves and scenario objective saves
 - Don't start zoom animation if target zoom is the same as current (#3713). Fixes flickering census strings on invisible map movement #3660
 - Use capital letters for shortcuts (#3733)
 - Add missing `richtext_escape` to `text_width` function and editbox (#3764)
 - Use a dropdown for selecting starting conditions in PlayerDescrGroup.
 - Window titlebar buttons (#3763)
-  - Add buttons to close, pin/unpin and minimize/restore windows to every window's titlebar.
-  - Pinned windows cannot be closed by right-click, Esc, or the close button, and cannot be minimized.
+    - Add buttons to close, pin/unpin and minimize/restore windows to every window's titlebar.
+    - Pinned windows cannot be closed by right-click, Esc, or the close button, and cannot be minimized.
 - Refactor saveloading ui (#3748)
-  - Further separating of concerns: Extracted savegame loading code (SavegameLoader) and savegame deleting code (SavegameDeleter) into own classes
-  - Introduced small inheritance hierachy for both of these classes to adhere to different loading/deleting of replays/multiplayer/singleplayer
-  - Show directory names in game details
+    - Further separating of concerns: Extracted savegame loading code (SavegameLoader) and savegame deleting code (SavegameDeleter) into own classes
+    - Introduced small inheritance hierachy for both of these classes to adhere to different loading/deleting of replays/multiplayer/singleplayer
+    - Show directory names in game details
 - Refactored road and waterway building mode and Lua road building functions and fixed a bug in secret village
 - Re-add quick navigation with comma and period keys (#3799)
 - Delete Ctrl-F10 hotkey (#3813)
@@ -1392,11 +2674,11 @@
 - Make wares_in_warehouses the default tab for stock statistics (#3765)
 - Add an option to use SDL mouse cursor (#3810)
 - Add numpad hotkeys (#3840)
-  - Handle zooming with numpad +/-/0 keys and = key
-  - Handle numpad keys in the editor
-  - Handle filtering game messages with numpad keys
-  - Handle filtering seafaring statistics with numpad keys
-  - Handle quick navigation with numpad keys
+    - Handle zooming with numpad +/-/0 keys and = key
+    - Handle numpad keys in the editor
+    - Handle filtering game messages with numpad keys
+    - Handle filtering seafaring statistics with numpad keys
+    - Handle quick navigation with numpad keys
 - Fix visual glitches and division by zero in WuiPlotArea (#3838)
 - Fix text alignment problem (#3854)
 - Use crude percent from AI for performance statistics string in productionsites
@@ -1405,26 +2687,26 @@
 ### Internationalization
 - Added localized versions to the basic SDL error messages
 - Delete translations that are below 10% and that have not had any active translators for 5 years. Removed locales are:
-  - af_ZA
-  - ast
-  - en_CA
-  - et
-  - ia
-  - jv
-  - mr
-  - my
-  - oc
-  - rw
-  - si
-  - vi
+    - af_ZA
+    - ast
+    - en_CA
+    - et
+    - ia
+    - jv
+    - mr
+    - my
+    - oc
+    - rw
+    - si
+    - vi
   Also, removed backend support for Sinhala and Sinhala + Myanmar fonts.
 - Return correct description instead of empty string. (#3533): Fix string representation of description negation in production prgrams (Fixes #3510)
 - Track po/widelands properly.
 - Diverse string fixes for issues reported on Transifex. (#3622)
-  - Diverse string fixes for issues reported on Transifex.
-  - Add missing localization for hotkey
+    - Diverse string fixes for issues reported on Transifex.
+    - Add missing localization for hotkey
 - Fix i18n-specific update script creation (#3732)
-  - Use git status -s in translation update script too
+    - Use git status -s in translation update script too
 - Add missing entries to buildcat.py (#3814)
 - Fix wrong textdomain for some strings (#3853)
 - Handle missing locale dir on Windows (#3757)
@@ -1442,8 +2724,8 @@
 - Added missing menu icons for immovables
 - Update Production Program documentation. Ignore has been changed to Skip.
 - Help & tips enhancements (#3772)
-  - Help/tip on keyboard shortcuts to change game speed
-  - Help/tips on map view movement
+    - Help/tip on keyboard shortcuts to change game speed
+    - Help/tips on map view movement
 - Sphinx documentation: Corrected typo in documentation of PlayerBase::get_workers() method (#3781)
 - Immovable program documentation (#3829)
 - Fix duplicated ware help entries (#3889)
@@ -1476,17 +2758,17 @@
 - Abort without failure when there is no working video driver found by SDL. (#3620)
 - Handle video problems in CI environment (#3637): Exit with code 2 if the SDL/TTF system is not available and mark tests as skipped in the test suite when this happens.
 - Animation uncluttering (#3780)
-  - Make savegames robust against changes in animation names
-  - Get rid of Lua tables for "walkload" animation if it's identical
-    to the "walk" animation
-  - Prefer "idle" as main animation
-  - Omit basename when it's identical to the animation name
-  - Add option to `utils/optimize_pngs.py` for restricting to filename prefix
-  - Shift definition of animation directory from individual animations to the
-    map object in order to declutter the Lua tables.
-  - Add mipmaps to Barbarian Carrier to test the changes
+    - Make savegames robust against changes in animation names
+    - Get rid of Lua tables for "walkload" animation if it's identical
+      to the "walk" animation
+    - Prefer "idle" as main animation
+    - Omit basename when it's identical to the animation name
+    - Add option to `utils/optimize_pngs.py` for restricting to filename prefix
+    - Shift definition of animation directory from individual animations to the
+      map object in order to declutter the Lua tables.
+    - Add mipmaps to Barbarian Carrier to test the changes
 - Fix wrong colors on Big Endian systems (#3890)
-  - Print endianness on startup
+    - Print endianness on startup
 
 
 ### Networking
@@ -1507,15 +2789,15 @@
 - Default uuid to empty string rather than nullptr to prevent crashes. #3501 (#3503)
 - Allow empty password for unregistered accounts in internet gaming. (#3532)
 - Refactoring of the lower layer networking classes (#3540)
-  - Renamed NetRelayConnection to BufferedConnection and rewrote most of it.
-  - Made NetClient an adapter to the new BufferedConnection.
-  - Updated NetHostProxy and NetClientProxy to use the new BufferedConnection.
-  - The NetHost class (for LAN games) is now using a BufferedConnection per client instead of implementing the networking code itself.
-  - Removing the no longer needed Deserializer class.
+    - Renamed NetRelayConnection to BufferedConnection and rewrote most of it.
+    - Made NetClient an adapter to the new BufferedConnection.
+    - Updated NetHostProxy and NetClientProxy to use the new BufferedConnection.
+    - The NetHost class (for LAN games) is now using a BufferedConnection per client instead of implementing the networking code itself.
+    - Removing the no longer needed Deserializer class.
 - change address to www in lobby messages (#3571)
 - Changing BufferedConnection to be more lenient about network failures (#3579)
-  - Changing BufferedConnection to be more lenient about network failures.
-  - Changing position of log output.
+    - Changing BufferedConnection to be more lenient about network failures.
+    - Changing position of log output.
 - Refactor gamehost (#3545): Refactor gamehost for better readability
 - Fixing bug with LAN promotion of games and long map names.
 - Don't send too much data over the network at once, keep the buffers empty.
@@ -1544,77 +2826,77 @@
 - Dependency check doesn't work with ninja, so we run it manually from compile.sh (#3480)
 - Replacing a [[ in compile.sh. "sh" does not know what to do with it since it requires "bash".
 - Add the latest CLANG and GCC versions to Travis (#3539)
-  - Clang 8
-  - Clang 9
-  - GCC 9.1
+    - Clang 8
+    - Clang 9
+    - GCC 9.1
 - enforce LF for .py .cc .h .lua files
 - explicitely set text mode for Popen to avoid ugly binary strings on windows, e.g. rb'24260'[b'f1fa8f3'@b'master'](Release) (#3551)
 - Fix detect_revision.py to work with a wide variety of python versions (#3552)
 - Update XDG files and move XDG-related stuff from debian/rules to xdg/CMakeLists.txt  (#3547)
-  - utils/update_appdata.py: Make it deterministic
-  - Sort textdomains in alphanumeric order
-  - Regenerate XDG files
-  - Desktop file: Add Keywords
-  - Update desktop file
-     - Add Terminal tag
-     - Add StartupNotify tag
-     - Add StartupWMClass tag
-  - XDG files: Add info about old ID
-    - https://github.com/widelands/widelands/blob/build19/debian/widelands.appdata.xml.stub#L4
-  - AppData file: Remove icon tag
-    - The icon should be fetched from the desktop file.
-  - AppData file: Update links
-     - Update bugtracker url (Launchpad -> GitHub)
-     - Update donation url
-     - Add faq url
-     - Update help url
-     - Update homepage url
-     - Update translate url
-  - Fix Application ID
-    - https://github.com/widelands/widelands/issues/3368#issuecomment-529546678
-  - Update manual
-  - Move XDG-related stuff from debian/rules to xdg/CMakeLists.txt
-     - icons
-     - manual
-     - desktop file
-     - AppData file
-  - Fix old Application ID
+    - utils/update_appdata.py: Make it deterministic
+    - Sort textdomains in alphanumeric order
+    - Regenerate XDG files
+    - Desktop file: Add Keywords
+    - Update desktop file
+        - Add Terminal tag
+        - Add StartupNotify tag
+        - Add StartupWMClass tag
+    - XDG files: Add info about old ID
+        - https://github.com/widelands/widelands/blob/build19/debian/widelands.appdata.xml.stub#L4
+    - AppData file: Remove icon tag
+        - The icon should be fetched from the desktop file.
+    - AppData file: Update links
+        - Update bugtracker url (Launchpad -> GitHub)
+        - Update donation url
+        - Add faq url
+        - Update help url
+        - Update homepage url
+        - Update translate url
+    - Fix Application ID
+        - https://github.com/widelands/widelands/issues/3368#issuecomment-529546678
+    - Update manual
+    - Move XDG-related stuff from debian/rules to xdg/CMakeLists.txt
+        - icons
+        - manual
+        - desktop file
+        - AppData file
+    - Fix old Application ID
 - Appveyor: Install InnoSetup dependency beforehand (#3604)
 - Format C++ before Lua (#3631)
 - Automatically run fix_formatting.py on master and pull requests (#3664): On every push to master and any branch with an open pull request, GitHub runs the formatting suite on it. If there are changes, they are pushed back to the branch.
 - Update macOS Travis-CI
 - Made some functions const to help the compiler optimize (#3674)
-  - Made a bunch of functions const
-  - Got rid of an iterator loop
-  - Remove unimplemented function `void print_land_stats();`
+    - Made a bunch of functions const
+    - Got rid of an iterator loop
+    - Remove unimplemented function `void print_land_stats();`
 - Test website binaries on Travis.
 - Improve autoformat PR detection and diff info (#3701)
-  - Check whether the branch has an open PR *after* running fix_formatting. If the user opens the PR within three minutes after pushing, this allows the action to push the changes straight to the new PR, so no "dummy" commit is needed in this case to get the action running.
-  - Fix `git diff` showing empty in non-PR branches
+    - Check whether the branch has an open PR *after* running fix_formatting. If the user opens the PR within three minutes after pushing, this allows the action to push the changes straight to the new PR, so no "dummy" commit is needed in this case to get the action running.
+    - Fix `git diff` showing empty in non-PR branches
 - Fix some compiler warnings (#3694)
 - Catch exception when bzr returns non-zero exit status (#3714): When the bzr command fails to detect a branch the version string correctly falls back to REVDETECT-BROKEN-PLEASE-REPORT-THIS instead of crashing the script
 - Fix translations formatting (#3722)
-  - Add command line switches to `fix_formatting.py` for formatting selectively
-  - Add formatting directives to translation update script for generated Lua files
+    - Add command line switches to `fix_formatting.py` for formatting selectively
+    - Add formatting directives to translation update script for generated Lua files
 - Removing the gce environment setting so build should on hyper-v (with more ram?)
 - Let fix_formatting.py format the codecheck directory (#3723)
-  - Add codecheck directory to pyformat runs
-  - Give codecheck rules file ending so that fix_formatting will pick them up.
-  - Format codecheck rules.
+    - Add codecheck directory to pyformat runs
+    - Give codecheck rules file ending so that fix_formatting will pick them up.
+    - Format codecheck rules.
 - Fix sigsev for XDG_DATA_DIRS (#3700)
 - Launchpad mirror (#3766)
-  - Mirrors all changes at widelands:master to lp:widelands
-  - Link entries in xdg to debian to fix daily PPA
-  - Merge latest Debian rules from https://sources.debian.org/src/widelands/1:20-2/debian/rules/ to fix daily PPA
-  - Fix appdata/desktop filenames
-  - Fix Debian build errors about missing files
-  - Only list missing and delete symlinks for debian packaging.
-  - Fix CRLF/LF handling in LP commit messages
-  - Copy rather than move icons and appdata for debian packaging
+    - Mirrors all changes at widelands:master to lp:widelands
+    - Link entries in xdg to debian to fix daily PPA
+    - Merge latest Debian rules from https://sources.debian.org/src/widelands/1:20-2/debian/rules/ to fix daily PPA
+    - Fix appdata/desktop filenames
+    - Fix Debian build errors about missing files
+    - Only list missing and delete symlinks for debian packaging.
+    - Fix CRLF/LF handling in LP commit messages
+    - Copy rather than move icons and appdata for debian packaging
 - Prettier stdout files when regression_test is run with python 3 (#3800): Print regression test suite output as raw byte strings
 - Fix stalling test suite scenarios (#3784)
-  - `stable_save` now uses last save time and average frame rate for waiting
-  - pass desired speed explicitly to `stable_save`
+    - `stable_save` now uses last save time and average frame rate for waiting
+    - pass desired speed explicitly to `stable_save`
 - Update CMakeLists for Ubuntu Focal
 - Replace dependency python with python3
 - Fix packaging for Focal and #3783
@@ -1644,44 +2926,44 @@
 - Replace wl.widelands with www.widelands and add some https
 - Replace or remove references to Launchpad where possible. (#3628)
 - Cleanup includes and forward declarations (#3720)
-  - Add new script for detecting superfluous includes and forward declarations
-  - Run the new script on Travis
-  - Cleanup the codebase
+    - Add new script for detecting superfluous includes and forward declarations
+    - Run the new script on Travis
+    - Cleanup the codebase
 - Larger DescriptionIndex (#3715)
-  - Change DescriptionIndex data type to uint16_t, because we're running out of IDs for Building Descriptions
-  - Fix usages of DescriptionIndex
-  - Rename function `get_resource` to `resource_index` for consistency.
+    - Change DescriptionIndex data type to uint16_t, because we're running out of IDs for Building Descriptions
+    - Fix usages of DescriptionIndex
+    - Rename function `get_resource` to `resource_index` for consistency.
 - Delete unneeded boost headers and replace outdated usages (#3724)
-  - Replace `boost::function` with `std::function`
-  - Replace `boost::shared_ptr` with `std::shared_ptr`
-  - Replace `boost::unordered_map` with `std::unordered_map`
-  - Add codecheck rule so that these won't regress
-  - Require including `<memory>` for `shared_ptr` via codecheck
-  - Delete all boost headers that the compiler won't ask for
+    - Replace `boost::function` with `std::function`
+    - Replace `boost::shared_ptr` with `std::shared_ptr`
+    - Replace `boost::unordered_map` with `std::unordered_map`
+    - Add codecheck rule so that these won't regress
+    - Require including `<memory>` for `shared_ptr` via codecheck
+    - Delete all boost headers that the compiler won't ask for
 - Cleanup system includes (#3731)
-  - Delete all system headers that the compiler won't ask for
-  - Deprecate `<ctype.h>`, `<io.h>` and `<stdint.h>` in favor of
-    `<cctype>`, `<cstdio>` and `<cstdint>`
-  - Fix `USES_BOOST_REGEX` in CMakeLists.txt
+    - Delete all system headers that the compiler won't ask for
+    - Deprecate `<ctype.h>`, `<io.h>` and `<stdint.h>` in favor of
+      `<cctype>`, `<cstdio>` and `<cstdint>`
+    - Fix `USES_BOOST_REGEX` in CMakeLists.txt
 - Fix memory leak in ConstructionSite::enhance (#3744)
 - Resolve some circular dependencies + shift random library (#3727)
-  - Split AI hints into separate CMake library
-  - Shift random library to base
-  - Delete superfluous scripting/logic.h includes
-  - Map objects no longer depend on `ui_basic`
-  - Clean up game_renderer a bit
-  - Resolve circular dependency between `wui_mapview_pixelfunctions` and `logic_map`
-  - `create_debug_panels` is a one-liner, no need for a function
+    - Split AI hints into separate CMake library
+    - Shift random library to base
+    - Delete superfluous scripting/logic.h includes
+    - Map objects no longer depend on `ui_basic`
+    - Clean up game_renderer a bit
+    - Resolve circular dependency between `wui_mapview_pixelfunctions` and `logic_map`
+    - `create_debug_panels` is a one-liner, no need for a function
 - Consistent farmers follow on fix (#3768): Deleted an unused variable
 - Fix compiler warnings in MapViewPacket (#3771)
 - Added missing `break` in window.cc
 - Add lots of optional braces (#3802)
 - Unify program parsers (#3805): Refactor program parsers.
-  - Pull out common code into new class MapObjectProgram
-  - Fix ware demand checks so that they only affect the correct tribes
-  - Get rid of extraneous calls to EditorGameBase::postload()
-  - Small performance tweak for trainingsite programs
-  - Get rid of now empty helper library
+    - Pull out common code into new class MapObjectProgram
+    - Fix ware demand checks so that they only affect the correct tribes
+    - Get rid of extraneous calls to EditorGameBase::postload()
+    - Small performance tweak for trainingsite programs
+    - Get rid of now empty helper library
 - Fix off-by-one in `get_road()` (#3806): Use `WalkingDir::FIRST_DIRECTION` and `WalkingDir::LAST_DIRECTION` or ranged `for` loops for iterating the roads of a flag
 - Updated copyright end year to 2020
 - Add optional braces to ui_fsmenu (#3809)
@@ -3073,12 +4355,12 @@
 - Improved and remodelled a lot of the bobs' animations.
 - Improved and remodelled a lot of terrain graphics.
 - Improved dedicated server functionality:
-    * now runable as daemon and thus via init.d script on servers
-    * added possibility to write server statistics to html files
-    * added functionality to save the game on the server via chat command.
-    * added functionality to set up a password for the server.
-    * added functionality to set a custom message of the day (motd).
-    * improved client side handling / setting up of dedicated servers.
+    - now runable as daemon and thus via init.d script on servers
+    - added possibility to write server statistics to html files
+    - added functionality to save the game on the server via chat command.
+    - added functionality to set up a password for the server.
+    - added functionality to set a custom message of the day (motd).
+    - improved client side handling / setting up of dedicated servers.
 - Improved a lot of icons and button appearence.
 - Improved statistics window.
 - Improved the Widelands code to use less resources.
@@ -3087,18 +4369,18 @@
   dismantle feature.
 - Replaced the old libggz based metaserver support with our own ggz
   independed solution, which brings some new features as well:
-    * The metaserver is now checking whether a game is connectable
+    - The metaserver is now checking whether a game is connectable
       if it is not, it sends an error message to the client to
       inform it.
-    * System messages on the metaserver like global announcements
+    - System messages on the metaserver like global announcements
       motd changes or Error-Messages are now imported to running
       games and shown there as well.
-    * The metaserver does now check whether a client is still online
+    - The metaserver does now check whether a client is still online
       regulary and disconnects it, if it isn't.
-    * If the client gets disconnected from the metaserver during a
+    - If the client gets disconnected from the metaserver during a
       running game, the client is able to reconnect silently.
-    * Games can now have more than 7 connected clients
-    * The Version of Widelands used in a game is now shown as hover text
+    - Games can now have more than 7 connected clients
+    - The Version of Widelands used in a game is now shown as hover text
       in the game list. If a game is connectable, but uses a different
       version, a "?" icon is shown to visualise that difference.
 - Added a new piece of music to Widelands
@@ -3107,9 +4389,9 @@
 - Made road textures world dependend and improved the style of the roads
   for each world.
 - Added basic seafaring functionality:
-    * Ports, ships and shipyards are already working as they should.
-    * Loading of settlers 2 seafaring maps is supported
-    * (Scouting and colonization *NOT* yet implemented)
+    - Ports, ships and shipyards are already working as they should.
+    - Loading of settlers 2 seafaring maps is supported
+    - (Scouting and colonization *NOT* yet implemented)
   yet implemented.
 - Added port buildspace tool to the editor.
 - Added a new feature to list maps in the map selection menu in categories
@@ -3409,12 +4691,12 @@
 - Added new loading screens for Desert, Greenland and Winterland. (svn:r4778,
   svn:r4816)
 - Improved Battle code
-    * Added support for soldier combat animations (svn:r4772)
-    * Let soldiers retreat, when they are injured. Let the player configure in
+    - Added support for soldier combat animations (svn:r4772)
+    - Let soldiers retreat, when they are injured. Let the player configure in
       the game how injured they have to be to retreat. Make it configurable in
       scenarios and initializations to what extent a player should be able to
       configure this feature during the game. (svn:r4796, svn:r4812)
-    * New attack user interface (svn:r4802, svn:r4803, svn:r4813)
+    - New attack user interface (svn:r4802, svn:r4803, svn:r4813)
 - Fix bug that if a user sent a private chat message to himself, the nethost
   delivered it to him twice. (svn:r4764)
 - Added a new map 'Atoll' (svn:r4755)
@@ -3450,8 +4732,8 @@
 - Fix the map Sun of fire so that there is no longer possible to walk (attack)
   along the coast between players 4 and 5.
 - Improvements in replay handling to save diskspace (svn:r4719, svn:r4720)
-    * Only write syncstreams in multiplayer games
-    * Delete old (definable) replay files and syncstreams at startup
+    - Only write syncstreams in multiplayer games
+    - Delete old (definable) replay files and syncstreams at startup
 - Replace the event type that allows or forbids a building type for a player
   with 2 separate event types (for allow and forbid respectively). They can
   handle multiple building types in the same event and the configuration dialog
@@ -3465,9 +4747,9 @@
 - Fix bug that caused undenfined behaviour, particularly segmentations faults in
   64-bit optimized builds. (svn:r4702)
 - Improve player's message queue: (svn:r4698)
-    * Add only important and not doubled messages.
-    * Play a sound, if a new message arrives.
-    * Play special sounds at special events (e.g. "You are under attack")
+    - Add only important and not doubled messages.
+    - Play a sound, if a new message arrives.
+    - Play special sounds at special events (e.g. "You are under attack")
 - Fix bug that a savegame, with a flag on a node that was not interior to the
   flag's owner, could be loaded. (svn:r4695)
 - Fix bug that a scenario game could be started from a map, where a player did
@@ -3657,8 +4939,8 @@
   (many different svn rev.)
 - Implemented very basic "dedicated" server (many different svn rev.)
 - Improved chat system:
-    * Added personal messages (use "@username message") (svn:r4186)
-    * Added a time string in front of each message (svn:r4253)
+    - Added personal messages (use "@username message") (svn:r4186)
+    - Added a time string in front of each message (svn:r4253)
 - Implemented metaserver lobby for internet game (many different svn rev.)
 - Implemented check of free diskspace to avoid segfaults (different svn rev.)
 - Added new ware icons. (svn:r4152, svn:r4250, svn:r4471)
@@ -3668,14 +4950,14 @@
 - Implemented basic messaging system to inform players of important events.
   (many different svn rev.)
 - Improved computer player behaviour (many different svn rev.)
-    * Computer player should now be able to build up a working infrastructure
+    - Computer player should now be able to build up a working infrastructure
       (including mining, tools and weapons production and soldier training) and
       to attack and defeat their enemies.
-    * Users are now able, to select the type of a computer player. The
+    - Users are now able, to select the type of a computer player. The
       available types are: Aggressive, Normal, Defensive and None. First three
       are based upon the improved AI and only behave different in case of
       attacking strength and expansion, while latter does simply nothing.
-    * It is now possible to define the computer player type for camapign maps.
+    - It is now possible to define the computer player type for camapign maps.
 - Throw out the bundled version of scons. Scons is widely available by now and
   the bundled version caused more trouble than it was worth: many
   incompatibilities, where a distribution-supplied version would have worked
@@ -3841,14 +5123,14 @@
 - Fix bug that the back buttons in the campaign selection UI had the wrong
   background. (svn:r3619)
 - Improvements of full screen menu UI (svn:r3579, svn:r3581)
-   * Make fullscreen menus dynamic resizable. Now the menus use the same
+   - Make fullscreen menus dynamic resizable. Now the menus use the same
      resolution as the whole game. Still the resolution must be saved in the
      config, so it is not yet possible to resize via mouse.
-   * Clean up menu design, make some menus more straight and intuitive and
+   - Clean up menu design, make some menus more straight and intuitive and
      follow the same alignment in similar menus.
-   * Add note to intro screen, so players are not confused anymore, whether
+   - Add note to intro screen, so players are not confused anymore, whether
      Widelands is still loading.
-   * Introduce config option and commandline parameter "ui_font". This option
+   - Introduce config option and commandline parameter "ui_font". This option
      allows the user, to use a different font in the fullscreen menus, which
      can be quite important if the resolution is very low and the serif font is
      nearly unreadable. Besides a path to a TTF file relative to
@@ -3886,23 +5168,23 @@
 - Make automatic roadbuilding mode after creation of non-connected flag
   optional (svn:r3177).
 - Improved production program handling (svn:r3373, svn:r3384):
-   * Eliminate the need for line numbers in the programs.
-   * Fix bug that the consume command required that all wares in a
+   - Eliminate the need for line numbers in the programs.
+   - Fix bug that the consume command required that all wares in a
      consume-group must be of the same type. For example the command "2=consume
      smoked_fish,smoked_meat 2" required 2 smoked_fish or 2 smoked_meat. Now it
      will also work if there is only one of each.
-   * Change the syntax of a consume-group to ware1[,ware2[,...]][:quantitiy]
+   - Change the syntax of a consume-group to ware1[,ware2[,...]][:quantitiy]
      (for example "smoked_fish,smoked_meat:2").
-   * Extend the consume command to take any number of consume-groups (for
+   - Extend the consume command to take any number of consume-groups (for
      example smoked_fish,smoked_meat:2 bread:2"). This means that unless all
      consume-groups can be satisfied, nothing is consumed when the command
      fails. This will fix many bugs in the game data where programs had for
      example "2=consume smoked_fish,smoked_meat 2" and "3=consume bread 2". If
      there was not 2 bread, it would consume 2 smoked_fish or 2 smoked_meat and
      then fail.
-   * Get rid of the command check. It was only a work-around for the previously
+   - Get rid of the command check. It was only a work-around for the previously
      deficient command consume (and some programs forgot to use it).
-   * Implement the new command return. It can return from a program. There are
+   - Implement the new command return. It can return from a program. There are
      3 different return values; Failed, Completed and Skipped. Only programs
      returning Failed and Completed will affect statistics. A program that
      reaches the end will be considered to have implicitly returned Completed.
@@ -3919,33 +5201,33 @@
      used in the barbarian micro-brewery to let it practice making beer until
      the brewer has become a master_brewer even if the economy does not need
      any beer.
-   * Extend the produce command to take any number of ware types with
+   - Extend the produce command to take any number of ware types with
      quantities.
-   * Fix the call command to validate that the called program exists. This
+   - Fix the call command to validate that the called program exists. This
      requires changing declaration order in some data files (for example if
      "work" calls "seed", "program=seed" must come before "program=work" in the
      "global" section of the productionsite definition. (However the definition
      order of the programs does not matter.) This fixes the bug that a call
      command may fail at run-time because the called program does not exist.
-   * Extend the call command with an optional error handling specification
+   - Extend the call command with an optional error handling specification
      (call=<program_name> [on failure {ignore|repeat|fail}]). It will make it
      possible to ignore a failure of a called program and continue the calling
      program, or repeat the failed program until it succeeds.
-   * Extend the sleep and animate commands. If no duration is given as the last
+   - Extend the sleep and animate commands. If no duration is given as the last
      parameter, the return value from a previous action is used for duration.
      This makes it possible to for example let the mining command calculate how
      long the following sleep/animation should last, depending on ore
      concentration and mining depth.
-   * Get rid of the set command and the associated catch and nostats flags.
-   * Fix the mine command to parse and validate its parameters at parse-time
+   - Get rid of the set command and the associated catch and nostats flags.
+   - Fix the mine command to parse and validate its parameters at parse-time
      instead of at run-time. This fixes the bug that the game engine could fail
      with the message "Should mine resource <resource_type>, which does not
      exist in world. Tribe is not compatible with world!!" at run-time the
      first time a mining command is executed.
-   * Fix most other commands that had insufficient validation or did parsing at
+   - Fix most other commands that had insufficient validation or did parsing at
      run-time (for example the consume command reparsed its wares at each
      execution).
-   * Optimize the parsing by eliminating needless string copying.
+   - Optimize the parsing by eliminating needless string copying.
 - Rename the building property "enhance_to" to "enhancement" and validate that
   the given building type exists (svn:r3373).
 - Improved editor handling of bobs and animals, so they can not be placed on
@@ -4155,9 +5437,9 @@
 - save changed to save into directory
 - added trigger conditionals
 - Patch to fix graphic problems:
-   * Alpha instead of clrkey
-   * Fixed all bugs with !MacOSx
-   * Caching landscape renderer speeds things up
+   - Alpha instead of clrkey
+   - Fixed all bugs with !MacOSx
+   - Caching landscape renderer speeds things up
 - Sound patch + Music
 - RTF Renderer
 - show workarea preview
@@ -4178,9 +5460,9 @@
 - fixed "Worker Type 11 not found" bug
 - new Tree Graphics from Wolfgang Weidner
 - Added patch from Florian Falkner
-   * new Option Dialog UIListselect can have now a selection-indicator
+   - new Option Dialog UIListselect can have now a selection-indicator
      !WatchWindow
-   * functionality is user selectable
+   - functionality is user selectable
 - Windows can be minimized (middle mouse or Ctrl+left mouse)
 - fixed crash when using 32-bit fullscreen mode under win32
 
@@ -4261,5 +5543,5 @@
 
 
 ## Build 1
-* First release
+- First release
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,13 +12,13 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "logic/map_objects/tribes/warehouse.h"
 
+#include <algorithm>
 #include <memory>
 
 #include "base/log.h"
@@ -38,8 +38,10 @@
 #include "logic/map_objects/findnode.h"
 #include "logic/map_objects/tribes/battle.h"
 #include "logic/map_objects/tribes/carrier.h"
+#include "logic/map_objects/tribes/militarysite.h"
 #include "logic/map_objects/tribes/requirements.h"
 #include "logic/map_objects/tribes/soldier.h"
+#include "logic/map_objects/tribes/trainingsite.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
 #include "logic/map_objects/tribes/worker.h"
 #include "logic/message_queue.h"
@@ -55,30 +57,33 @@ constexpr int kFleeingUnitsCap = 500;
 // Goes through the list and removes all workers that are no longer in the
 // game.
 void remove_no_longer_existing_workers(Game& game, std::vector<OPtr<Worker>>* workers) {
-	for (std::vector<OPtr<Worker>>::iterator i = workers->begin(); i != workers->end(); ++i) {
-		if (!i->get(game)) {
-			workers->erase(i);
-			remove_no_longer_existing_workers(game, workers);
-			return;
+	std::vector<OPtr<Worker>>::iterator i = workers->begin();
+	while (i != workers->end()) {
+		if (i->get(game) == nullptr) {
+			i = workers->erase(i);
+		} else {
+			++i;
 		}
 	}
 }
 
 }  // namespace
 
+constexpr unsigned kDefendersKeptInside = 2;
+
 bool Warehouse::AttackTarget::can_be_attacked() const {
 	return warehouse_->descr().get_conquers() > 0;
 }
 
 void Warehouse::AttackTarget::enemy_soldier_approaches(const Soldier& enemy) const {
-	if (!warehouse_->descr().get_conquers()) {
+	if (warehouse_->descr().get_conquers() == 0u) {
 		return;
 	}
 
 	Player* owner = warehouse_->get_owner();
 	Game& game = dynamic_cast<Game&>(owner->egbase());
 	const Map& map = game.map();
-	if (enemy.get_owner() == owner || enemy.get_battle() ||
+	if (enemy.get_owner() == owner || (enemy.get_battle() != nullptr) ||
 	    warehouse_->descr().get_conquers() <=
 	       map.calc_distance(enemy.get_position(), warehouse_->get_position())) {
 		return;
@@ -86,31 +91,26 @@ void Warehouse::AttackTarget::enemy_soldier_approaches(const Soldier& enemy) con
 
 	if (map.find_bobs(game,
 	                  Area<FCoords>(map.get_fcoords(warehouse_->base_flag().get_position()), 2),
-	                  nullptr, FindBobEnemySoldier(owner))) {
+	                  nullptr, FindBobEnemySoldier(owner)) != 0u) {
 		return;
 	}
 
-	DescriptionIndex const soldier_index = owner->tribe().soldier();
+	if (warehouse_->count_all_soldiers() <= kDefendersKeptInside) {
+		return;
+	}
+
 	Requirements noreq;
-
-	if (!warehouse_->count_workers(game, soldier_index, noreq, Match::kCompatible)) {
-		return;
-	}
-
-	Soldier& defender =
-	   dynamic_cast<Soldier&>(warehouse_->launch_worker(game, soldier_index, noreq));
+	Soldier& defender = warehouse_->launch_soldier(game, noreq, true);
 	defender.start_task_defense(game, false);
 }
 
 AttackTarget::AttackResult Warehouse::AttackTarget::attack(Soldier* enemy) const {
 	Player* owner = warehouse_->get_owner();
 	Game& game = dynamic_cast<Game&>(owner->egbase());
-	DescriptionIndex const soldier_index = owner->tribe().soldier();
 	Requirements noreq;
 
-	if (warehouse_->count_workers(game, soldier_index, noreq, Match::kCompatible)) {
-		Soldier& defender =
-		   dynamic_cast<Soldier&>(warehouse_->launch_worker(game, soldier_index, noreq));
+	if (warehouse_->count_all_soldiers() != 0u) {
+		Soldier& defender = warehouse_->launch_soldier(game, noreq, true);
 		defender.start_task_defense(game, true);
 		enemy->send_signal(game, "sleep");
 		return AttackTarget::AttackResult::DefenderLaunched;
@@ -122,13 +122,13 @@ AttackTarget::AttackResult Warehouse::AttackTarget::attack(Soldier* enemy) const
 }
 
 WarehouseSupply::~WarehouseSupply() {
-	if (ware_economy_) {
+	if (ware_economy_ != nullptr) {
 		log_warn("WarehouseSupply::~WarehouseSupply: Warehouse %u still belongs to "
 		         "a ware_economy",
 		         warehouse_->serial());
 		set_economy(nullptr, wwWARE);
 	}
-	if (worker_economy_) {
+	if (worker_economy_ != nullptr) {
 		log_warn("WarehouseSupply::~WarehouseSupply: Warehouse %u still belongs to "
 		         "a worker_economy",
 		         warehouse_->serial());
@@ -164,18 +164,20 @@ void WarehouseSupply::set_economy(Economy* const e, WareWorker type) {
 		switch (type) {
 		case wwWARE:
 			for (DescriptionIndex i = 0; i < wares_.get_nrwareids(); ++i) {
-				if (wares_.stock(i)) {
+				if (wares_.stock(i) != 0u) {
 					ec->remove_wares_or_workers(i, wares_.stock(i));
 				}
 			}
 			break;
 		case wwWORKER:
 			for (DescriptionIndex i = 0; i < workers_.get_nrwareids(); ++i) {
-				if (workers_.stock(i)) {
+				if (workers_.stock(i) != 0u) {
 					ec->remove_wares_or_workers(i, workers_.stock(i));
 				}
 			}
 			break;
+		default:
+			NEVER_HERE();
 		}
 	}
 
@@ -185,18 +187,20 @@ void WarehouseSupply::set_economy(Economy* const e, WareWorker type) {
 		switch (type) {
 		case wwWARE:
 			for (DescriptionIndex i = 0; i < wares_.get_nrwareids(); ++i) {
-				if (wares_.stock(i)) {
+				if (wares_.stock(i) != 0u) {
 					ec->add_wares_or_workers(i, wares_.stock(i), worker_economy_);
 				}
 			}
 			break;
 		case wwWORKER:
 			for (DescriptionIndex i = 0; i < workers_.get_nrwareids(); ++i) {
-				if (workers_.stock(i)) {
+				if (workers_.stock(i) != 0u) {
 					e->add_wares_or_workers(i, workers_.stock(i), ware_economy_);
 				}
 			}
 			break;
+		default:
+			NEVER_HERE();
 		}
 		ec->add_supply(*this);
 	}
@@ -204,11 +208,11 @@ void WarehouseSupply::set_economy(Economy* const e, WareWorker type) {
 
 /// Add wares and update the economy.
 void WarehouseSupply::add_wares(DescriptionIndex const id, Quantity const count) {
-	if (!count) {
+	if (count == 0u) {
 		return;
 	}
 
-	if (ware_economy_) {  // No economies in the editor
+	if (ware_economy_ != nullptr) {  // No economies in the editor
 		ware_economy_->add_wares_or_workers(id, count, worker_economy_);
 	}
 	wares_.add(id, count);
@@ -216,23 +220,23 @@ void WarehouseSupply::add_wares(DescriptionIndex const id, Quantity const count)
 
 /// Remove wares and update the economy.
 void WarehouseSupply::remove_wares(DescriptionIndex const id, uint32_t const count) {
-	if (!count) {
+	if (count == 0u) {
 		return;
 	}
 
 	wares_.remove(id, count);
-	if (ware_economy_) {  // No economies in the editor
+	if (ware_economy_ != nullptr) {  // No economies in the editor
 		ware_economy_->remove_wares_or_workers(id, count);
 	}
 }
 
 /// Add workers and update the economy.
 void WarehouseSupply::add_workers(DescriptionIndex const id, uint32_t const count) {
-	if (!count) {
+	if (count == 0u) {
 		return;
 	}
 
-	if (worker_economy_) {  // No economies in the editor
+	if (worker_economy_ != nullptr) {  // No economies in the editor
 		worker_economy_->add_wares_or_workers(id, count, ware_economy_);
 	}
 	workers_.add(id, count);
@@ -243,18 +247,18 @@ void WarehouseSupply::add_workers(DescriptionIndex const id, uint32_t const coun
  * Comments see add_workers
  */
 void WarehouseSupply::remove_workers(DescriptionIndex const id, uint32_t const count) {
-	if (!count) {
+	if (count == 0u) {
 		return;
 	}
 
 	workers_.remove(id, count);
-	if (worker_economy_) {  // No economies in the editor
+	if (worker_economy_ != nullptr) {  // No economies in the editor
 		worker_economy_->remove_wares_or_workers(id, count);
 	}
 }
 
 /// Return the position of the Supply, i.e. the owning Warehouse.
-PlayerImmovable* WarehouseSupply::get_position(Game&) {
+PlayerImmovable* WarehouseSupply::get_position(Game& /* game */) {
 	return warehouse_;
 }
 
@@ -262,7 +266,7 @@ PlayerImmovable* WarehouseSupply::get_position(Game&) {
 bool WarehouseSupply::is_active() const {
 	return false;
 }
-SupplyProviders WarehouseSupply::provider_type(Game*) const {
+SupplyProviders WarehouseSupply::provider_type(Game* /* game */) const {
 	return SupplyProviders::kWarehouse;
 }
 
@@ -274,16 +278,25 @@ void WarehouseSupply::get_ware_type(WareWorker& /* type */, DescriptionIndex& /*
 	throw wexception("WarehouseSupply::get_ware_type: calling this is nonsensical");
 }
 
-void WarehouseSupply::send_to_storage(Game&, Warehouse* /* wh */) {
+void WarehouseSupply::send_to_storage(Game& /* game */, Warehouse* /* wh */) {
 	throw wexception("WarehouseSupply::send_to_storage: should never be called");
 }
 
 uint32_t WarehouseSupply::nr_supplies(const Game& game, const Request& req) const {
-	return req.get_type() == wwWORKER ?
-             warehouse_->count_workers(game, req.get_index(), req.get_requirements(),
-	                                    (req.get_exact_match() ? Warehouse::Match::kExact :
-                                                                Warehouse::Match::kCompatible)) :
-             wares_.stock(req.get_index());
+	if (req.get_type() == wwWARE) {
+		return wares_.stock(req.get_index());
+	}
+
+	Quantity available = warehouse_->count_workers(
+	   game, req.get_index(), req.get_requirements(),
+	   (req.get_exact_match() ? Warehouse::Match::kExact : Warehouse::Match::kCompatible));
+
+	if (req.get_index() != warehouse_->owner().tribe().soldier()) {
+		return available;
+	}
+
+	Quantity garrison = warehouse_->get_desired_soldier_count();
+	return available > garrison ? available - garrison : 0;
 }
 
 /// Launch a ware.
@@ -291,7 +304,7 @@ WareInstance& WarehouseSupply::launch_ware(Game& game, const Request& req) {
 	if (req.get_type() != wwWARE) {
 		throw wexception("WarehouseSupply::launch_ware: called for non-ware request");
 	}
-	if (!wares_.stock(req.get_index())) {
+	if (wares_.stock(req.get_index()) == 0u) {
 		throw wexception("WarehouseSupply::launch_ware: called for non-existing ware");
 	}
 
@@ -300,6 +313,13 @@ WareInstance& WarehouseSupply::launch_ware(Game& game, const Request& req) {
 
 /// Launch a ware as worker.
 Worker& WarehouseSupply::launch_worker(Game& game, const Request& req) {
+	if (req.get_index() == warehouse_->owner().tribe().soldier()) {
+		SoldierPreference pref = SoldierPreference::kAny;
+		if (upcast(const SoldierRequest, sr, &req); sr != nullptr) {
+			pref = sr->get_preference();
+		}
+		return warehouse_->launch_soldier(game, req.get_requirements(), false, pref);
+	}
 	return warehouse_->launch_worker(game, req.get_index(), req.get_requirements());
 }
 
@@ -315,33 +335,47 @@ Warehouse Building
  */
 WarehouseDescr::WarehouseDescr(const std::string& init_descname,
                                const LuaTable& table,
+                               const std::vector<std::string>& attribs,
                                Descriptions& descriptions)
-   : BuildingDescr(init_descname, MapObjectType::WAREHOUSE, table, descriptions),
-     conquers_(0),
-     heal_per_second_(0) {
+   : BuildingDescr(init_descname, MapObjectType::WAREHOUSE, table, attribs, descriptions) {
 	heal_per_second_ = table.get_int("heal_per_second");
+
 	if (table.has_key("conquers")) {
 		conquers_ = table.get_int("conquers");
 		workarea_info_[conquers_].insert(name() + " conquer");
+	}
+
+	if (table.has_key("max_garrison")) {
+		max_garrison_ = table.get_int("max_garrison");
 	}
 }
 
 std::vector<Soldier*> Warehouse::SoldierControl::present_soldiers() const {
 	std::vector<Soldier*> rv;
-	DescriptionIndex const soldier_index = warehouse_->owner().tribe().soldier();
-	IncorporatedWorkers::const_iterator sidx = warehouse_->incorporated_workers_.find(soldier_index);
-
-	if (sidx != warehouse_->incorporated_workers_.end()) {
-		const WorkerList& soldiers = sidx->second;
-		for (OPtr<Worker> temp_soldier : soldiers) {
-			rv.push_back(dynamic_cast<Soldier*>(temp_soldier.get(warehouse_->get_owner()->egbase())));
+	if (!warehouse_->incorporated_soldiers_.empty()) {
+		for (OPtr<Soldier> temp_soldier : warehouse_->incorporated_soldiers_) {
+			rv.push_back(temp_soldier.get(warehouse_->get_owner()->egbase()));
 		}
 	}
 	return rv;
 }
 
 std::vector<Soldier*> Warehouse::SoldierControl::stationed_soldiers() const {
+	// TODO(tothxa): Outside defenders should be tracked. At least AI soldier accounting needs
+	//               this to be correct.
 	return present_soldiers();
+}
+
+std::vector<Soldier*> Warehouse::SoldierControl::associated_soldiers() const {
+	std::vector<Soldier*> soldiers = stationed_soldiers();
+	Request* sr = warehouse_->soldier_request_manager_.get_request();
+	if (sr != nullptr) {
+		for (const Transfer* t : sr->get_transfers()) {
+			Soldier& s = dynamic_cast<Soldier&>(*t->get_worker());
+			soldiers.push_back(&s);
+		}
+	}
+	return soldiers;
 }
 
 Quantity Warehouse::SoldierControl::min_soldier_capacity() const {
@@ -349,36 +383,38 @@ Quantity Warehouse::SoldierControl::min_soldier_capacity() const {
 }
 
 Quantity Warehouse::SoldierControl::max_soldier_capacity() const {
-	return std::numeric_limits<Quantity>::max();
+	return warehouse_->attack_target()->can_be_attacked() ? warehouse_->descr().get_max_garrison() :
+	                                                        0;
 }
 
 Quantity Warehouse::SoldierControl::soldier_capacity() const {
-	return max_soldier_capacity();
+	return warehouse_->get_desired_soldier_count();
 }
 
-void Warehouse::SoldierControl::set_soldier_capacity(Quantity /* capacity */) {
-	throw wexception("Not implemented for a Warehouse!");
+void Warehouse::SoldierControl::set_soldier_capacity(Quantity capacity) {
+	warehouse_->set_desired_soldier_count(capacity);
 }
 
-void Warehouse::SoldierControl::drop_soldier(Soldier&) {
+void Warehouse::SoldierControl::drop_soldier(Soldier& /* soldier */) {
 	throw wexception("Not implemented for a Warehouse!");
 }
 
 int Warehouse::SoldierControl::outcorporate_soldier(Soldier& soldier) {
-	DescriptionIndex const soldier_index = warehouse_->owner().tribe().soldier();
-	if (warehouse_->incorporated_workers_.count(soldier_index)) {
-		WorkerList& soldiers = warehouse_->incorporated_workers_[soldier_index];
-
-		WorkerList::iterator i = std::find(soldiers.begin(), soldiers.end(), &soldier);
-
-		soldiers.erase(i);
-		warehouse_->supply_->remove_workers(soldier_index, 1);
-	}
+	if (!warehouse_->incorporated_soldiers_.empty()) {
+		SoldierList::iterator i = std::find(warehouse_->incorporated_soldiers_.begin(),
+		                                    warehouse_->incorporated_soldiers_.end(), &soldier);
+		if (i != warehouse_->incorporated_soldiers_.end()) {
+			warehouse_->incorporated_soldiers_.erase(i);
+			warehouse_->supply_->remove_workers(warehouse_->owner().tribe().soldier(), 1);
+		}
 #ifndef NDEBUG
-	else {
-		throw wexception("outcorporate_soldier: soldier not in this warehouse!");
-	}
+		else {
+			throw wexception("outcorporate_soldier: soldier not in this warehouse!");
+		}
+	} else {
+		throw wexception("outcorporate_soldier: no soldiers in this warehouse!");
 #endif
+	}
 	return 0;
 }
 
@@ -391,10 +427,13 @@ Warehouse::Warehouse(const WarehouseDescr& warehouse_descr)
    : Building(warehouse_descr),
      attack_target_(this),
      soldier_control_(this),
-     supply_(new WarehouseSupply(this)),
-     next_military_act_(Time(0)),
-     next_stock_remove_act_(Time(0)),
-     portdock_(nullptr) {
+     soldier_request_manager_(
+        *this,
+        SoldierPreference::kAny /* no exchange by default */,
+        Warehouse::request_soldier_callback,
+        [this]() { return soldier_control_.soldier_capacity(); },
+        [this]() { return soldier_control_.stationed_soldiers(); }),
+     supply_(new WarehouseSupply(this)) {
 	cleanup_in_progress_ = false;
 	set_attack_target(&attack_target_);
 	set_soldier_control(&soldier_control_);
@@ -485,7 +524,7 @@ void Warehouse::load_finish(EditorGameBase& egbase) {
 	Time next_spawn;
 	const std::vector<DescriptionIndex>& worker_types_without_cost =
 	   owner().tribe().worker_types_without_cost();
-	for (uint8_t i = worker_types_without_cost.size(); i;) {
+	for (uint8_t i = worker_types_without_cost.size(); i != 0u;) {
 		DescriptionIndex const worker_index = worker_types_without_cost.at(--i);
 		if (owner().is_worker_type_allowed(worker_index) &&
 		    next_worker_without_cost_spawn_[i].is_invalid()) {
@@ -522,8 +561,14 @@ bool Warehouse::init(EditorGameBase& egbase) {
 	Player* player = get_owner();
 
 	init_containers(*player);
+	warehouse_name_ =
+	   player->pick_warehousename(descr().get_isport() ? Player::WarehouseNameType::kPort :
+	                                                     Player::WarehouseNameType::kWarehouse);
 
 	set_seeing(true);
+
+	// Garrisons should be treated as more important than militarysites
+	set_priority(wwWORKER, player->tribe().soldier(), WarePriority::kHigh, 0);
 
 	// Even though technically, a warehouse might be completely empty,
 	// we let warehouse see always for simplicity's sake (since there's
@@ -576,13 +621,25 @@ bool Warehouse::init(EditorGameBase& egbase) {
 		init_portdock(egbase);
 		PortDock* pd = portdock_;
 		// should help diagnose problems with marine
-		if (!pd->get_fleet()) {
+		if (pd->get_fleet() == nullptr) {
 			log_warn_time(egbase.get_gametime(), " Portdock without a fleet created (%3dx%3d)\n",
 			              get_position().x, get_position().y);
 		}
+
+		player->remove_detected_port_space(get_position(), pd);
 	}
 	cleanup_in_progress_ = false;
 	return true;
+}
+
+void Warehouse::set_warehouse_name(const std::string& name) {
+	warehouse_name_ = name;
+	get_owner()->reserve_warehousename(name);
+
+	// Line breaks mess up the type icons in the census strings and push the garrison strings
+	// down where they're covered by the flag, so we replace spaces with non-breaking ones.
+	// The names will be richtext escaped for safety, so we can't use "&nbsp;".
+	replace_all(warehouse_name_, " ", " ");
 }
 
 void Warehouse::init_containers(const Player& player) {
@@ -632,7 +689,7 @@ void Warehouse::init_portdock(EditorGameBase& egbase) {
 			   true);
 		}
 
-		if (field.get_immovable()) {
+		if (field.get_immovable() != nullptr) {
 			verb_log_info_time(
 			   egbase.get_gametime(), "Clearing immovable '%s' at %3dx%3d for portdock\n",
 			   field.get_immovable()->descr().name().c_str(), dock.back().x, dock.back().y);
@@ -670,7 +727,7 @@ void Warehouse::init_portdock(EditorGameBase& egbase) {
 
 	// this is just to indicate something wrong is going on
 	PortDock* pd_tmp = portdock_;
-	if (!pd_tmp->get_fleet()) {
+	if (pd_tmp->get_fleet() == nullptr) {
 		log_warn_time(egbase.get_gametime(),
 		              " portdock for port at %3dx%3d created but without a fleet!\n",
 		              get_position().x, get_position().y);
@@ -684,7 +741,7 @@ void Warehouse::destroy(EditorGameBase& egbase) {
 // if the port still exists and we are in game we first try to restore the portdock
 void Warehouse::restore_portdock_or_destroy(EditorGameBase& egbase) {
 	Warehouse::init_portdock(egbase);
-	if (!portdock_) {
+	if (portdock_ == nullptr) {
 		log_warn_time(egbase.get_gametime(),
 		              " Portdock could not be restored, removing the port now (coords: %3dx%3d)\n",
 		              get_position().x, get_position().y);
@@ -692,7 +749,7 @@ void Warehouse::restore_portdock_or_destroy(EditorGameBase& egbase) {
 	} else {
 		molog(egbase.get_gametime(), "Message: portdock restored\n");
 		PortDock* pd_tmp = portdock_;
-		if (!pd_tmp->get_fleet()) {
+		if (pd_tmp->get_fleet() == nullptr) {
 			log_warn_time(egbase.get_gametime(), " Portdock restored but without a fleet!\n");
 		}
 	}
@@ -704,7 +761,7 @@ void Warehouse::cleanup(EditorGameBase& egbase) {
 	// But portdock must know that it should not try to recreate itself
 	cleanup_in_progress_ = true;
 
-	if (portdock_) {
+	if (portdock_ != nullptr) {
 		portdock_->remove(egbase);
 	}
 	portdock_ = nullptr;
@@ -712,6 +769,7 @@ void Warehouse::cleanup(EditorGameBase& egbase) {
 	// This will launch all workers including incorporated ones up to kFleeingUnitsCap and then empty
 	// the stock.
 	if (upcast(Game, game, &egbase)) {
+		set_desired_soldier_count(0);  // allow garrisoned soldiers to flee
 		const WareList& workers = get_workers();
 		for (DescriptionIndex id = 0; id < workers.get_nrwareids(); ++id) {
 			// If the game is running, have the workers flee the warehouse.
@@ -729,6 +787,7 @@ void Warehouse::cleanup(EditorGameBase& egbase) {
 		}
 	}
 	incorporated_workers_.clear();
+	incorporated_soldiers_.clear();
 
 	while (!planned_workers_.empty()) {
 		planned_workers_.back().cleanup();
@@ -758,7 +817,7 @@ void Warehouse::act(Game& game, uint32_t const data) {
 	{
 		const std::vector<DescriptionIndex>& worker_types_without_cost =
 		   owner().tribe().worker_types_without_cost();
-		for (size_t i = worker_types_without_cost.size(); i;) {
+		for (size_t i = worker_types_without_cost.size(); i != 0u;) {
 			if (next_worker_without_cost_spawn_[--i] <= gametime) {
 				DescriptionIndex const id = worker_types_without_cost.at(i);
 				if (owner().is_worker_type_allowed(id)) {
@@ -788,20 +847,17 @@ void Warehouse::act(Game& game, uint32_t const data) {
 	if (next_military_act_ <= gametime) {
 		DescriptionIndex const soldier_index = owner().tribe().soldier();
 
-		if (incorporated_workers_.count(soldier_index)) {
-			WorkerList& soldiers = incorporated_workers_[soldier_index];
-
+		if (!incorporated_soldiers_.empty()) {
 			unsigned total_heal = descr().get_heal_per_second();
 			// Using an explicit iterator, as we plan to erase some
 			// of those guys
-			for (WorkerList::iterator it = soldiers.begin(); it != soldiers.end(); ++it) {
-				// This is a safe cast: we know only soldiers can land in this
-				// slot in the incorporated array
-				Soldier* soldier = dynamic_cast<Soldier*>(it->get(game));
+			for (SoldierList::iterator it = incorporated_soldiers_.begin();
+			     it != incorporated_soldiers_.end(); ++it) {
+				Soldier* soldier = it->get(game);
 
 				//  Soldier dead ...
-				if (!soldier || soldier->get_current_health() == 0) {
-					it = soldiers.erase(it);
+				if ((soldier == nullptr) || soldier->get_current_health() == 0) {
+					it = incorporated_soldiers_.erase(it);
 					supply_->remove_workers(soldier_index, 1);
 					continue;
 				}
@@ -813,6 +869,11 @@ void Warehouse::act(Game& game, uint32_t const data) {
 			}
 		}
 		next_military_act_ = schedule_act(game, Duration(1000));
+	}
+
+	if (gametime > next_swap_soldiers_time_) {
+		next_swap_soldiers_time_ = gametime + kSoldierSwapTime;
+		soldier_request_manager_.update();
 	}
 
 	if (next_stock_remove_act_ <= gametime) {
@@ -838,15 +899,16 @@ void Warehouse::set_economy(Economy* const e, WareWorker type) {
 		return;
 	}
 
-	if (old) {
+	if (old != nullptr) {
 		old->remove_warehouse(*this);
 	}
 
-	if (portdock_) {
+	if (portdock_ != nullptr) {
 		portdock_->set_economy(e, type);
 	}
 	supply_->set_economy(e, type);
 	Building::set_economy(e, type);
+	soldier_request_manager_.set_economy(e, type);
 
 	for (const PlannedWorkers& pw : planned_workers_) {
 		for (Request* req : pw.requests) {
@@ -856,7 +918,7 @@ void Warehouse::set_economy(Economy* const e, WareWorker type) {
 		}
 	}
 
-	if (e) {
+	if (e != nullptr) {
 		e->add_warehouse(*this);
 	}
 }
@@ -876,6 +938,10 @@ PlayerImmovable::Workers Warehouse::get_incorporated_workers() {
 		for (OPtr<Worker> worker : worker_pair.second) {
 			all_workers.push_back(worker.get(get_owner()->egbase()));
 		}
+	}
+	// Soldiers are stored separately
+	for (OPtr<Soldier> soldier : incorporated_soldiers_) {
+		all_workers.push_back(soldier.get(get_owner()->egbase()));
 	}
 	return all_workers;
 }
@@ -904,12 +970,12 @@ void Warehouse::remove_workers(DescriptionIndex const id, uint32_t const count) 
 bool Warehouse::fetch_from_flag(Game& game) {
 	DescriptionIndex const carrierid = owner().tribe().carriers()[0];
 
-	if (!supply_->stock_workers(carrierid)) {
+	if (supply_->stock_workers(carrierid) == 0u) {
 		if (can_create_worker(game, carrierid)) {
 			create_worker(game, carrierid);
 		}
 	}
-	if (supply_->stock_workers(carrierid)) {
+	if (supply_->stock_workers(carrierid) != 0u) {
 		launch_worker(game, carrierid, Requirements()).start_task_fetchfromflag(game);
 	}
 
@@ -924,13 +990,17 @@ Quantity Warehouse::count_workers(const Game& game,
                                   DescriptionIndex worker_id,
                                   const Requirements& req,
                                   Match exact) {
+	if (worker_id == owner().tribe().soldier()) {
+		return count_soldiers(game, req);
+	}
+
 	Quantity sum = 0;
 
 	do {
 		sum += supply_->stock_workers(worker_id);
 
 		// NOTE: This code lies about the TrainingAttributes of non-instantiated workers.
-		if (incorporated_workers_.count(worker_id)) {
+		if (incorporated_workers_.count(worker_id) != 0u) {
 			for (OPtr<Worker> worker : incorporated_workers_[worker_id]) {
 				if (!req.check(*worker.get(game))) {
 					//  This is one of the workers in our sum.
@@ -949,15 +1019,32 @@ Quantity Warehouse::count_workers(const Game& game,
 	return sum;
 }
 
+Quantity Warehouse::count_soldiers(const Game& game, const Requirements& req) {
+	Quantity sum = incorporated_soldiers_.size();
+	assert(sum == supply_->stock_workers(owner().tribe().soldier()));
+
+	for (OPtr<Soldier> soldier : incorporated_soldiers_) {
+		if (!req.check(*soldier.get(game))) {
+			// This soldier doesn't match the requirements
+			--sum;
+		}
+	}
+
+	return sum;
+}
+
 /// Start a worker of a given type. The worker will
 /// be assigned a job by the caller.
 Worker& Warehouse::launch_worker(Game& game, DescriptionIndex worker_id, const Requirements& req) {
+	if (worker_id == owner().tribe().soldier()) {
+		return launch_soldier(game, req);
+	}
 	do {
-		if (supply_->stock_workers(worker_id)) {
+		if (supply_->stock_workers(worker_id) != 0u) {
 			uint32_t unincorporated = supply_->stock_workers(worker_id);
 
 			//  look if we got one of those in stock
-			if (incorporated_workers_.count(worker_id)) {
+			if (incorporated_workers_.count(worker_id) != 0u) {
 				// On cleanup, it could be that the worker was deleted under
 				// us, so we erase the pointer we had to it and create a new
 				// one.
@@ -982,7 +1069,7 @@ Worker& Warehouse::launch_worker(Game& game, DescriptionIndex worker_id, const R
 
 			assert(unincorporated <= supply_->stock_workers(worker_id));
 
-			if (unincorporated) {
+			if (unincorporated != 0u) {
 				// Create a new one
 				// NOTE: This code lies about the TrainingAttributes of the new worker
 				supply_->remove_workers(worker_id, 1);
@@ -1000,6 +1087,117 @@ Worker& Warehouse::launch_worker(Game& game, DescriptionIndex worker_id, const R
 	} while (owner().tribe().has_worker(worker_id));
 
 	throw wexception("Warehouse::launch_worker: worker does not actually exist");
+}
+
+Soldier& Warehouse::launch_soldier(Game& game,
+                                   const Requirements& req,
+                                   const bool defender,
+                                   const SoldierPreference pref) {
+	// counterpart to remove_no_longer_existing_workers()
+	std::vector<OPtr<Soldier>>::iterator it = incorporated_soldiers_.begin();
+	while (it != incorporated_soldiers_.end()) {
+		if (it->get(game) == nullptr) {
+			it = incorporated_soldiers_.erase(it);
+		} else {
+			++it;
+		}
+	}
+
+	if (incorporated_soldiers_.empty()) {
+		throw wexception("Warehouse::launch_soldier: no stored soldiers");
+	}
+
+	const DescriptionIndex soldier_index = owner().tribe().soldier();
+	assert(incorporated_soldiers_.size() == supply_->stock_workers(soldier_index));
+
+	// Make sure incorporated_soldiers_ is sorted after loading a game.
+	if (!soldiers_are_sorted_) {
+		std::sort(incorporated_soldiers_.begin(), incorporated_soldiers_.end(),
+		          [&game](OPtr<Soldier> a, OPtr<Soldier> b) {
+			          const unsigned level_a = a.get(game)->get_total_level();
+			          const unsigned level_b = b.get(game)->get_total_level();
+			          if (level_a != level_b) {
+				          // We're sorting in decreasing order
+				          return level_a > level_b;
+			          }
+			          // Always use serial as tie-breaker, so sort order remains deterministic.
+			          return a.serial() > b.serial();
+		          });
+		soldiers_are_sorted_ = true;
+	}
+
+	// Can't mix forward and reverse iterators, so we use indices :(
+	int i = 0;
+	int end = incorporated_soldiers_.size();
+
+	if (defender) {
+		// TODO(tothxa): This saves the strongest soldiers for the final battle.
+		//               Should it be the most preferred soldiers instead?
+		if (incorporated_soldiers_.size() > kDefendersKeptInside) {
+			i = kDefendersKeptInside;
+
+			// Try to send a fully healed soldier, fall back to highest remaining health
+			unsigned best_health = 0;
+			int best_health_index = -1;
+			Soldier* s = nullptr;
+			while (i < end) {
+				s = incorporated_soldiers_.at(i).get(game);
+				if (s->get_current_health() == s->get_max_health()) {
+					break;
+				}
+				if (s->get_current_health() > best_health) {
+					best_health = s->get_current_health();
+					best_health_index = i;
+				}
+				++i;
+			}
+			if (i == end) {
+				i = best_health_index;
+			}
+
+		} else {
+			i = incorporated_soldiers_.size() - 1;
+		}
+	} else {
+		assert(incorporated_soldiers_.size() > soldier_control_.soldier_capacity());
+		int step = 1;
+
+		if (pref == SoldierPreference::kHeroes) {
+			i = 0;
+			end = incorporated_soldiers_.size();
+		} else {
+			i = incorporated_soldiers_.size() - 1;
+			end = -1;
+			step = -1;
+		}
+		if (get_soldier_preference() != SoldierPreference::kAny) {
+			if (get_soldier_preference() == pref) {
+				i += step * soldier_control_.soldier_capacity();
+			} else {
+				end -= step * soldier_control_.soldier_capacity();
+			}
+		}
+		while (i != end) {
+			if (req.check(*incorporated_soldiers_.at(i).get(game))) {
+				break;
+			}
+			i += step;
+		}
+	}
+
+	if (i == end) {
+		throw wexception("Warehouse::launch_soldier: no stored soldier met the requirements at %s",
+		                 warehouse_name_.c_str());
+	}
+
+	Soldier* soldier = incorporated_soldiers_.at(i).get(game);
+	soldier->reset_tasks(game);   //  forget everything you did
+	soldier->set_location(this);  //  back in a economy
+	it = incorporated_soldiers_.begin();
+	it += i;
+	incorporated_soldiers_.erase(it);
+	supply_->remove_workers(soldier_index, 1);
+	return *soldier;
 }
 
 void Warehouse::incorporate_worker(EditorGameBase& egbase, Worker* w) {
@@ -1027,11 +1225,15 @@ void Warehouse::incorporate_worker(EditorGameBase& egbase, Worker* w) {
 		return;
 	}
 
-	// Incorporate the worker
-	if (!incorporated_workers_.count(worker_index)) {
-		incorporated_workers_[worker_index] = WorkerList();
+	if (worker_index == owner().tribe().soldier()) {
+		incorporate_soldier_inner(egbase, dynamic_cast<Soldier*>(w));
+	} else {
+		// Incorporate the worker
+		if (incorporated_workers_.count(worker_index) == 0u) {
+			incorporated_workers_[worker_index] = WorkerList();
+		}
+		incorporated_workers_[worker_index].emplace_back(w);
 	}
-	incorporated_workers_[worker_index].push_back(w);
 
 	w->set_location(nullptr);  //  no longer in an economy
 
@@ -1040,6 +1242,21 @@ void Warehouse::incorporate_worker(EditorGameBase& egbase, Worker* w) {
 		w->reset_tasks(*game);
 		w->start_task_idle(*game, 0, -1);
 	}
+}
+
+void Warehouse::incorporate_soldier_inner(EditorGameBase& egbase, Soldier* soldier) {
+	const unsigned total_level = soldier->get_total_level();
+	if (total_level == 0 || incorporated_soldiers_.empty()) {
+		incorporated_soldiers_.emplace_back(soldier);
+		return;
+	}
+
+	// Keep them sorted in decreasing order of total level
+	auto it = incorporated_soldiers_.begin();
+	while (it != incorporated_soldiers_.end() && it->get(egbase)->get_total_level() > total_level) {
+		++it;
+	}
+	incorporated_soldiers_.emplace(it, soldier);
 }
 
 /// Create an instance of a ware and make sure it gets
@@ -1059,12 +1276,12 @@ bool Warehouse::do_launch_ware(Game& game, WareInstance& ware) {
 	// Create a carrier
 	const DescriptionIndex carrierid = owner().tribe().carriers()[0];
 
-	if (!supply_->stock_workers(carrierid)) {
+	if (supply_->stock_workers(carrierid) == 0u) {
 		if (can_create_worker(game, carrierid)) {
 			create_worker(game, carrierid);
 		}
 	}
-	if (supply_->stock_workers(carrierid)) {
+	if (supply_->stock_workers(carrierid) != 0u) {
 		Widelands::Worker& worker = launch_worker(game, carrierid, Requirements());
 		// Setup the carrier
 		worker.start_task_dropoff(game, ware);
@@ -1081,11 +1298,14 @@ void Warehouse::incorporate_ware(EditorGameBase& egbase, WareInstance* ware) {
 }
 
 /// Called when a transfer for one of the idle Requests completes.
-void Warehouse::request_cb(
-   Game& game, Request&, DescriptionIndex const ware, Worker* const w, PlayerImmovable& target) {
+void Warehouse::request_cb(Game& game,
+                           Request& /* req */,
+                           DescriptionIndex const ware,
+                           Worker* const w,
+                           PlayerImmovable& target) {
 	Warehouse& wh = dynamic_cast<Warehouse&>(target);
 
-	if (w) {
+	if (w != nullptr) {
 		w->schedule_incorporate(game);
 	} else {
 		wh.supply_->add_wares(ware, 1);
@@ -1115,7 +1335,7 @@ Building& WarehouseDescr::create_object() const {
 	return *new Warehouse(*this);
 }
 
-bool Warehouse::can_create_worker(Game&, DescriptionIndex const worker) const {
+bool Warehouse::can_create_worker(Game& /* game */, DescriptionIndex const worker) const {
 	assert(owner().tribe().has_worker(worker));
 
 	if (!(worker < supply_->get_workers().get_nrwareids())) {
@@ -1177,7 +1397,7 @@ void Warehouse::create_worker(Game& game, DescriptionIndex const worker) {
 	// Do not update anything else about PlannedWorkers here, because this
 	// function is called by update_planned_workers, so avoid recursion
 	for (PlannedWorkers& planned_worker : planned_workers_) {
-		if (planned_worker.index == worker && planned_worker.amount) {
+		if (planned_worker.index == worker && (planned_worker.amount != 0u)) {
 			planned_worker.amount--;
 		}
 	}
@@ -1250,12 +1470,12 @@ void Warehouse::plan_workers(Game& game, DescriptionIndex index, Quantity amount
 		}
 	}
 
-	if (!pw) {
-		if (!amount) {
+	if (pw == nullptr) {
+		if (amount == 0u) {
 			return;
 		}
 
-		planned_workers_.push_back(PlannedWorkers());
+		planned_workers_.emplace_back();
 		pw = &planned_workers_.back();
 		pw->index = index;
 		pw->amount = 0;
@@ -1289,7 +1509,7 @@ void Warehouse::plan_workers(Game& game, DescriptionIndex index, Quantity amount
 void Warehouse::update_planned_workers(Game& game, Warehouse::PlannedWorkers& pw) {
 	const WorkerDescr& w_desc = *owner().tribe().get_worker_descr(pw.index);
 
-	while (pw.amount && can_create_worker(game, pw.index)) {
+	while ((pw.amount != 0u) && can_create_worker(game, pw.index)) {
 		create_worker(game, pw.index);
 	}
 
@@ -1335,7 +1555,7 @@ void Warehouse::update_all_planned_workers(Game& game) {
 	while (idx < planned_workers_.size()) {
 		update_planned_workers(game, planned_workers_[idx]);
 
-		if (!planned_workers_[idx].amount) {
+		if (planned_workers_[idx].amount == 0u) {
 			planned_workers_[idx].cleanup();
 			planned_workers_.erase(planned_workers_.begin() + idx);
 		} else {
@@ -1392,7 +1612,7 @@ void Warehouse::set_worker_policy(DescriptionIndex ware, StockPolicy policy) {
  * and remove one of them if appropriate.
  */
 void Warehouse::check_remove_stock(Game& game) {
-	if (portdock_ && portdock_->expedition_bootstrap()) {
+	if ((portdock_ != nullptr) && (portdock_->expedition_bootstrap() != nullptr)) {
 		for (InputQueue* q : portdock_->expedition_bootstrap()->queues(true)) {
 			if (q->get_type() == wwWARE && q->get_filled() > q->get_max_fill()) {
 				// TODO(Nordfriese): We directly add the ware to the warehouse
@@ -1407,7 +1627,7 @@ void Warehouse::check_remove_stock(Game& game) {
 	if (base_flag().current_wares() < base_flag().total_capacity() / 2) {
 		for (DescriptionIndex ware = 0; ware < static_cast<DescriptionIndex>(ware_policy_.size());
 		     ++ware) {
-			if (get_ware_policy(ware) != StockPolicy::kRemove || !get_wares().stock(ware)) {
+			if (get_ware_policy(ware) != StockPolicy::kRemove || (get_wares().stock(ware) == 0u)) {
 				continue;
 			}
 
@@ -1418,7 +1638,11 @@ void Warehouse::check_remove_stock(Game& game) {
 
 	for (DescriptionIndex widx = 0; widx < static_cast<DescriptionIndex>(worker_policy_.size());
 	     ++widx) {
-		if (get_worker_policy(widx) != StockPolicy::kRemove || !get_workers().stock(widx)) {
+		if (get_worker_policy(widx) != StockPolicy::kRemove || (get_workers().stock(widx) == 0u)) {
+			continue;
+		}
+		if (widx == owner().tribe().soldier() &&
+		    get_workers().stock(widx) <= get_desired_soldier_count()) {
 			continue;
 		}
 
@@ -1428,11 +1652,76 @@ void Warehouse::check_remove_stock(Game& game) {
 	}
 }
 
-InputQueue& Warehouse::inputqueue(DescriptionIndex index, WareWorker type, const Request* r) {
+InputQueue& Warehouse::inputqueue(DescriptionIndex index,
+                                  WareWorker type,
+                                  const Request* r,
+                                  uint32_t disambiguator_id) {
 	assert(portdock_ != nullptr);
 	assert(portdock_->expedition_bootstrap() != nullptr);
-	return r ? portdock_->expedition_bootstrap()->inputqueue(*r) :
-              portdock_->expedition_bootstrap()->inputqueue(index, type, false);
+	return r != nullptr ?
+	          portdock_->expedition_bootstrap()->inputqueue(*r) :
+	          portdock_->expedition_bootstrap()->inputqueue(index, type, false, disambiguator_id);
+}
+
+void Warehouse::set_desired_soldier_count(Quantity q) {
+	q = std::min(q, soldier_control_.max_soldier_capacity());
+	if (q != desired_soldier_count_) {
+		desired_soldier_count_ = q;
+		soldier_request_manager_.update();
+	}
+}
+
+void Warehouse::set_soldier_preference(SoldierPreference p) {
+	soldier_request_manager_.set_preference(p);
+	soldier_request_manager_.update();
+}
+
+void Warehouse::request_soldier_callback(Game& game,
+                                         Request& /* req */,
+                                         DescriptionIndex /* index */,
+                                         Worker* const w,
+                                         PlayerImmovable& target) {
+	Warehouse& wh = dynamic_cast<Warehouse&>(target);
+	Soldier& s = dynamic_cast<Soldier&>(*w);
+
+	wh.soldier_control_.incorporate_soldier(game, s);
+}
+
+std::string Warehouse::warehouse_census_string() const {
+	// U+2654 white chess king character
+	// "👑" U+1F451 crown character is missing from our font
+	static const std::string hq_fmt = "♔&nbsp;%s&nbsp;♔";
+
+	static const std::string port_fmt = "⚓&nbsp;%s&nbsp;⚓";  // U+2693 anchor character
+
+	// U+27F0 upwards quadruple arrow character (similar to a house)
+	// "📦" U+1F4E6 package character is missing from our font
+	static const std::string wh_fmt = "⟰&nbsp;%s&nbsp;⟰";
+
+	std::string icon_format;
+	if (descr().get_isport()) {
+		icon_format = port_fmt;
+	} else if (descr().get_conquers() > 0) {
+		icon_format = hq_fmt;
+	} else {
+		icon_format = wh_fmt;
+	}
+
+	return named_building_census_string(icon_format, get_warehouse_name());
+}
+
+void Warehouse::update_statistics_string(std::string* str) {
+	if (descr().get_conquers() > 0) {
+		// Port or HQ
+		if (get_desired_soldier_count() > 0) {
+			*str = soldier_control_.get_status_string(owner().tribe(), get_soldier_preference());
+		} else {
+			*str = "—";
+		}
+	} else {
+		// plain warehouse
+		str->clear();
+	}
 }
 
 std::unique_ptr<const BuildingSettings> Warehouse::create_building_settings() const {
@@ -1443,7 +1732,9 @@ std::unique_ptr<const BuildingSettings> Warehouse::create_building_settings() co
 	for (auto& pair : settings->worker_preferences) {
 		pair.second = get_worker_policy(pair.first);
 	}
-	settings->launch_expedition = portdock_ && portdock_->expedition_started();
+	settings->launch_expedition = (portdock_ != nullptr) && portdock_->expedition_started();
+	settings->desired_capacity = get_desired_soldier_count();
+	settings->soldier_preference = get_soldier_preference();
 	// Prior to the resolution of a defect report against ISO C++11, local variable 'settings' would
 	// have been copied despite being returned by name, due to its not matching the function return
 	// type. Call 'std::move' explicitly to avoid copying on older compilers.
@@ -1452,17 +1743,18 @@ std::unique_ptr<const BuildingSettings> Warehouse::create_building_settings() co
 }
 
 void Warehouse::log_general_info(const EditorGameBase& egbase) const {
+	molog(egbase.get_gametime(), "Warehouse '%s'", warehouse_name_.c_str());
 	Building::log_general_info(egbase);
 
 	if (descr().get_isport()) {
-		if (portdock_) {
+		if (portdock_ != nullptr) {
 			molog(egbase.get_gametime(), "Port dock: %u\n", portdock_->serial());
 			molog(
 			   egbase.get_gametime(), "wares and workers waiting: %u\n", portdock_->count_waiting());
 			molog(egbase.get_gametime(), "exped. in progr.: %s\n",
 			      (portdock_->expedition_started()) ? "true" : "false");
 			ShipFleet* fleet = portdock_->get_fleet();
-			if (fleet) {
+			if (fleet != nullptr) {
 				molog(egbase.get_gametime(), "* fleet: %u\n", fleet->serial());
 				molog(egbase.get_gametime(), "  ships: %u, ports: %u\n", fleet->count_ships(),
 				      fleet->count_ports());

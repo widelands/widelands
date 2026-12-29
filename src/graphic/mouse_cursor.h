@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -45,14 +44,17 @@ public:
 
 	// Enable/disable SDL mode
 	void set_use_sdl(bool init_use_sdl);
-	bool is_using_sdl() const;
+	[[nodiscard]] bool is_using_sdl() const;
 
 	// Switch between "normal" and "pressed" cursors
 	void change_cursor(bool is_pressed);
 
+	// Switch between "normal" and "wait" cursors
+	void change_wait(bool to_wait);
+
 	// Hide/show the cursor
 	void set_visible(bool visible);
-	bool is_visible() const;
+	[[nodiscard]] bool is_visible() const;
 
 	// Render the cursor (does nothing in SDL mode)
 	void draw(RenderTarget& rt, Vector2i position);
@@ -60,17 +62,21 @@ public:
 private:
 	bool use_sdl_ = false;
 	bool was_pressed_ = false;
+	bool is_wait_ = false;
 	bool visible_ = true;
 
 	// Used when SDL mode is disabled
 	const Image* default_cursor_ = nullptr;
 	const Image* default_cursor_click_ = nullptr;
+	const Image* default_cursor_wait_ = nullptr;
 
 	// Used in SDL mode
 	SDL_Surface* default_cursor_sdl_surface_ = nullptr;
 	SDL_Surface* default_cursor_click_sdl_surface_ = nullptr;
+	SDL_Surface* default_cursor_wait_sdl_surface_ = nullptr;
 	SDL_Cursor* default_cursor_sdl_ = nullptr;
 	SDL_Cursor* default_cursor_click_sdl_ = nullptr;
+	SDL_Cursor* default_cursor_wait_sdl_ = nullptr;
 };
 
 extern MouseCursor* g_mouse_cursor;

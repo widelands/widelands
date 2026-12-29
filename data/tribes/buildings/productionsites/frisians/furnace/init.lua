@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_furnace",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("frisians_building", "Furnace"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
 
@@ -23,27 +24,27 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
-         hotspot = {50, 69},
+         hotspot = {50, 70},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
       },
+      build = {
+         hotspot = {50, 58},
+         frames = 3,
+         columns = 3,
+         rows = 1,
+      },
       working_iron = {
-         directory = dirname,
-         basename = "working_iron",
-         hotspot = {50, 69},
+         hotspot = {50, 70},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
       },
       working_gold = {
-         directory = dirname,
-         basename = "working_gold",
-         hotspot = {50, 69},
+         hotspot = {50, 70},
          frames = 10,
          columns = 5,
          rows = 2,
@@ -52,8 +53,6 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 58}
       }
    },
@@ -78,8 +77,9 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 64 + 64 + 66 = 194 sec
             "call=smelt_iron",
             "call=smelt_gold",
             "call=smelt_iron_2",
@@ -88,11 +88,12 @@ descriptions:new_productionsite_type {
       -- 2 identical programs for iron to prevent unnecessary skipping penalty
       smelt_iron = {
          -- TRANSLATORS: Completed/Skipped/Did not start smelting iron because ...
-         descname = _"smelting iron",
+         descname = _("smelting iron"),
          actions = {
+            -- time: 25.4 + 35 + 3.6 = 64 sec
             "return=skipped unless economy needs iron",
             "consume=coal iron_ore",
-            "sleep=duration:25s",
+            "sleep=duration:25s400ms",
             "playsound=sound/metal/furnace priority:50% allow_multiple",
             "animate=working_iron duration:35s",
             "playsound=sound/metal/ironping priority:60%",
@@ -101,11 +102,12 @@ descriptions:new_productionsite_type {
       },
       smelt_iron_2 = {
          -- TRANSLATORS: Completed/Skipped/Did not start smelting iron because ...
-         descname = _"smelting iron",
+         descname = _("smelting iron"),
          actions = {
+            -- time: 25.4 + 35 + 3.6 = 64 sec
             "return=skipped unless economy needs iron",
             "consume=coal iron_ore",
-            "sleep=duration:25s",
+            "sleep=duration:25s400ms",
             "playsound=sound/metal/furnace priority:50% allow_multiple",
             "animate=working_iron duration:35s",
             "playsound=sound/metal/ironping priority:60%",
@@ -114,11 +116,12 @@ descriptions:new_productionsite_type {
       },
       smelt_gold = {
          -- TRANSLATORS: Completed/Skipped/Did not start smelting gold because ...
-         descname = _"smelting gold",
+         descname = _("smelting gold"),
          actions = {
+            -- time: 27.4 + 35 + 3.6 = 66 sec
             "return=skipped unless economy needs gold",
             "consume=coal gold_ore",
-            "sleep=duration:27s",
+            "sleep=duration:27s400ms",
             "playsound=sound/metal/furnace priority:50% allow_multiple",
             "animate=working_gold duration:35s",
             "playsound=sound/metal/goldping priority:60%",

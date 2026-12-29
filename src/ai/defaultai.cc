@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,14 +12,14 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "ai/defaultai.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdlib>
 #include <memory>
 
@@ -28,6 +28,7 @@
 #include "base/macros.h"
 #include "base/time_string.h"
 #include "base/wexception.h"
+#include "commands/cmd_set_ware_target_quantity.h"
 #include "economy/flag.h"
 #include "economy/portdock.h"
 #include "economy/road.h"
@@ -39,9 +40,10 @@
 #include "logic/map_objects/findimmovable.h"
 #include "logic/map_objects/findnode.h"
 #include "logic/map_objects/tribes/constructionsite.h"
+#include "logic/map_objects/tribes/market.h"
 #include "logic/map_objects/tribes/militarysite.h"
 #include "logic/map_objects/tribes/productionsite.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/soldier.h"
 #include "logic/map_objects/tribes/trainingsite.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
@@ -49,82 +51,33 @@
 #include "logic/maphollowregion.h"
 #include "logic/mapregion.h"
 #include "logic/player.h"
-#include "logic/playercommand.h"
-
-// following is in milliseconds (widelands counts time in ms)
-constexpr Duration kFieldInfoExpiration(12 * 1000);
-constexpr Duration kMineFieldInfoExpiration(20 * 1000);
-constexpr Duration kNewMineConstInterval(19000);
-constexpr Duration kBusyMineUpdateInterval(2000);
-// building of the same building can be started after 25s at earliest
-constexpr Duration kBuildingMinInterval(25 * 1000);
-constexpr Duration kMinBFCheckInterval(5 * 1000);
-constexpr Duration kMinMFCheckInterval(19 * 1000);
-constexpr Duration kMarineDecisionInterval(20 * 1000);
-constexpr Duration kRemainingBasicBuildingsResetTime(1 * 60 * 1000);
-
-// following two are used for roads management, for creating shortcuts and dismantling dispensable
-// roads
-constexpr int32_t kSpotsEnough = 25;
-
-constexpr uint16_t kTargetQuantCap = 30;
-
-// this is intended for map developers & testers, should be off by default
-constexpr bool kPrintStats = false;
-
-// for scheduler
-constexpr int kMaxJobs = 4;
-
-// Count of mine types / ground resources
-constexpr int kMineTypes = 4;
 
 namespace AI {
 
 // Fix undefined references
-constexpr Duration DefaultAI::kManagementUpdateInterval;
-constexpr Duration DefaultAI::kStatUpdateInterval;
-constexpr Duration DefaultAI::kFlagWarehouseUpdInterval;
-constexpr Duration DefaultAI::kExpeditionMinDuration;
-constexpr Duration DefaultAI::kExpeditionMaxDuration;
-constexpr Duration DefaultAI::kShipCheckInterval;
-constexpr Duration DefaultAI::kCampaignDuration;
-constexpr Duration DefaultAI::kTrainingSitesCheckInterval;
 
 DefaultAI::NormalImpl DefaultAI::normal_impl;
 DefaultAI::WeakImpl DefaultAI::weak_impl;
 DefaultAI::VeryWeakImpl DefaultAI::very_weak_impl;
 
-Time DefaultAI::last_seafaring_check_ = Time(0);
-bool DefaultAI::map_allows_seafaring_ = false;
-
 /// Constructor of DefaultAI
 DefaultAI::DefaultAI(Widelands::Game& ggame, Widelands::PlayerNumber const pid, AiType const t)
    : ComputerPlayer(ggame, pid),
      type_(t),
-     player_(nullptr),
-     tribe_(nullptr),
-     attackers_count_(0),
+
      // Delay initialization to allow scenario scripts
      // to load custom units/buildings at gametime 0
      next_ai_think_(1),
-     scheduler_delay_counter_(0),
-     numof_psites_in_constr(0),
-     num_ports(0),
-     numof_warehouses_(0),
-     numof_warehouses_in_const_(0),
+
      military_last_dismantle_(0),
      military_last_build_(0),
      time_of_last_construction_(0),
      next_mine_construction_due_(0),
-     fishers_count_(0),
+
      first_iron_mine_built(50 * 60 * 60 * 1000),
-     ts_finished_count_(0),
-     ts_in_const_count_(0),
-     ts_without_trainers_(0),
+
      enemysites_check_delay_(30),
-     spots_(0),
-     resource_necessity_water_needed_(false),
-     highest_nonmil_prio_(0),
+
      expedition_ship_(kNoShip) {
 
 	// Subscribe to NoteFieldPossession.
@@ -168,6 +121,9 @@ DefaultAI::DefaultAI(Widelands::Game& ggame, Widelands::PlayerNumber const pid, 
 	// Subscribe to TrainingSiteSoldierTrained.
 	soldiertrained_subscriber_ = Notifications::subscribe<Widelands::NoteTrainingSiteSoldierTrained>(
 	   [this](const Widelands::NoteTrainingSiteSoldierTrained& note) {
+		   if (player_ == nullptr) {
+			   return;
+		   }
 		   if (note.ts->owner().player_number() != player_->player_number()) {
 			   return;
 		   }
@@ -198,6 +154,26 @@ DefaultAI::DefaultAI(Widelands::Game& ggame, Widelands::PlayerNumber const pid, 
 			   for (std::deque<ShipObserver>::iterator i = allships.begin(); i != allships.end();
 			        ++i) {
 				   if (i->ship == note.ship) {
+
+					   // Account guarded port
+					   ShipObserver& so = *i;
+					   if (so.guarding) {
+						   assert(so.ship->get_ship_type() == Widelands::ShipType::kWarship);
+						   Widelands::PortDock* dest = so.ship->get_destination_port(game());
+						   for (PortSiteObserver& pso : portsites) {
+							   if (dest == pso.site->get_portdock()) {
+								   assert(pso.ships_assigned > 0);
+								   --pso.ships_assigned;
+								   verb_log_dbg_time(game().get_gametime(),
+								                     "AI %u: port %s lost guard ship %s, %u remaining",
+								                     static_cast<unsigned>(player_->player_number()),
+								                     pso.site->get_warehouse_name().c_str(),
+								                     so.ship->get_shipname().c_str(), pso.ships_assigned);
+								   break;
+							   }
+						   }
+					   }
+
 					   allships.erase(i);
 					   break;
 				   }
@@ -209,6 +185,18 @@ DefaultAI::DefaultAI(Widelands::Game& ggame, Widelands::PlayerNumber const pid, 
 				   if (observer.ship == note.ship) {
 					   observer.waiting_for_command_ = true;
 					   break;
+				   }
+			   }
+			   break;
+		   case Widelands::NoteShip::Action::kDestinationChanged:
+			   if (note.ship->get_ship_type() == Widelands::ShipType::kWarship &&
+			       note.ship->get_destination_port(game()) == nullptr) {
+				   // A warship lost its destination
+				   for (ShipObserver& observer : allships) {
+					   if (observer.ship == note.ship) {
+						   observer.waiting_for_command_ = true;
+						   break;
+					   }
 				   }
 			   }
 			   break;
@@ -272,15 +260,15 @@ void DefaultAI::think() {
 
 	sort_task_pool();
 
-	const int32_t delay_time = gametime.get() - taskPool.front().due_time.get();
+	const int32_t delay_time = gametime.get() - taskPool.front()->due_time.get();
 
-	// This portion of code keeps the speed of game so that FPS are kept within
-	// range 13 - 15, this is used for training of AI
+	/// This portion of code keeps the speed of game to ensure AI tasks
+	// being on time, this is used for training of AI
 	if (game().is_auto_speed()) {
 		int32_t speed_diff = 0;
-		if (delay_time > 5500) {
-			speed_diff = -100;
-		} else if (delay_time < 1000) {
+		if (delay_time > 4500) {
+			speed_diff = -200;
+		} else if (delay_time < 2000) {
 			speed_diff = +100;
 		}
 		if (speed_diff != 0) {
@@ -317,9 +305,9 @@ void DefaultAI::think() {
 		scheduler_delay_counter_ = 0;
 	}
 
-	// 500 provides that second job is run if delay time is longer then 2 sec
+	// 400 provides that second job is run if delay time is longer then 1.6 sec
 	if (delay_time > 2000) {
-		jobs_to_run_count = sqrt(static_cast<uint32_t>(delay_time / 500));
+		jobs_to_run_count = sqrt(static_cast<uint32_t>(delay_time / 400));
 	}
 
 	jobs_to_run_count = (jobs_to_run_count > kMaxJobs) ? kMaxJobs : jobs_to_run_count;
@@ -327,13 +315,12 @@ void DefaultAI::think() {
 	assert(jobs_to_run_count < taskPool.size());
 
 	// Pool of tasks to be executed this run. In ideal situation it will consist of one task only.
-	std::vector<SchedulerTask> current_task_queue;
-	assert(current_task_queue.empty());
+	current_task_queue.clear();
 	// Here we push SchedulerTask members into the temporary queue, providing that a task is due now
 	// and
 	// the limit (jobs_to_run_count) is not exceeded
 	for (uint8_t i = 0; i < jobs_to_run_count; ++i) {
-		if (taskPool[i].due_time <= gametime) {
+		if (taskPool[i]->due_time <= gametime) {
 			current_task_queue.push_back(taskPool[i]);
 			sort_task_pool();
 		} else {
@@ -342,23 +329,25 @@ void DefaultAI::think() {
 	}
 	assert(!current_task_queue.empty() && current_task_queue.size() <= jobs_to_run_count);
 
-	if (kPrintStats) {
-		if (GameController* const ctrl = game().game_controller()) {
-			verb_log_dbg_time(gametime, "Player: %d; Jobs: %d; delay: %d; gamespeed: %d \n",
-			                  player_->player_number(), jobs_to_run_count, delay_time,
-			                  ctrl->real_speed());
-		}
+	if (GameController* const ctrl = game().game_controller()) {
+		verb_log_dbg_time(gametime, "Player: %d; Jobs: %u; delay: %d; gamespeed: %u \n",
+		                  player_->player_number(), jobs_to_run_count, delay_time,
+		                  ctrl->real_speed());
 	}
 
 	// Ordering temporary queue so that higher priority (lower number) is on the beginning
 	std::sort(current_task_queue.begin(), current_task_queue.end());
 
 	// Performing tasks from temporary queue one by one
-	for (const SchedulerTask& task : current_task_queue) {
+	for (const auto& task : current_task_queue) {
 
-		due_task = task.id;
+		due_task = task->id;
 
-		++sched_stat_[static_cast<uint32_t>(due_task)];
+		// Collecting some statistics, performance data only when explicitely enabled
+		task->call_count++;
+		if (kCollectPerfData) {
+			time_point = std::chrono::high_resolution_clock::now();
+		}
 
 		// Now AI runs a job selected above to be performed in this turn
 		// (only one but some of them needs to run check_economies() to
@@ -394,7 +383,7 @@ void DefaultAI::think() {
 			break;
 		case SchedulerTaskId::kUnbuildableFCheck:
 			set_taskpool_task_time(gametime + Duration(4000), SchedulerTaskId::kUnbuildableFCheck);
-			update_all_not_buildable_fields();
+			update_all_not_buildable_fields(gametime);
 			break;
 		case SchedulerTaskId::kCheckEconomies:
 			check_economies();
@@ -439,7 +428,7 @@ void DefaultAI::think() {
 		case SchedulerTaskId::kCheckShips:
 			// if function returns false, we can postpone next call
 			{
-				const uint8_t wait_multiplier = (check_ships(gametime)) ? 1 : 5;
+				const uint8_t wait_multiplier = (check_ships(gametime)) ? 1 : 10;
 				set_taskpool_task_time(
 				   gametime + kShipCheckInterval * wait_multiplier, SchedulerTaskId::kCheckShips);
 			}
@@ -447,7 +436,7 @@ void DefaultAI::think() {
 		case SchedulerTaskId::KMarineDecisions:
 			// if function returns false, we can postpone for next call
 			{
-				const uint8_t wait_multiplier = (marine_main_decisions(gametime)) ? 1 : 5;
+				const uint8_t wait_multiplier = (marine_main_decisions(gametime)) ? 1 : 10;
 				set_taskpool_task_time(gametime + kMarineDecisionInterval * wait_multiplier,
 				                       SchedulerTaskId::KMarineDecisions);
 			}
@@ -529,13 +518,21 @@ void DefaultAI::think() {
 					verb_log_info_time(gametime, "Conquered warehouses: %d / %" PRIuS "\n", conquered_wh,
 					                   enemy_warehouses.size());
 				}
-				management_data.review(
-				   gametime, player_number(), player_statistics.get_player_land(player_number()),
-				   player_statistics.get_enemies_max_land(),
-				   player_statistics.get_old60_player_land(player_number()), attackers_count_,
-				   soldier_trained_log.count(gametime),
-				   player_statistics.get_player_power(player_number()),
-				   count_productionsites_without_buildings(), first_iron_mine_built);
+
+				// how many types of mines have at least one finished mine? So can be up to 4 now
+				uint16_t finished_mines_type = 0;
+				for (const auto& mt : mines_per_type) {
+					finished_mines_type += (mt.second.finished > 0) ? 1 : 0;
+				}
+
+				management_data.review(gametime, player_number(),
+				                       player_statistics.get_player_land(player_number()),
+				                       player_statistics.get_enemies_max_land(),
+				                       player_statistics.get_old60_player_land(player_number()),
+				                       attackers_count_, soldier_trained_log.count(gametime),
+				                       player_statistics.get_player_power(player_number()),
+				                       count_productionsites_without_buildings(), first_iron_mine_built,
+				                       allships.size(), finished_mines_type);
 				set_taskpool_task_time(
 				   gametime + kManagementUpdateInterval, SchedulerTaskId::kManagementUpdate);
 			}
@@ -549,8 +546,29 @@ void DefaultAI::think() {
 			set_taskpool_task_time(
 			   gametime + kFlagWarehouseUpdInterval, SchedulerTaskId::kWarehouseFlagDist);
 			break;
-		case SchedulerTaskId::kUnset:
+		case SchedulerTaskId::kDiplomacy:
+			diplomacy_actions(gametime);
+			set_taskpool_task_time(
+			   gametime + kDiplomacyInterval + Duration(RNG::static_rand(30) * 1000),
+			   SchedulerTaskId::kDiplomacy);
+			break;
+		case SchedulerTaskId::kTrading:
+			trading_actions(gametime);
+			set_taskpool_task_time(gametime + kTradingInterval + Duration(RNG::static_rand(30) * 1000),
+			                       SchedulerTaskId::kTrading);
+			break;
+		default:
 			NEVER_HERE();
+		}
+
+		if (kCollectPerfData) {
+			double exec_time = std::chrono::duration_cast<std::chrono::microseconds>(
+			                      std::chrono::high_resolution_clock::now() - time_point)
+			                      .count();
+			task->total_exec_time_ms += exec_time;
+			if (exec_time > task->max_exec_time_ms) {
+				task->max_exec_time_ms = exec_time;
+			}
 		}
 	}
 }
@@ -589,8 +607,6 @@ void DefaultAI::late_initialization() {
 	// The data struct below is owned by Player object, the purpose is to have them saved therein
 	persistent_data = player_->get_mutable_ai_persistent_state();
 	management_data.persistent_data = player_->get_mutable_ai_persistent_state();
-	const bool create_basic_buildings_list =
-	   !persistent_data->initialized || (gametime.get() < kRemainingBasicBuildingsResetTime.get());
 
 	if (!persistent_data->initialized) {
 		// As all data are initialized without given values, they must be populated with reasonable
@@ -606,8 +622,6 @@ void DefaultAI::late_initialization() {
 		}
 
 		management_data.test_consistency(true);
-		assert(management_data.get_military_number_at(42) ==
-		       management_data.get_military_number_at(kMutationRatePosition));
 
 	} else {
 		// Doing some consistency checks
@@ -639,10 +653,13 @@ void DefaultAI::late_initialization() {
 
 		verb_log_info_time(gametime, " AI %2d: %" PRIuS " basic buildings in savegame file. %s\n",
 		                   player_number(), persistent_data->remaining_basic_buildings.size(),
-		                   (create_basic_buildings_list) ?
-                            "New list will be recreated though (kAITrainingMode is true)" :
-                            "");
+		                   (gametime.get() < kRemainingBasicBuildingsResetTime.get()) ?
+		                      "New list will be recreated though (kAITrainingMode is true)" :
+		                      "");
 	}
+
+	const bool create_basic_buildings_list =
+	   !persistent_data->initialized || (gametime.get() < kRemainingBasicBuildingsResetTime.get());
 
 	// Even if we have basic buildings from savefile, we ignore them and recreate them based
 	// on lua conf files
@@ -699,12 +716,12 @@ void DefaultAI::late_initialization() {
 		if (create_basic_buildings_list &&
 		    bh.basic_amount() > 0) {  // This is the very begining of the game
 			assert(persistent_data->remaining_basic_buildings.count(bo.id) == 0);
-			persistent_data->remaining_basic_buildings.emplace(
-			   std::make_pair(bo.id, bh.basic_amount()));
+			persistent_data->remaining_basic_buildings.emplace(bo.id, bh.basic_amount());
 		}
 		bo.basic_amount = bh.basic_amount();
 		if (bh.needs_water()) {
-			verb_log_dbg_time(gametime, "AI %d detected coast building: %s", player_number(), bo.name);
+			verb_log_dbg_time(gametime, "AI %u detected coast building: %s",
+			                  static_cast<unsigned>(player_number()), bo.name);
 			bo.set_is(BuildingAttribute::kNeedsCoast);
 		}
 		if (bh.is_space_consumer()) {
@@ -733,12 +750,14 @@ void DefaultAI::late_initialization() {
 			const Widelands::ProductionSiteDescr& prod =
 			   dynamic_cast<const Widelands::ProductionSiteDescr&>(bld);
 			bo.type = bld.get_ismine() ? BuildingObserver::Type::kMine :
-                                      BuildingObserver::Type::kProductionsite;
+			                             BuildingObserver::Type::kProductionsite;
 			for (const auto& temp_input : prod.input_wares()) {
 				bo.inputs.push_back(temp_input.first);
 			}
 			for (const Widelands::DescriptionIndex& temp_output : prod.output_ware_types()) {
 				bo.ware_outputs.push_back(temp_output);
+				// add the building id to the producers vector of this ware
+				wares.at(temp_output).producers.push_back(bo.id);
 				if (tribe_->is_construction_material(temp_output) && !bo.inputs.empty()) {
 					wares.at(temp_output).refined_build_material = true;
 				}
@@ -759,8 +778,8 @@ void DefaultAI::late_initialization() {
 				}
 				if (!bo.is(BuildingAttribute::kBarracks) && bo.ware_outputs.empty()) {
 					bo.set_is(BuildingAttribute::kRecruitment);
-					verb_log_dbg_time(
-					   gametime, "AI %d detected recruitment site: %s", player_number(), bo.name);
+					verb_log_dbg_time(gametime, "AI %u detected recruitment site: %s",
+					                  static_cast<unsigned>(player_number()), bo.name);
 				}
 			}
 
@@ -772,8 +791,8 @@ void DefaultAI::late_initialization() {
 
 			// If this is a producer, does it act also as supporter?
 			if (!bo.ware_outputs.empty() && !prod.supported_productionsites().empty()) {
-				verb_log_dbg_time(
-				   gametime, "AI %d detected supporting producer: %s", player_number(), bo.name);
+				verb_log_dbg_time(gametime, "AI %u detected supporting producer: %s",
+				                  static_cast<unsigned>(player_number()), bo.name);
 				for (const auto& supp : prod.supported_productionsites()) {
 					verb_log_dbg_time(gametime, "  -> %s", supp.c_str());
 				}
@@ -788,7 +807,7 @@ void DefaultAI::late_initialization() {
 				   supported_building_index, dynamic_cast<const Widelands::ProductionSiteDescr*>(
 				                                tribe_->get_building_descr(supported_building_index))));
 			}
-			// TODO(hessenfarmer): we need to find a solution for amazons here as they do not mine
+			// TODO(hessenfarmer): we need to find a solution for the Amazons here as they do not mine
 			// iron
 			iron_resource_id = game().descriptions().resource_index("resource_iron");
 			if (iron_resource_id == Widelands::INVALID_INDEX) {
@@ -800,14 +819,14 @@ void DefaultAI::late_initialization() {
 				// get the resource needed by the mine
 				const auto& collected_resources = prod.collected_resources();
 				if (collected_resources.size() > 1) {
-					log_warn("AI %d: The mine '%s' will mine multiple resources. The AI can't handle "
+					log_warn("AI %u: The mine '%s' will mine multiple resources. The AI can't handle "
 					         "this and will simply pick the first one from the list.",
-					         player_number(), bo.name);
+					         static_cast<unsigned>(player_number()), bo.name);
 				}
 				const auto& first_resource_it = collected_resources.begin();
 				if (first_resource_it == collected_resources.end()) {
-					log_warn(
-					   "AI %d: The mine '%s' does not mine any resources!", player_number(), bo.name);
+					log_warn("AI %u: The mine '%s' does not mine any resources!",
+					         static_cast<unsigned>(player_number()), bo.name);
 					bo.mines = Widelands::INVALID_INDEX;
 				} else {
 					bo.mines = game().descriptions().resource_index(first_resource_it->first);
@@ -894,27 +913,26 @@ void DefaultAI::late_initialization() {
 				// TODO(hessenfarmer): hardcoded strings should be parsed from a definition file
 				for (const auto& attribute : prod.collected_attributes()) {
 					if (attribute.second == Widelands::MapObjectDescr::get_attribute_id("rocks")) {
-						verb_log_dbg_time(
-						   gametime, "AI %d detected quarry: %s", player_number(), bo.name);
+						verb_log_dbg_time(gametime, "AI %u detected quarry: %s",
+						                  static_cast<unsigned>(player_number()), bo.name);
 						bo.set_is(BuildingAttribute::kNeedsRocks);
 						buildings_immovable_attributes_[attribute.second].insert(
 						   ImmovableAttribute(bo.name, BuildingAttribute::kNeedsRocks));
 						break;
-					} else if (attribute.second == Widelands::MapObjectDescr::get_attribute_id("tree") ||
-					           attribute.second ==
-					              Widelands::MapObjectDescr::get_attribute_id("normal_tree") ||
-					           attribute.second ==
-					              Widelands::MapObjectDescr::get_attribute_id("tree_balsa")) {
-						verb_log_dbg_time(
-						   gametime, "AI %d detected lumberjack: %s", player_number(), bo.name);
+					}
+					if (attribute.second == Widelands::MapObjectDescr::get_attribute_id("tree") ||
+					    attribute.second == Widelands::MapObjectDescr::get_attribute_id("normal_tree") ||
+					    attribute.second == Widelands::MapObjectDescr::get_attribute_id("tree_balsa")) {
+						verb_log_dbg_time(gametime, "AI %u detected lumberjack: %s",
+						                  static_cast<unsigned>(player_number()), bo.name);
 						bo.set_is(BuildingAttribute::kLumberjack);
 						buildings_immovable_attributes_[attribute.second].insert(
 						   ImmovableAttribute(bo.name, BuildingAttribute::kLumberjack));
 						break;
-					} else if (attribute.second ==
-					           Widelands::MapObjectDescr::get_attribute_id("ripe_bush")) {
-						verb_log_dbg_time(
-						   gametime, "AI %d detected berry collector: %s", player_number(), bo.name);
+					}
+					if (attribute.second == Widelands::MapObjectDescr::get_attribute_id("ripe_bush")) {
+						verb_log_dbg_time(gametime, "AI %u detected berry collector: %s",
+						                  static_cast<unsigned>(player_number()), bo.name);
 						bo.set_is(BuildingAttribute::kNeedsBerry);
 						buildings_immovable_attributes_[attribute.second].insert(
 						   ImmovableAttribute(bo.name, BuildingAttribute::kNeedsBerry));
@@ -927,13 +945,15 @@ void DefaultAI::late_initialization() {
 
 			// here we identify hunters
 			if (!prod.collected_bobs().empty()) {
-				verb_log_dbg_time(gametime, "AI %d detected hunter: %s", player_number(), bo.name);
+				verb_log_dbg_time(gametime, "AI %u detected hunter: %s",
+				                  static_cast<unsigned>(player_number()), bo.name);
 				bo.set_is(BuildingAttribute::kHunter);
 			}
 
 			// fishers
 			if (bh.needs_water() && prod.collected_resources().count("resource_fish") == 1) {
-				verb_log_dbg_time(gametime, "AI %d detected fisher: %s", player_number(), bo.name);
+				verb_log_dbg_time(gametime, "AI %u detected fisher: %s",
+				                  static_cast<unsigned>(player_number()), bo.name);
 				bo.set_is(BuildingAttribute::kFisher);
 			}
 
@@ -942,7 +962,8 @@ void DefaultAI::late_initialization() {
 				for (Widelands::DescriptionIndex ware_index : prod.output_ware_types()) {
 					if (tribe_->get_ware_descr(ware_index)->name() == "water" &&
 					    prod.collected_resources().count("resource_water") == 1) {
-						verb_log_dbg_time(gametime, "AI %d detected well: %s", player_number(), bo.name);
+						verb_log_dbg_time(gametime, "AI %u detected well: %s",
+						                  static_cast<unsigned>(player_number()), bo.name);
 						bo.set_is(BuildingAttribute::kWell);
 					}
 				}
@@ -950,8 +971,8 @@ void DefaultAI::late_initialization() {
 
 			bo.requires_supporters = bh.requires_supporters();
 			if (bo.requires_supporters) {
-				verb_log_dbg_time(
-				   gametime, "AI %d: %s strictly requires supporters\n", player_number(), bo.name);
+				verb_log_dbg_time(gametime, "AI %u: %s strictly requires supporters\n",
+				                  static_cast<unsigned>(player_number()), bo.name);
 			}
 			continue;
 		}
@@ -1011,10 +1032,22 @@ void DefaultAI::late_initialization() {
 			continue;
 		}
 
+		if (bld.type() == Widelands::MapObjectType::MARKET) {
+			bo.type = BuildingObserver::Type::kMarket;
+			continue;
+		}
+
 		if (bld.type() == Widelands::MapObjectType::CONSTRUCTIONSITE) {
 			bo.type = BuildingObserver::Type::kConstructionsite;
 			continue;
 		}
+
+		if (bld.type() == Widelands::MapObjectType::DISMANTLESITE) {
+			continue;
+		}
+
+		throw wexception(
+		   "AI does not support buildings of type %s", Widelands::to_string(bld.type()).c_str());
 	}
 
 	// Forester/Ranger
@@ -1029,8 +1062,9 @@ void DefaultAI::late_initialization() {
 		for (const std::string& candidate : prodsite->supported_productionsites()) {
 			for (const Widelands::ProductionSiteDescr* lumberjack : lumberjacks) {
 				if (lumberjack->name() == candidate) {
-					verb_log_dbg_time(gametime, "AI %d detected ranger: %s -> %s", player_number(),
-					                  bo.name, lumberjack->name().c_str());
+					verb_log_dbg_time(gametime, "AI %u detected ranger: %s -> %s",
+					                  static_cast<unsigned>(player_number()), bo.name,
+					                  lumberjack->name().c_str());
 					bo.set_is(BuildingAttribute::kRanger);
 					rangers_.push_back(bo);
 					wood_policy_[bo.id] = WoodPolicy::kAllowRangers;
@@ -1071,7 +1105,7 @@ void DefaultAI::late_initialization() {
 		         tribe_->name().c_str());
 	}
 
-	// atlanteans they consider water as a resource
+	// the Atlanteans consider water as a resource
 	// (together with mines, rocks and wood)
 	// TODO(hessenfarmer): this should be moved from hardcoded to configurable / detectable
 	if (tribe_->name() == "atlanteans" || tribe_->name() == "amazons") {
@@ -1079,61 +1113,82 @@ void DefaultAI::late_initialization() {
 	}
 
 	// Populating taskPool with all AI jobs and their starting times
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(0)),
-	                                 SchedulerTaskId::kConstructBuilding, 6,
-	                                 "construct a building"));
-	taskPool.push_back(SchedulerTask(
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(0)),
+	                                                   SchedulerTaskId::kConstructBuilding, 6,
+	                                                   "construct a building"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(
 	   std::max<Time>(gametime, Time(1000)), SchedulerTaskId::kRoadCheck, 2, "roads check"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(15 * 1000)),
-	                                 SchedulerTaskId::kCheckProductionsites, 5,
-	                                 "productionsites check"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(30 * 1000)),
-	                                 SchedulerTaskId::kProductionsitesStats, 1,
-	                                 "productionsites statistics"));
-	taskPool.push_back(SchedulerTask(
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(15 * 1000)),
+	                                                   SchedulerTaskId::kCheckProductionsites, 5,
+	                                                   "productionsites check"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(30 * 1000)),
+	                                                   SchedulerTaskId::kProductionsitesStats, 1,
+	                                                   "productionsites statistics"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(
 	   std::max<Time>(gametime, Time(30 * 1000)), SchedulerTaskId::kCheckMines, 5, "check mines"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(0)),
-	                                 SchedulerTaskId::kCheckMilitarysites, 5,
-	                                 "check militarysites"));
-	taskPool.push_back(SchedulerTask(
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(0)),
+	                                                   SchedulerTaskId::kCheckMilitarysites, 5,
+	                                                   "check militarysites"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(
 	   std::max<Time>(gametime, Time(30 * 1000)), SchedulerTaskId::kCheckShips, 5, "check ships"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(1000)),
-	                                 SchedulerTaskId::kCheckEconomies, 1, "check economies"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(30 * 1000)),
-	                                 SchedulerTaskId::KMarineDecisions, 5, "marine decisions"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(2 * 60 * 1000)),
-	                                 SchedulerTaskId::kCheckTrainingsites, 5,
-	                                 "check training sites"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(1000)),
-	                                 SchedulerTaskId::kBbuildableFieldsCheck, 2,
-	                                 "check buildable fields"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(1000)),
-	                                 SchedulerTaskId::kMineableFieldsCheck, 2,
-	                                 "check mineable fields"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(1000)),
-	                                 SchedulerTaskId::kUnbuildableFCheck, 1,
-	                                 "check unbuildable fields"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(15 * 60 * 1000)),
-	                                 SchedulerTaskId::kWareReview, 9, "wares review"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(10 * 60 * 1000)),
-	                                 SchedulerTaskId::kPrintStats, 9, "print statistics"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(60 * 1000)),
-	                                 SchedulerTaskId::kCountMilitaryVacant, 2,
-	                                 "count military vacant"));
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(10 * 60 * 1000)),
-	                                 SchedulerTaskId::kCheckEnemySites, 6, "check enemy sites"));
-	if (ai_training_mode_) {
-		taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(10 * 1000)),
-		                                 SchedulerTaskId::kManagementUpdate, 8, "reviewing"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(1000)),
+	                                                   SchedulerTaskId::kCheckEconomies, 1,
+	                                                   "check economies"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(30 * 1000)),
+	                                                   SchedulerTaskId::KMarineDecisions, 5,
+	                                                   "marine decisions"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(2 * 60 * 1000)),
+	                                                   SchedulerTaskId::kCheckTrainingsites, 5,
+	                                                   "check training sites"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(1000)),
+	                                                   SchedulerTaskId::kBbuildableFieldsCheck, 2,
+	                                                   "check buildable fields"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(1000)),
+	                                                   SchedulerTaskId::kMineableFieldsCheck, 2,
+	                                                   "check mineable fields"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(1000)),
+	                                                   SchedulerTaskId::kUnbuildableFCheck, 1,
+	                                                   "check unbuildable fields"));
+	taskPool.push_back(
+	   std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(15 * 60 * 1000)),
+	                                   SchedulerTaskId::kWareReview, 9, "wares review"));
+	if (kEnableStatsPrint) {
+		taskPool.push_back(
+		   std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(10 * 60 * 1000)),
+		                                   SchedulerTaskId::kPrintStats, 9, "print statistics"));
 	}
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(9 * 1000)),
-	                                 SchedulerTaskId::kUpdateStats, 6, "update player stats"));
-	taskPool.push_back(SchedulerTask(
-	   std::max<Time>(gametime, Time(10 * 1000)), SchedulerTaskId::kUpdateStats, 15, "review"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(60 * 1000)),
+	                                                   SchedulerTaskId::kCountMilitaryVacant, 2,
+	                                                   "count military vacant"));
+	taskPool.push_back(
+	   std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(10 * 60 * 1000)),
+	                                   SchedulerTaskId::kCheckEnemySites, 6, "check enemy sites"));
+	if (ai_training_mode_) {
+		taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(10 * 1000)),
+		                                                   SchedulerTaskId::kManagementUpdate, 8,
+		                                                   "AI training review"));
+	}
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(9 * 1000)),
+	                                                   SchedulerTaskId::kUpdateStats, 6,
+	                                                   "update player stats"));
 
-	taskPool.push_back(SchedulerTask(std::max<Time>(gametime, Time(10 * 1000)),
-	                                 SchedulerTaskId::kWarehouseFlagDist, 5,
-	                                 "Flag-Warehouse Update"));
+	taskPool.push_back(std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(10 * 1000)),
+	                                                   SchedulerTaskId::kWarehouseFlagDist, 5,
+	                                                   "flag warehouse Update"));
+
+	taskPool.push_back(
+	   std::make_shared<SchedulerTask>(std::max<Time>(gametime, Time(10 * 60 * 1000)),
+	                                   SchedulerTaskId::kTrading, 5, "Trading tasks"));
+
+	if (game().diplomacy_allowed()) {
+		// don't do any diplomacy for the first 10 + x minutes to avoid click races for allies,
+		// and allow statistics to settle after loading game
+		taskPool.push_back(std::make_shared<SchedulerTask>(
+		   std::max<Time>(
+		      gametime + kStatUpdateInterval * 16 + Duration(RNG::static_rand(5 * 60) * 1000),
+		      Time((10 + RNG::static_rand(10)) * 60 * 1000)),
+		   SchedulerTaskId::kDiplomacy, 7, "diplomacy actions"));
+	}
 
 	const Widelands::Map& map = game().map();
 
@@ -1144,11 +1199,11 @@ void DefaultAI::late_initialization() {
 			Widelands::FCoords f = map.get_fcoords(Widelands::Coords(x, y));
 			// there are too many bobs on the map so we investigate
 			// only bobs on water
-			if (f.field->nodecaps() & Widelands::MOVECAPS_SWIM) {
-				for (Widelands::Bob* bob = f.field->get_first_bob(); bob;
+			if ((f.field->nodecaps() & Widelands::MOVECAPS_SWIM) != 0) {
+				for (Widelands::Bob* bob = f.field->get_first_bob(); bob != nullptr;
 				     bob = bob->get_next_on_field()) {
 					if (upcast(Widelands::Ship, ship, bob)) {
-						if (ship->get_owner() == player_ && !found_ships.count(ship)) {
+						if (ship->get_owner() == player_ && (found_ships.count(ship) == 0u)) {
 							found_ships.insert(ship);
 							gain_ship(*ship, NewShip::kFoundOnLoad);
 						}
@@ -1172,7 +1227,7 @@ void DefaultAI::late_initialization() {
 
 			if (upcast(Widelands::PlayerImmovable, imm, f.field->get_immovable())) {
 				//  Guard by a set - immovables might be on several nodes at once.
-				if (&imm->owner() == player_ && !found_immovables.count(imm)) {
+				if (&imm->owner() == player_ && (found_immovables.count(imm) == 0u)) {
 					found_immovables.insert(imm);
 					gain_immovable(*imm, true);
 				}
@@ -1219,7 +1274,7 @@ void DefaultAI::late_initialization() {
 		                  "%2d: Initializing in the basic economy mode, required buildings:\n",
 		                  player_number());
 		for (auto bb : persistent_data->remaining_basic_buildings) {
-			verb_log_dbg_time(gametime, "   %3d / %-28s- target %d\n", bb.first,
+			verb_log_dbg_time(gametime, "   %3d / %-28s- target %u\n", bb.first,
 			                  get_building_observer(bb.first).name, bb.second);
 		}
 	}
@@ -1260,7 +1315,6 @@ void DefaultAI::late_initialization() {
 
 	// Just to be initialized
 	soldier_status_ = SoldiersStatus::kEnough;
-	vacant_mil_positions_average_ = 0;
 	spots_avail.resize(4);
 	trees_nearby_treshold_ = 3 + std::abs(management_data.get_military_number_at(121)) / 2;
 	last_road_dismantled_ = Time(0);
@@ -1271,127 +1325,125 @@ void DefaultAI::late_initialization() {
 /**
  * Checks PART of available buildable fields.
  *
- * this checks about 40-50 buildable fields. In big games, the player can have thousands
- * of them, so we rotate the buildable_fields container and check 35 fields, and in addition
- * we look for medium & big fields and near border fields if needed.
+ * It has 3 stages:
+ * 1. Checking for invalid fields (not more buildable, e.g. tree grew there and so on) and updating
+ *  specific types of fields to the limit as quantified in special_fields_to_prefer array (no
+ *  rotating of buildable_fields here)
+ * 2. Removing invalid fields and partial rotating of the deque as a side effect
+ * 3. Updating further BFs up to the overall limit of max_fields_to_check (no rotating)
+ * As a rule we update fields with expired info only.
+ * The total count of BF to be updated is hardlimited to max_fields_to_check (30 now)
  */
 void DefaultAI::update_all_buildable_fields(const Time& gametime) {
 
-	// Every call we try to check first 35 buildable fields
-	constexpr uint16_t kMinimalFieldsCheck = 35;
-
-	uint16_t i = 0;
-
-	// To be sure we have some info about enemies we might see
-	update_player_stat(gametime);
-
-	// Generally we check fields as they are in the container, but we need also given
-	// number of "special" fields. So if given number of fields are not found within
-	// "regular" check, we must go on and look also on other fields...
-	uint8_t non_small_needed = 4;
-	uint8_t near_border_needed = 10;
-
-	// we test 35 fields that were update more than 1 seconds ago
-	while (!buildable_fields.empty() &&
-	       i < std::min<uint16_t>(kMinimalFieldsCheck, buildable_fields.size())) {
-		BuildableField& bf = *buildable_fields.front();
-
-		if ((buildable_fields.front()->field_info_expiration - kFieldInfoExpiration +
-		     Duration(1000)) <= gametime) {
-
-			//  check whether we lost ownership of the node
-			if (bf.coords.field->get_owned_by() != player_number()) {
-				delete &bf;
-				buildable_fields.pop_front();
-				continue;
-			}
-
-			//  check whether we can still construct regular buildings on the node
-			if ((player_->get_buildcaps(bf.coords) & Widelands::BUILDCAPS_SIZEMASK) == 0) {
-				unusable_fields.push_back(bf.coords);
-				delete &bf;
-				buildable_fields.pop_front();
-				continue;
-			}
-
-			update_buildable_field_military_aspects(bf);
-			update_buildable_field(bf);
-			if (non_small_needed > 0) {
-				int32_t const maxsize =
-				   player_->get_buildcaps(bf.coords) & Widelands::BUILDCAPS_SIZEMASK;
-				if (maxsize > 1) {
-					--non_small_needed;
-				}
-			}
-			if (near_border_needed > 0) {
-				if (bf.near_border) {
-					--near_border_needed;
-				}
-			}
-		}
-		bf.field_info_expiration = gametime + kFieldInfoExpiration;
-		buildable_fields.push_back(&bf);
-		buildable_fields.pop_front();
-
-		++i;
-	}
-
-	// If needed we iterate once more and look for 'special' fields
-	// starting in the middle of buildable_fields to skip fields tested lately
-	// But not doing this if the count of buildable fields is too low
-	// (no need to bother)
-	if (buildable_fields.size() < kMinimalFieldsCheck * 3) {
+	if (buildable_fields.empty()) {
 		return;
 	}
 
-	for (uint32_t j = buildable_fields.size() / 2; j < buildable_fields.size(); j++) {
-		// If we dont need to iterate (anymore) ...
-		if (non_small_needed + near_border_needed == 0) {
+	// This defines count of prefered types of fields to update info stright away
+	uint16_t special_fields_to_prefer[3] = {4, 2, 10};
+	// Positions and types are defined here
+	const uint16_t kSpecialFieldPos = 0;
+	const uint16_t kMediumlFieldPos = 1;
+	const uint16_t kBigFieldPos = 2;
+	const uint16_t kNoReasonPos = 3;
+
+	// The overall limit should be of course higher than the sum of above special fields
+	const uint16_t max_fields_to_check = 30;
+	// Just a counter
+	uint16_t updated_fields_count = 0;
+	// how many fields are not valid and need to be rid of (removed from buildable_fields)
+	uint32_t invalidated_bf_count = 0;
+
+	// Stage #1:
+	for (auto* bf : buildable_fields) {
+		const uint16_t build_caps =
+		   player_->get_buildcaps(bf->coords) & Widelands::BUILDCAPS_SIZEMASK;
+		uint16_t update_reason = kNoReasonPos;
+
+		bf->invalidated = ((build_caps == 0u) || bf->coords.field->get_owned_by() != player_number());
+
+		// if marked as invalid, continuing with next one
+		if (bf->invalidated) {
+			++invalidated_bf_count;
+			continue;
+		}
+
+		if (bf->field_info_expiration > gametime) {
+			continue;
+		}
+
+		if (build_caps == 2 && (special_fields_to_prefer[kMediumlFieldPos] != 0u)) {
+			update_reason = kMediumlFieldPos;
+		} else if (build_caps == 3 && (special_fields_to_prefer[kBigFieldPos] != 0u)) {
+			update_reason = kBigFieldPos;
+		} else if (special_fields_to_prefer[kSpecialFieldPos] != 0u) {
+			// here we cover (going to prefer) fields of special interests
+			const bool is_special = bf->is_portspace == ExtendedBool::kTrue ||
+			                        (bf->unowned_land_nearby != 0u) || bf->enemy_nearby;
+			if (is_special) {
+				update_reason = kSpecialFieldPos;
+			}
+		}
+		if (update_reason < kNoReasonPos) {
+			update_buildable_field(*bf);
+			bf->field_info_expiration = gametime + kFieldInfoExpiration;
+			special_fields_to_prefer[update_reason]--;
+			updated_fields_count++;
+		}
+	}
+
+	verb_log_dbg_time(
+	   gametime,
+	   " first round: %2d of %3" PRIuS " fields updated. Fields unupdated: Spec: %d, Mid: "
+	   "%d, Big: %d. Invalid "
+	   "fields found: %3u\n",
+	   updated_fields_count, buildable_fields.size(), special_fields_to_prefer[kSpecialFieldPos],
+	   special_fields_to_prefer[kMediumlFieldPos], special_fields_to_prefer[kBigFieldPos],
+	   invalidated_bf_count);
+
+	// Stage #2: get rid of invalid files / and rotate the deque
+	// Must be signed, to avoid underflow
+	int16_t fields_to_rotate =
+	   buildable_fields.size() / 15;  // rotating at least this number of fields/members
+	while ((fields_to_rotate-- > 0) || (invalidated_bf_count != 0u)) {
+		assert(!buildable_fields.empty());  // should not happend, would lead to crash
+		BuildableField& bf = *buildable_fields.front();
+		if (bf.invalidated) {
+			invalidated_bf_count--;
+			if (bf.coords.field->get_owned_by() !=
+			    player_number()) {  // field is not ours, getting rid completely
+				delete &bf;
+				buildable_fields.pop_front();
+				continue;
+			}  // field is ours but unusable, obviously with builcaps size 0
+			unusable_fields.push_back(bf.coords);
+			delete &bf;
+			buildable_fields.pop_front();
+			continue;
+		}
+		// just rotating
+		buildable_fields.push_back(&bf);
+		buildable_fields.pop_front();
+	}
+
+	// Stage #3: update all buildable fields (expired ones of course) up to the limit
+	for (auto* bf : buildable_fields) {
+		if (updated_fields_count >= max_fields_to_check) {
 			break;
 		}
-
-		// Skip if the field is not ours or was updated lately
-		if (buildable_fields[j]->coords.field->get_owned_by() != player_number()) {
-			continue;
+		assert(!bf->invalidated);  // there should be no more invalid fields
+		if (bf->field_info_expiration < gametime) {
+			update_buildable_field(*bf);
+			bf->field_info_expiration = gametime + kFieldInfoExpiration;
+			updated_fields_count++;
 		}
-		// We are not interested in fields where info has expired less than 20s ago
-		if (buildable_fields[j]->field_info_expiration + Duration(20 * 1000) > gametime) {
-			continue;
-		}
-
-		// Continue if field is blocked at the moment
-		if (blocked_fields.is_blocked(buildable_fields[j]->coords)) {
-			continue;
-		}
-
-		// Few constants to keep the code cleaner
-		const int32_t field_maxsize =
-		   player_->get_buildcaps(buildable_fields[j]->coords) & Widelands::BUILDCAPS_SIZEMASK;
-		const bool field_near_border = buildable_fields[j]->near_border;
-
-		// Let decide if we need to update and for what reason
-		const bool update_due_size = non_small_needed && field_maxsize > 1;
-		const bool update_due_border = near_border_needed && field_near_border;
-
-		if (!(update_due_size || update_due_border)) {
-			continue;
-		}
-
-		// decreasing the counters
-		if (update_due_size) {
-			assert(non_small_needed > 0);
-			--non_small_needed;
-		}
-		if (update_due_border) {
-			assert(near_border_needed > 0);
-			--near_border_needed;
-		}
-
-		// and finnaly update the buildable field
-		update_buildable_field_military_aspects(*buildable_fields[j]);
-		update_buildable_field(*buildable_fields[j]);
-		buildable_fields[j]->field_info_expiration = gametime + kFieldInfoExpiration;
 	}
+
+	assert(updated_fields_count <= max_fields_to_check);
+
+	verb_log_dbg_time(gametime, " ... %2d fields updated of %" PRIuS ".\n", updated_fields_count,
+	                  buildable_fields.size());
 }
 
 /**
@@ -1454,23 +1506,30 @@ void DefaultAI::update_all_mineable_fields(const Time& gametime) {
 }
 
 /**
- * Checks up to 50 fields that weren't buildable the last time.
- *
- * milliseconds if the area the computer owns is big.
+ * Checks a part of unusable_fields. Outcome can be:
+ * - the field is not ours anymore - drop it
+ * - it is still ours, but still not buildable - do nothing (keep it)
+ * - is ours, and buildable, drop from unused fields and create buildable_field or
+ * mineable_field and insert to particular dequeue
  */
-void DefaultAI::update_all_not_buildable_fields() {
+void DefaultAI::update_all_not_buildable_fields(const Time& gametime) {
 	int32_t const pn = player_number();
 
 	// We are checking at least 5 unusable fields (or less if there are not 5 of them)
-	// at once, but not more then 200...
+	// at once, but not more then 400...
 	// The idea is to check each field at least once a minute, of course with big maps
 	// it will take longer
 	uint32_t maxchecks = unusable_fields.size();
 	if (maxchecks > 5) {
-		maxchecks = std::min<uint32_t>(5 + (unusable_fields.size() - 5) / 15, 200);
+		maxchecks = std::min<uint32_t>(5 + (unusable_fields.size() - 5) / 10, 400);
 	}
 
-	for (uint32_t i = 0; i < maxchecks; ++i) {
+	// for performance reasons we update only this count of fields
+	const uint32_t fields_update_limit = 20;
+	// just counter
+	uint32_t checked_fields = 0;
+
+	while ((maxchecks--) != 0u) {
 		//  check whether we lost ownership of the node
 		if (unusable_fields.front().field->get_owned_by() != pn) {
 			unusable_fields.pop_front();
@@ -1478,18 +1537,23 @@ void DefaultAI::update_all_not_buildable_fields() {
 		}
 
 		// check whether building capabilities have improved
-		if (player_->get_buildcaps(unusable_fields.front()) & Widelands::BUILDCAPS_SIZEMASK) {
+		if ((player_->get_buildcaps(unusable_fields.front()) & Widelands::BUILDCAPS_SIZEMASK) != 0) {
 			buildable_fields.push_back(new BuildableField(unusable_fields.front()));
 			unusable_fields.pop_front();
-			update_buildable_field_military_aspects(*buildable_fields.back());
-			update_buildable_field(*buildable_fields.back());
+			if (fields_update_limit > checked_fields++) {
+				update_buildable_field(*buildable_fields.back());
+				buildable_fields.back()->field_info_expiration = gametime + kFieldInfoExpiration;
+			}
 			continue;
 		}
 
-		if (player_->get_buildcaps(unusable_fields.front()) & Widelands::BUILDCAPS_MINE) {
+		if ((player_->get_buildcaps(unusable_fields.front()) & Widelands::BUILDCAPS_MINE) != 0) {
 			mineable_fields.push_back(new MineableField(unusable_fields.front()));
 			unusable_fields.pop_front();
-			update_mineable_field(*mineable_fields.back());
+			if (fields_update_limit > checked_fields++) {
+				update_mineable_field(*mineable_fields.back());
+				mineable_fields.back()->field_info_expiration = gametime + kMineFieldInfoExpiration;
+			}
 			continue;
 		}
 
@@ -1510,10 +1574,32 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 	FindNodeUnownedMineable find_unowned_iron_mines(player_, game(), iron_resource_id);
 	FindNodeAllyOwned find_ally(player_, game(), player_number());
 	Widelands::PlayerNumber const pn = player_->player_number();
+	const Widelands::Descriptions& descriptions = game().descriptions();
 
 	constexpr uint16_t kProductionArea = 6;
 	constexpr uint16_t kBuildableSpotsCheckArea = 10;
+	constexpr uint16_t kEnemyCheckArea = 16;
+	const uint16_t ms_enemy_check_area =
+	   kEnemyCheckArea + std::abs(management_data.get_military_number_at(75)) / 10;
 	constexpr uint16_t kDistantResourcesArea = 20;
+
+	uint16_t actual_enemy_check_area = kEnemyCheckArea;
+	field.is_militarysite = false;
+	if (field.coords.field->get_immovable() != nullptr) {
+		if (field.coords.field->get_immovable()->descr().type() ==
+		    Widelands::MapObjectType::MILITARYSITE) {
+			field.is_militarysite = true;
+			actual_enemy_check_area = ms_enemy_check_area;
+		}
+	}
+
+	field.unowned_land_nearby = map.find_fields(
+	   game(), Widelands::Area<Widelands::FCoords>(field.coords, actual_enemy_check_area), nullptr,
+	   find_unowned_walkable);
+
+	field.enemy_owned_land_nearby = map.find_fields(
+	   game(), Widelands::Area<Widelands::FCoords>(field.coords, actual_enemy_check_area), nullptr,
+	   find_enemy_owned_walkable);
 
 	field.nearest_buildable_spot_nearby = std::numeric_limits<uint16_t>::max();
 	field.unowned_buildable_spots_nearby = 0;
@@ -1558,13 +1644,14 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 
 	// Is this near the border? Get rid of fields owned by ally
 	field.near_border =
-	   (map.find_fields(
-	       game(), Widelands::Area<Widelands::FCoords>(field.coords, 3), nullptr, find_ally) ||
+	   ((map.find_fields(game(), Widelands::Area<Widelands::FCoords>(field.coords, 3), nullptr,
+	                     find_ally) != 0u) ||
 	    map.find_fields(game(), Widelands::Area<Widelands::FCoords>(field.coords, 3), nullptr,
 	                    find_unowned_walkable) > 0);
 
 	// are we going to count resources now?
-	bool resource_count_now = false;
+	static bool resource_count_now = false;
+	resource_count_now = false;
 	// Testing in first 10 seconds or if last testing was more then 60 sec ago
 	if (field.last_resources_check_time < Time(10000) ||
 	    gametime > field.last_resources_check_time + Duration(60 * 1000)) {
@@ -1599,7 +1686,7 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 	}
 
 	// identifying portspace fields
-	if (player_->get_buildcaps(field.coords) & Widelands::BUILDCAPS_PORT) {
+	if ((player_->get_buildcaps(field.coords) & Widelands::BUILDCAPS_PORT) != 0) {
 		field.is_portspace = ExtendedBool::kTrue;
 	} else {
 		field.is_portspace = ExtendedBool::kFalse;
@@ -1670,7 +1757,7 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 			   find_open_water);
 		}
 
-		if (resource_necessity_water_needed_) {  // for atlanteans
+		if (resource_necessity_water_needed_) {  // for the Atlanteans and the Amazons
 			field.distant_water =
 			   map.find_fields(
 			      game(), Widelands::Area<Widelands::FCoords>(field.coords, kDistantResourcesArea),
@@ -1686,7 +1773,7 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 	if (Widelands::BaseImmovable const* const imm = fse.field->get_immovable()) {
 		if ((imm->descr().type() == Widelands::MapObjectType::FLAG ||
 		     imm->descr().type() == Widelands::MapObjectType::ROAD) &&
-		    (fse.field->nodecaps() & Widelands::BUILDCAPS_FLAG)) {
+		    ((fse.field->nodecaps() & Widelands::BUILDCAPS_FLAG) != 0)) {
 			field.preferred = true;
 		}
 	}
@@ -1695,15 +1782,15 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 	if (field.water_nearby > 0 &&
 	    (field.fish_nearby == kUncalculated || (resource_count_now && gametime.get() % 10 == 0))) {
 		Widelands::CheckStepWalkOn fisher_cstep(Widelands::MOVECAPS_WALK, true);
-		std::vector<Widelands::Coords> fish_fields_list;  // pity this contains duplicates
+		static std::vector<Widelands::Coords> fish_fields_list;  // pity this contains duplicates
 		fish_fields_list.clear();
 		map.find_reachable_fields(
 		   game(), Widelands::Area<Widelands::FCoords>(field.coords, kProductionArea),
 		   &fish_fields_list, fisher_cstep,
-		   Widelands::FindNodeResource(game().descriptions().resource_index("resource_fish")));
+		   Widelands::FindNodeResource(descriptions.resource_index("resource_fish")));
 
 		// This is "list" of unique fields in fish_fields_list we got above
-		std::set<Widelands::Coords> counted_fields;
+		static std::set<Widelands::Coords> counted_fields;
 		counted_fields.clear();
 		field.fish_nearby = 0;
 		for (auto fish_coords : fish_fields_list) {
@@ -1739,7 +1826,8 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 				   nullptr, Widelands::FindImmovableAttribute(attribute_category.first));
 
 				// adding 2 if rocks found
-				if (attribute_info.building_attribute == BuildingAttribute::kNeedsRocks && amount) {
+				if (attribute_info.building_attribute == BuildingAttribute::kNeedsRocks &&
+				    (amount != 0u)) {
 					amount += 2;
 				}
 
@@ -1755,9 +1843,29 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 		}
 	}
 
+	// resetting some values
+	field.enemy_nearby =
+	   field.enemy_owned_land_nearby > std::abs(management_data.get_military_number_at(41) / 4);
+	if (field.enemy_owned_land_nearby == 0) {
+		assert(!field.enemy_nearby);
+	}
+
 	// resetting a bunch of values for the field
+	field.ally_military_presence = 0;
+	field.area_military_capacity = 0;
+	field.future_area_military_capacity = 0;
 	field.consumers_nearby.clear();
 	field.consumers_nearby.resize(wares.size());
+	field.enemy_military_presence = 0;
+	field.enemy_military_sites = 0;
+	field.enemy_wh_nearby = false;
+	field.military_in_constr_nearby = 0;
+	field.military_loneliness = 1000;
+	field.future_military_loneliness = 1000;
+	field.military_stationed = 0;
+	field.military_unstationed = 0;
+	field.own_military_presence = 0;
+	field.own_non_military_nearby = 0;
 	field.producers_nearby.clear();
 	field.supported_producers_nearby.clear();
 	field.buildings_nearby.clear();
@@ -1765,234 +1873,123 @@ void DefaultAI::update_buildable_field(BuildableField& field) {
 	field.rangers_nearby = 0;
 	field.space_consumers_nearby = 0;
 	field.supporters_nearby.clear();
+	field.average_flag_dist_to_wh = 0;
 
 	// collect information about productionsites nearby
-	Widelands::MapRegion<Widelands::Area<Widelands::FCoords>> ps_influence_area(
+	// We are interested in unconnected immovables
+	static bool any_imm_not_connected_to_wh = false;
+	any_imm_not_connected_to_wh = false;
+
+	// immovables can occupy more then one field so we need a safeguard for duplicates
+	std::set<uint32_t> unique_serials;
+	unique_serials.clear();
+
+	uint32_t flags_count = 0;
+
+	// The code presumes that the second value is bigger - to be eligible for hollow area
+	assert(kProductionArea + 2 <= actual_enemy_check_area);  // to handle this better
+
+	// First checking lesser circle, doing all possible checks here
+	Widelands::MapRegion<Widelands::Area<Widelands::FCoords>> first_area(
 	   map, Widelands::Area<Widelands::FCoords>(field.coords, kProductionArea + 2));
-	// immovables can occupy more then one field so we need a safeguard for duplicates
-	std::set<uint32_t> unique_serials;
-	unique_serials.clear();
+	do {
+		Widelands::BaseImmovable* imm = first_area.location().field->get_immovable();
+
+		if (imm == nullptr) {
+			continue;
+		}
+
+		const Widelands::PlayerNumber field_owner = first_area.location().field->get_owned_by();
+
+		// Using distance of our and connected flags to calculate avg distance to nearest warehouse
+		if (imm->descr().type() == Widelands::MapObjectType::FLAG) {
+			if (field_owner == pn) {
+				const int16_t flag_dist = flag_warehouse_distance.get_wh_distance(
+				   first_area.location().hash(), gametime, nullptr);
+				if (flag_dist != kWhFarButReachable && flag_dist != kWhNotReachable) {
+					field.average_flag_dist_to_wh += flag_dist;
+					flags_count++;
+				}
+			}
+			continue;
+		}
+
+		if (imm->descr().type() < Widelands::MapObjectType::BUILDING) {
+			continue;
+		}
+
+		if (!unique_serials.insert(imm->serial()).second) {
+			continue;  // position was not inserted in the set, so we saw it before
+		}
+
+		if (field_owner == pn) {
+			consider_own_psites(first_area.location(), field);
+			consider_own_msites(first_area.location(), field, any_imm_not_connected_to_wh);
+			continue;
+		}
+		if (player_statistics.get_is_enemy(field_owner)) {
+			assert(!player_statistics.players_in_same_team(field_owner, pn));
+			consider_enemy_sites(first_area.location(), field);
+			continue;
+		}
+		if (field_owner != pn) {
+			// Is Ally
+			assert(!player_statistics.get_is_enemy(field_owner));
+			consider_ally_sites(first_area.location(), field);
+			continue;
+		}
+		NEVER_HERE();
+
+	} while (first_area.advance(map));
+
+	if (flags_count > 0) {
+		field.average_flag_dist_to_wh /= flags_count;
+	}
+	verb_log_dbg_time(gametime, "[AI %u] flags count: %2u, avg: %3u\n",
+	                  static_cast<unsigned>(player_number()), flags_count,
+	                  field.average_flag_dist_to_wh);
+
+	Widelands::HollowArea<> har(
+	   Widelands::Area<>(field.coords, actual_enemy_check_area), kProductionArea + 2);
+	Widelands::MapHollowRegion<> second_area(map, har);
 
 	do {
-		// TODO(hessenfarmer): Only continue if this is an opposing site
-		// allied sites should be counted for military influence
-		if (ps_influence_area.location().field->get_owned_by() != pn ||
-		    ps_influence_area.location().field->get_immovable() == nullptr) {
+
+		Widelands::FCoords location = map.get_fcoords(second_area.location());
+		Widelands::BaseImmovable* imm = location.field->get_immovable();
+
+		if (imm == nullptr) {
 			continue;
 		}
-		// we are only interested in buildings
-		if (ps_influence_area.location().field->get_immovable()->descr().type() <
-		    Widelands::MapObjectType::BUILDING) {
+
+		if (imm->descr().type() < Widelands::MapObjectType::BUILDING) {
 			continue;
 		}
-		if (!unique_serials.insert(ps_influence_area.location().field->get_immovable()->serial())
-		        .second) {
-			continue;  // serial was not inserted in the set, so this is a duplicate
+
+		if (!unique_serials.insert(imm->serial()).second) {
+			continue;  // position was not inserted in the set, so we saw it before
 		}
-		// here we identify the buiding (including expected building if constructionsite)
-		// and calculate some statistics about nearby buildings
-		if (ps_influence_area.location().field->get_immovable()->descr().type() ==
-		    Widelands::MapObjectType::PRODUCTIONSITE) {
-			BuildingObserver& bo = get_building_observer(
-			   ps_influence_area.location().field->get_immovable()->descr().name().c_str());
-			consider_productionsite_influence(field, ps_influence_area.location(), bo);
-		} else if (ps_influence_area.location().field->get_immovable()->descr().type() ==
-		           Widelands::MapObjectType::CONSTRUCTIONSITE) {
-			upcast(Widelands::ConstructionSite const, constructionsite,
-			       ps_influence_area.location().field->get_immovable());
-			const Widelands::BuildingDescr& target_descr = constructionsite->building();
-			if (target_descr.type() == Widelands::MapObjectType::PRODUCTIONSITE) {
-				BuildingObserver& bo = get_building_observer(target_descr.name().c_str());
-				consider_productionsite_influence(field, ps_influence_area.location(), bo);
-			}
-		}
-	} while (ps_influence_area.advance(map));
-}
 
-/// Updates military aspects of one buildable field
-void DefaultAI::update_buildable_field_military_aspects(BuildableField& field) {
+		const Widelands::PlayerNumber field_owner = location.field->get_owned_by();
 
-	const Widelands::Map& map = game().map();
-	const Time& gametime = game().get_gametime();
-	FindNodeUnownedWalkable find_unowned_walkable(player_, game());
-	FindEnemyNodeWalkable find_enemy_owned_walkable(player_, game());
-	FindNodeAllyOwned find_ally(player_, game(), player_number());
-	Widelands::PlayerNumber const pn = player_->player_number();
-
-	constexpr uint16_t kEnemyCheckArea = 16;
-	const uint16_t ms_enemy_check_area =
-	   kEnemyCheckArea + std::abs(management_data.get_military_number_at(75)) / 10;
-
-	uint16_t actual_enemy_check_area = kEnemyCheckArea;
-	field.is_militarysite = false;
-	if (field.coords.field->get_immovable()) {
-		if (field.coords.field->get_immovable()->descr().type() ==
-		    Widelands::MapObjectType::MILITARYSITE) {
-			field.is_militarysite = true;
-			actual_enemy_check_area = ms_enemy_check_area;
-		}
-	}
-
-	field.unowned_land_nearby = map.find_fields(
-	   game(), Widelands::Area<Widelands::FCoords>(field.coords, actual_enemy_check_area), nullptr,
-	   find_unowned_walkable);
-
-	field.enemy_owned_land_nearby = map.find_fields(
-	   game(), Widelands::Area<Widelands::FCoords>(field.coords, actual_enemy_check_area), nullptr,
-	   find_enemy_owned_walkable);
-
-	// resetting some values
-	field.enemy_nearby =
-	   field.enemy_owned_land_nearby > std::abs(management_data.get_military_number_at(41) / 4);
-	if (field.enemy_owned_land_nearby == 0) {
-		assert(!field.enemy_nearby);
-	}
-	// resetting a bunch of values for the field
-	field.ally_military_presence = 0;
-	field.area_military_capacity = 0;
-	field.enemy_military_presence = 0;
-	field.enemy_military_sites = 0;
-	field.enemy_wh_nearby = false;
-	field.military_in_constr_nearby = 0;
-	field.military_loneliness = 1000;
-	field.military_stationed = 0;
-	field.military_unstationed = 0;
-	field.own_military_presence = 0;
-	field.own_non_military_nearby = 0;
-
-	Widelands::MapRegion<Widelands::Area<Widelands::FCoords>> enemy_influence_area(
-	   map, Widelands::Area<Widelands::FCoords>(field.coords, actual_enemy_check_area));
-	// immovables can occupy more then one field so we need a safeguard for duplicates
-	std::set<uint32_t> unique_serials;
-	unique_serials.clear();
-	bool any_unconnected_imm = false;
-
-	do {
-		// TODO(hessenfarmer): Only continue if this is an opposing site
-		// allied sites should be counted for military influence
-		if (enemy_influence_area.location().field->get_immovable() == nullptr) {
+		if (player_statistics.get_is_enemy(field_owner)) {  // Is enemy
+			assert(!player_statistics.players_in_same_team(field_owner, pn));
+			consider_enemy_sites(location, field);
 			continue;
 		}
-		// we are only interested in buildings
-		if (enemy_influence_area.location().field->get_immovable()->descr().type() <
-		    Widelands::MapObjectType::BUILDING) {
+		if (field_owner != pn) {  // Is Ally
+			assert(!player_statistics.get_is_enemy(field_owner));
+			consider_ally_sites(location, field);
 			continue;
 		}
-		if (!unique_serials.insert(enemy_influence_area.location().field->get_immovable()->serial())
-		        .second) {
-			continue;  // serial was not inserted in the set, so this is a duplicate
-		}
-		const Widelands::PlayerNumber fpn = enemy_influence_area.location().field->get_owned_by();
+		assert(field_owner == pn);  // It is us
 
-		if (player_statistics.get_is_enemy(fpn)) {  // owned by enemy
-			assert(!player_statistics.players_in_same_team(fpn, pn));
-			field.enemy_nearby = true;
-			if (enemy_influence_area.location().field->get_immovable()->descr().type() ==
-			    Widelands::MapObjectType::MILITARYSITE) {
-				upcast(Widelands::MilitarySite const, militarysite,
-				       enemy_influence_area.location().field->get_immovable());
-				field.enemy_military_presence +=
-				   militarysite->soldier_control()->stationed_soldiers().size();
-				++field.enemy_military_sites;
-			}
-			if (enemy_influence_area.location().field->get_immovable()->descr().type() ==
-			    Widelands::MapObjectType::CONSTRUCTIONSITE) {
-				upcast(Widelands::ConstructionSite const, constructionsite,
-				       enemy_influence_area.location().field->get_immovable());
-				const Widelands::BuildingDescr& target_descr = constructionsite->building();
-				if (target_descr.type() == Widelands::MapObjectType::MILITARYSITE) {
-					++field.enemy_military_sites;
-				}
-			}
-			// Warehouses are counted here too as they can host soldiers as well
-			if (enemy_influence_area.location().field->get_immovable()->descr().type() ==
-			    Widelands::MapObjectType::WAREHOUSE) {
-				upcast(Widelands::Warehouse const, warehouse,
-				       enemy_influence_area.location().field->get_immovable());
-				field.enemy_military_presence +=
-				   warehouse->soldier_control()->stationed_soldiers().size();
-				++field.enemy_military_sites;
-				field.enemy_wh_nearby = true;
-				enemy_warehouses.insert(enemy_influence_area.location().hash());
-			}
-			continue;
-		} else if (fpn != pn) {  // it is an ally
-			assert(!player_statistics.get_is_enemy(fpn));
-			if (enemy_influence_area.location().field->get_immovable()->descr().type() ==
-			    Widelands::MapObjectType::MILITARYSITE) {
-				upcast(Widelands::MilitarySite const, militarysite,
-				       enemy_influence_area.location().field->get_immovable());
-				field.ally_military_presence +=
-				   militarysite->soldier_control()->stationed_soldiers().size();
-			}
-			continue;
-		}
-		// if we are here, the immovable is ours
-		assert(enemy_influence_area.location().field->get_owned_by() == pn);
+		consider_own_msites(location, field, any_imm_not_connected_to_wh);
 
-		if (enemy_influence_area.location().field->get_immovable()->descr().type() ==
-		    Widelands::MapObjectType::CONSTRUCTIONSITE) {
-			upcast(Widelands::ConstructionSite const, constructionsite,
-			       enemy_influence_area.location().field->get_immovable());
-			const Widelands::BuildingDescr& target_descr = constructionsite->building();
-
-			if (target_descr.type() == Widelands::MapObjectType::MILITARYSITE) {
-				upcast(Widelands::MilitarySiteDescr const, target_ms_d, &target_descr);
-				const int32_t dist = map.calc_distance(field.coords, enemy_influence_area.location());
-				const int32_t radius = target_ms_d->get_conquers() + 4;
-
-				if (radius > dist) {
-					field.area_military_capacity += target_ms_d->get_max_number_of_soldiers() / 2 + 1;
-					if (field.coords != enemy_influence_area.location()) {
-						field.military_loneliness *= static_cast<double_t>(dist) / radius;
-					}
-					++field.military_in_constr_nearby;
-				}
-			}
-			// not connected to a warehouse
-			// TODO(Nordfriese): Someone should update the code since the big economy splitting for
-			// the ferries but we don't care about unconnected constructionsites
-		} /*else if (enemy_influence_area.location().field->get_immovable()->descr().type() >
-		      Widelands::MapObjectType::BUILDING) {
-		   verb_log_dbg_time(
-		      gametime, "pos: %d, %d; Building: %s ", enemy_influence_area.location().x,
-		      enemy_influence_area.location().y,
-		      enemy_influence_area.location().field->get_immovable()->descr().name().c_str());
-		   upcast(Widelands::Building const, building,
-		          enemy_influence_area.location().field->get_immovable());
-		   if (building->get_economy(Widelands::wwWORKER)->warehouses().empty()) {
-		      any_unconnected_imm = true;
-		   }
-		} TODO(hessenfarmer): readdd this section if a proper guard is implemented*/
-
-		if (enemy_influence_area.location().field->get_immovable()->descr().type() ==
-		    Widelands::MapObjectType::MILITARYSITE) {
-			upcast(Widelands::MilitarySite const, militarysite,
-			       enemy_influence_area.location().field->get_immovable());
-			const int32_t dist = map.calc_distance(field.coords, enemy_influence_area.location());
-			const int32_t radius = militarysite->descr().get_conquers() + 4;
-
-			if (radius > dist) {
-				field.area_military_capacity += militarysite->soldier_control()->max_soldier_capacity();
-				field.own_military_presence +=
-				   militarysite->soldier_control()->stationed_soldiers().size();
-
-				if (militarysite->soldier_control()->stationed_soldiers().empty()) {
-					++field.military_unstationed;
-				} else {
-					++field.military_stationed;
-				}
-
-				if (field.coords != enemy_influence_area.location()) {
-					field.military_loneliness *= static_cast<double_t>(dist) / radius;
-				}
-			}
-		} else {
-			++field.own_non_military_nearby;
-		}
-	} while (enemy_influence_area.advance(map));
+	} while (second_area.advance(map));
 
 	assert(field.military_loneliness <= 1000);
+	assert(field.future_military_loneliness <= 1000);
 
 	// if there is a militarysite on the field, we try to walk to enemy
 	field.enemy_accessible_ = false;
@@ -2020,9 +2017,9 @@ void DefaultAI::update_buildable_field_military_aspects(BuildableField& field) {
 		field.inland = true;
 	}
 
-	const uint8_t score_parts_size = 69;
+	const uint8_t score_parts_size = 72;
 	int32_t score_parts[score_parts_size] = {0};
-	if (field.enemy_owned_land_nearby) {
+	if (field.enemy_owned_land_nearby != 0u) {
 		score_parts[0] = 3 * management_data.neuron_pool[73].get_result_safe(
 		                        field.enemy_owned_land_nearby / 5, kAbsValue);
 		score_parts[1] = 3 * management_data.neuron_pool[76].get_result_safe(
@@ -2054,66 +2051,68 @@ void DefaultAI::update_buildable_field_military_aspects(BuildableField& field) {
 		   -3 * management_data.neuron_pool[74].get_result_safe(
 		           (field.military_in_constr_nearby + field.military_unstationed) * 5, kAbsValue);
 		score_parts[13] = ((field.military_in_constr_nearby + field.military_unstationed) > 0) ?
-                           -std::abs(management_data.get_military_number_at(32)) :
-                           0;
+		                     -std::abs(management_data.get_military_number_at(32)) :
+		                     0;
 		score_parts[14] = -1 * (field.military_in_constr_nearby + field.military_unstationed) *
 		                  std::abs(management_data.get_military_number_at(12));
 
 		score_parts[15] =
 		   -2 * management_data.neuron_pool[75].get_result_safe(field.own_military_presence);
-		score_parts[16] = -5 * std::min<int16_t>(field.area_military_capacity, 20);
+		score_parts[16] = -5 * std::min<int16_t>(field.future_area_military_capacity, 20);
 		score_parts[17] = 3 * management_data.get_military_number_at(28);
 		score_parts[18] =
 		   (field.enemy_nearby) ? 3 * std::abs(management_data.get_military_number_at(68)) : 0;
 		score_parts[19] =
 		   (field.enemy_wh_nearby) ? 3 * std::abs(management_data.get_military_number_at(132)) : 0;
 		score_parts[64] = (field.enemy_wh_nearby) ?
-                           std::abs(management_data.get_military_number_at(135)) :
-                           -std::abs(management_data.get_military_number_at(135));
+		                     std::abs(management_data.get_military_number_at(135)) :
+		                     -std::abs(management_data.get_military_number_at(135));
+		score_parts[70] = management_data.neuron_pool[32].get_result_safe(
+		   field.future_military_loneliness / 50, kAbsValue);
 
 	} else {  // for expansion or inner land
 
 		score_parts[20] = management_data.neuron_pool[22].get_result_safe(
 		   (field.unowned_mines_spots_nearby + 2) / 3, kAbsValue);
 		score_parts[21] = (field.unowned_mines_spots_nearby > 0) ?
-                           std::abs(management_data.get_military_number_at(58)) :
-                           0;
+		                     std::abs(management_data.get_military_number_at(58)) :
+		                     0;
 		if (expansion_type.get_expansion_type() == ExpansionMode::kResources) {
 			score_parts[23] = 2 * management_data.neuron_pool[78].get_result_safe(
 			                         (field.unowned_mines_spots_nearby + 2) / 3, kAbsValue);
 		}
 
 		score_parts[24] =
-		   (field.unowned_land_nearby) ?
-            management_data.neuron_pool[25].get_result_safe(field.water_nearby / 2, kAbsValue) :
-            0;
+		   (field.unowned_land_nearby != 0) ?
+		      management_data.neuron_pool[25].get_result_safe(field.water_nearby / 2, kAbsValue) :
+		      0;
 		score_parts[25] =
-		   (field.unowned_land_nearby) ?
-            management_data.neuron_pool[27].get_result_safe(
+		   (field.unowned_land_nearby != 0) ?
+		      management_data.neuron_pool[27].get_result_safe(
 		         std::max(field.immovables_by_attribute_nearby[BuildingAttribute::kLumberjack],
 		                  field.immovables_by_attribute_nearby[BuildingAttribute::kRanger]) /
 		            2,
 		         kAbsValue) :
-            0;
+		      0;
 
 		if (resource_necessity_water_needed_) {
 			score_parts[26] =
-			   (field.unowned_land_nearby) ?
-               management_data.neuron_pool[15].get_result_safe(field.water_nearby, kAbsValue) :
-               0;
+			   (field.unowned_land_nearby != 0) ?
+			      management_data.neuron_pool[15].get_result_safe(field.water_nearby, kAbsValue) :
+			      0;
 			score_parts[27] =
-			   resource_necessity_water_needed_ *
+			   static_cast<int>(resource_necessity_water_needed_) *
 			   management_data.neuron_pool[17].get_result_safe(field.distant_water, kAbsValue) / 100;
 		}
 		score_parts[28] =
-		   (field.unowned_land_nearby) ?
-            management_data.neuron_pool[33].get_result_safe(field.water_nearby, kAbsValue) :
-            0;
+		   (field.unowned_land_nearby != 0) ?
+		      management_data.neuron_pool[33].get_result_safe(field.water_nearby, kAbsValue) :
+		      0;
 		score_parts[29] =
 		   management_data.neuron_pool[10].get_result_safe(field.military_loneliness / 50, kAbsValue);
 
 		score_parts[30] =
-		   -10 * management_data.neuron_pool[8].get_result_safe(
+		   -10 * management_data.neuron_pool[37].get_result_safe(
 		            3 * (field.military_in_constr_nearby + field.military_unstationed), kAbsValue);
 		score_parts[31] =
 		   -10 * management_data.neuron_pool[31].get_result_safe(
@@ -2121,17 +2120,18 @@ void DefaultAI::update_buildable_field_military_aspects(BuildableField& field) {
 		score_parts[32] = -4 * field.military_in_constr_nearby *
 		                  std::abs(management_data.get_military_number_at(82));
 		score_parts[33] = (field.military_in_constr_nearby > 0) ?
-                           -5 * management_data.get_military_number_at(85) :
-                           0;
+		                     -5 * management_data.get_military_number_at(85) :
+		                     0;
 
 		score_parts[34] = -1 * management_data.neuron_pool[4].get_result_safe(
-		                          (field.area_military_capacity + 4) / 5, kAbsValue);
+		                          (field.future_area_military_capacity + 4) / 5, kAbsValue);
 		score_parts[35] = 3 * management_data.get_military_number_at(133);
 
 		if (expansion_type.get_expansion_type() == ExpansionMode::kEconomy) {
 			score_parts[36] = -100 - 4 * std::abs(management_data.get_military_number_at(139));
-		} else if (expansion_type.get_expansion_type() == ExpansionMode::kResources ||
-		           expansion_type.get_expansion_type() == ExpansionMode::kSpace) {
+		}
+		if (expansion_type.get_expansion_type() == ExpansionMode::kResources ||
+		    expansion_type.get_expansion_type() == ExpansionMode::kSpace) {
 			score_parts[37] =
 			   +100 + 4 * std::abs(management_data.get_military_number_at(139));  // The same as above
 		}
@@ -2139,6 +2139,8 @@ void DefaultAI::update_buildable_field_military_aspects(BuildableField& field) {
 		    spots_avail.at(Widelands::BUILDCAPS_BIG) <= 2) {
 			score_parts[65] = -10 * std::abs(management_data.get_military_number_at(54));
 		}
+		score_parts[71] = management_data.neuron_pool[43].get_result_safe(
+		   field.future_military_loneliness / 50, kAbsValue);
 	}
 
 	// common inputs
@@ -2146,92 +2148,115 @@ void DefaultAI::update_buildable_field_military_aspects(BuildableField& field) {
 		score_parts[40] = field.unowned_iron_mines_nearby *
 		                  std::abs(management_data.get_military_number_at(92)) / 50;
 	}
-	if (field.unowned_iron_mines_nearby && mines_per_type[iron_resource_id].total_count() <= 1) {
+	if ((field.unowned_iron_mines_nearby != 0u) &&
+	    mines_per_type[iron_resource_id].total_count() <= 1) {
 		score_parts[41] = 3 * std::abs(management_data.get_military_number_at(93));
 	}
 
-	score_parts[42] = (field.unowned_land_nearby) ? management_data.neuron_pool[18].get_result_safe(
-	                                                   field.own_non_military_nearby, kAbsValue) :
-                                                   0;
+	score_parts[42] =
+	   (field.unowned_land_nearby != 0) ?
+	      management_data.neuron_pool[18].get_result_safe(field.own_non_military_nearby, kAbsValue) :
+	      0;
 
 	score_parts[43] = 2 * management_data.neuron_pool[11].get_result_safe(
 	                         field.unowned_buildable_spots_nearby, kAbsValue);
 	score_parts[44] =
 	   management_data.neuron_pool[12].get_result_safe(field.unowned_mines_spots_nearby, kAbsValue);
 	score_parts[45] =
-	   (field.unowned_land_nearby) ?
-         field.military_loneliness * std::abs(management_data.get_military_number_at(53)) / 800 :
-         0;
+	   (field.unowned_land_nearby != 0) ?
+	      field.military_loneliness * std::abs(management_data.get_military_number_at(53)) / 800 :
+	      0;
 
 	score_parts[46] =
 	   -1 * management_data.neuron_pool[55].get_result_safe(field.ally_military_presence, kAbsValue);
 	score_parts[47] = -1 * management_data.neuron_pool[53].get_result_safe(
 	                          2 * field.ally_military_presence, kAbsValue);
-	score_parts[48] = -2 * management_data.neuron_pool[4].get_result_safe(
-	                          (field.area_military_capacity + 4) / 5, kAbsValue);
+	score_parts[48] = -2 * management_data.neuron_pool[36].get_result_safe(
+	                          (field.future_area_military_capacity + 4) / 5, kAbsValue);
 	score_parts[49] = ((field.military_in_constr_nearby + field.military_unstationed) > 0) ?
-                        -std::abs(management_data.get_military_number_at(81)) :
-                        0;
-	score_parts[55] = (field.military_loneliness < 10) ?
-                        2 * std::abs(management_data.get_military_number_at(141)) :
-                        0;
+	                     -std::abs(management_data.get_military_number_at(81)) :
+	                     0;
+	score_parts[55] = (field.military_loneliness < 50) ?
+	                     2 * std::abs(management_data.get_military_number_at(141)) :
+	                     0;
 	score_parts[56] =
-	   (any_unconnected_imm) ? 2 * std::abs(management_data.get_military_number_at(23)) : 0;
-	score_parts[57] = 1 * management_data.neuron_pool[18].get_result_safe(
+	   (any_imm_not_connected_to_wh) ? 2 * std::abs(management_data.get_military_number_at(23)) : 0;
+	score_parts[57] = 1 * management_data.neuron_pool[38].get_result_safe(
 	                         2 * field.unowned_portspace_vicinity_nearby, kAbsValue);
 	score_parts[58] = 3 * management_data.neuron_pool[19].get_result_safe(
 	                         5 * field.unowned_portspace_vicinity_nearby, kAbsValue);
-	score_parts[59] = (field.unowned_portspace_vicinity_nearby) ?
-                        10 * std::abs(management_data.get_military_number_at(31)) :
-                        0;
+	score_parts[59] = (field.unowned_portspace_vicinity_nearby != 0) ?
+	                     10 * std::abs(management_data.get_military_number_at(31)) :
+	                     0;
 	score_parts[60] = 3 * management_data.neuron_pool[21].get_result_safe(
 	                         20 - field.nearest_buildable_spot_nearby, kAbsValue);
 	score_parts[61] = (field.nearest_buildable_spot_nearby < 8) ?
-                        std::abs(management_data.get_military_number_at(153) * 2) :
-                        0;
+	                     std::abs(management_data.get_military_number_at(153) * 2) :
+	                     0;
 	score_parts[62] = (field.nearest_buildable_spot_nearby > 20) ?
-                        -std::abs(management_data.get_military_number_at(154) * 2) :
-                        0;
+	                     -std::abs(management_data.get_military_number_at(154) * 2) :
+	                     0;
 	score_parts[63] = (field.nearest_buildable_spot_nearby < 4) ?
-                        std::abs(management_data.get_military_number_at(155) * 2) :
-                        0;
+	                     std::abs(management_data.get_military_number_at(155) * 2) :
+	                     0;
 	// 64 and 65 are used above
 	score_parts[66] =
 	   (field.unowned_mines_spots_nearby > 0 && !mine_fields_stat.has_critical_ore_fields()) ?
-         std::abs(management_data.get_military_number_at(157)) :
-         0;
+	      std::abs(management_data.get_military_number_at(157)) :
+	      0;
 	score_parts[67] = (field.unowned_mines_spots_nearby > 0 && mine_fields_stat.count_types() <= 4) ?
-                        std::abs(management_data.get_military_number_at(158)) :
-                        0;
+	                     std::abs(management_data.get_military_number_at(158)) :
+	                     0;
 	score_parts[68] =
 	   (field.unowned_mines_spots_nearby == 0 && mine_fields_stat.count_types() <= 4) ?
-         -std::abs(management_data.get_military_number_at(159)) :
-         0;
+	      -std::abs(management_data.get_military_number_at(159)) :
+	      0;
+
+	score_parts[69] = management_data.neuron_pool[30].get_result_safe(
+	   field.future_military_loneliness / 50, kAbsValue);
 
 	for (int32_t part : score_parts) {
 		field.military_score_ += part;
 	}
 
+	// Using F-neurons to slightly modify calculated score
+	FNeuron* this_fneuron1 = &management_data.f_neuron_pool[1];
+	FNeuron* this_fneuron2 = &management_data.f_neuron_pool[2];
+	FNeuron* this_fneuron3 = &management_data.f_neuron_pool[3];
+
+	const bool res1 = this_fneuron1->get_result(
+	   field.unowned_buildable_spots_nearby > 5, field.average_flag_dist_to_wh < 20,
+	   any_imm_not_connected_to_wh, field.military_in_constr_nearby != 0,
+	   field.enemy_owned_land_nearby > 0);
+
+	const bool res2 = this_fneuron2->get_result(
+	   field.military_in_constr_nearby > 0, field.average_flag_dist_to_wh < 100,
+	   any_imm_not_connected_to_wh, flags_count > 5, field.enemy_owned_land_nearby > 10);
+
+	const bool res3 =
+	   this_fneuron3->get_result(field.unowned_land_nearby > 5, field.average_flag_dist_to_wh < 200,
+	                             any_imm_not_connected_to_wh, field.military_in_constr_nearby != 0,
+	                             field.enemy_owned_land_nearby > 0);
+
+	field.military_score_ += (res1 ? 15 : -15) + (res2 ? 15 : -15) + (res3 ? 15 : -15);
+
 	if (ai_training_mode_) {
 		if (field.military_score_ < -5000 || field.military_score_ > 2000) {
 			verb_log_dbg_time(
 			   gametime, "Warning field.military_score_ %5d, compounds: ", field.military_score_);
-			for (int32_t part : score_parts) {
-				verb_log_dbg_time(gametime, "%d, ", part);
-			}
 		}
 	}
 
 	// is new site allowed at all here?
 	field.defense_msite_allowed = false;
-	int16_t multiplicator = 10;
-
+	static int16_t multiplicator = 10;
+	multiplicator = 10;
 	if (soldier_status_ == SoldiersStatus::kBadShortage) {
 		multiplicator = 4;
 	} else if (soldier_status_ == SoldiersStatus::kShortage) {
 		multiplicator = 7;
 	}
-	if (field.area_military_capacity < field.enemy_military_presence * multiplicator / 10) {
+	if (field.future_area_military_capacity < field.enemy_military_presence * multiplicator / 10) {
 		field.defense_msite_allowed = true;
 	}
 }
@@ -2250,7 +2275,7 @@ void DefaultAI::update_mineable_field(MineableField& field) {
 	if (Widelands::BaseImmovable const* const imm = fse.field->get_immovable()) {
 		if ((imm->descr().type() == Widelands::MapObjectType::FLAG ||
 		     imm->descr().type() == Widelands::MapObjectType::ROAD) &&
-		    (fse.field->nodecaps() & Widelands::BUILDCAPS_FLAG)) {
+		    ((fse.field->nodecaps() & Widelands::BUILDCAPS_FLAG) != 0)) {
 			field.preferred = true;
 		}
 	}
@@ -2401,49 +2426,8 @@ bool DefaultAI::construct_building(const Time& gametime) {
 		return false;
 	}
 
-	// Just used for easy checking whether a mine or something else was built.
-	bool mine = false;
-	uint32_t consumers_nearby_count = 0;
-
 	const Widelands::Map& map = game().map();
-
-	if (gametime > last_seafaring_check_ + Duration(20 * 1000)) {
-		map_allows_seafaring_ = map.allows_seafaring();
-		last_seafaring_check_ = gametime;
-	}
-
-	for (int32_t i = 0; i < 4; ++i) {
-		spots_avail.at(i) = 0;
-	}
-
-	// We calculate owned buildable spots, of course ignoring ones that are blocked
-	// for now
-	for (const BuildableField* bf : buildable_fields) {
-		if (blocked_fields.is_blocked(bf->coords)) {
-			continue;
-		}
-		++spots_avail.at(bf->coords.field->nodecaps() & Widelands::BUILDCAPS_SIZEMASK);
-	}
-
-	spots_ = spots_avail.at(Widelands::BUILDCAPS_SMALL);
-	spots_ += spots_avail.at(Widelands::BUILDCAPS_MEDIUM);
-	spots_ += spots_avail.at(Widelands::BUILDCAPS_BIG);
-
-	// helper variable - we need some proportion of free spots vs productionsites
-	// the proportion depends on size of economy
-	// this proportion defines how dense the buildings will be
-	// it is degressive (allows high density on the beginning)
-	int32_t needed_spots = 0;
-	if (productionsites.size() < 50) {
-		needed_spots = productionsites.size();
-	} else if (productionsites.size() < 100) {
-		needed_spots = 50 + (productionsites.size() - 50) * 5;
-	} else if (productionsites.size() < 200) {
-		needed_spots = 300 + (productionsites.size() - 100) * 10;
-	} else {
-		needed_spots = 1300 + (productionsites.size() - 200) * 20;
-	}
-	const bool has_enough_space = (spots_ > needed_spots);
+	const bool map_allows_seafaring = map.allows_seafaring();
 
 	// Do we have basic economy established? Informing that we just left the basic economy mode.
 	if (!basic_economy_established && persistent_data->remaining_basic_buildings.empty()) {
@@ -2466,415 +2450,39 @@ bool DefaultAI::construct_building(const Time& gametime) {
 		persistent_data->remaining_basic_buildings.clear();
 	}
 
-	// *_military_scores are used as minimal score for a new military building
-	// to be built. As AI does not traverse all building fields at once, these thresholds
-	// are gradually going down until it finds a field&building that are above threshold
-	// and this combination is used...
-	// least_military_score is hardlimit, floating very slowly
-	// target_military_score is always set according to latest best building (using the same
-	// score) and quickly falling down until it reaches the least_military_score
-	// this one (=target_military_score) is actually used to decide if building&field is allowed
-	// candidate
+	// Updating statistics of free spots, it will be needed later on
+	update_avail_spots_stat();
 
-	const Widelands::PlayerNumber pn = player_number();
+	// Now we will calculate two scores used to build militarysites
+	// persistent_data->target_military_score;
+	// persistent_data->least_military_score
+	// And also update some other info about needed spots
+	calculate_target_m_score(gametime);
 
-	// Genetic algorithm is used here
-	bool inputs[2 * kFNeuronBitSize] = {false};
+	// Iterate over rangers and set wood policy
+	set_rangers_policy(gametime);
 
-	inputs[0] = (pow(msites_in_constr(), 2) > militarysites.size() + 2);
-	inputs[1] = !(pow(msites_in_constr(), 2) > militarysites.size() + 2);
-	inputs[2] =
-	   (highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(29) / 10));
-	inputs[3] =
-	   !(highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(29) / 10));
-	inputs[4] = (highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(48)));
-	inputs[5] = !(highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(49)));
-	inputs[6] = ((numof_psites_in_constr + mines_in_constr()) >
-	             (productionsites.size() + mines_built()) / productionsites_ratio_);
-	inputs[7] = !((numof_psites_in_constr + mines_in_constr()) >
-	              (productionsites.size() + mines_built()) / productionsites_ratio_);
-
-	inputs[8] = (has_enough_space);
-	inputs[9] = !(has_enough_space);
-	inputs[10] = (has_enough_space);
-	inputs[11] = !(has_enough_space);
-
-	inputs[12] = (gametime > Time(45 * 60 * 1000));
-	inputs[13] = !(gametime > Time(45 * 60 * 1000));
-
-	inputs[14] = (expansion_type.get_expansion_type() == ExpansionMode::kEconomy);
-	inputs[15] = !(expansion_type.get_expansion_type() == ExpansionMode::kEconomy);
-	inputs[16] = (expansion_type.get_expansion_type() == ExpansionMode::kSpace);
-	inputs[17] = !(expansion_type.get_expansion_type() == ExpansionMode::kSpace);
-
-	inputs[18] = (player_statistics.any_enemy_seen_lately(gametime));
-	inputs[19] = !(player_statistics.any_enemy_seen_lately(gametime));
-	inputs[20] = (player_statistics.get_player_power(pn) >
-	              player_statistics.get_old60_player_power(pn) +
-	                 std::abs(management_data.get_military_number_at(130)) / 10);
-	inputs[21] = !(player_statistics.get_player_power(pn) >
-	               player_statistics.get_old60_player_power(pn) +
-	                  std::abs(management_data.get_military_number_at(131)) / 10);
-	inputs[22] =
-	   (player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
-	inputs[23] =
-	   !(player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
-	inputs[24] = (highest_nonmil_prio_ > 18 + management_data.get_military_number_at(65) / 10);
-	inputs[25] = !(highest_nonmil_prio_ > 18 + management_data.get_military_number_at(65) / 10);
-	inputs[26] = (player_statistics.get_modified_player_power(pn) >
-	              player_statistics.get_visible_enemies_power(gametime));
-	inputs[27] = (player_statistics.get_modified_player_power(pn) <=
-	              player_statistics.get_visible_enemies_power(gametime));
-	inputs[28] =
-	   (player_statistics.get_player_power(pn) > player_statistics.get_enemies_average_power());
-	inputs[29] =
-	   !(player_statistics.get_player_power(pn) > player_statistics.get_enemies_average_power());
-	inputs[30] =
-	   (player_statistics.get_player_power(pn) > player_statistics.get_enemies_max_power());
-	inputs[31] =
-	   !(player_statistics.get_player_power(pn) > player_statistics.get_enemies_max_power());
-
-	inputs[32] = (persistent_data->least_military_score <
-	              persistent_data->ai_personality_mil_upper_limit *
-	                 std::abs(management_data.get_military_number_at(69)) / 100);
-	inputs[33] = !(persistent_data->least_military_score <
-	               persistent_data->ai_personality_mil_upper_limit *
-	                  std::abs(management_data.get_military_number_at(69)) / 100);
-	inputs[34] = player_statistics.strong_enough(pn);
-	inputs[35] = !player_statistics.strong_enough(pn);
-
-	inputs[36] = (player_statistics.get_player_land(pn) < 500);
-	inputs[37] = (player_statistics.get_player_land(pn) < 700);
-	inputs[38] = (player_statistics.get_player_land(pn) < 900);
-	inputs[39] = (player_statistics.get_player_land(pn) < 1100);
-	inputs[40] = (player_statistics.get_player_land(pn) > 500);
-	inputs[41] = (player_statistics.get_player_land(pn) > 700);
-	inputs[42] = (player_statistics.get_player_land(pn) > 900);
-	inputs[43] = (player_statistics.get_player_land(pn) > 1100);
-	inputs[44] = (player_statistics.get_player_power(pn) >
-	              player_statistics.get_old60_player_power(pn) +
-	                 std::abs(management_data.get_military_number_at(130)) / 10);
-	inputs[45] = !(player_statistics.get_player_power(pn) >
-	               player_statistics.get_old60_player_power(pn) +
-	                  std::abs(management_data.get_military_number_at(131)) / 10);
-	inputs[46] =
-	   (player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
-	inputs[47] =
-	   !(player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
-	inputs[48] = (bakeries_count_ == 0);
-	inputs[49] = (bakeries_count_ <= 1);
-	inputs[50] = (bakeries_count_ <= 1);
-	inputs[51] = (numof_psites_in_constr > 8);
-	inputs[52] = (numof_psites_in_constr < 8);
-	inputs[53] = (mine_fields_stat.has_critical_ore_fields());
-	inputs[54] = (!mine_fields_stat.has_critical_ore_fields());
-	inputs[55] = (mine_fields_stat.count_types() == kMineTypes);
-	inputs[56] = (mine_fields_stat.count_types() != kMineTypes);
-	inputs[57] = (mine_fields_stat.has_critical_ore_fields());
-	inputs[58] = (!mine_fields_stat.has_critical_ore_fields());
-
-	int16_t needs_boost_economy_score = management_data.get_military_number_at(61) / 5;
-	int16_t increase_score_limit_score = 0;
-
-	for (uint8_t i = 0; i < kFNeuronBitSize; ++i) {
-		if (management_data.f_neuron_pool[51].get_position(i)) {
-			needs_boost_economy_score += (inputs[i]) ? 1 : -1;
-		}
-		if (management_data.f_neuron_pool[52].get_position(i)) {
-			increase_score_limit_score += (inputs[i]) ? 1 : -1;
-		}
-		if (management_data.f_neuron_pool[21].get_position(i)) {
-			needs_boost_economy_score += (inputs[kFNeuronBitSize + i]) ? 1 : -1;
-		}
-		if (management_data.f_neuron_pool[22].get_position(i)) {
-			increase_score_limit_score += (inputs[kFNeuronBitSize + i]) ? 1 : -1;
-		}
-	}
-
-	// Finding expansion policy
-	// Do we need basic resources? Do we have basic mines?
-	const bool needs_fishers = resource_necessity_water_needed_ && fishers_count_ < 1;
-
-	if (!mine_fields_stat.has_critical_ore_fields() ||
-	    mines_per_type[iron_resource_id].total_count() < 1 || needs_fishers) {
-		expansion_type.set_expantion_type(ExpansionMode::kResources);
-	} else {
-		// now we must decide if we go after spots or economy boost
-		if (needs_boost_economy_score >= 3) {
-			expansion_type.set_expantion_type(ExpansionMode::kEconomy);
-		} else if (needs_boost_economy_score >= -2) {
-			expansion_type.set_expantion_type(ExpansionMode::kBoth);
-		} else {
-			expansion_type.set_expantion_type(ExpansionMode::kSpace);
-		}
-	}
-
-	const bool increase_least_score_limit =
-	   (increase_score_limit_score > management_data.get_military_number_at(45) / 5);
-
-	uint16_t concurent_ms_in_constr_no_enemy = 1;
-	uint16_t concurent_ms_in_constr_enemy_nearby = 2;
-
-	// resetting highest_nonmil_prio_ so it can be recalculated anew
-	highest_nonmil_prio_ = 0;
-
-	if (increase_least_score_limit) {
-		if (persistent_data->least_military_score <
-		    persistent_data
-		       ->ai_personality_mil_upper_limit) {  // No sense in letting it grow too high
-			persistent_data->least_military_score += 20;
-			if (persistent_data->least_military_score > persistent_data->target_military_score) {
-				persistent_data->target_military_score = persistent_data->least_military_score;
-			}
-			if (persistent_data->target_military_score >
-			    persistent_data->ai_personality_mil_upper_limit) {
-				persistent_data->ai_personality_mil_upper_limit =
-				   persistent_data->target_military_score;
-			}
-		}
-	} else {
-
-		uint16_t divider = 1;  // this is to slow down decrementing the least military score
-		switch (expansion_type.get_expansion_type()) {
-		case ExpansionMode::kEconomy:
-			divider = 3;
-			break;
-		case ExpansionMode::kBoth:
-			divider = 2;
-			break;
-		default:
-			divider = 1;
-		}
-
-		// least_military_score is decreased, but depending on the size of territory
-		switch (static_cast<uint32_t>(log10(buildable_fields.size()))) {
-		case 0:
-			persistent_data->least_military_score -= 10 / divider;
-			break;
-		case 1:
-			persistent_data->least_military_score -= 8 / divider;
-			break;
-		case 2:
-			persistent_data->least_military_score -= 5 / divider;
-			break;
-		case 3:
-			persistent_data->least_military_score -= 3 / divider;
-			break;
-		default:
-			persistent_data->least_military_score -= 2 / divider;
-		}
-		if (persistent_data->least_military_score < 0) {
-			persistent_data->least_military_score = 0;
-		}
-	}
-
-	assert(persistent_data->least_military_score <= persistent_data->target_military_score);
-	assert(persistent_data->target_military_score <=
-	       persistent_data->ai_personality_mil_upper_limit);
-	persistent_data->target_military_score = 9 * persistent_data->target_military_score / 10;
-	if (persistent_data->target_military_score < persistent_data->least_military_score) {
-		persistent_data->target_military_score = persistent_data->least_military_score;
-	}
-	assert(persistent_data->target_military_score >= persistent_data->least_military_score);
-
-	// we must calculate wood policy for each type of rangers
-	for (BuildingObserver& bo : rangers_) {
-		// stocked level of supported wares (only lowest counts) is to be in some proportion to
-		// productionsites and constructionsites (this proportion is bit artifical, or we can say
-		// it is proportion to the size of economy). Plus some positive 'margin'.
-		const int32_t stocked_wood_margin = get_stocklevel(bo, gametime) -
-		                                    productionsites.size() * 2 - numof_psites_in_constr +
-		                                    management_data.get_military_number_at(87) / 5;
-		if (gametime < Time(15 * 60 * 1000)) {  // NOLINT
-			wood_policy_[bo.id] = WoodPolicy::kAllowRangers;
-		} else if (stocked_wood_margin > 80) {
-			wood_policy_[bo.id] = WoodPolicy::kDismantleRangers;
-		} else if (stocked_wood_margin > 25) {
-			wood_policy_[bo.id] = WoodPolicy::kStopRangers;
-		} else {
-			wood_policy_[bo.id] = WoodPolicy::kAllowRangers;
-		}
-		verb_log_dbg_time(gametime,
-		                  "Name: %-30s id:%d stock: %d actual policy: %hhu policies(allow, stop, "
-		                  "dismantle): %hhu, %hhu, %hhu \n",
-		                  bo.name, bo.id, stocked_wood_margin,
-		                  static_cast<uint8_t>(wood_policy_.at(bo.id)),
-		                  static_cast<uint8_t>(WoodPolicy::kAllowRangers),
-		                  static_cast<uint8_t>(WoodPolicy::kStopRangers),
-		                  static_cast<uint8_t>(WoodPolicy::kDismantleRangers));
-	}
-
-	BuildingObserver* best_building = nullptr;
-	int32_t proposed_priority = 0;
-	Widelands::Coords proposed_coords;
+	// Testing big military buildings, whether all critical construction
+	// material is available
+	check_critical_material_of_ms();
 
 	// Remove outdated fields from blocker list
 	blocked_fields.remove_expired(gametime);
 
-	// testing big military buildings, whether critical construction
-	// material is available (at least in amount of
-	// 2/3 of default target amount)
-	for (BuildingObserver& bo : buildings_) {
-		if (!bo.buildable(*player_)) {
-			continue;
-		}
+	// Calculating needness of individual types of buidings (bo.new_building)
+	pre_calculating_needness_of_buildings(gametime);
 
-		// not doing this for non-military buildins
-		if (!(bo.type == BuildingObserver::Type::kMilitarysite ||
-		      bo.type == BuildingObserver::Type::kTrainingsite ||
-		      bo.type == BuildingObserver::Type::kProductionsite)) {
-			continue;
-		}
+	static uint32_t consumers_nearby_count = 0;
+	consumers_nearby_count = 0;
 
-		// and neither for small military buildings
-		if (bo.type == BuildingObserver::Type::kMilitarysite &&
-		    bo.desc->get_size() == Widelands::BaseImmovable::SMALL) {
-			continue;
-		}
+	static uint16_t concurent_ms_in_constr_no_enemy = 1;
+	concurent_ms_in_constr_no_enemy = 1;
+	static uint16_t concurent_ms_in_constr_enemy_nearby = 2;
+	concurent_ms_in_constr_enemy_nearby = 2;
 
-		bo.build_material_shortage = false;
-
-		// checking we have enough critical material on stock
-		for (uint32_t m = 0; m < bo.critical_building_material.size(); ++m) {
-			Widelands::DescriptionIndex wt(static_cast<size_t>(bo.critical_building_material.at(m)));
-			uint32_t treshold = 7;
-			// generally trainingsites are more important
-			if (bo.type == BuildingObserver::Type::kTrainingsite) {
-				treshold = 4;
-			}
-
-			if (bo.type == BuildingObserver::Type::kProductionsite) {
-				treshold = 2;
-			}
-
-			if (calculate_stocklevel(wt) <= treshold) {
-				bo.build_material_shortage = true;
-				break;
-			}
-		}
-	}
-
-	// Calculating actual neededness
-	for (BuildingObserver& bo : buildings_) {
-		// we check if a previously not buildable Building of the basic economy is buildable again
-		// If so and we don't have basic economy achieved we add readd it to basic buildings list
-		// This should only happen in scenarios via scripting
-		if (!basic_economy_established && bo.basic_amount > static_cast<uint32_t>(bo.total_count()) &&
-		    bo.buildable(*player_)) {
-			persistent_data->remaining_basic_buildings.emplace(std::make_pair(bo.id, bo.basic_amount));
-		}
-		if (!bo.buildable(*player_)) {
-			bo.new_building = BuildingNecessity::kNotNeeded;
-			// This line removes buildings from basic economy if they are not allowed for the player
-			// this should only happen by scripting.
-			if (bo.basic_amount) {
-				persistent_data->remaining_basic_buildings.erase(bo.id);
-			}
-		} else if (bo.type == BuildingObserver::Type::kProductionsite ||
-		           bo.type == BuildingObserver::Type::kMine) {
-
-			bo.new_building = check_building_necessity(bo, PerfEvaluation::kForConstruction, gametime);
-
-			if (bo.is(BuildingAttribute::kShipyard)) {
-				assert(bo.new_building == BuildingNecessity::kAllowed ||
-				       bo.new_building == BuildingNecessity::kNeeded ||
-				       bo.new_building == BuildingNecessity::kForbidden);
-			}
-
-			if (bo.new_building == BuildingNecessity::kAllowed) {
-				bo.new_building_overdue = 0;
-			}
-
-			// Now verifying that all 'buildable' buildings has positive max_needed_preciousness
-			// if they have outputs, all other must have zero max_needed_preciousness
-
-			if (bo.new_building == BuildingNecessity::kForbidden) {
-				bo.max_needed_preciousness = 0;
-			} else if ((bo.new_building == BuildingNecessity::kNeeded ||
-			            bo.new_building == BuildingNecessity::kForced ||
-			            bo.new_building == BuildingNecessity::kAllowed ||
-			            bo.new_building == BuildingNecessity::kNeededPending) &&
-			           (!bo.ware_outputs.empty() ||
-			            bo.initial_preciousness >
-			               0)) {  // bo.initial_preciousness signals that we have a worker output
-				bo.max_needed_preciousness =
-				   std::max(bo.max_needed_preciousness, bo.initial_preciousness);
-				bo.max_preciousness = std::max(bo.max_preciousness, bo.initial_preciousness);
-
-				if (bo.max_needed_preciousness <= 0) {
-					throw wexception("AI: Max preciousness must not be <= 0 for building: %s",
-					                 bo.desc->name().c_str());
-				}
-			} else {
-				// For other situations we make sure max_needed_preciousness is zero
-				assert(bo.max_needed_preciousness == 0);
-			}
-
-			// Positive max_needed_preciousness says a building type is needed
-			// here we increase or reset the counter
-			// The counter is added to score when considering new building
-			if (bo.max_needed_preciousness > 0) {
-				++bo.new_building_overdue;
-			} else {
-				bo.new_building_overdue = 0;
-			}
-
-			// Here we consider a time how long a building needed
-			// We calculate primary_priority used later in construct_building(),
-			// it is basically max_needed_preciousness_ plus some 'bonus' for due time
-			// Following scenarios are possible:
-			// a) building is needed or forced: primary_priority grows with time
-			// b) building is allowed: primary_priority = max_needed_preciousness (no time
-			// consideration)
-			// c) all other cases: primary_priority = 0;
-			if (bo.max_needed_preciousness > 0) {
-				if (bo.new_building == BuildingNecessity::kAllowed) {
-					bo.primary_priority += bo.max_needed_preciousness;
-				} else {
-					bo.primary_priority += bo.primary_priority * bo.new_building_overdue *
-					                       std::abs(management_data.get_military_number_at(120)) / 25;
-					bo.primary_priority += bo.max_needed_preciousness +
-					                       bo.max_needed_preciousness * bo.new_building_overdue *
-					                          std::abs(management_data.get_military_number_at(70)) /
-					                          100 +
-					                       bo.new_building_overdue *
-					                          std::abs(management_data.get_military_number_at(71)) / 10;
-					if (bo.new_building == BuildingNecessity::kForced) {
-						bo.primary_priority += bo.new_building_overdue *
-						                       std::abs(management_data.get_military_number_at(119)) / 25;
-					}
-				}
-			} else {
-				bo.primary_priority = 0;
-			}
-
-		} else if (bo.type == BuildingObserver::Type::kMilitarysite) {
-			bo.new_building = check_building_necessity(bo, gametime);
-		} else if (bo.type == BuildingObserver::Type::kTrainingsite) {
-			bo.new_building = check_building_necessity(bo, PerfEvaluation::kForConstruction, gametime);
-		} else if (bo.type == BuildingObserver::Type::kWarehouse) {
-			bo.new_building = check_warehouse_necessity(bo, gametime);
-		} else if (bo.aimode_limit_status() != AiModeBuildings::kAnotherAllowed) {
-			bo.new_building = BuildingNecessity::kNotNeeded;
-		} else {
-			bo.new_building = BuildingNecessity::kAllowed;
-			bo.primary_priority = 0;
-		}
-
-		const bool log_needed = (bo.new_building == BuildingNecessity::kAllowed ||
-		                         bo.new_building == BuildingNecessity::kForced ||
-		                         bo.new_building == BuildingNecessity::kNeeded);
-		if (ai_training_mode_ && bo.type == BuildingObserver::Type::kProductionsite &&
-		    (gametime.get() % 20 == 0 || log_needed)) {
-			log_dbg_time(
-			   gametime,
-			   "AI %2d: %-35s(%2d now) %-11s: max prec: %2d/%2d, primary priority: %4d, overdue: "
-			   "%3d\n",
-			   player_number(), bo.name, bo.total_count(), (log_needed) ? "needed" : "not needed",
-			   bo.max_needed_preciousness, bo.max_preciousness, bo.primary_priority,
-			   bo.new_building_overdue);
-		}
-	}
+	BuildingObserver* best_building = nullptr;
+	int32_t proposed_priority = 0;
+	Widelands::Coords proposed_coords;
 
 	// first scan all buildable fields for regular buildings
 	for (BuildableField* const bf : buildable_fields) {
@@ -2889,6 +2497,16 @@ bool DefaultAI::construct_building(const Time& gametime) {
 
 		assert(player_);
 		int32_t const maxsize = player_->get_buildcaps(bf->coords) & Widelands::BUILDCAPS_SIZEMASK;
+
+		// Some buildings needs to consider distance from nearest warehouse
+		// It is non-negative value, and should be deducted from prio for some productionsites
+		const int32_t wh_distance_malus =
+		   management_data.neuron_pool[35].get_result_safe(bf->average_flag_dist_to_wh, kAbsValue) +
+		   management_data.neuron_pool[42].get_result_safe(
+		      bf->average_flag_dist_to_wh / 3, kAbsValue);
+		verb_log_dbg_time(gametime, "[AI %u] wh distance malus: %3d [dist to wh: %3u]\n",
+		                  static_cast<unsigned>(player_number()), wh_distance_malus,
+		                  bf->average_flag_dist_to_wh);
 
 		// For every field test all buildings
 		for (BuildingObserver& bo : buildings_) {
@@ -2917,7 +2535,7 @@ bool DefaultAI::construct_building(const Time& gametime) {
 				continue;
 			}  // add randomnes and ease AI
 
-			if (bo.type == BuildingObserver::Type::kMine) {
+			if (bo.desc->get_ismine()) {
 				continue;
 			}
 
@@ -2973,6 +2591,16 @@ bool DefaultAI::construct_building(const Time& gametime) {
 				auto same_it = bf->buildings_nearby.find(bo.id);
 				if (same_it != bf->buildings_nearby.end()) {
 					number_of_same_nearby += same_it->second;
+				}
+
+				// Considering distance to wh for various types of productionsites:
+				if (bo.is(BuildingAttribute::kWell) || bo.is(BuildingAttribute::kRanger) ||
+				    bo.is(BuildingAttribute::kHunter) || bo.is(BuildingAttribute::kSpaceConsumer)) {
+					prio += wh_distance_malus;  // push farer
+				} else if ((!bo.inputs.empty() && !bo.ware_outputs.empty() &&
+				            !bo.requires_supporters) ||
+				           bo.is(BuildingAttribute::kRecruitment)) {
+					prio -= wh_distance_malus;  // push closer
 				}
 
 				// this can be only a well (as by now)
@@ -3123,9 +2751,11 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						        5;
 
 						prio += number_of_supported_producers_nearby * 5 -
-						        (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) * 15 -
+						        static_cast<int>(expansion_type.get_expansion_type() !=
+						                         ExpansionMode::kEconomy) *
+						           15 -
 						        bf->space_consumers_nearby *
-						           std::abs(management_data.get_military_number_at(102)) / 5 -
+						           std::abs(management_data.get_military_number_at(101)) / 5 -
 						        bf->immovables_by_attribute_nearby[BuildingAttribute::kNeedsRocks] / 3;
 
 						prio += number_of_same_nearby * 3;
@@ -3133,9 +2763,9 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						if (bf->unowned_portspace_vicinity_nearby > 0) {
 							prio -= 500;
 						}
-						// frisian claypit and frisian farm
+						// Frisian claypit and Frisian farm
 					} else if (bo.is(BuildingAttribute::kSupportingProducer)) {
-						// we dont like trees nearby
+						// we don't like trees nearby
 						prio += 1 - std::max(
 						               bf->immovables_by_attribute_nearby[BuildingAttribute::kLumberjack],
 						               bf->immovables_by_attribute_nearby[BuildingAttribute::kRanger]) /
@@ -3149,20 +2779,6 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						prio += management_data.neuron_pool[51].get_result_safe(
 						           number_of_supported_producers_nearby * 5, kAbsValue) /
 						        2;
-
-						// now we find out if the supporter is needed depending on output stocklevel
-						// and supported stocklevel
-						const uint32_t combined_stocklevel = (get_stocklevel(bo, gametime));
-
-						if (combined_stocklevel > 50 &&
-						    persistent_data->remaining_basic_buildings.count(bo.id) == 0) {
-							continue;
-						}
-
-						if (combined_stocklevel < 40) {
-							prio += 5 * management_data.neuron_pool[23].get_result_safe(
-							               (40 - combined_stocklevel) / 2, kAbsValue);
-						}
 
 						// taking into account the vicinity
 						prio += number_of_supported_producers_nearby * 10;
@@ -3179,37 +2795,25 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						}
 
 						if (bo.is(BuildingAttribute::kSpaceConsumer) &&
-						    bf->water_nearby) {  // not close to water
+						    (bf->water_nearby != 0)) {  // not close to water
 							prio -= std::abs(management_data.get_military_number_at(103)) / 5;
 						}
 
 						if (bo.is(BuildingAttribute::kSpaceConsumer) &&
-						    bf->unowned_mines_spots_nearby) {  // not close to mountains
+						    (bf->unowned_mines_spots_nearby != 0u)) {  // not close to mountains
 							prio -= std::abs(management_data.get_military_number_at(104)) / 5;
 						}
-						// frisian berry farm
+						// Frisian berry farm
 					} else if (bo.is(BuildingAttribute::kSpaceConsumer)) {
-						// we dont like trees nearby
+						// we don't like trees nearby
 						prio += 1 - std::max(
 						               bf->immovables_by_attribute_nearby[BuildingAttribute::kLumberjack],
 						               bf->immovables_by_attribute_nearby[BuildingAttribute::kRanger]) /
 						               4;
 						// and be far from rangers
 						prio += 1 - bf->rangers_nearby *
-						               std::abs(management_data.get_military_number_at(102)) / 5;
+						               std::abs(management_data.get_military_number_at(161)) / 5;
 
-						// now we find out if the supporter is needed depending on stocklevel
-						const uint32_t current_stocklevel = (get_stocklevel(bo, gametime));
-
-						if (current_stocklevel > 50 &&
-						    persistent_data->remaining_basic_buildings.count(bo.id) == 0) {
-							continue;
-						}
-
-						if (current_stocklevel < 40) {
-							prio += 5 * management_data.neuron_pool[23].get_result_safe(
-							               (40 - current_stocklevel) / 2, kAbsValue);
-						}
 						// taking into account the vicinity
 						prio += number_of_supported_producers_nearby * 10;
 						prio -= number_of_same_nearby * 8;
@@ -3223,12 +2827,12 @@ bool DefaultAI::construct_building(const Time& gametime) {
 							prio -= 500;
 						}
 
-						if (bf->water_nearby) {  // not close to water
-							prio -= std::abs(management_data.get_military_number_at(103)) / 5;
+						if (bf->water_nearby != 0) {  // not close to water
+							prio -= std::abs(management_data.get_military_number_at(124)) / 5;
 						}
 
-						if (bf->unowned_mines_spots_nearby) {  // not close to mountains
-							prio -= std::abs(management_data.get_military_number_at(104)) / 5;
+						if (bf->unowned_mines_spots_nearby != 0u) {  // not close to mountains
+							prio -= std::abs(management_data.get_military_number_at(148)) / 5;
 						}
 
 					} else {  // FISH BREEDERS and GAME KEEPERS
@@ -3241,18 +2845,6 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						if (bo.is(BuildingAttribute::kNeedsCoast)) {
 							prio += (-6 + bf->water_nearby) / 3;
 							prio += (-6 + bf->fish_nearby) / 3;
-						}
-
-						const uint32_t current_stocklevel = (get_stocklevel(bo, gametime));
-
-						if (current_stocklevel > 50 &&
-						    persistent_data->remaining_basic_buildings.count(bo.id) == 0) {
-							continue;
-						}
-
-						if (current_stocklevel < 40) {
-							prio += 5 * management_data.neuron_pool[23].get_result_safe(
-							               (40 - current_stocklevel) / 2, kAbsValue);
 						}
 
 						prio += number_of_supported_producers_nearby * 10;
@@ -3270,8 +2862,10 @@ bool DefaultAI::construct_building(const Time& gametime) {
 				} else if (bo.is(BuildingAttribute::kRecruitment)) {
 					prio += bo.primary_priority;
 					prio -= bf->unowned_land_nearby * 2;
-					prio -= (bf->enemy_nearby) * 100;
-					prio -= (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) * 100;
+					prio -= static_cast<int>((bf->enemy_nearby)) * 100;
+					prio -=
+					   static_cast<int>(expansion_type.get_expansion_type() != ExpansionMode::kEconomy) *
+					   100;
 				} else {  // finally normal productionsites
 					assert(bo.supported_producers.empty());
 
@@ -3279,23 +2873,13 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						prio += 150;
 						assert(!bo.is(BuildingAttribute::kShipyard));
 					} else if (bo.is(BuildingAttribute::kShipyard)) {
-						if (!map_allows_seafaring_) {
+						if (!map_allows_seafaring) {
 							continue;
 						}
 					} else {
 						assert(bo.new_building == BuildingNecessity::kNeeded);
 					}
 
-					// considering neededness depending on stocklevel
-					const uint32_t current_stocklevel = (get_stocklevel(bo, gametime));
-					if (current_stocklevel > 50 &&
-					    persistent_data->remaining_basic_buildings.count(bo.id) == 0) {
-						continue;
-					}
-					if (current_stocklevel < 40 && !bo.is(BuildingAttribute::kShipyard)) {
-						prio += 5 * management_data.neuron_pool[23].get_result_safe(
-						               (40 - current_stocklevel) / 2, kAbsValue);
-					}
 					// This considers supporters nearby
 					prio += management_data.neuron_pool[52].get_result_safe(
 					           number_of_supporters_nearby * 5, kAbsValue) /
@@ -3320,7 +2904,7 @@ bool DefaultAI::construct_building(const Time& gametime) {
 							prio += number_of_same_nearby * 2;
 							// and be far from rangers
 							prio += 1 - bf->rangers_nearby *
-							               std::abs(management_data.get_military_number_at(102)) / 5;
+							               std::abs(management_data.get_military_number_at(162)) / 5;
 						} else {
 							// leave some free space between them
 							prio -= number_of_same_nearby *
@@ -3328,13 +2912,13 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						}
 
 						if (bo.is(BuildingAttribute::kSpaceConsumer) &&
-						    bf->water_nearby) {  // not close to water
-							prio -= std::abs(management_data.get_military_number_at(103)) / 5;
+						    (bf->water_nearby != 0)) {  // not close to water
+							prio -= std::abs(management_data.get_military_number_at(125)) / 5;
 						}
 
 						if (bo.is(BuildingAttribute::kSpaceConsumer) &&
-						    bf->unowned_mines_spots_nearby) {  // not close to mountains
-							prio -= std::abs(management_data.get_military_number_at(104)) / 5;
+						    (bf->unowned_mines_spots_nearby != 0u)) {  // not close to mountains
+							prio -= std::abs(management_data.get_military_number_at(149)) / 5;
 						}
 						if (bo.is(BuildingAttribute::kSpaceConsumer) &&
 						    bf->unowned_portspace_vicinity_nearby > 0) {  // do not block Ports
@@ -3343,8 +2927,11 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						if (bo.is(BuildingAttribute::kNeedsBerry)) {
 							prio += std::abs(management_data.get_military_number_at(13)) *
 							        bf->immovables_by_name_nearby[bo.name] / 12;
+							prio += management_data.neuron_pool[39].get_result_safe(
+							           number_of_supporters_nearby * 5, kAbsValue) /
+							        2;
 						}
-						// buildings that need coast and are not considered above e.g. amazons
+						// buildings that need coast and are not considered above e.g. Amazons
 						// water_gatherers
 						if (bo.is(BuildingAttribute::kNeedsCoast) && (bf->water_nearby < 3)) {
 							continue;
@@ -3353,9 +2940,7 @@ bool DefaultAI::construct_building(const Time& gametime) {
 							prio += (-3 + bf->water_nearby);
 						}
 					} else if (bo.is(BuildingAttribute::kShipyard)) {
-						// for now AI builds only one shipyard
-						assert(bo.total_count() == 0);
-						if (bf->open_water_nearby > 3 && map_allows_seafaring_ &&
+						if (bf->open_water_nearby > 3 && map_allows_seafaring &&
 						    bf->shipyard_preferred == ExtendedBool::kTrue) {
 							prio += productionsites.size() * 5 +
 							        bf->open_water_nearby *
@@ -3447,24 +3032,17 @@ bool DefaultAI::construct_building(const Time& gametime) {
 				if (bf->is_portspace != ExtendedBool::kTrue && bo.is(BuildingAttribute::kPort)) {
 					continue;
 				}
-				prio += bo.primary_priority;
 
-				// iterating over current warehouses and testing a distance
-				// getting distance to nearest warehouse and adding it to a score
-				uint16_t nearest_distance = std::numeric_limits<uint16_t>::max();
-				for (const WarehouseSiteObserver& wh_obs : warehousesites) {
-					const uint16_t actual_distance =
-					   map.calc_distance(bf->coords, wh_obs.site->get_position());
-					nearest_distance = std::min(nearest_distance, actual_distance);
+				if (!bo.is(BuildingAttribute::kPort)) {
+					assert(numof_warehouses_in_const_ == 0);
+					// New warehouse should not be build too close to another one
+					if (bf->average_flag_dist_to_wh <= 15) {
+						continue;
+					}
 				}
-				// but limit to 30
-				const uint16_t max_distance_considered = 30;
-				nearest_distance = std::min(nearest_distance, max_distance_considered);
-				if (nearest_distance < 13) {
-					continue;
-				}
-				prio +=
-				   management_data.neuron_pool[47].get_result_safe(nearest_distance / 2, kAbsValue) / 2;
+
+				prio += bo.primary_priority;
+				prio += wh_distance_malus;  // Here it increases priority, more distant is better
 
 				prio += bf->own_non_military_nearby * 3;
 
@@ -3474,7 +3052,7 @@ bool DefaultAI::construct_building(const Time& gametime) {
 				}
 
 				// being too close to a border is not good either
-				if ((bf->unowned_land_nearby || bf->enemy_owned_land_nearby > 10) &&
+				if (((bf->unowned_land_nearby != 0u) || bf->enemy_owned_land_nearby > 10) &&
 				    !bo.is(BuildingAttribute::kPort) && prio > 0) {
 					prio /= 2;
 					prio -= 10;
@@ -3487,6 +3065,8 @@ bool DefaultAI::construct_building(const Time& gametime) {
 
 				prio += bo.primary_priority;
 
+				prio -= wh_distance_malus;
+
 				// for spots close to a border
 				if (bf->near_border) {
 					prio -= 5;
@@ -3497,8 +3077,13 @@ bool DefaultAI::construct_building(const Time& gametime) {
 					prio -= 20;
 				}
 
-				if (bf->unowned_land_nearby || bf->enemy_owned_land_nearby) {
+				if ((bf->unowned_land_nearby != 0u) || (bf->enemy_owned_land_nearby != 0u)) {
 					prio -= 15;
+				}
+			} else if (bo.type == BuildingObserver::Type::kMarket) {
+				// TODO(Nordfriese): Make an intelligent decision here
+				if (bo.new_building == BuildingNecessity::kForced) {
+					prio += 200;
 				}
 			}
 
@@ -3548,7 +3133,7 @@ bool DefaultAI::construct_building(const Time& gametime) {
 				proposed_coords = bf->coords;
 			}
 		}  // ending loop over buildings
-	}     // ending loop over fields
+	}  // ending loop over fields
 
 	// then try all mines_ - as soon as basic economy is build up.
 	if (gametime > next_mine_construction_due_) {
@@ -3564,16 +3149,34 @@ bool DefaultAI::construct_building(const Time& gametime) {
 					break;
 				}
 
-				if (bo.type != BuildingObserver::Type::kMine) {
+				if (!bo.desc->get_ismine()) {
 					continue;
 				}
 
-				assert(bo.new_building != BuildingNecessity::kAllowed);
-
-				// skip if a mine is not required
-				if (!(bo.new_building == BuildingNecessity::kNeeded ||
-				      bo.new_building == BuildingNecessity::kForced)) {
-					continue;
+				// skip if building is not required
+				if (bo.type == BuildingObserver::Type::kMilitarysite) {
+					if (bo.new_building != BuildingNecessity::kNeeded &&
+					    bo.new_building != BuildingNecessity::kForced &&
+					    bo.new_building != BuildingNecessity::kAllowed) {
+						continue;
+					}
+				} else if (bo.type == BuildingObserver::Type::kMine &&
+				           bo.mines == Widelands::INVALID_INDEX) {
+					// Non-mining mine buildings use the general productionsite
+					// necessity which can return kNeededPending. Unlike regular
+					// productionsites, they can't retry in Phase 1 (buildable_fields),
+					// so we accept kNeededPending here.
+					if (bo.new_building != BuildingNecessity::kNeeded &&
+					    bo.new_building != BuildingNecessity::kForced &&
+					    bo.new_building != BuildingNecessity::kNeededPending) {
+						continue;
+					}
+				} else {
+					assert(bo.new_building != BuildingNecessity::kAllowed);
+					if (bo.new_building != BuildingNecessity::kNeeded &&
+					    bo.new_building != BuildingNecessity::kForced) {
+						continue;
+					}
 				}
 
 				// iterating over fields
@@ -3582,7 +3185,8 @@ bool DefaultAI::construct_building(const Time& gametime) {
 						continue;
 					}
 
-					if (mf->coords.field->get_resources() != bo.mines) {
+					if (bo.mines != Widelands::INVALID_INDEX &&
+					    mf->coords.field->get_resources() != bo.mines) {
 						continue;
 					}
 
@@ -3592,33 +3196,57 @@ bool DefaultAI::construct_building(const Time& gametime) {
 					}
 
 					int32_t prio = 0;
-					Widelands::MapRegion<Widelands::Area<Widelands::FCoords>> mr(
-					   map, Widelands::Area<Widelands::FCoords>(mf->coords, 2));
-					do {
-						if (bo.mines == mr.location().field->get_resources()) {
-							prio += mr.location().field->get_resources_amount();
+					if (bo.mines != Widelands::INVALID_INDEX) {
+						Widelands::MapRegion<Widelands::Area<Widelands::FCoords>> mr(
+						   map, Widelands::Area<Widelands::FCoords>(mf->coords, 2));
+						do {
+							if (bo.mines == mr.location().field->get_resources()) {
+								prio += mr.location().field->get_resources_amount();
+							}
+						} while (mr.advance(map));
+
+						prio /= 10;
+
+						// Only build mines on locations where some material can be mined
+						if (prio < 1) {
+							continue;
 						}
-					} while (mr.advance(map));
 
-					prio /= 10;
+						// applying nearnest penalty
+						prio -= mf->mines_nearby * std::abs(management_data.get_military_number_at(126));
 
-					// Only build mines_ on locations where some material can be mined
-					if (prio < 1) {
-						continue;
+						// applying max needed
+						prio += bo.primary_priority;
+
+						// prefer mines in the middle of mine fields of the
+						// same type, so we add a small bonus here
+						// depending on count of same mines nearby,
+						// though this does not reflects how many resources
+						// are (left) in nearby mines
+						prio += mf->same_mine_fields_nearby;
+					} else {
+						// Mine-sized building without mining - just needs any mine spot
+						prio = 1;
+						// Prefer fields without resources the tribe actually mines
+						if (mf->coords.field->get_resources_amount() > 0 &&
+						    mines_per_type.count(mf->coords.field->get_resources()) > 0) {
+							prio -= 10;
+						}
 					}
 
-					// applying nearnest penalty
-					prio -= mf->mines_nearby * std::abs(management_data.get_military_number_at(126));
-
-					// applying max needed
-					prio += bo.primary_priority;
-
-					// prefer mines in the middle of mine fields of the
-					// same type, so we add a small bonus here
-					// depending on count of same mines nearby,
-					// though this does not reflects how many resources
-					// are (left) in nearby mines
-					prio += mf->same_mine_fields_nearby;
+					if (bo.type == BuildingObserver::Type::kMilitarysite) {
+						prio = bo.primary_priority;
+						if (bo.mountain_conqueror) {
+							prio += mf->same_mine_fields_nearby;
+						}
+						// Apply military score threshold
+						if (prio <= persistent_data->target_military_score) {
+							continue;
+						}
+					} else {
+						// applying max needed
+						prio += bo.primary_priority;
+					}
 
 					// Continue if field is blocked at the moment
 					if (blocked_fields.is_blocked(mf->coords)) {
@@ -3628,23 +3256,25 @@ bool DefaultAI::construct_building(const Time& gametime) {
 					// Prefer road side fields
 					prio += mf->preferred ? 1 : 0;
 
-					prio += bo.primary_priority;
+					if (bo.type != BuildingObserver::Type::kMilitarysite) {
+						prio += bo.primary_priority;
+					}
 
 					if (prio > proposed_priority) {
 						best_building = &bo;
 						proposed_priority = prio;
 						proposed_coords = mf->coords;
-						mine = true;
 					}
 
-					if (prio > highest_nonmil_prio_) {
+					if (bo.type != BuildingObserver::Type::kMilitarysite &&
+					    prio > highest_nonmil_prio_) {
 						highest_nonmil_prio_ = prio;
 					}
 				}  // end of evaluation of field
 			}
 
 		}  // section if mine size >0
-	}     // end of mines_ section
+	}  // end of mines_ section
 
 	// if there is no winner:
 	if (best_building == nullptr) {
@@ -3662,7 +3292,10 @@ bool DefaultAI::construct_building(const Time& gametime) {
 	}
 
 	// send the command to construct a new building
-	game().send_player_build(player_number(), proposed_coords, best_building->id);
+	verb_log_dbg_time(game().get_gametime(), "AI %u builds %s at %d,%d",
+	                  static_cast<unsigned>(player_number()), best_building->desc->name().c_str(),
+	                  proposed_coords.x, proposed_coords.y);
+	game().send_player_build_building(player_number(), proposed_coords, best_building->id);
 	blocked_fields.add(proposed_coords, game().get_gametime() + Duration(2 * 60 * 1000));
 
 	// resetting new_building_overdue
@@ -3713,7 +3346,7 @@ bool DefaultAI::construct_building(const Time& gametime) {
 	}
 
 	// set the type of update that is needed
-	if (mine) {
+	if (best_building->type == BuildingObserver::Type::kMine) {
 		next_mine_construction_due_ = gametime + kBusyMineUpdateInterval;
 	}
 
@@ -3723,7 +3356,6 @@ bool DefaultAI::construct_building(const Time& gametime) {
 // Re-calculating warehouse to flag distances
 void DefaultAI::check_flag_distances(const Time& gametime) {
 	for (WarehouseSiteObserver& wh_obs : warehousesites) {
-		uint16_t checked_flags = 0;
 		const uint32_t this_wh_hash = wh_obs.site->get_position().hash();
 		uint32_t highest_distance_set = 0;
 
@@ -3732,9 +3364,8 @@ void DefaultAI::check_flag_distances(const Time& gametime) {
 		remaining_flags.push(&wh_obs.site->base_flag());
 		flag_warehouse_distance.set_distance(
 		   wh_obs.site->base_flag().get_position().hash(), 0, gametime, this_wh_hash);
-		uint32_t tmp_wh;
-		assert(flag_warehouse_distance.get_distance(
-		          wh_obs.site->base_flag().get_position().hash(), gametime, &tmp_wh) == 0);
+		assert(flag_warehouse_distance.get_wh_distance(
+		          wh_obs.site->base_flag().get_position().hash(), gametime, nullptr) == 0);
 
 		// Algorithm to walk on roads
 		// All nodes are marked as to_be_checked == true first and once the node is checked it is
@@ -3742,16 +3373,15 @@ void DefaultAI::check_flag_distances(const Time& gametime) {
 		// to_be_checked can be set back to true. Because less hoops (fewer flag-to-flag roads) does
 		// not always mean shortest road.
 		while (!remaining_flags.empty()) {
-			++checked_flags;
 			// looking for a node with shortest existing road distance from starting flag and one that
 			// has to be checked Now going over roads leading from this flag
-			const uint16_t current_flag_distance = flag_warehouse_distance.get_distance(
-			   remaining_flags.front()->get_position().hash(), gametime, &tmp_wh);
+			const uint16_t current_flag_distance = flag_warehouse_distance.get_wh_distance(
+			   remaining_flags.front()->get_position().hash(), gametime, nullptr);
 			for (uint8_t i = Widelands::WalkingDir::FIRST_DIRECTION;
 			     i <= Widelands::WalkingDir::LAST_DIRECTION; ++i) {
 				Widelands::Road* const road = remaining_flags.front()->get_road(i);
 
-				if (!road) {
+				if (road == nullptr) {
 					continue;
 				}
 
@@ -3767,7 +3397,7 @@ void DefaultAI::check_flag_distances(const Time& gametime) {
 				   endflag->get_position().hash(), current_flag_distance + steps_count, gametime,
 				   this_wh_hash);
 
-				if (highest_distance_set < current_flag_distance + steps_count) {
+				if (updated && highest_distance_set < current_flag_distance + steps_count) {
 					highest_distance_set = current_flag_distance + steps_count;
 				}
 
@@ -3783,6 +3413,457 @@ void DefaultAI::check_flag_distances(const Time& gametime) {
 	flag_warehouse_distance.remove_old_flag(gametime);
 }
 
+void DefaultAI::trading_actions(const Time& /*gametime*/) {
+	// TODO(Nordfriese): Implement actual handling of market buildings.
+
+	const std::vector<Widelands::TradeID> offers = game().find_trade_offers(player_number());
+
+	if (!offers.empty()) {
+		const Widelands::Economy* arbitrary_economy = nullptr;
+		for (const auto& economy : player_->economies()) {
+			if (economy.second->type() == Widelands::wwWARE &&
+			    economy.second->get_arbitrary_flag() != nullptr) {
+				if (arbitrary_economy == nullptr ||
+				    economy.second->get_nrflags() > arbitrary_economy->get_nrflags()) {
+					arbitrary_economy = economy.second.get();
+				}
+			}
+		}
+		if (arbitrary_economy == nullptr) {
+			verb_log_dbg("AI %u: no economies, cannot review trade offers",
+			             static_cast<unsigned>(player_number()));
+			// this means that the player can't have extension proposals either
+			assert(game().find_active_trades(player_number()).empty());
+			return;
+		}
+
+		for (Widelands::TradeID trade_id : offers) {
+			const Widelands::TradeInstance& offer = game().get_trade(trade_id);
+			assert(offer.receiving_player == player_number());
+
+			if (evaluate_trade(offer, arbitrary_economy, 0)) {
+				// The trade is advantageous, accept.
+				std::multimap<uint32_t, const Widelands::Market*> candidates =
+				   game()
+				      .player(player_number())
+				      .get_markets(offer.initiator.get(game())->get_position());
+				if (candidates.empty()) {
+					verb_log_dbg("AI %u: no market to accept trade #%u",
+					             static_cast<unsigned>(player_number()), trade_id);
+				} else {
+					const Widelands::Market* select = candidates.begin()->second;
+					verb_log_dbg("AI %u: accepting trade #%u at %s",
+					             static_cast<unsigned>(player_number()), trade_id,
+					             select->get_market_name().c_str());
+					game().send_player_trade_action(
+					   player_number(), trade_id, Widelands::TradeAction::kAccept, select->serial(), 0);
+				}
+			} else {
+				// The trade is not advantageous, reject.
+				verb_log_dbg(
+				   "AI %u: rejecting trade #%u", static_cast<unsigned>(player_number()), trade_id);
+				game().send_player_trade_action(
+				   player_number(), trade_id, Widelands::TradeAction::kReject, 0, 0);
+			}
+		}
+	}
+
+	for (const Widelands::TradeID trade_id : game().find_active_trades(player_number())) {
+		const std::vector<Widelands::TradeExtension> extensions =
+		   game().find_trade_extensions(trade_id, player_number(), false);
+		if (!extensions.empty()) {
+			const Widelands::TradeInstance& trade = game().get_trade(trade_id);
+
+			const Widelands::Market* market = player_number() == trade.sending_player ?
+			                                     trade.initiator.get(game()) :
+			                                     trade.receiver.get(game());
+			if (market == nullptr) {
+				log_err_time(
+				   game().get_gametime(), "AI player's market not found for active trade %u", trade_id);
+				continue;
+			}
+			const auto order_it = market->trade_orders().find(trade_id);
+			if (order_it == market->trade_orders().end()) {
+				log_err_time(game().get_gametime(), "TradeOrder not found at %s for active trade %u",
+				             market->get_market_name().c_str(), trade_id);
+				continue;
+			}
+			const int32_t remaining = trade.num_batches - order_it->second->num_shipped_batches;
+
+			// Only consider trades that are already running to make sure the AI can actually deliver.
+			// We also have to consider that the trade may already have been extended, and make sure
+			// that we keep the new number of remaining batches reasonable.
+			if (remaining > std::min(trade.num_batches, Widelands::kMaxBatches) / 2) {
+				verb_log_dbg_time(
+				   game().get_gametime(), "AI %u: postponing decision on extensions of trade #%u at %s",
+				   static_cast<unsigned>(player_number()), trade_id, market->get_market_name().c_str());
+				continue;
+			}
+
+			const Widelands::Economy* market_economy = market->get_economy(Widelands::wwWARE);
+			if (market_economy == nullptr) {
+				log_err_time(game().get_gametime(), "Economy not found for market %s",
+				             market->get_market_name().c_str());
+				continue;
+			}
+
+			for (const Widelands::TradeExtension& te : extensions) {
+				assert((te.batches > 0 && te.batches <= Widelands::kMaxBatches) ||
+				       te.batches == Widelands::kInfiniteTrade);
+				if (te.batches != Widelands::kInfiniteTrade &&
+				    evaluate_trade(trade, market_economy, remaining + te.batches)) {
+					// The extended trade is advantageous, accept.
+					verb_log_dbg("AI %u: accepting extension of trade #%u at %s by %d batches",
+					             static_cast<unsigned>(player_number()), trade_id,
+					             market->get_market_name().c_str(), te.batches);
+					game().send_player_extend_trade(
+					   player_number(), trade_id, Widelands::TradeAction::kAccept, te.batches);
+				} else {
+					// The extended trade is infinite or not advantageous, reject.
+					verb_log_dbg("AI %u: rejecting extension of trade #%u at %s by %d batches",
+					             static_cast<unsigned>(player_number()), trade_id,
+					             market->get_market_name().c_str(), te.batches);
+					game().send_player_extend_trade(
+					   player_number(), trade_id, Widelands::TradeAction::kReject, te.batches);
+				}
+			}
+		}
+	}
+}
+
+// Returns true if trade is advantageous
+bool DefaultAI::evaluate_trade(const Widelands::TradeInstance& offer,
+                               const Widelands::Economy* economy,
+                               int32_t batches) {
+	if (batches == 0) {
+		batches = offer.num_batches;
+#ifndef NDEBUG
+		assert(offer.state == Widelands::TradeInstance::State::kProposed);
+		assert(offer.check_illegal().empty());
+	} else {
+		assert(offer.state == Widelands::TradeInstance::State::kRunning);
+#endif
+	}
+
+	if (batches == Widelands::kInfiniteTrade) {
+		// Don't commit AIs to infinite trades
+		return false;
+	}
+	assert(batches > 0 && batches < 2 * Widelands::kMaxBatches);
+
+	// This is what the other player sends to us.
+	int32_t receive_preciousness = 0;
+	for (const auto& pair : offer.items_to_send) {
+		const int32_t amount = batches * pair.second;
+		receive_preciousness += amount * trade_preciousness(pair.first, amount, economy, true);
+	}
+
+	// This is what we pay to the other player.
+	int32_t send_cost = 0;
+	for (const auto& pair : offer.items_to_receive) {
+		const int32_t amount = batches * pair.second;
+		send_cost += amount * trade_preciousness(pair.first, amount, economy, false);
+	}
+
+	// TODO(tothxa): consider alliances and diploscore too
+	return receive_preciousness > send_cost;
+}
+
+int32_t DefaultAI::trade_preciousness(const Widelands::DescriptionIndex ware_id,
+                                      const int32_t amount,
+                                      const Widelands::Economy* economy,
+                                      const bool receive) {
+	// TODO(tothxa): Preciousness should be more dynamic, considering producers, consumers,
+	//               and resource availability. The static values from the tribe definition
+	//               are often misleading, and not always reflect production costs.
+
+	const Widelands::WareDescr* descr = game().descriptions().get_ware_descr(ware_id);
+
+	constexpr int32_t kNoCostWaresTarget = 30;
+	const int32_t target = descr->has_demand_check(tribe_->name()) ?
+	                          economy->target_quantity(ware_id).permanent :
+	                          kNoCostWaresTarget;
+
+	const int32_t stock = calculate_stocklevel(ware_id, WareWorker::kWare);
+
+	int32_t preciousness = descr->ai_hints().preciousness(tribe_->name());
+
+	if (target >= stock) {
+		const int32_t shortage = target - stock;
+
+		if (receive) {
+			if (amount <= shortage) {
+				preciousness += shortage / 2;
+			}
+
+		} else {  // send
+			preciousness += shortage;
+		}
+
+	} else {
+		const int32_t surplus = stock - target;
+
+		if (receive) {
+			preciousness -= surplus;
+			if (amount >= target) {
+				preciousness -= amount - target;
+			}
+
+		} else {  // send
+			if (surplus > amount) {
+				preciousness -= surplus / 2;
+			}
+		}
+	}
+
+	if (!receive && amount >= stock) {
+		preciousness += amount * 2;  // we don't want to give all our wares
+	}
+
+	if (preciousness < 0) {
+		preciousness = 0;
+	}
+	return preciousness;
+}
+
+// Dealing with diplomacy actions
+void DefaultAI::diplomacy_actions(const Time& gametime) {
+
+	const Widelands::PlayerNumber mypn = player_number();
+	const Widelands::Player* me = game().get_player(mypn);
+	const Widelands::TeamNumber mytn = me->team_number();
+	const bool me_def = me->is_defeated();
+	const bool me_alone = player_statistics.get_is_alone(mypn);
+
+	// TODO(tothxa): detect and handle team changes since last stats update
+
+	// TODO(tothxa): Check all uses whether it's safe to add an invalid value to the enum
+	constexpr Widelands::DiplomacyAction kNoAction =
+	   static_cast<Widelands::DiplomacyAction>(std::numeric_limits<uint8_t>::max());
+	constexpr int32_t kNoScore = std::numeric_limits<int32_t>::min();
+
+	int32_t plan_priority = 0;
+	Widelands::DiplomacyAction planned_action = kNoAction;
+	Widelands::PlayerNumber planned_opn = 0;
+	int32_t planned_other_score = kNoScore;
+	std::string planned_log_append_text;
+
+	// If we are defeated or the last one in a team, then leave team, but check pending requests
+	// first.
+	// If alone, we may accept requests to join and cancel leaving.
+	// If defeated, just clean up by rejecting everything.
+	if (me->team_number() != 0 && (me_alone || me_def)) {
+		planned_action = Widelands::DiplomacyAction::kLeaveTeam;
+		plan_priority = me_alone ? 0 : std::numeric_limits<int32_t>::max();
+		if (g_verbose) {
+			planned_log_append_text = me_alone ? " as last one" : " as defeated";
+			/* verb_ */ log_dbg_time(gametime,
+			                         "AI Diplomacy: Player(%u) plans to leave team with priority %d",
+			                         static_cast<unsigned int>(mypn), plan_priority);
+		}
+	}
+
+	const int32_t my_team_score =
+	   me_alone ? 0 : player_statistics.get_team_average_score(mytn, mypn);
+	const std::string myts_s = me_alone ? "" : format(" with team score %d", my_team_score);
+
+	// Check desirability of current team
+	if (planned_action == kNoAction && !me_alone && my_team_score < 0 &&
+	    (my_team_score < -10 || RNG::static_rand(8) == 0)) {
+		planned_action = Widelands::DiplomacyAction::kLeaveTeam;
+		plan_priority = -my_team_score;
+		if (g_verbose) {
+			planned_log_append_text = myts_s;
+			/* verb_ */ log_dbg_time(gametime,
+			                         "AI Diplomacy: Player(%u) plans to leave team with priority %d",
+			                         static_cast<unsigned int>(mypn), plan_priority);
+		}
+	}
+
+	// Check for undesirable teammates
+	if (planned_action == kNoAction && player_statistics.get_worst_ally_score() < -15) {
+		const uint8_t my_team_size = player_statistics.members_in_team(mytn);
+		const int32_t team_vs_worst =
+		   (my_team_size < 3 ? 0 : my_team_score) + player_statistics.get_worst_ally_score();
+		if ((team_vs_worst > 0 && my_team_size > 3) ||
+		    (team_vs_worst > -10 && RNG::static_rand(my_team_size * 2 - 2) > 0)) {
+			verb_log_dbg_time(gametime,
+			                  "AI Diplomacy: Player(%u) tolerates player (%u) with diploscore "
+			                  "%d in team (%u)%s\n",
+			                  static_cast<unsigned int>(mypn),
+			                  static_cast<unsigned int>(player_statistics.get_worst_ally()),
+			                  player_statistics.get_worst_ally_score(),
+			                  static_cast<unsigned int>(mytn), myts_s.c_str());
+		} else {
+			planned_action = Widelands::DiplomacyAction::kLeaveTeam;
+			plan_priority = std::max(0, -team_vs_worst);
+			if (g_verbose) {
+				planned_log_append_text =
+				   format("%s because of player (%d) with diploscore %d", myts_s,
+				          static_cast<unsigned int>(player_statistics.get_worst_ally()),
+				          player_statistics.get_worst_ally_score());
+				/* verb_ */ log_dbg_time(
+				   gametime, "AI Diplomacy: Player(%u) plans to leave team with priority %d",
+				   static_cast<unsigned int>(mypn), plan_priority);
+			}
+		}
+	}
+
+	// Decide pending requests
+	for (const Widelands::Game::PendingDiplomacyAction& pda : game().pending_diplomacy_actions()) {
+		if (pda.other == mypn) {
+			const int32_t diploscore = player_statistics.get_diplo_score(pda.sender);
+			const Widelands::TeamNumber other_tn = player_statistics.get_team_number(pda.sender);
+
+			// We have to use team score changes to make it comparable with team leave priorities
+			int32_t priority = 0;
+
+			// We may still decide to stay if a strong enough player wants to join
+			const bool plan_to_leave = planned_action == Widelands::DiplomacyAction::kLeaveTeam;
+
+			// consider only if we are not defeated and if not resulting in a team win
+			bool accept =
+			   !me_def && player_statistics.members_in_team(
+			                 pda.action == Widelands::DiplomacyAction::kInvite ? other_tn : mytn) <
+			                 player_statistics.players_active() - 1;
+
+			// accept if diploscore high, else accept only 50%
+			accept =
+			   accept && (diploscore >= std::max(my_team_score, 25) ||
+			              (diploscore > std::max(my_team_score / 2, 15) && RNG::static_rand(2) == 0));
+
+			if (pda.action == Widelands::DiplomacyAction::kJoin && accept) {
+				// The amount by which this player would increase the team's average score
+				priority = diploscore / player_statistics.members_in_team(mytn);
+			}
+
+			std::string other_team_score_str;
+
+			if (pda.action == Widelands::DiplomacyAction::kInvite && accept) {
+				const bool other_alone = player_statistics.get_is_alone(pda.sender);
+				const int32_t ots = other_alone ? diploscore - RNG::static_rand(10) :
+				                                  player_statistics.get_team_average_score(other_tn);
+				if (!other_alone && g_verbose) {
+					other_team_score_str = format(" and team score %d", ots);
+				}
+				const int32_t my_effective_ts = plan_to_leave ? 0 : my_team_score;
+				accept = ots > my_effective_ts;
+				priority = ots - my_effective_ts;
+				if (accept && plan_to_leave) {
+					// Replace plan to leave with accepting invite, which also leaves old team
+					plan_priority = 0;
+				}
+			}
+
+			accept = accept && (planned_action == kNoAction || plan_priority < priority);
+
+			if (!accept) {
+				verb_log_dbg_time(
+				   gametime,
+				   "AI Diplomacy: Player(%u)%s denies the %s of player (%u) with diploscore %d%s\n",
+				   static_cast<unsigned int>(pda.other), myts_s.c_str(),
+				   pda.action == Widelands::DiplomacyAction::kInvite ? "invitation" : "join request",
+				   static_cast<unsigned int>(pda.sender), diploscore, other_team_score_str.c_str());
+				game().send_player_diplomacy(pda.other,
+				                             (pda.action == Widelands::DiplomacyAction::kInvite ?
+				                                 Widelands::DiplomacyAction::kRefuseInvite :
+				                                 Widelands::DiplomacyAction::kRefuseJoin),
+				                             pda.sender);
+			} else {
+				if (planned_action != kNoAction) {
+					verb_log_dbg_time(
+					   gametime,
+					   "AI Diplomacy: Player(%u) replaces plan: old priority: %d, new priority: %d",
+					   static_cast<unsigned int>(mypn), plan_priority, priority);
+					if (planned_action != Widelands::DiplomacyAction::kLeaveTeam) {
+						verb_log_dbg_time(gametime,
+						                  "AI Diplomacy: Player(%u)%s denies the %s of player (%u) with "
+						                  "diploscore %d%s\n",
+						                  static_cast<unsigned int>(mypn), myts_s.c_str(),
+						                  planned_action == Widelands::DiplomacyAction::kAcceptInvite ?
+						                     "invitation" :
+						                     "join request",
+						                  static_cast<unsigned int>(planned_opn), planned_other_score,
+						                  planned_log_append_text.c_str());
+						game().send_player_diplomacy(
+						   mypn,
+						   (planned_action == Widelands::DiplomacyAction::kAcceptInvite ?
+						       Widelands::DiplomacyAction::kRefuseInvite :
+						       Widelands::DiplomacyAction::kRefuseJoin),
+						   planned_opn);
+					}
+				}
+				planned_action = pda.action == Widelands::DiplomacyAction::kInvite ?
+				                    Widelands::DiplomacyAction::kAcceptInvite :
+				                    Widelands::DiplomacyAction::kAcceptJoin;
+				planned_opn = pda.sender;
+				planned_other_score = diploscore;
+				plan_priority = priority;
+				if (g_verbose) {
+					planned_log_append_text = other_team_score_str;
+					/* verb_ */ log_dbg_time(
+					   gametime,
+					   "AI Diplomacy: Player(%u) plans to accept the %s of player (%d) with priority %d",
+					   static_cast<unsigned int>(mypn),
+					   pda.action == Widelands::DiplomacyAction::kInvite ? "invitation" : "join request",
+					   pda.sender, plan_priority);
+				}
+			}
+		}
+	}
+
+	// Execute only one action that changes team line-ups
+	if (planned_action != kNoAction) {
+		assert(planned_action == Widelands::DiplomacyAction::kLeaveTeam ||
+		       planned_action == Widelands::DiplomacyAction::kAcceptInvite ||
+		       planned_action == Widelands::DiplomacyAction::kAcceptJoin);
+		if (g_verbose) {
+			std::string action_str = "join request";
+			switch (planned_action) {
+			case Widelands::DiplomacyAction::kLeaveTeam:
+				verb_log_dbg_time(gametime, "AI Diplomacy: Player(%u) leaves team (%u)%s.\n",
+				                  static_cast<unsigned int>(mypn), static_cast<unsigned int>(mytn),
+				                  planned_log_append_text.c_str());
+				break;
+
+			case Widelands::DiplomacyAction::kAcceptInvite:
+				action_str = "invitation";
+				FALLS_THROUGH;
+			case Widelands::DiplomacyAction::kAcceptJoin:
+				assert(planned_other_score != kNoScore);
+				verb_log_dbg_time(
+				   gametime,
+				   "AI Diplomacy: Player(%u)%s accepts the %s of player (%u) with diploscore %d%s.\n",
+				   static_cast<unsigned int>(mypn), myts_s.c_str(), action_str.c_str(),
+				   static_cast<unsigned int>(planned_opn), planned_other_score,
+				   planned_log_append_text.c_str());
+				break;
+
+			default:
+				NEVER_HERE();
+			}
+		}
+		game().send_player_diplomacy(mypn, planned_action, planned_opn);
+
+		// Team change invalidates statistics
+		return;
+	}
+
+	// Look for players to invite or join
+	for (Widelands::PlayerNumber opn = 1; opn <= game().map().get_nrplayers(); ++opn) {
+		const Widelands::Player* other_player = game().get_player(opn);
+		// other player needs to exist and different from us
+		// we need to be still alive and we don't have send a request in last 5 + X minutes
+		if (other_player == nullptr || opn == mypn ||
+		    player_statistics.player_diplo_requested_lately(opn, gametime)) {
+			continue;
+		}
+		if (player_statistics.get_diplo_score(opn) >= 35) {
+			player_statistics.join_or_invite(opn, game(), gametime);  // may do nothing
+		}
+	}
+}
+
 // Here we pick about 25 roads and investigate them. If it is a dead end we dismantle it
 bool DefaultAI::dismantle_dead_ends() {
 	bool road_dismantled = false;
@@ -3792,12 +3873,12 @@ bool DefaultAI::dismantle_dead_ends() {
 		const Widelands::Flag& roadstartflag = roads[i]->get_flag(Widelands::RoadBase::FlagStart);
 		const Widelands::Flag& roadendflag = roads[i]->get_flag(Widelands::RoadBase::FlagEnd);
 
-		if (!roadstartflag.get_building() && roadstartflag.is_dead_end()) {
+		if ((roadstartflag.get_building() == nullptr) && roadstartflag.is_dead_end()) {
 			game().send_player_bulldoze(*const_cast<Widelands::Flag*>(&roadstartflag));
 			road_dismantled = true;
 		}
 
-		if (!roadendflag.get_building() && roadendflag.is_dead_end()) {
+		if ((roadendflag.get_building() == nullptr) && roadendflag.is_dead_end()) {
 			game().send_player_bulldoze(*const_cast<Widelands::Flag*>(&roadendflag));
 			road_dismantled = true;
 		}
@@ -3825,13 +3906,14 @@ bool DefaultAI::improve_roads(const Time& gametime) {
 			const Widelands::Map& map = game().map();
 			Widelands::CoordPath cp(map, path);
 			// try to split after two steps
-			Widelands::CoordPath::StepVector::size_type i = cp.get_nsteps() - 1, j = 1;
+			Widelands::CoordPath::StepVector::size_type i = cp.get_nsteps() - 1;
+			Widelands::CoordPath::StepVector::size_type j = 1;
 
 			for (; i >= j; --i, ++j) {
 				{
 					const Widelands::Coords c = cp.get_coords().at(i);
 
-					if (map[c].nodecaps() & Widelands::BUILDCAPS_FLAG) {
+					if ((map[c].nodecaps() & Widelands::BUILDCAPS_FLAG) != 0) {
 						game().send_player_build_flag(player_number(), c);
 						return true;
 					}
@@ -3839,7 +3921,7 @@ bool DefaultAI::improve_roads(const Time& gametime) {
 				{
 					const Widelands::Coords c = cp.get_coords().at(j);
 
-					if (map[c].nodecaps() & Widelands::BUILDCAPS_FLAG) {
+					if ((map[c].nodecaps() & Widelands::BUILDCAPS_FLAG) != 0) {
 						game().send_player_build_flag(player_number(), c);
 						return true;
 					}
@@ -3875,7 +3957,6 @@ bool DefaultAI::improve_roads(const Time& gametime) {
 	}
 
 	if (economies.size() >= 2) {  // rotating economies
-		MutexLock m(MutexLock::ID::kAI);
 		economies.push_back(economies.front());
 		economies.pop_front();
 	}
@@ -3915,14 +3996,12 @@ bool DefaultAI::improve_roads(const Time& gametime) {
 	// ferries
 	const bool needs_warehouse = flag.get_economy(Widelands::wwWORKER)->warehouses().empty();
 
-	uint32_t tmp_wh;
-
 	// when deciding if we attempt to build a road from here we use probability
 	uint16_t probability_score = 0;
-	if (flag.nr_of_roads() == 1) {
+	if (flag.nr_of_roadbases() == 1) {
 		probability_score += 20;
 	}
-	if (is_warehouse && flag.nr_of_roads() <= 3) {
+	if (is_warehouse && flag.nr_of_roadbases() <= 3) {
 		probability_score += 20;
 	}
 	probability_score += flag.current_wares() * 5;
@@ -3931,7 +4010,7 @@ bool DefaultAI::improve_roads(const Time& gametime) {
 	}
 	if (RNG::static_rand(10) == 0) {
 		probability_score +=
-		   flag_warehouse_distance.get_distance(flag_coords_hash, gametime, &tmp_wh);
+		   flag_warehouse_distance.get_wh_distance(flag_coords_hash, gametime, nullptr);
 	}
 
 	if (RNG::static_rand(200) < probability_score) {
@@ -3962,14 +4041,14 @@ bool DefaultAI::dispensable_road_test(const Widelands::Road& road) {
 
 	for (int j = 0; j < 2; ++j) {
 		bool new_road_found = true;
-		while (new_road_found && full_road.back()->nr_of_roads() <= 2 &&
+		while (new_road_found && full_road.back()->nr_of_roadbases() <= 2 &&
 		       full_road.back()->get_building() == nullptr) {
 			new_road_found = false;
 			for (uint8_t i = Widelands::WalkingDir::FIRST_DIRECTION;
 			     i <= Widelands::WalkingDir::LAST_DIRECTION; ++i) {
 				Widelands::Road* const near_road = full_road.back()->get_road(i);
 
-				if (!near_road) {
+				if (near_road == nullptr) {
 					continue;
 				}
 
@@ -4030,7 +4109,7 @@ bool DefaultAI::dispensable_road_test(const Widelands::Road& road) {
 	// only used to collect flags reachable walking over roads
 	std::vector<NearFlag> reachableflags;
 
-	queue.push(NearFlag(full_road.front(), 0));
+	queue.emplace(full_road.front(), 0);
 	uint16_t alternative_path = std::numeric_limits<uint16_t>::max();
 	const uint8_t checkradius = 3 * game().map().calc_distance(full_road.front()->get_position(),
 	                                                           full_road.back()->get_position());
@@ -4063,7 +4142,7 @@ bool DefaultAI::dispensable_road_test(const Widelands::Road& road) {
 		     i <= Widelands::WalkingDir::LAST_DIRECTION; ++i) {
 			Widelands::Road* const near_road = nf.flag->get_road(i);
 
-			if (!near_road) {
+			if (near_road == nullptr) {
 				continue;
 			}
 
@@ -4088,7 +4167,7 @@ bool DefaultAI::dispensable_road_test(const Widelands::Road& road) {
 			}
 
 			const uint32_t new_length = nf.current_road_distance + near_road->get_path().get_nsteps();
-			queue.push(NearFlag(endflag, new_length));
+			queue.emplace(endflag, new_length);
 		}
 	}
 
@@ -4132,7 +4211,8 @@ bool DefaultAI::create_shortcut_road(const Widelands::Flag& flag,
 	// and this is a flag belonging to a building/constructionsite
 	// such economy must get dismantle grace time (if not set yet)
 	// end sometimes extended checkradius
-	if (flag.get_economy(Widelands::wwWORKER)->warehouses().empty() && flag.get_building()) {
+	if (flag.get_economy(Widelands::wwWORKER)->warehouses().empty() &&
+	    (flag.get_building() != nullptr)) {
 
 		// occupied military buildings get special treatment
 		// (extended grace time + longer radius)
@@ -4160,7 +4240,7 @@ bool DefaultAI::create_shortcut_road(const Widelands::Flag& flag,
 					   gametime + Duration(60 * 60 * 1000);  // one hour should be enough
 				} else {  // other constructionsites, usually new (standalone) constructionsites
 					eco->dismantle_grace_time =
-					   gametime + Duration(30 * 1000 +  // very short time is enough
+					   gametime + Duration(30ULL * 1000 +  // very short time is enough
 					                       (eco->flags.size() * 30 *
 					                        1000));  // + 30 seconds for every flag in economy
 				}
@@ -4170,11 +4250,11 @@ bool DefaultAI::create_shortcut_road(const Widelands::Flag& flag,
 
 				if (occupied_military_) {
 					eco->dismantle_grace_time =
-					   gametime + Duration((90 * 60 * 1000) + (eco->flags.size() * 20 * 1000));
+					   gametime + Duration((90ULL * 60 * 1000) + (eco->flags.size() * 20 * 1000));
 
 				} else {  // for other normal buildings
 					eco->dismantle_grace_time =
-					   gametime + Duration((45 * 60 * 1000) + (eco->flags.size() * 20 * 1000));
+					   gametime + Duration((45ULL * 60 * 1000) + (eco->flags.size() * 20 * 1000));
 				}
 			}
 
@@ -4200,9 +4280,8 @@ bool DefaultAI::create_shortcut_road(const Widelands::Flag& flag,
 	// Initializing new object of FlagsForRoads, we will push there all candidate flags
 	// First we dont even know if a road can be built there (from current flag)
 	// Adding also distance of this flag to nearest wh
-	uint32_t tmp_wh;  // This information is not used, but we need it
 	const uint32_t current_flag_dist_to_wh =
-	   flag_warehouse_distance.get_distance(flag.get_position().hash(), gametime, &tmp_wh);
+	   flag_warehouse_distance.get_wh_distance(flag.get_position().hash(), gametime, nullptr);
 
 	FlagCandidates flag_candidates(current_flag_dist_to_wh);
 
@@ -4256,7 +4335,7 @@ bool DefaultAI::create_shortcut_road(const Widelands::Flag& flag,
 			    !flag_warehouse_distance.is_road_prohibited(reachable_coords_hash, gametime)) {
 				flag_candidates.add_flag(
 				   reachable_coords_hash, is_different_economy,
-				   flag_warehouse_distance.get_distance(reachable_coords_hash, gametime, &tmp_wh),
+				   flag_warehouse_distance.get_wh_distance(reachable_coords_hash, gametime, nullptr),
 				   air_distance);
 			}
 		}
@@ -4285,7 +4364,7 @@ bool DefaultAI::create_shortcut_road(const Widelands::Flag& flag,
 	if (spots_ < kSpotsTooLittle) {
 		fields_necessity += 10;
 	}
-	if (map_allows_seafaring_ && num_ports == 0) {
+	if (map.allows_seafaring() && num_ports == 0) {
 		fields_necessity += 10;
 	}
 	if (num_ports < 4) {
@@ -4324,11 +4403,11 @@ bool DefaultAI::create_shortcut_road(const Widelands::Flag& flag,
 	const int32_t winner_min_score = (spots_ < kSpotsTooLittle) ? 50 : 25;
 
 	FlagCandidates::Candidate* winner = flag_candidates.get_winner(winner_min_score);
-	if (winner) {
+	if (winner != nullptr) {
 		const Widelands::Coords target_coords = Widelands::Coords::unhash(winner->coords_hash);
 
 		// This is to prohibit the flag for some time but with exemption of warehouse
-		if (flag_warehouse_distance.get_distance(winner->coords_hash, gametime, &tmp_wh) > 0) {
+		if (flag_warehouse_distance.get_wh_distance(winner->coords_hash, gametime, nullptr) > 0) {
 			flag_warehouse_distance.set_road_built(winner->coords_hash, gametime);
 		}
 		// and we straight away set distance of future flag
@@ -4422,7 +4501,7 @@ void DefaultAI::collect_nearflags(std::map<uint32_t, NearFlag>& nearflags,
 		     i <= Widelands::WalkingDir::LAST_DIRECTION; ++i) {
 			Widelands::Road* const road = nearflags[start_field].flag->get_road(i);
 
-			if (!road) {
+			if (road == nullptr) {
 				continue;
 			}
 
@@ -4477,6 +4556,7 @@ bool DefaultAI::check_economies() {
 		get_economy_observer(flag.economy(Widelands::wwWORKER))->flags.push_back(&flag);
 	}
 
+	size_t eco_size = economies.size();
 	for (std::deque<EconomyObserver*>::iterator obs_iter = economies.begin();
 	     obs_iter != economies.end(); ++obs_iter) {
 		// check if any flag has changed its economy
@@ -4488,6 +4568,10 @@ bool DefaultAI::check_economies() {
 				get_economy_observer((*j)->economy(Widelands::wwWORKER))->flags.push_back(*j);
 				// and erase from this economy's observer
 				j = fl.erase(j);
+				if (eco_size != economies.size()) {
+					// economies was modified, so obs_iter is invalid now.
+					return true;
+				}
 			} else {
 				++j;
 			}
@@ -4524,7 +4608,7 @@ bool DefaultAI::check_productionsites(const Time& gametime) {
 
 	// Inform if we are above ai type limit.
 	if (site.bo->total_count() > site.bo->cnt_limit_by_aimode) {
-		verb_log_warn_time(gametime, "AI check_productionsites: Too many %s: %d, ai limit: %d\n",
+		verb_log_warn_time(gametime, "AI check_productionsites: Too many %s: %u, ai limit: %u\n",
 		                   site.bo->name, site.bo->total_count(), site.bo->cnt_limit_by_aimode);
 	}
 
@@ -4553,7 +4637,7 @@ bool DefaultAI::check_productionsites(const Time& gametime) {
 	for (uint8_t i = 0; i < site.site->descr().nr_working_positions(); i++) {
 		// get the pointer to the worker assigned to the actual position
 		const Widelands::Worker* cw = site.site->working_positions()->at(i).worker.get(game());
-		if (cw) {  // a worker is assigned to the position
+		if (cw != nullptr) {  // a worker is assigned to the position
 			// get the descritpion index of the worker assigned on this position
 			Widelands::DescriptionIndex current_worker = cw->descr().worker_index();
 			// if description indexes of assigned worker and normal worker differ
@@ -4617,7 +4701,8 @@ bool DefaultAI::check_productionsites(const Time& gametime) {
 		assert(enhancement != Widelands::INVALID_INDEX);
 		game().send_player_enhance_building(*site.site, enhancement, true);
 		return true;
-	} else if (site.bo->cnt_upgrade_pending > 0) {
+	}
+	if (site.bo->cnt_upgrade_pending > 0) {
 		// some other site of this type is in pending for upgrade
 		assert(site.bo->cnt_upgrade_pending == 1);
 		return false;
@@ -4659,7 +4744,7 @@ bool DefaultAI::check_productionsites(const Time& gametime) {
 			considering_upgrade = false;
 		}
 		// if upgraded building is part of basic economy we allow earlier upgrade
-		if (en_bo.cnt_built < static_cast<int32_t>(en_bo.basic_amount)) {
+		if (en_bo.cnt_built < en_bo.basic_amount) {
 			considering_upgrade = true;
 		}
 	}
@@ -4727,7 +4812,7 @@ bool DefaultAI::check_productionsites(const Time& gametime) {
 		if (site.bo->total_count() > 1) {
 			verb_log_info_time(
 			   gametime,
-			   "AI %2d: We have %d barracks, that is not supported by AI and if caused by AI it is an "
+			   "AI %2d: We have %u barracks, that is not supported by AI and if caused by AI it is an "
 			   "error; dismantling the barracks at %3dx%3d\n",
 			   player_number(), site.bo->total_count(), site.site->get_position().x,
 			   site.site->get_position().y);
@@ -4751,27 +4836,33 @@ bool DefaultAI::check_productionsites(const Time& gametime) {
 		int16_t tmp_score = 0;
 		int16_t inputs[kFNeuronBitSize] = {0};
 		const Widelands::PlayerNumber pn = player_number();
-		tmp_score += (soldier_status_ == SoldiersStatus::kBadShortage) * 8;
-		tmp_score += (soldier_status_ == SoldiersStatus::kShortage) * 4;
-		tmp_score += (soldier_status_ == SoldiersStatus::kEnough) * 2;
-		tmp_score += (soldier_status_ == SoldiersStatus::kFull) * 1;
-		inputs[2] = (expansion_type.get_expansion_type() == ExpansionMode::kEconomy) * -1;
-		inputs[3] = (expansion_type.get_expansion_type() == ExpansionMode::kSpace) * 1;
+		tmp_score += static_cast<int>(soldier_status_ == SoldiersStatus::kBadShortage) * 8;
+		tmp_score += static_cast<int>(soldier_status_ == SoldiersStatus::kShortage) * 4;
+		tmp_score += static_cast<int>(soldier_status_ == SoldiersStatus::kEnough) * 2;
+		tmp_score += static_cast<int>(soldier_status_ == SoldiersStatus::kFull) * 1;
+		inputs[2] =
+		   static_cast<int>(expansion_type.get_expansion_type() == ExpansionMode::kEconomy) * -1;
+		inputs[3] =
+		   static_cast<int>(expansion_type.get_expansion_type() == ExpansionMode::kSpace) * 1;
 		inputs[4] = -1;
 		inputs[5] = -2;
 		inputs[6] = -3;
-		inputs[14] =
-		   (player_statistics.get_player_power(pn) < player_statistics.get_old_player_power(pn)) * 1;
-		inputs[15] =
-		   (player_statistics.get_player_power(pn) < player_statistics.get_old60_player_power(pn)) *
-		   1;
-		inputs[16] =
-		   (player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn)) * 1;
-		inputs[17] =
-		   (player_statistics.get_player_power(pn) > player_statistics.get_old60_player_power(pn)) *
-		   1;
-		inputs[18] = (expansion_type.get_expansion_type() == ExpansionMode::kSpace) * -1;
-		inputs[19] = (expansion_type.get_expansion_type() == ExpansionMode::kEconomy) * 1;
+		inputs[14] = static_cast<int>(player_statistics.get_player_power(pn) <
+		                              player_statistics.get_old_player_power(pn)) *
+		             1;
+		inputs[15] = static_cast<int>(player_statistics.get_player_power(pn) <
+		                              player_statistics.get_old60_player_power(pn)) *
+		             1;
+		inputs[16] = static_cast<int>(player_statistics.get_player_power(pn) >
+		                              player_statistics.get_old_player_power(pn)) *
+		             1;
+		inputs[17] = static_cast<int>(player_statistics.get_player_power(pn) >
+		                              player_statistics.get_old60_player_power(pn)) *
+		             1;
+		inputs[18] =
+		   static_cast<int>(expansion_type.get_expansion_type() == ExpansionMode::kSpace) * -1;
+		inputs[19] =
+		   static_cast<int>(expansion_type.get_expansion_type() == ExpansionMode::kEconomy) * 1;
 		inputs[20] = 1;
 		inputs[21] = 2;
 		inputs[22] = 3;
@@ -4979,9 +5070,9 @@ bool DefaultAI::check_productionsites(const Time& gametime) {
 	    gametime - site.bo->last_dismantle_time >
 	       Duration(static_cast<uint32_t>(
 	          (std::abs(management_data.get_military_number_at(169)) / 5 + 1) * 60 * 1000)) &&
-
 	    site.bo->current_stats > site.site->get_statistics_percent() &&  // underperformer
-	    (game().get_gametime() - site.unoccupied_till) > Duration(10 * 60 * 1000)) {
+	    (game().get_gametime() - site.unoccupied_till) > Duration(10 * 60 * 1000) &&
+	    !site.bo->is(BuildingAttribute::kShipyard)) {
 
 		site.bo->last_dismantle_time = game().get_gametime();
 
@@ -5097,13 +5188,14 @@ bool DefaultAI::check_mines_(const Time& gametime) {
 			}
 
 			return true;
-		} else if (site.dismantle_pending_since + Duration(3 * 60 * 1000) < gametime) {
+		}
+		if (site.dismantle_pending_since + Duration(3 * 60 * 1000) < gametime) {
 			stop_site(site);
 			return false;
-		} else {
-			return false;
 		}
-	} else if (site.site->can_start_working()) {
+		return false;
+	}
+	if (site.site->can_start_working()) {
 		set_inputs_to_max(site);
 	} else {
 		set_inputs_to_zero(site);
@@ -5112,7 +5204,7 @@ bool DefaultAI::check_mines_(const Time& gametime) {
 	// First we check if we must release an experienced worker
 	for (uint8_t i = 0; i < site.site->descr().nr_working_positions(); i++) {
 		const Widelands::Worker* cw = site.site->working_positions()->at(i).worker.get(game());
-		if (cw) {
+		if (cw != nullptr) {
 			Widelands::DescriptionIndex current_worker = cw->descr().worker_index();
 			if (current_worker != site.bo->positions.at(i) &&
 			    calculate_stocklevel(current_worker, WareWorker::kWorker) < 1) {
@@ -5151,7 +5243,7 @@ bool DefaultAI::check_mines_(const Time& gametime) {
 		if (!mines_per_type[site.bo->mines].is_critical && critical_mine_unoccupied(gametime)) {
 			for (uint8_t i = 0; i < site.site->descr().nr_working_positions(); i++) {
 				const Widelands::Worker* cw = site.site->working_positions()->at(i).worker.get(game());
-				if (cw) {
+				if (cw != nullptr) {
 					game().send_player_evict_worker(
 					   *site.site->working_positions()->at(i).worker.get(game()));
 				}
@@ -5163,6 +5255,13 @@ bool DefaultAI::check_mines_(const Time& gametime) {
 	// if mine is working, doing nothing
 	if (site.no_resources_since.is_invalid() ||
 	    gametime < site.no_resources_since + Duration(5 * 60 * 1000)) {
+		return false;
+	}
+
+	// Non-mining mine buildings (e.g. vineyards) report "out of resources" when
+	// they can't find suitable fields to work on. Unlike actual mines, this is
+	// not permanent resource depletion — don't dismantle based on it.
+	if (site.bo->mines == Widelands::INVALID_INDEX) {
 		return false;
 	}
 
@@ -5254,7 +5353,7 @@ BuildingNecessity DefaultAI::check_warehouse_necessity(BuildingObserver& bo, con
 
 	// First there are situation when we cannot built the warehouse/port
 	// a) This is port and map is not seafaring one
-	if (bo.is(BuildingAttribute::kPort) && !map_allows_seafaring_) {
+	if (bo.is(BuildingAttribute::kPort) && !game().map().allows_seafaring()) {
 		bo.new_building_overdue = 0;
 		return BuildingNecessity::kForbidden;
 	}
@@ -5293,14 +5392,14 @@ BuildingNecessity DefaultAI::check_warehouse_necessity(BuildingObserver& bo, con
 		needed_count += numof_warehouses_ + numof_warehouses_in_const_ + 1;
 	} else {
 		needed_count += static_cast<int32_t>(productionsites.size() + mines_.size()) /
-		                   (40 + management_data.get_military_number_at(21) / 10) +
+		                   (50 + management_data.get_military_number_at(21) / 10) +
 		                1;
 	}
 
 	assert(needed_count >= 0 &&
 	       needed_count <= (static_cast<uint16_t>(productionsites.size() + mines_.size()) / 10) + 2);
 
-	if (player_statistics.any_enemy_seen_lately(gametime) +
+	if (static_cast<uint64_t>(player_statistics.any_enemy_seen_lately(gametime)) +
 	       (productionsites.size() + mines_.size()) >
 	    10) {
 		++needed_count;
@@ -5321,9 +5420,14 @@ BuildingNecessity DefaultAI::check_warehouse_necessity(BuildingObserver& bo, con
 		return BuildingNecessity::kForbidden;
 	}
 
+	// Do not allow normal warehouse if another warehouse is in construction
+	if (!bo.is(BuildingAttribute::kPort) && (numof_warehouses_in_const_ != 0u)) {
+		return BuildingNecessity::kForbidden;
+	}
+
 	// So now we know the warehouse here is needed.
 	bo.primary_priority = 1 + (needed_count - numof_warehouses_) *
-	                             std::abs(management_data.get_military_number_at(22) * 20);
+	                             std::abs(management_data.get_military_number_at(22) / 10);
 	++bo.new_building_overdue;
 	bo.primary_priority +=
 	   bo.new_building_overdue * std::abs(management_data.get_military_number_at(16));
@@ -5341,13 +5445,14 @@ BuildingNecessity DefaultAI::check_warehouse_necessity(BuildingObserver& bo, con
 BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
                                                       const PerfEvaluation purpose,
                                                       const Time& gametime) {
+	const bool map_allows_seafaring = game().map().allows_seafaring();
 	bo.primary_priority = 0;
 
-	BasicEconomyBuildingStatus site_needed_for_economy = BasicEconomyBuildingStatus::kNone;
-
+	static BasicEconomyBuildingStatus site_needed_for_economy = BasicEconomyBuildingStatus::kNone;
+	site_needed_for_economy = BasicEconomyBuildingStatus::kNone;
 	if (gametime > Time(2 * 60 * 1000) && gametime < Time(120 * 60 * 1000) &&
 	    !basic_economy_established) {
-		if (persistent_data->remaining_basic_buildings.count(bo.id) &&
+		if ((persistent_data->remaining_basic_buildings.count(bo.id) != 0u) &&
 		    bo.cnt_under_construction == 0) {
 			assert(persistent_data->remaining_basic_buildings.count(bo.id) > 0);
 			if (spots_ < kSpotsTooLittle && bo.type != BuildingObserver::Type::kMine) {
@@ -5368,7 +5473,7 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 	}
 
 	// Perhaps buildings are not allowed because the map is no seafaring
-	if (purpose == PerfEvaluation::kForConstruction && !map_allows_seafaring_ &&
+	if (purpose == PerfEvaluation::kForConstruction && !map_allows_seafaring &&
 	    bo.is(BuildingAttribute::kNeedsSeafaring)) {
 		return BuildingNecessity::kForbidden;
 	}
@@ -5431,9 +5536,8 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 
 		if (bo.primary_priority > 0) {
 			return BuildingNecessity::kNeeded;
-		} else {
-			return BuildingNecessity::kNotNeeded;
 		}
+		return BuildingNecessity::kNotNeeded;
 	}
 
 	if (bo.is(BuildingAttribute::kRecruitment)) {
@@ -5448,11 +5552,12 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 		}
 		const uint16_t min_roads_count =
 		   40 + std::abs(management_data.get_military_number_at(33)) / 2;
-		if (static_cast<int>(roads.size()) < min_roads_count * (1 + bo.total_count())) {
+		if (static_cast<uint32_t>(roads.size()) < min_roads_count * (1 + bo.total_count())) {
 			return BuildingNecessity::kForbidden;
 		}
-		bo.primary_priority += (roads.size() - min_roads_count * (1 + bo.total_count())) *
-		                       (2 + std::abs(management_data.get_military_number_at(143)) / 5);
+		bo.primary_priority +=
+		   (static_cast<int32_t>(roads.size()) - min_roads_count * (1 + bo.total_count())) *
+		   (2 + std::abs(management_data.get_military_number_at(143)) / 5);
 		return BuildingNecessity::kNeeded;
 	}
 
@@ -5579,26 +5684,31 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 		// Inform if we are above ai type limit.
 		if (bo.total_count() > bo.cnt_limit_by_aimode) {
 			verb_log_warn_time(gametime,
-			                   "AI check_building_necessity: Too many %s: %d, ai limit: %d\n", bo.name,
+			                   "AI check_building_necessity: Too many %s: %u, ai limit: %u\n", bo.name,
 			                   bo.total_count(), bo.cnt_limit_by_aimode);
 		}
 
 		if (bo.forced_after < gametime && bo.total_count() == 0 && !has_substitution_building) {
 			bo.max_needed_preciousness = bo.max_preciousness;
 			return BuildingNecessity::kForced;
-		} else if (bo.prohibited_till > gametime) {  // NOLINT
+		}
+		if (bo.prohibited_till > gametime) {
 			return BuildingNecessity::kForbidden;
-		} else if (bo.is(BuildingAttribute::kHunter) || bo.is(BuildingAttribute::kFisher) ||
-		           bo.is(BuildingAttribute::kWell)) {
+		}
+		if (bo.is(BuildingAttribute::kHunter) || bo.is(BuildingAttribute::kFisher) ||
+		    bo.is(BuildingAttribute::kWell)) {
 
-			bo.cnt_target = 1 + static_cast<int32_t>(mines_.size() + productionsites.size()) / 25;
+			bo.cnt_target = 1 + static_cast<int32_t>(2 * mines_.size() + 2 * trainingsites.size() +
+			                                         productionsites.size()) /
+			                       40;
 
 			if (bo.cnt_under_construction + bo.unoccupied_count > 0) {
 				return BuildingNecessity::kForbidden;
 			}
 
-			int16_t inputs[kFNeuronBitSize] = {0};
-
+			static int16_t inputs[kFNeuronBitSize] = {0};
+			// Resetting values as the variable is static
+			std::fill(std::begin(inputs), std::end(inputs), 0);
 			inputs[0] = (bo.max_needed_preciousness == 0) ? -1 : 0;
 			inputs[1] = (bo.max_needed_preciousness > 0) ? 2 : 0;
 			inputs[2] = (bo.max_needed_preciousness == 0) ? -3 : 0;
@@ -5612,16 +5722,16 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			inputs[10] = (expansion_type.get_expansion_type() == ExpansionMode::kBoth) ? +1 : 0;
 			inputs[11] = (bo.last_building_built.is_valid() &&
 			              bo.last_building_built + Duration(5 * 60 * 100) < gametime) ?
-                         +1 :
-                         0;
+			                +1 :
+			                0;
 			inputs[12] = (bo.last_building_built.is_valid() &&
 			              bo.last_building_built + Duration(10 * 60 * 100) < gametime) ?
-                         +1 :
-                         0;
+			                +1 :
+			                0;
 			inputs[13] = (bo.last_building_built.is_valid() &&
 			              bo.last_building_built + Duration(20 * 60 * 100) < gametime) ?
-                         +1 :
-                         0;
+			                +1 :
+			                0;
 			inputs[14] = (bo.total_count() >= bo.cnt_target) ? -1 : 0;
 			inputs[15] = (bo.total_count() >= bo.cnt_target) ? -2 : 0;
 			inputs[16] = (bo.total_count() < bo.cnt_target) ? -1 : 0;
@@ -5646,23 +5756,41 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 				}
 			}
 			if (site_needed_for_economy == BasicEconomyBuildingStatus::kEncouraged) {
-				tmp_score += 4;
+				tmp_score += 10 + std::abs(management_data.get_military_number_at(160));
 			}
 			if (site_needed_for_economy == BasicEconomyBuildingStatus::kDiscouraged) {
-				tmp_score -= 2;
+				tmp_score -= std::abs(management_data.get_military_number_at(178));
+			}
+
+			// now we find out if the building is needed depending on output stocklevel
+			const uint32_t current_stocklevel = (get_stocklevel(bo, gametime));
+			const uint8_t stocklevel_threshhold =
+			   10 + std::abs(management_data.get_military_number_at(180));
+
+			if (current_stocklevel > stocklevel_threshhold &&
+			    persistent_data->remaining_basic_buildings.count(bo.id) == 0) {
+				tmp_score -= management_data.neuron_pool[26].get_result_safe(
+				                stocklevel_threshhold / 10, kAbsValue) /
+				             5;
+			}
+
+			if (current_stocklevel < stocklevel_threshhold / 2) {
+				tmp_score += management_data.neuron_pool[20].get_result_safe(
+				                (stocklevel_threshhold / 2 - current_stocklevel) / 2, kAbsValue) /
+				             4;
 			}
 
 			if (tmp_score < 0) {
 				return BuildingNecessity::kForbidden;
-			} else {
-				if (bo.max_needed_preciousness <= 0) {
-					bo.max_needed_preciousness = 1;
-				}
-				bo.primary_priority =
-				   1 + tmp_score * std::abs(management_data.get_military_number_at(137) / 2);
-				return BuildingNecessity::kNeeded;
 			}
-		} else if (bo.is(BuildingAttribute::kLumberjack)) {
+			if (bo.max_needed_preciousness <= 0) {
+				bo.max_needed_preciousness = 1;
+			}
+			bo.primary_priority =
+			   1 + tmp_score * std::abs(management_data.get_military_number_at(137) / 20);
+			return BuildingNecessity::kNeeded;
+		}
+		if (bo.is(BuildingAttribute::kLumberjack)) {
 			if (bo.total_count() > 1 && (bo.cnt_under_construction + bo.unoccupied_count > 0)) {
 				return BuildingNecessity::kForbidden;
 			}
@@ -5683,10 +5811,10 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			}
 			if (bo.total_count() < bo.cnt_target) {
 				return BuildingNecessity::kNeeded;
-			} else {
-				return BuildingNecessity::kAllowed;
 			}
-		} else if (bo.is(BuildingAttribute::kRanger)) {
+			return BuildingNecessity::kAllowed;
+		}
+		if (bo.is(BuildingAttribute::kRanger)) {
 
 			// making sure we have one completed supported lumberjack
 			uint16_t supported_lumberjack_built = 0;
@@ -5698,30 +5826,33 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			}
 
 			// genetic algorithm to decide whether new rangers are needed
-			int16_t tmp_target = 2;
-			int16_t inputs[2 * kFNeuronBitSize] = {0};
+			static int16_t tmp_target = 2;
+			tmp_target = 2;
+			static int16_t inputs[2 * kFNeuronBitSize] = {0};
+			// Resetting values as the variable is static
+			std::fill(std::begin(inputs), std::end(inputs), 0);
 
-			inputs[0] = (persistent_data->trees_around_cutters < 10) * 2;
-			inputs[1] = (persistent_data->trees_around_cutters < 20) * 2;
-			inputs[2] = (persistent_data->trees_around_cutters < 30) * 2;
-			inputs[3] = (persistent_data->trees_around_cutters < 40) * 2;
-			inputs[4] = (persistent_data->trees_around_cutters < 50) * 1;
-			inputs[5] = (persistent_data->trees_around_cutters < 60) * 1;
-			inputs[6] = (persistent_data->trees_around_cutters < 10) * 1;
-			inputs[7] = (persistent_data->trees_around_cutters < 20) * 1;
-			inputs[8] = (persistent_data->trees_around_cutters < 100) * 1;
-			inputs[9] = (persistent_data->trees_around_cutters < 200) * 1;
-			inputs[10] = (persistent_data->trees_around_cutters < 300) * 1;
-			inputs[11] = (persistent_data->trees_around_cutters < 400) * 1;
+			inputs[0] = static_cast<int>(persistent_data->trees_around_cutters < 10) * 2;
+			inputs[1] = static_cast<int>(persistent_data->trees_around_cutters < 20) * 2;
+			inputs[2] = static_cast<int>(persistent_data->trees_around_cutters < 30) * 2;
+			inputs[3] = static_cast<int>(persistent_data->trees_around_cutters < 40) * 2;
+			inputs[4] = static_cast<int>(persistent_data->trees_around_cutters < 50) * 1;
+			inputs[5] = static_cast<int>(persistent_data->trees_around_cutters < 60) * 1;
+			inputs[6] = static_cast<int>(persistent_data->trees_around_cutters < 10) * 1;
+			inputs[7] = static_cast<int>(persistent_data->trees_around_cutters < 20) * 1;
+			inputs[8] = static_cast<int>(persistent_data->trees_around_cutters < 100) * 1;
+			inputs[9] = static_cast<int>(persistent_data->trees_around_cutters < 200) * 1;
+			inputs[10] = static_cast<int>(persistent_data->trees_around_cutters < 300) * 1;
+			inputs[11] = static_cast<int>(persistent_data->trees_around_cutters < 400) * 1;
 			inputs[12] = (wood_policy_.at(bo.id) == WoodPolicy::kAllowRangers) ? 1 : 0;
 			inputs[13] = (wood_policy_.at(bo.id) == WoodPolicy::kAllowRangers) ? 1 : 0;
-			inputs[14] = (get_stocklevel(bo, gametime) < 10) * 1;
-			inputs[15] = (get_stocklevel(bo, gametime) < 10) * 1;
-			inputs[16] = (get_stocklevel(bo, gametime) < 2) * 1;
+			inputs[14] = static_cast<int>(get_stocklevel(bo, gametime) < 10) * 1;
+			inputs[15] = static_cast<int>(get_stocklevel(bo, gametime) < 10) * 1;
+			inputs[16] = static_cast<int>(get_stocklevel(bo, gametime) < 2) * 1;
 			if (gametime > Time(15 * 60 * 1000)) {
-				inputs[17] = (get_stocklevel(bo, gametime) > 30) * -1;
-				inputs[18] = (get_stocklevel(bo, gametime) > 20) * -1;
-				inputs[19] = (get_stocklevel(bo, gametime) > 10) * -1;
+				inputs[17] = static_cast<int>(get_stocklevel(bo, gametime) > 30) * -1;
+				inputs[18] = static_cast<int>(get_stocklevel(bo, gametime) > 20) * -1;
+				inputs[19] = static_cast<int>(get_stocklevel(bo, gametime) > 10) * -1;
 			} else {
 				inputs[20] = 1;
 				inputs[21] = 1;
@@ -5732,58 +5863,55 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			inputs[25] = (wood_policy_.at(bo.id) != WoodPolicy::kAllowRangers) ? 1 : 0;
 			if (gametime > Time(90 * 60 * 1000)) {
 				inputs[26] = (wood_policy_.at(bo.id) == WoodPolicy::kAllowRangers) ? 1 : 0;
-				inputs[27] = (persistent_data->trees_around_cutters < 20) * 1;
+				inputs[27] = static_cast<int>(persistent_data->trees_around_cutters < 20) * 1;
 			}
 			if (gametime > Time(45 * 60 * 1000)) {
 				inputs[28] = (wood_policy_.at(bo.id) == WoodPolicy::kAllowRangers) ? 1 : 0;
-				inputs[29] = (persistent_data->trees_around_cutters < 20) * 1;
-				inputs[30] = (get_stocklevel(bo, gametime) > 30) * -1;
+				inputs[29] = static_cast<int>(persistent_data->trees_around_cutters < 20) * 1;
+				inputs[30] = static_cast<int>(get_stocklevel(bo, gametime) > 30) * -1;
 			}
-			inputs[31] = (persistent_data->trees_around_cutters < 100) * 2;
-			inputs[32] = (persistent_data->trees_around_cutters < 200) * 2;
-			inputs[33] = (mines_per_type[iron_resource_id].total_count() <= 1) * -1;
-			inputs[34] = (mines_per_type[iron_resource_id].total_count() <= 1) * -1;
-			inputs[35] = (mines_per_type[iron_resource_id].total_count() == 0) * -1;
-			inputs[36] = (mines_per_type[iron_resource_id].total_count() == 0) * -1;
+			inputs[31] = static_cast<int>(persistent_data->trees_around_cutters < 100) * 2;
+			inputs[32] = static_cast<int>(persistent_data->trees_around_cutters < 200) * 2;
+			inputs[33] = static_cast<int>(mines_per_type[iron_resource_id].total_count() <= 1) * -1;
+			inputs[34] = static_cast<int>(mines_per_type[iron_resource_id].total_count() <= 1) * -1;
+			inputs[35] = static_cast<int>(mines_per_type[iron_resource_id].total_count() == 0) * -1;
+			inputs[36] = static_cast<int>(mines_per_type[iron_resource_id].total_count() == 0) * -1;
 			inputs[37] = -1;
 			inputs[38] = -1;
 			inputs[39] = -1;
-			if (productionsites.size() / 3 > static_cast<uint32_t>(bo.total_count()) &&
-			    get_stocklevel(bo, gametime) < 20) {
-				inputs[40] = (persistent_data->trees_around_cutters < 40) * 1;
-				inputs[41] = (persistent_data->trees_around_cutters < 60) * 1;
-				inputs[42] = (persistent_data->trees_around_cutters < 80) * 1;
+			if (productionsites.size() / 3 > bo.total_count() && get_stocklevel(bo, gametime) < 20) {
+				inputs[40] = static_cast<int>(persistent_data->trees_around_cutters < 40) * 1;
+				inputs[41] = static_cast<int>(persistent_data->trees_around_cutters < 60) * 1;
+				inputs[42] = static_cast<int>(persistent_data->trees_around_cutters < 80) * 1;
 			}
-			if (productionsites.size() / 4 > static_cast<uint32_t>(bo.total_count()) &&
-			    get_stocklevel(bo, gametime) < 20) {
-				inputs[43] = (persistent_data->trees_around_cutters < 40) * 2;
-				inputs[44] = (persistent_data->trees_around_cutters < 60) * 2;
-				inputs[45] = (persistent_data->trees_around_cutters < 80) * 2;
+			if (productionsites.size() / 4 > bo.total_count() && get_stocklevel(bo, gametime) < 20) {
+				inputs[43] = static_cast<int>(persistent_data->trees_around_cutters < 40) * 2;
+				inputs[44] = static_cast<int>(persistent_data->trees_around_cutters < 60) * 2;
+				inputs[45] = static_cast<int>(persistent_data->trees_around_cutters < 80) * 2;
 			}
 
-			if (productionsites.size() / 2 > static_cast<uint32_t>(bo.total_count()) &&
-			    get_stocklevel(bo, gametime) < 10) {
-				inputs[46] = (persistent_data->trees_around_cutters < 20) * 1;
-				inputs[47] = (persistent_data->trees_around_cutters < 40) * 1;
-				inputs[48] = (persistent_data->trees_around_cutters < 60) * 1;
-				inputs[49] = (persistent_data->trees_around_cutters < 80) * 1;
+			if (productionsites.size() / 2 > bo.total_count() && get_stocklevel(bo, gametime) < 10) {
+				inputs[46] = static_cast<int>(persistent_data->trees_around_cutters < 20) * 1;
+				inputs[47] = static_cast<int>(persistent_data->trees_around_cutters < 40) * 1;
+				inputs[48] = static_cast<int>(persistent_data->trees_around_cutters < 60) * 1;
+				inputs[49] = static_cast<int>(persistent_data->trees_around_cutters < 80) * 1;
 			}
-			inputs[50] = (bo.last_building_built.is_valid() &&
-			              bo.last_building_built + Duration(1 * 60 * 100) > gametime) *
+			inputs[50] = static_cast<int>(bo.last_building_built.is_valid() &&
+			                              bo.last_building_built + Duration(1 * 60 * 100) > gametime) *
 			             -2;
-			inputs[51] = (bo.last_building_built.is_valid() &&
-			              bo.last_building_built + Duration(2 * 60 * 100) > gametime) *
+			inputs[51] = static_cast<int>(bo.last_building_built.is_valid() &&
+			                              bo.last_building_built + Duration(2 * 60 * 100) > gametime) *
 			             -2;
-			inputs[52] = (bo.last_building_built.is_valid() &&
-			              bo.last_building_built + Duration(4 * 60 * 100) > gametime) *
+			inputs[52] = static_cast<int>(bo.last_building_built.is_valid() &&
+			                              bo.last_building_built + Duration(4 * 60 * 100) > gametime) *
 			             -2;
-			inputs[53] = (bo.last_building_built.is_valid() &&
-			              bo.last_building_built + Duration(6 * 60 * 100) > gametime) *
+			inputs[53] = static_cast<int>(bo.last_building_built.is_valid() &&
+			                              bo.last_building_built + Duration(6 * 60 * 100) > gametime) *
 			             -2;
-			inputs[54] = (Time(5 * 60 * 1000) > gametime) * -2;
-			inputs[55] = (Time(6 * 60 * 1000) > gametime) * -2;
-			inputs[56] = (Time(8 * 60 * 1000) > gametime) * -2;
-			inputs[57] = (Time(10 * 60 * 1000) > gametime) * -2;
+			inputs[54] = static_cast<int>(Time(5 * 60 * 1000) > gametime) * -2;
+			inputs[55] = static_cast<int>(Time(6 * 60 * 1000) > gametime) * -2;
+			inputs[56] = static_cast<int>(Time(8 * 60 * 1000) > gametime) * -2;
+			inputs[57] = static_cast<int>(Time(10 * 60 * 1000) > gametime) * -2;
 			inputs[58] = (spots_ < kSpotsEnough) ? -2 : 0;
 			inputs[59] = (spots_ < kSpotsTooLittle) ? -2 : 0;
 			inputs[60] = (spots_ < kSpotsTooLittle) ? -2 : 0;
@@ -5816,7 +5944,7 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			assert(bo.cnt_target > 1 && bo.cnt_target < 1000);
 
 			// allow them always if basic economy not established and building is a basic one
-			if (bo.total_count() < static_cast<int32_t>(bo.basic_amount)) {
+			if (bo.total_count() < bo.basic_amount) {
 				return BuildingNecessity::kNeeded;
 			}
 
@@ -5831,12 +5959,13 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 				return BuildingNecessity::kNeeded;
 			}
 			return BuildingNecessity::kForbidden;
-		} else if (bo.is(BuildingAttribute::kNeedsRocks) &&
-		           bo.cnt_under_construction + bo.unoccupied_count == 0) {
+		}
+		if (bo.is(BuildingAttribute::kNeedsRocks) &&
+		    bo.cnt_under_construction + bo.unoccupied_count == 0) {
 			bo.max_needed_preciousness = bo.max_preciousness;  // even when rocks are not needed
 			return BuildingNecessity::kAllowed;
-		} else if (!bo.supported_producers.empty() &&
-		           !bo.is(BuildingAttribute::kSupportingProducer)) {
+		}
+		if (!bo.supported_producers.empty() && !bo.is(BuildingAttribute::kSupportingProducer)) {
 			// Pure supporting sites only
 
 			if (bo.cnt_under_construction + bo.unoccupied_count - bo.unconnected_count > 0) {
@@ -5851,9 +5980,27 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			if (!basic_economy_established) {
 				bo.cnt_target = bo.basic_amount;
 			} else {
-				bo.cnt_target = 1 + static_cast<int32_t>(mines_.size() + productionsites.size()) / 30;
+				bo.cnt_target = 1 + static_cast<int32_t>(2 * mines_.size() + 2 * trainingsites.size() +
+				                                         productionsites.size()) /
+				                       50;
+			}
+			// Determine whether we need more buildings due to low stocklevel
+			const uint32_t current_stocklevel = (get_stocklevel(bo, gametime));
+			const uint8_t stocklevel_threshhold =
+			   10 + std::abs(management_data.get_military_number_at(179));
+
+			if (current_stocklevel > stocklevel_threshhold &&
+			    persistent_data->remaining_basic_buildings.count(bo.id) == 0) {
+				--bo.cnt_target;
 			}
 
+			if (current_stocklevel < stocklevel_threshhold / 2 &&
+			    bo.cnt_under_construction + bo.unoccupied_count < 2) {
+				++bo.cnt_target;  // increase target
+				// here we increase primary priority if stock gets low to get higher prio on each field
+				bo.primary_priority += management_data.neuron_pool[41].get_result_safe(
+				   (stocklevel_threshhold / 2 - current_stocklevel) / 2, kAbsValue);
+			}
 			if (bo.total_count() > bo.cnt_target + 1) {
 				return BuildingNecessity::kForbidden;
 			}
@@ -5866,14 +6013,14 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			     (bo.last_building_built.is_invalid() ||
 			      bo.last_building_built + Duration(10 * 60 * 100) < gametime))) {
 
-				if (persistent_data->remaining_basic_buildings.count(bo.id)) {
+				if (persistent_data->remaining_basic_buildings.count(bo.id) != 0u) {
 					bo.primary_priority += std::abs(management_data.get_military_number_at(60) * 10);
 				}
 
 				if (bo.total_count() < bo.cnt_target) {
 					if (basic_economy_established) {
 						bo.primary_priority += std::abs(management_data.get_military_number_at(51) * 6);
-					} else if (persistent_data->remaining_basic_buildings.count(bo.id)) {
+					} else if (persistent_data->remaining_basic_buildings.count(bo.id) != 0u) {
 						bo.primary_priority += std::abs(management_data.get_military_number_at(146) * 6);
 					} else {
 						bo.primary_priority +=
@@ -5884,8 +6031,8 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 				return BuildingNecessity::kAllowed;
 			}
 			return BuildingNecessity::kForbidden;
-
-		} else if (bo.is(BuildingAttribute::kBarracks)) {
+		}
+		if (bo.is(BuildingAttribute::kBarracks)) {
 			if (site_needed_for_economy == BasicEconomyBuildingStatus::kDiscouraged) {
 				return BuildingNecessity::kForbidden;
 			}
@@ -5893,19 +6040,19 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 
 				int16_t tmp_score = 1;
 				tmp_score += mines_per_type[iron_resource_id].total_count();
-				tmp_score += (soldier_status_ == SoldiersStatus::kBadShortage) * 2;
-				tmp_score += (soldier_status_ == SoldiersStatus::kShortage) * 2;
+				tmp_score += static_cast<int>(soldier_status_ == SoldiersStatus::kBadShortage) * 2;
+				tmp_score += static_cast<int>(soldier_status_ == SoldiersStatus::kShortage) * 2;
 				tmp_score += (gametime.get() / 60 / 1000 - 20) / 4;
 				bo.max_needed_preciousness =
 				   1 + tmp_score * std::abs(management_data.get_military_number_at(134)) / 15;
 				bo.max_preciousness = bo.max_needed_preciousness;
 				return BuildingNecessity::kNeeded;
-			} else {
-				bo.max_needed_preciousness = 0;
-				bo.max_preciousness = 0;
-				return BuildingNecessity::kForbidden;
 			}
-		} else if (bo.type == BuildingObserver::Type::kMine) {
+			bo.max_needed_preciousness = 0;
+			bo.max_preciousness = 0;
+			return BuildingNecessity::kForbidden;
+		}
+		if (bo.type == BuildingObserver::Type::kMine && bo.mines != Widelands::INVALID_INDEX) {
 			bo.primary_priority = bo.max_needed_preciousness;
 			const uint32_t current_stats_threshold =
 			   85 + std::abs(management_data.get_military_number_at(129)) / 10;
@@ -5929,8 +6076,9 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 				return BuildingNecessity::kForbidden;
 			}
 
-			int16_t inputs[kFNeuronBitSize] = {0};
-
+			static int16_t inputs[kFNeuronBitSize] = {0};
+			// Resetting values as the variable is static
+			std::fill(std::begin(inputs), std::end(inputs), 0);
 			inputs[0] = (gametime < Time(15 * 60 * 1000)) ? -2 : 0;
 			inputs[1] = (gametime < Time(30 * 60 * 1000)) ? -2 : 0;
 			inputs[2] = (gametime < Time(45 * 60 * 1000)) ? -2 : 0;
@@ -5985,77 +6133,78 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			}
 			if (tmp_score < 0) {
 				return BuildingNecessity::kNeededPending;
-			} else {
-				bo.primary_priority +=
-				   tmp_score * std::abs(management_data.get_military_number_at(127) / 5);
-				return BuildingNecessity::kNeeded;
 			}
-
-		} else if (bo.max_needed_preciousness > 0) {
+			bo.primary_priority +=
+			   tmp_score * std::abs(management_data.get_military_number_at(127) / 5);
+			return BuildingNecessity::kNeeded;
+		}
+		if (bo.max_needed_preciousness > 0) {
 
 			// help variable to determine wood availability in the economy
 			const int32_t stocked_wood_level = calculate_stocklevel(tribe_->safe_ware_index("log")) -
 			                                   productionsites.size() * 2 - numof_psites_in_constr +
-			                                   management_data.get_military_number_at(87) / 5;
-			int16_t inputs[4 * kFNeuronBitSize] = {0};
+			                                   management_data.get_military_number_at(187) / 5;
+			static int16_t inputs[4 * kFNeuronBitSize] = {0};
+			// Resetting values as the variable is static
+			std::fill(std::begin(inputs), std::end(inputs), 0);
 			inputs[0] = (bo.total_count() <= 1) ?
-                        std::abs(management_data.get_military_number_at(110)) / 10 :
-                        0;
+			               std::abs(management_data.get_military_number_at(110)) / 10 :
+			               0;
 			inputs[1] = bo.total_count() * -3 / 2;
 			inputs[2] =
 			   (bo.total_count() == 0) ? std::abs(management_data.get_military_number_at(0)) / 10 : 0;
 			inputs[3] = (gametime >= Time(25 * 60 * 1000) && bo.inputs.empty()) ?
-                        management_data.get_military_number_at(1) / 10 :
-                        0;
+			               management_data.get_military_number_at(1) / 10 :
+			               0;
 			inputs[4] = (bo.max_needed_preciousness >= 10) ?
-                        std::abs(management_data.get_military_number_at(2)) / 10 :
-                        0;
+			               std::abs(management_data.get_military_number_at(2)) / 10 :
+			               0;
 			inputs[5] =
 			   (!bo.ware_outputs.empty() && bo.current_stats > 10 + 70 / bo.ware_outputs.size()) ?
-               management_data.get_military_number_at(3) / 10 :
-               0;
+			      management_data.get_military_number_at(3) / 10 :
+			      0;
 			inputs[6] = (needs_second_for_upgrade) ?
-                        std::abs(management_data.get_military_number_at(4)) / 5 :
-                        0;
+			               std::abs(management_data.get_military_number_at(4)) / 5 :
+			               0;
 			inputs[7] = (bo.cnt_under_construction + bo.unoccupied_count) * -1 *
 			            std::abs(management_data.get_military_number_at(9)) / 5;
 			inputs[8] =
 			   (!bo.ware_outputs.empty() && bo.current_stats > 25 + 70 / bo.ware_outputs.size()) ?
-               management_data.get_military_number_at(7) / 8 :
-               0;
+			      management_data.get_military_number_at(7) / 8 :
+			      0;
 			inputs[9] = (bo.is(BuildingAttribute::kBuildingMatProducer)) ?
-                        std::abs(management_data.get_military_number_at(10)) / 10 :
-                        0;
+			               std::abs(management_data.get_military_number_at(10)) / 10 :
+			               0;
 			inputs[10] =
 			   (bo.build_material_shortage) ? -management_data.get_military_number_at(39) / 10 : 0;
 			inputs[11] =
 			   stocked_wood_level > 25 ? std::abs(management_data.get_military_number_at(15)) / 10 : 0;
 			inputs[12] = (gametime >= Time(15 * 60 * 1000)) ?
-                         std::abs(management_data.get_military_number_at(94)) / 10 :
-                         0;
+			                std::abs(management_data.get_military_number_at(94)) / 10 :
+			                0;
 			inputs[13] = management_data.get_military_number_at(8) / 10;
 			inputs[14] = (persistent_data->trees_around_cutters < 20) ?
-                         -1 * std::abs(management_data.get_military_number_at(95)) / 10 :
-                         0;
+			                -1 * std::abs(management_data.get_military_number_at(95)) / 10 :
+			                0;
 			inputs[15] = (persistent_data->trees_around_cutters > 100) ?
-                         std::abs(management_data.get_military_number_at(96)) / 10 :
-                         0;
+			                std::abs(management_data.get_military_number_at(96)) / 10 :
+			                0;
 			inputs[16] = (player_statistics.any_enemy_seen_lately(gametime)) ?
-                         management_data.get_military_number_at(97) / 10 :
-                         0;
+			                management_data.get_military_number_at(97) / 10 :
+			                0;
 			inputs[17] =
 			   (spots_ > kSpotsEnough) ? std::abs(management_data.get_military_number_at(74)) / 8 : 0;
 			inputs[18] = management_data.get_military_number_at(98) / 10;
 			inputs[19] = (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) ?
-                         -1 * std::abs(management_data.get_military_number_at(40)) / 10 :
-                         0;
+			                -1 * std::abs(management_data.get_military_number_at(40)) / 10 :
+			                0;
 			inputs[20] = (expansion_type.get_expansion_type() == ExpansionMode::kEconomy) ?
-                         std::abs(management_data.get_military_number_at(50)) / 10 :
-                         0;
+			                std::abs(management_data.get_military_number_at(50)) / 10 :
+			                0;
 			inputs[21] = (expansion_type.get_expansion_type() == ExpansionMode::kEconomy ||
 			              expansion_type.get_expansion_type() == ExpansionMode::kBoth) ?
-                         3 :
-                         0;
+			                3 :
+			                0;
 			inputs[22] =
 			   (bo.total_count() == 0 && bo.is(BuildingAttribute::kBuildingMatProducer)) ? 3 : 0;
 			if (bo.cnt_built > 0 && !bo.ware_outputs.empty()) {
@@ -6072,19 +6221,19 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			inputs[30] = bo.max_needed_preciousness / 2;
 			inputs[31] = ((bo.cnt_under_construction + bo.unoccupied_count) > 0) ? -5 : 0;
 			inputs[32] = bo.max_needed_preciousness / 2;
-			inputs[33] = -(bo.cnt_under_construction + bo.unoccupied_count) * 4;
+			inputs[33] = -1 * (bo.cnt_under_construction + bo.unoccupied_count) * 4;
 			if (bo.cnt_built > 0 && !bo.ware_outputs.empty() && !bo.inputs.empty()) {
 				inputs[34] +=
 				   bo.current_stats / (std::abs(management_data.get_military_number_at(192)) + 1) * 10;
 			}
 			inputs[35] = (!bo.ware_outputs.empty() && !bo.inputs.empty() &&
 			              bo.current_stats > 10 + 70 / bo.ware_outputs.size()) ?
-                         2 :
-                         0;
+			                2 :
+			                0;
 			inputs[36] = (!bo.ware_outputs.empty() && !bo.inputs.empty() &&
 			              bo.cnt_under_construction + bo.unoccupied_count == 0) ?
-                         bo.current_stats / 12 :
-                         0;
+			                bo.current_stats / 12 :
+			                0;
 			if (bo.cnt_built > 0 && !bo.inputs.empty() && !bo.ware_outputs.empty() &&
 			    bo.current_stats < 20) {
 				inputs[37] = -5;
@@ -6101,12 +6250,12 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			inputs[45] = bo.max_needed_preciousness / 2;
 			inputs[46] =
 			   (!bo.ware_outputs.empty() && bo.current_stats > 10 + 70 / bo.ware_outputs.size()) ? 4 :
-                                                                                                0;
+			                                                                                       0;
 			inputs[47] = (!bo.ware_outputs.empty() && bo.current_stats > 85) ? 4 : 0;
 			inputs[48] = (bo.max_needed_preciousness >= 10 &&
 			              (bo.cnt_under_construction + bo.unoccupied_count) == 1) ?
-                         5 :
-                         0;
+			                5 :
+			                0;
 			inputs[49] = (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) ? -4 : 1;
 			inputs[50] = (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) ? -1 : 1;
 			inputs[51] = (gametime < Time(20 * 60 * 1000)) ? -4 : 0;
@@ -6115,8 +6264,8 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			inputs[54] = (spots_ < kSpotsEnough) ? -5 : 0;
 			inputs[55] = (bo.max_needed_preciousness >= 10 &&
 			              (bo.cnt_under_construction + bo.unoccupied_count) == 1) ?
-                         3 :
-                         0;
+			                3 :
+			                0;
 			inputs[56] = (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) ? -8 : 1;
 			inputs[57] = (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) ? -6 : 1;
 			inputs[58] = (bo.total_count() == 0 && inputs_on_stock) ? 4 : 0;
@@ -6125,8 +6274,8 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			inputs[61] = (player_statistics.any_enemy_seen_lately(gametime)) ? 2 : 0;
 			inputs[62] = (player_statistics.any_enemy_seen_lately(gametime) &&
 			              bo.cnt_under_construction + bo.unoccupied_count == 0) ?
-                         6 :
-                         0;
+			                6 :
+			                0;
 			inputs[63] = (!bo.ware_outputs.empty() && !bo.inputs.empty()) ? bo.current_stats / 10 : 0;
 			inputs[64] = (gametime > Time(20 * 60 * 1000) && bo.total_count() == 0) ? 3 : 0;
 			inputs[65] = (gametime > Time(45 * 60 * 1000) && bo.total_count() == 0) ? 3 : 0;
@@ -6136,12 +6285,12 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			   (bo.inputs.empty() && gametime > Time(50 * 60 * 1000) && bo.total_count() <= 1) ? 2 : 0;
 			inputs[69] =
 			   (!bo.inputs.empty() && gametime > Time(50 * 60 * 1000) && bo.total_count() <= 1) ? 2 :
-                                                                                               0;
+			                                                                                      0;
 			inputs[70] =
 			   (bo.inputs.empty() && gametime > Time(25 * 60 * 1000) && bo.total_count() <= 1) ? 2 : 0;
 			inputs[71] =
 			   (!bo.inputs.empty() && gametime > Time(25 * 60 * 1000) && bo.total_count() <= 1) ? 2 :
-                                                                                               0;
+			                                                                                      0;
 			if (bo.last_building_built.is_valid()) {
 				inputs[72] = (gametime < bo.last_building_built + Duration(3 * 60 * 1000)) ? -4 : 0;
 				inputs[73] = (gametime < bo.last_building_built + Duration(5 * 60 * 1000)) ? -2 : 0;
@@ -6151,13 +6300,16 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			}
 			inputs[77] = (gametime > Time(35 * 60 * 1000) && bo.total_count() == 0) ? 3 : 0;
 			inputs[78] = (gametime > Time(60 * 60 * 1000) && bo.total_count() == 0) ? 3 : 0;
-			inputs[79] = (expansion_type.get_expansion_type() == ExpansionMode::kResources ||
-			              expansion_type.get_expansion_type() == ExpansionMode::kSpace) *
-			             management_data.get_military_number_at(37) / 10;
-			inputs[80] = (expansion_type.get_expansion_type() == ExpansionMode::kEconomy) *
-			             management_data.get_military_number_at(38) / 10;
-			inputs[81] = (expansion_type.get_expansion_type() == ExpansionMode::kSpace) *
-			             management_data.get_military_number_at(46) / 10;
+			inputs[79] =
+			   static_cast<int>(expansion_type.get_expansion_type() == ExpansionMode::kResources ||
+			                    expansion_type.get_expansion_type() == ExpansionMode::kSpace) *
+			   management_data.get_military_number_at(37) / 10;
+			inputs[80] =
+			   static_cast<int>(expansion_type.get_expansion_type() == ExpansionMode::kEconomy) *
+			   management_data.get_military_number_at(38) / 10;
+			inputs[81] =
+			   static_cast<int>(expansion_type.get_expansion_type() == ExpansionMode::kSpace) *
+			   management_data.get_military_number_at(46) / 10;
 			inputs[82] = (inputs_on_stock) ? 0 : -2;
 			inputs[83] = (suppliers_exist) ? 0 : -2;
 			inputs[84] = (inputs_on_stock) ? 0 : -4;
@@ -6167,8 +6319,8 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			inputs[88] = (workers_on_stock) ? 0 : -2;
 			inputs[89] = (workers_on_stock) ? 0 : -6;
 			inputs[90] = (bo.is(BuildingAttribute::kBuildingMatProducer)) ?
-                         std::abs(management_data.get_military_number_at(10)) / 10 :
-                         0;
+			                std::abs(management_data.get_military_number_at(42)) / 10 :
+			                0;
 			inputs[91] = (bo.build_material_shortage) ? -2 : 0;
 			inputs[92] = (numof_psites_in_constr < 4) ? 3 : 0;
 			inputs[93] = (numof_psites_in_constr < 8) ? 3 : 0;
@@ -6195,17 +6347,17 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			   std::abs(management_data.get_military_number_at(191)) - get_stocklevel(bo, gametime);
 			inputs[109] =
 			   (!bo.inputs.empty() && gametime > Time(50 * 60 * 1000) && bo.total_count() <= 1) ?
-               std::abs(management_data.get_military_number_at(163)) / 10 :
-               0;
+			      std::abs(management_data.get_military_number_at(163)) / 10 :
+			      0;
 			inputs[110] = (bo.ware_outputs.size() == 1) ?
-                          (tribe_->get_ware_descr(bo.ware_outputs.at(0))
+			                 (tribe_->get_ware_descr(bo.ware_outputs.at(0))
 			                     ->default_target_quantity(tribe_->name()) -
 			                  get_stocklevel(bo, gametime)) *
 			                    std::abs(management_data.get_military_number_at(165)) / 20 :
-                          0;
+			                 0;
 			inputs[111] = bo.current_stats / (bo.ware_outputs.size() + 1);
 			// boost for buildings supporting seafaring
-			if (bo.is(BuildingAttribute::kSupportsSeafaring) && map_allows_seafaring_) {
+			if (bo.is(BuildingAttribute::kSupportsSeafaring) && map_allows_seafaring) {
 				inputs[112] = std::abs(management_data.get_military_number_at(170)) / 10;
 				inputs[113] = 4;
 				if (bo.total_count() == 0) {
@@ -6213,8 +6365,8 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 					inputs[115] = 4;
 				}
 			}
-			inputs[116] = -(bo.unoccupied_count * bo.unoccupied_count);
-			inputs[117] = -(2 * bo.unoccupied_count);
+			inputs[116] = -1 * (bo.unoccupied_count * bo.unoccupied_count);
+			inputs[117] = -1 * (2 * bo.unoccupied_count);
 
 			int16_t tmp_score = 0;
 			for (uint8_t i = 0; i < kFNeuronBitSize; ++i) {
@@ -6249,28 +6401,44 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 			const int16_t upper_limit =
 			   bottom_limit + std::abs(management_data.get_military_number_at(44) / 3);
 
+			// now we find out if the building is needed depending on output stocklevel
+			// and supported stocklevel if it supports another site
+			const uint32_t combined_stocklevel = (get_stocklevel(bo, gametime));
+
+			if (combined_stocklevel > 50 &&
+			    persistent_data->remaining_basic_buildings.count(bo.id) == 0) {
+				tmp_score -= 5 * management_data.neuron_pool[23].get_result_safe(
+				                    (combined_stocklevel) / 5, kAbsValue);
+			}
+
+			if (combined_stocklevel < 40) {
+				tmp_score += 5 * management_data.neuron_pool[24].get_result_safe(
+				                    (40 - combined_stocklevel) / 2, kAbsValue);
+			}
+
 			if (tmp_score > upper_limit) {
 				// Productionsite is needed
 				bo.primary_priority += (tmp_score - bottom_limit) / 2;
 				return BuildingNecessity::kNeeded;
-			} else if (tmp_score > bottom_limit) {
+			}
+			if (tmp_score > bottom_limit) {
 				// Site is needed, but not right now
 				return BuildingNecessity::kNeededPending;
-			} else {
-				// Not allowed
-				return BuildingNecessity::kForbidden;
 			}
-
-		} else if (bo.is(BuildingAttribute::kShipyard)) {
-			if (bo.total_count() > 0 ||
+			// Not allowed
+			return BuildingNecessity::kForbidden;
+		}
+		if (bo.is(BuildingAttribute::kShipyard)) {
+			if (bo.total_count() > (num_ports + 1) / 2 ||
 			    (!basic_economy_established &&
 			     site_needed_for_economy == BasicEconomyBuildingStatus::kDiscouraged) ||
-			    !map_allows_seafaring_) {
+			    !map_allows_seafaring) {
 				return BuildingNecessity::kForbidden;
 			}
 			bo.primary_priority = 0;
 			if (num_ports > 0) {
-				bo.primary_priority += std::abs(management_data.get_military_number_at(150) * 3);
+				bo.primary_priority +=
+				   std::abs(management_data.get_military_number_at(150)) * 3 / num_ports;
 			}
 			if (spots_ < kSpotsTooLittle) {
 				bo.primary_priority += std::abs(management_data.get_military_number_at(151) * 3);
@@ -6279,12 +6447,13 @@ BuildingNecessity DefaultAI::check_building_necessity(BuildingObserver& bo,
 				return BuildingNecessity::kNeeded;
 			}
 			return BuildingNecessity::kAllowed;
-		} else if (bo.max_needed_preciousness == 0) {
-			return BuildingNecessity::kNotNeeded;
-		} else {
-			return BuildingNecessity::kForbidden;
 		}
-	} else if (purpose == PerfEvaluation::kForDismantle) {  // now for dismantling
+		if (bo.max_needed_preciousness == 0) {
+			return BuildingNecessity::kNotNeeded;
+		}
+		return BuildingNecessity::kForbidden;
+	}
+	if (purpose == PerfEvaluation::kForDismantle) {  // now for dismantling
 		// never dismantle last building (a care should be taken elsewhere)
 		assert(bo.total_count() > 0);
 
@@ -6400,6 +6569,112 @@ int32_t DefaultAI::recalc_with_border_range(const BuildableField& bf, int32_t pr
 
 	return prio;
 }
+
+void DefaultAI::consider_own_psites(Widelands::FCoords fcoords, BuildableField& bf) {
+	Widelands::BaseImmovable* player_immovable = fcoords.field->get_immovable();
+	if (player_immovable->descr().type() == Widelands::MapObjectType::PRODUCTIONSITE) {
+		BuildingObserver& bo = get_building_observer(player_immovable->descr().name().c_str());
+		consider_productionsite_influence(bf, fcoords, bo);
+	} else if (upcast(Widelands::ConstructionSite const, constructionsite, player_immovable)) {
+		const Widelands::BuildingDescr& target_descr = constructionsite->building();
+		if (target_descr.type() == Widelands::MapObjectType::PRODUCTIONSITE) {
+			BuildingObserver& bo = get_building_observer(target_descr.name().c_str());
+			consider_productionsite_influence(bf, fcoords, bo);
+		}
+	}
+}
+
+void DefaultAI::consider_enemy_sites(Widelands::FCoords fcoords, BuildableField& bf) {
+	Widelands::BaseImmovable* player_immovable = fcoords.field->get_immovable();
+	bf.enemy_nearby = true;
+	if (upcast(Widelands::MilitarySite const, militarysite, player_immovable)) {
+		bf.enemy_military_presence += militarysite->soldier_control()->stationed_soldiers().size();
+		++bf.enemy_military_sites;
+	}
+	if (upcast(Widelands::ConstructionSite const, constructionsite, player_immovable)) {
+		const Widelands::BuildingDescr& target_descr = constructionsite->building();
+		if (target_descr.type() == Widelands::MapObjectType::MILITARYSITE) {
+			++bf.enemy_military_sites;
+		}
+	}
+
+	// Warehouses are counted here too as they can host soldiers as well
+	if (upcast(Widelands::Warehouse const, warehouse, player_immovable)) {
+		bf.enemy_military_presence += warehouse->soldier_control()->stationed_soldiers().size();
+		++bf.enemy_military_sites;
+		bf.enemy_wh_nearby = true;
+		enemy_warehouses.insert(fcoords.hash());
+	}
+}
+
+void DefaultAI::consider_ally_sites(Widelands::FCoords fcoords, BuildableField& bf) {
+	Widelands::BaseImmovable* player_immovable = fcoords.field->get_immovable();
+	if (upcast(Widelands::MilitarySite const, militarysite, player_immovable)) {
+		bf.ally_military_presence += militarysite->soldier_control()->stationed_soldiers().size();
+	}
+}
+
+void DefaultAI::consider_own_msites(Widelands::FCoords fcoords,
+                                    BuildableField& bf,
+                                    bool& any_unconnected_imm) {
+	// last two are about being connected to any warehouse
+	// TODO(Nordfriese): Someone should update the code since the big economy splitting for the
+	// ferries
+	Widelands::BaseImmovable* player_immovable = fcoords.field->get_immovable();
+	const Widelands::Map& map = game().map();
+
+	if (upcast(Widelands::ConstructionSite const, constructionsite, player_immovable)) {
+
+		const Widelands::BuildingDescr& target_descr = constructionsite->building();
+
+		if (constructionsite->get_economy(Widelands::wwWORKER)->warehouses().empty()) {
+			any_unconnected_imm = true;
+		}
+
+		if (upcast(Widelands::MilitarySiteDescr const, target_ms_d, &target_descr)) {
+			const int32_t dist = map.calc_distance(bf.coords, constructionsite->get_position());
+			const int32_t radius = target_ms_d->get_conquers() + 4;
+
+			if (radius > dist) {
+				bf.future_area_military_capacity += target_ms_d->get_max_number_of_soldiers() / 2 + 1;
+				if (bf.coords != constructionsite->get_position()) {
+					bf.future_military_loneliness *= static_cast<double_t>(dist) / radius;
+				}
+				++bf.military_in_constr_nearby;
+			}
+		}
+	}
+
+	if (upcast(Widelands::MilitarySite const, militarysite, player_immovable)) {
+		const int32_t dist = map.calc_distance(bf.coords, militarysite->get_position());
+		const int32_t radius = militarysite->descr().get_conquers() + 4;
+
+		if (militarysite->get_economy(Widelands::wwWORKER)->warehouses().empty()) {
+			any_unconnected_imm = true;
+		}
+
+		if (radius > dist) {
+			bf.area_military_capacity += militarysite->soldier_control()->max_soldier_capacity();
+			bf.future_area_military_capacity +=
+			   militarysite->soldier_control()->max_soldier_capacity();
+			bf.own_military_presence += militarysite->soldier_control()->stationed_soldiers().size();
+
+			if (militarysite->soldier_control()->stationed_soldiers().empty()) {
+				++bf.military_unstationed;
+			} else {
+				++bf.military_stationed;
+			}
+
+			if (bf.coords != militarysite->get_position()) {
+				bf.military_loneliness *= static_cast<double_t>(dist) / radius;
+				bf.future_military_loneliness *= static_cast<double_t>(dist) / radius;
+			}
+		}
+	} else {
+		++bf.own_non_military_nearby;
+	}
+}
+
 // for buildable field, it considers effect of building of type bo on position coords
 void DefaultAI::consider_productionsite_influence(BuildableField& field,
                                                   Widelands::Coords coords,
@@ -6498,7 +6773,7 @@ BuildingObserver& DefaultAI::get_building_observer(char const* const name) {
 	}
 
 	for (BuildingObserver& bo : buildings_) {
-		if (!strcmp(bo.name, name)) {
+		if (strcmp(bo.name, name) == 0) {
 			return bo;
 		}
 	}
@@ -6513,13 +6788,8 @@ bool DefaultAI::has_building_observer(char const* const name) {
 		late_initialization();
 	}
 
-	for (BuildingObserver& bo : buildings_) {
-		if (!strcmp(bo.name, name)) {
-			return true;
-		}
-	}
-
-	return false;
+	return std::any_of(buildings_.begin(), buildings_.end(),
+	                   [name](const BuildingObserver& bo) { return strcmp(bo.name, name) == 0; });
 }
 
 // return observer for a first (only) building that has required attribute
@@ -6574,12 +6844,9 @@ void DefaultAI::lose_immovable(const Widelands::PlayerImmovable& pi) {
 	} else if (upcast(Widelands::Flag const, flag, &pi)) {
 		// Flag to be removed can be:
 		// 1. In one of our economies
-		{
-			MutexLock m(MutexLock::ID::kAI);
-			for (EconomyObserver* eco_obs : economies) {
-				if (remove_from_dqueue<Widelands::Flag>(eco_obs->flags, flag)) {
-					return;
-				}
+		for (EconomyObserver* eco_obs : economies) {
+			if (remove_from_dqueue<Widelands::Flag>(eco_obs->flags, flag)) {
+				return;
 			}
 		}
 
@@ -6643,7 +6910,7 @@ bool DefaultAI::other_player_accessible(const uint32_t max_distance,
 		Widelands::Field* f = map.get_fcoords(tmp_coords).field;
 
 		// not interested if not walkable (starting spot is an exemption.
-		if (tmp_coords != starting_spot && !(f->nodecaps() & Widelands::MOVECAPS_WALK)) {
+		if (tmp_coords != starting_spot && ((f->nodecaps() & Widelands::MOVECAPS_WALK) == 0)) {
 			continue;
 		}
 
@@ -6677,8 +6944,8 @@ bool DefaultAI::other_player_accessible(const uint32_t max_distance,
 
 		// increase mines counter
 		// (used when testing possible port location)
-		if (f->nodecaps() & Widelands::BUILDCAPS_MINE) {
-			++mineable_fields_count;
+		if ((f->nodecaps() & Widelands::BUILDCAPS_MINE) != 0) {
+			++(*mineable_fields_count);
 		}
 
 		// add neighbours to a queue (duplicates are no problem)
@@ -6742,7 +7009,7 @@ void DefaultAI::gain_building(Widelands::Building& b, const bool found_on_load) 
 		       persistent_data->remaining_basic_buildings[bo.id] > 0);
 
 		if (bo.type == BuildingObserver::Type::kProductionsite) {
-			productionsites.push_back(ProductionSiteObserver());
+			productionsites.emplace_back();
 			productionsites.back().site = &dynamic_cast<Widelands::ProductionSite&>(b);
 			productionsites.back().bo = &bo;
 			productionsites.back().bo->new_building_overdue = 0;
@@ -6754,15 +7021,22 @@ void DefaultAI::gain_building(Widelands::Building& b, const bool found_on_load) 
 			productionsites.back().unoccupied_till = gametime;
 			++productionsites.back().bo->unoccupied_count;
 			if (bo.is(BuildingAttribute::kShipyard)) {
-				marine_task_queue.push_back(kStopShipyard);
-				marine_task_queue.push_back(kReprioritize);
+				shipyardsites.emplace_back();
+				shipyardsites.back().site = &dynamic_cast<Widelands::ProductionSite&>(b);
+				shipyardsites.back().bo = &bo;
+				if (found_on_load && gametime > Time(5 * 60 * 1000)) {
+					shipyardsites.back().built_time = gametime - Duration(5 * 60 * 1000);
+				} else {
+					shipyardsites.back().built_time = gametime;
+				}
+				shipyardsites.back().unoccupied_till = gametime;
 			}
 			if (bo.is(BuildingAttribute::kFisher)) {
 				++fishers_count_;
 			}
 
 		} else if (bo.type == BuildingObserver::Type::kMine) {
-			mines_.push_back(ProductionSiteObserver());
+			mines_.emplace_back();
 			mines_.back().site = &dynamic_cast<Widelands::ProductionSite&>(b);
 			mines_.back().bo = &bo;
 			mines_.back().built_time = gametime;
@@ -6774,7 +7048,7 @@ void DefaultAI::gain_building(Widelands::Building& b, const bool found_on_load) 
 			++mines_per_type[bo.mines].finished;
 
 			if (bo.is(BuildingAttribute::kBuildingMatProducer)) {
-				++buil_material_mines_count;
+				++build_material_mines_count;
 			}
 
 			set_inputs_to_zero(mines_.back());
@@ -6785,7 +7059,7 @@ void DefaultAI::gain_building(Widelands::Building& b, const bool found_on_load) 
 			}
 
 		} else if (bo.type == BuildingObserver::Type::kMilitarysite) {
-			militarysites.push_back(MilitarySiteObserver());
+			militarysites.emplace_back();
 			militarysites.back().site = &dynamic_cast<Widelands::MilitarySite&>(b);
 			militarysites.back().bo = &bo;
 			militarysites.back().understaffed = 0;
@@ -6800,17 +7074,25 @@ void DefaultAI::gain_building(Widelands::Building& b, const bool found_on_load) 
 		} else if (bo.type == BuildingObserver::Type::kTrainingsite) {
 			++ts_without_trainers_;
 			++ts_finished_count_;
-			trainingsites.push_back(TrainingSiteObserver());
+			trainingsites.emplace_back();
 			trainingsites.back().site = &dynamic_cast<Widelands::TrainingSite&>(b);
 			trainingsites.back().bo = &bo;
 
 		} else if (bo.type == BuildingObserver::Type::kWarehouse) {
 			++numof_warehouses_;
-			warehousesites.push_back(WarehouseSiteObserver());
+			warehousesites.emplace_back();
 			warehousesites.back().site = &dynamic_cast<Widelands::Warehouse&>(b);
 			warehousesites.back().bo = &bo;
 			if (bo.is(BuildingAttribute::kPort)) {
 				++num_ports;
+				portsites.emplace_back();
+				portsites.back().site = &dynamic_cast<Widelands::Warehouse&>(b);
+				portsites.back().bo = &bo;
+				portsites.back().ships_assigned = 0;
+			}
+			if (!found_on_load) {
+				// recalculate distance ASAP
+				set_taskpool_task_time(gametime, SchedulerTaskId::kWarehouseFlagDist);
 			}
 		}
 	}
@@ -6829,10 +7111,10 @@ void DefaultAI::lose_building(const Widelands::Building& b) {
 			--numof_psites_in_constr;
 		}
 		if (target_bo.type == BuildingObserver::Type::kMilitarysite) {
-			--msites_per_size.at(target_bo.desc->get_size()).in_construction;
+			--msites_per_size[target_bo.desc->get_size()].in_construction;
 		}
 		if (target_bo.type == BuildingObserver::Type::kMine) {
-			--mines_per_type.at(target_bo.mines).in_construction;
+			--mines_per_type[target_bo.mines].in_construction;
 		}
 		if (target_bo.type == BuildingObserver::Type::kWarehouse) {
 			--numof_warehouses_in_const_;
@@ -6869,6 +7151,16 @@ void DefaultAI::lose_building(const Widelands::Building& b) {
 				}
 			}
 
+			if (bo.is(BuildingAttribute::kShipyard)) {
+				for (std::deque<ProductionSiteObserver>::iterator i = shipyardsites.begin();
+				     i != shipyardsites.end(); ++i) {
+					if (i->site == &b) {
+						shipyardsites.erase(i);
+						break;
+					}
+				}
+			}
+
 			if (bo.is(BuildingAttribute::kFisher)) {
 				assert(fishers_count_ > 0);
 				--fishers_count_;
@@ -6886,8 +7178,8 @@ void DefaultAI::lose_building(const Widelands::Building& b) {
 			--mines_per_type[bo.mines].finished;
 
 			if (bo.is(BuildingAttribute::kBuildingMatProducer)) {
-				assert(buil_material_mines_count > 0);
-				++buil_material_mines_count;
+				assert(build_material_mines_count > 0);
+				++build_material_mines_count;
 			}
 
 		} else if (bo.type == BuildingObserver::Type::kMilitarysite) {
@@ -6916,6 +7208,13 @@ void DefaultAI::lose_building(const Widelands::Building& b) {
 			--numof_warehouses_;
 			if (bo.is(BuildingAttribute::kPort)) {
 				--num_ports;
+				for (std::deque<PortSiteObserver>::iterator i = portsites.begin(); i != portsites.end();
+				     ++i) {
+					if (i->site == &b) {
+						portsites.erase(i);
+						break;
+					}
+				}
 			}
 
 			for (std::deque<WarehouseSiteObserver>::iterator i = warehousesites.begin();
@@ -6930,27 +7229,33 @@ void DefaultAI::lose_building(const Widelands::Building& b) {
 }
 
 // Checks that supply line exists for given building.
-// Recursively verify that all inputs have a producer.
-// TODO(unknown): this function leads to periodic freezes of ~1 second on big games on my system.
-// TODO(unknown): It needs profiling and optimization.
+// Verify that all inputs have a working producer (i.e. building statistics better than 10%).
+
 bool DefaultAI::check_supply(const BuildingObserver& bo) {
+	if (bo.inputs.empty()) {
+		return true;
+	}
 	size_t supplied = 0;
-	for (const Widelands::DescriptionIndex& temp_inputs : bo.inputs) {
-		for (const BuildingObserver& temp_building : buildings_) {
-			if (temp_building.cnt_built &&
-			    std::find(temp_building.ware_outputs.begin(), temp_building.ware_outputs.end(),
-			              temp_inputs) != temp_building.ware_outputs.end() &&
-			    check_supply(temp_building)) {
+	for (const Widelands::DescriptionIndex& temp_input : bo.inputs) {
+		for (const Widelands::DescriptionIndex& bidx : wares.at(temp_input).producers) {
+			BuildingObserver& temp_building = get_building_observer(bidx);
+			verb_log_dbg_time(game().get_gametime(),
+			                  "Checking producer %s of ware %s for building %s.", temp_building.name,
+			                  tribe_->get_ware_descr(temp_input)->name().c_str(), bo.name);
+			if (temp_building.cnt_built != 0 && temp_building.current_stats > 10) {
 				++supplied;
 				break;
 			}
 		}
 	}
+	verb_log_dbg_time(
+	   game().get_gametime(), "Found supplies for %u of %u input wares for Building %s",
+	   static_cast<unsigned int>(supplied), static_cast<unsigned int>(bo.inputs.size()), bo.name);
 
 	return supplied == bo.inputs.size();
 }
 
-// TODO(tiborb): - should be called from scheduler, once in 60s is enough
+// Update player statistics including diplomacy scores
 void DefaultAI::update_player_stat(const Time& gametime) {
 	if (player_statistics.get_update_time() > Time(0) &&
 	    player_statistics.get_update_time() + Duration(15 * 1000) > gametime) {
@@ -6965,12 +7270,50 @@ void DefaultAI::update_player_stat(const Time& gametime) {
 
 	// Collecting statistics and saving them in player_statistics object
 	const Widelands::Player* me = game().get_player(pn);
+	const bool me_def = me->is_defeated();
+
+	const uint32_t vsize = genstats.at(pn - 1).miltary_strength.size();
+	uint32_t me_strength = 0;
+	uint32_t me_land = 0;
+	uint32_t me_old_strength = 0;
+	uint32_t me_old60_strength = 0;
+	uint32_t me_old_land = 0;
+	uint32_t me_old60_land = 0;
+	uint32_t me_cass = 0;
+	uint32_t me_buildings = 0;
+	if (vsize > 0 && !me_def) {
+		me_strength = genstats.at(pn - 1).miltary_strength.back();
+		me_land = genstats.at(pn - 1).land_size.back();
+		me_cass = genstats.at(pn - 1).nr_casualties.back();
+		me_buildings = genstats.at(pn - 1).nr_buildings.back();
+
+		if (vsize > 21) {
+			me_old_strength = genstats.at(pn - 1).miltary_strength[vsize - 20];
+			me_old_land = genstats.at(pn - 1).land_size[vsize - 20];
+		} else {
+			me_old_strength = genstats.at(pn - 1).miltary_strength[0];
+			me_old_land = genstats.at(pn - 1).land_size[0];
+		}
+		if (vsize > 91) {
+			me_old60_strength = genstats.at(pn - 1).miltary_strength[vsize - 90];
+			me_old60_land = genstats.at(pn - 1).land_size[vsize - 90];
+		} else {
+			me_old60_strength = genstats.at(pn - 1).miltary_strength[0];
+			me_old60_land = genstats.at(pn - 1).land_size[0];
+		}
+	}
+
 	for (Widelands::PlayerNumber j = 1; j <= nr_players; ++j) {
 		const Widelands::Player* this_player = game().get_player(j);
-		if (this_player) {
+		if (this_player != nullptr) {
+			bool player_def = this_player->is_defeated();
+			if (player_def || me_def) {
+				// setting all AI Player stats to zero and diploscore to -20
+				player_statistics.add(pn, j, me->team_number(), this_player->team_number(), 0, 0, 0, 0,
+				                      0, 0, 0, -20, 0, player_def);
+				continue;
+			}
 			try {
-				const uint32_t vsize = genstats.at(j - 1).miltary_strength.size();
-
 				uint32_t cur_strength = 0;
 				uint32_t cur_land = 0;
 				uint32_t old_strength = 0;
@@ -6978,10 +7321,12 @@ void DefaultAI::update_player_stat(const Time& gametime) {
 				uint32_t old_land = 0;
 				uint32_t old60_land = 0;
 				uint32_t cass = 0;
+				uint32_t buildings = 0;
 				if (vsize > 0) {
 					cur_strength = genstats.at(j - 1).miltary_strength.back();
 					cur_land = genstats.at(j - 1).land_size.back();
 					cass = genstats.at(j - 1).nr_casualties.back();
+					buildings = genstats.at(j - 1).nr_buildings.back();
 
 					if (vsize > 21) {
 						old_strength = genstats.at(j - 1).miltary_strength[vsize - 20];
@@ -6999,11 +7344,257 @@ void DefaultAI::update_player_stat(const Time& gametime) {
 					}
 				}
 
+				// determine the diplomacy score of each player
+				int32_t diplo_score = 0;
+				// we need to be sure all magic numbers have been initialized so wait 30s
+				if (game().diplomacy_allowed() && gametime > Time(30000) && pn != j) {
+					int16_t inputs[2 * kFNeuronBitSize] = {0};
+					inputs[0] =
+					   player_statistics.get_player_land(j) < player_statistics.get_max_land() &&
+					         player_statistics.get_max_land() <
+					            player_statistics.get_player_land(j) +
+					               player_statistics.get_player_land(pn) &&
+					         player_statistics.get_player_land(pn) < player_statistics.get_max_land() ?
+					      5 :
+					      -5;
+					inputs[1] = RNG::static_rand(5) == 0 ? 2 : -2;
+					inputs[2] =
+					   RNG::static_rand((std::abs(management_data.get_military_number_at(181)) / 10) +
+					                    1) == 0 ?
+					      3 :
+					      -3;
+					inputs[3] = cur_strength > me_strength ? 2 : -1;
+					inputs[4] = cur_strength > old_strength ? 3 : -3;
+					inputs[5] = cur_strength > old60_strength ? 1 : -5;
+					inputs[6] = cur_land > me_land ? 2 : -1;
+					inputs[7] = cur_land > old60_land ? 1 : -5;
+					inputs[8] = cur_land > old_land ? 3 : -3;
+					inputs[9] = cur_strength > 2 * me_strength ? 5 : 0;
+					inputs[10] = cur_strength > 2 * old_strength ? 4 : -1;
+					inputs[11] = cur_strength > 2 * old60_strength ? 2 : -3;
+					inputs[12] = cur_land > 2 * me_land ? 4 : 0;
+					inputs[13] = cur_land > 2 * old60_land ? 2 : -4;
+					inputs[14] = cur_land > 2 * old_land ? 4 : -2;
+					inputs[15] =
+					   (cur_strength * std::abs(management_data.get_military_number_at(182) / 10)) +
+					            cur_land >
+					         (me_strength * std::abs(management_data.get_military_number_at(182) / 10)) +
+					            me_land ?
+					      5 :
+					      -5;
+					inputs[16] =
+					   (cur_strength * std::abs(management_data.get_military_number_at(183) / 5)) +
+					            cur_land >
+					         (me_strength * std::abs(management_data.get_military_number_at(183) / 5)) +
+					            me_land ?
+					      5 :
+					      -5;
+					inputs[17] =
+					   (old_strength * std::abs(management_data.get_military_number_at(182) / 10)) +
+					            old_land >
+					         (me_old_strength *
+					          std::abs(management_data.get_military_number_at(182) / 10)) +
+					            me_old_land ?
+					      2 :
+					      -2;
+					inputs[18] =
+					   (old60_strength * std::abs(management_data.get_military_number_at(184) / 7)) +
+					            old60_land >
+					         (me_old60_strength *
+					          std::abs(management_data.get_military_number_at(184) / 7)) +
+					            me_old60_land ?
+					      2 :
+					      -2;
+					inputs[19] = me_cass > cass ? 2 : -1;
+					inputs[20] = this_player->team_number() == 0 ? 4 : -1;
+					inputs[21] = this_player->team_number() == 0 ?
+					                (std::abs(management_data.get_military_number_at(185)) / 10) :
+					                -(std::abs(management_data.get_military_number_at(185)) / 20);
+					inputs[22] = 3;
+					inputs[23] =
+					   player_statistics.get_player_power(j) >= player_statistics.get_max_power() ? -10 :
+					                                                                                4;
+					inputs[24] =
+					   player_statistics.get_player_land(j) >= player_statistics.get_max_land() ? -4 : 1;
+					inputs[25] = player_statistics.get_diplo_score(j) > 0 ? 5 : -1;
+					inputs[26] = player_statistics.get_diplo_score(j) > 5 ? 3 : -2;
+					inputs[27] =
+					   player_statistics.get_player_power(j) >= player_statistics.get_max_power() ?
+					      -(std::abs(management_data.get_military_number_at(197)) / 10) :
+					      (std::abs(management_data.get_military_number_at(197)) / 10);
+					inputs[28] =
+					   player_statistics.get_player_land(j) >= player_statistics.get_max_land() ? -7 : 2;
+					inputs[29] = gametime < Time((30 + RNG::static_rand(20)) * 60 * 1000) ? -5 : 0;
+					inputs[30] = gametime < Time((60 + RNG::static_rand(30)) * 60 * 1000) ? -3 : 0;
+					inputs[31] =
+					   player_statistics.get_player_power(j) < player_statistics.get_max_power() &&
+					         player_statistics.get_max_power() <
+					            player_statistics.get_player_power(j) +
+					               player_statistics.get_player_power(pn) &&
+					         player_statistics.get_player_power(pn) < player_statistics.get_max_power() ?
+					      8 :
+					      0;
+					inputs[32] =
+					   player_statistics.get_player_power(j) * 3 + player_statistics.get_player_land(j) <
+					            player_statistics.get_max_power() * 3 +
+					               player_statistics.get_max_land() &&
+					         player_statistics.get_max_power() * 3 + player_statistics.get_max_land() <
+					            (player_statistics.get_player_power(j) +
+					             player_statistics.get_player_power(pn)) *
+					                  3 +
+					               player_statistics.get_player_land(j) +
+					               player_statistics.get_player_land(pn) ?
+					      5 :
+					      -5;
+					inputs[33] =
+					   player_statistics.get_player_power(j) * 2 + player_statistics.get_player_land(j) <
+					            player_statistics.get_max_power() * 2 +
+					               player_statistics.get_max_land() &&
+					         player_statistics.get_max_power() * 2 + player_statistics.get_max_land() <
+					            (player_statistics.get_player_power(j) +
+					             player_statistics.get_player_power(pn)) *
+					                  2 +
+					               player_statistics.get_player_land(j) +
+					               player_statistics.get_player_land(pn) ?
+					      4 :
+					      0;
+					inputs[34] = this_player->team_number() == me->team_number() ? 5 : -5;
+					inputs[35] = this_player->team_number() == me->team_number() ? 3 : -3;
+					inputs[36] = player_statistics.get_diplo_score(j) > 10 ? 2 : -2;
+					inputs[37] = (player_statistics.get_is_enemy(j) ? 2 : 1) *
+					             (player_statistics.player_seen_lately(j, gametime) &&
+					                    !player_statistics.strong_enough(pn) ?
+					                 4 :
+					                 -1);
+					inputs[38] = (player_statistics.get_is_enemy(j) ? 2 : 1) *
+					             (player_statistics.player_seen_lately(j, gametime) &&
+					                    !player_statistics.strong_enough(pn) ?
+					                 3 :
+					                 0);
+					inputs[39] = player_statistics.strong_enough(pn) ? -10 : 2;
+					inputs[40] = player_statistics.strong_enough(pn) ? -5 : 2;
+					inputs[41] = (player_statistics.get_is_enemy(j) ? 2 : 1) *
+					             (player_statistics.player_seen_lately(j, gametime) &&
+					                    player_statistics.enemies_seen_lately_count(gametime) > 1 ?
+					                 3 :
+					                 0);
+					inputs[42] = (player_statistics.get_is_enemy(j) ? 2 : 1) *
+					             (player_statistics.player_seen_lately(j, gametime) &&
+					                    player_statistics.enemies_seen_lately_count(gametime) > 1 ?
+					                 2 :
+					                 -1);
+					inputs[43] = player_statistics.strong_enough(j) &&
+					                   !player_statistics.player_seen_lately(j, gametime) ?
+					                -5 :
+					                2;
+					inputs[44] =
+					   player_statistics.strong_enough(j) &&
+					         player_statistics.get_player_power(j) >= player_statistics.get_max_power() ?
+					      -8 :
+					      0;
+					inputs[45] = player_statistics.strong_enough(j) ? -10 : 2;
+					inputs[46] = me_buildings < buildings ? 3 : -3;
+					inputs[47] = me_buildings < buildings ? 4 : -1;
+					inputs[48] = me_buildings + me_land < buildings + cur_land ? 3 : -3;
+					inputs[49] = me_buildings + me_land < buildings + cur_land ? 4 : -1;
+					inputs[50] =
+					   player_statistics.members_in_team(this_player->team_number()) >= nr_players / 2 ?
+					      -4 :
+					      1;
+					inputs[51] = player_statistics.members_in_team(this_player->team_number()) ==
+					                   player_statistics.players_active() - 1 ?
+					                -5 :
+					                0;
+					inputs[52] =
+					   player_statistics.members_in_team(this_player->team_number()) > 2 ? -3 : 2;
+					inputs[53] = player_statistics.members_in_team(me->team_number()) > 1 &&
+					                   this_player->team_number() != me->team_number() ?
+					                -5 :
+					                1;
+					inputs[54] = player_statistics.members_in_team(me->team_number()) > 2 &&
+					                   this_player->team_number() != me->team_number() ?
+					                -6 :
+					                0;
+					inputs[55] = player_statistics.members_in_team(me->team_number()) > 1 &&
+					                   this_player->team_number() != me->team_number() ?
+					                -4 :
+					                1;
+					inputs[56] =
+					   player_statistics.get_player_power(pn) >= player_statistics.get_max_power() ? -8 :
+					                                                                                 0;
+					inputs[57] =
+					   player_statistics.get_player_power(pn) >= player_statistics.get_max_power() ?
+					      -(std::abs(management_data.get_military_number_at(197)) / 10) :
+					      (std::abs(management_data.get_military_number_at(197)) / 20);
+					inputs[58] =
+					   player_statistics.get_player_power(j) < player_statistics.get_max_power() &&
+					         player_statistics.get_player_power(pn) < player_statistics.get_max_power() ?
+					      5 :
+					      -5;
+					inputs[59] = player_statistics.get_player_buildings(j) <
+					                      player_statistics.get_max_buildings() &&
+					                   player_statistics.get_max_buildings() <
+					                      player_statistics.get_player_buildings(j) +
+					                         player_statistics.get_player_buildings(pn) &&
+					                   player_statistics.get_player_buildings(pn) <
+					                      player_statistics.get_max_buildings() ?
+					                4 :
+					                -4;
+					inputs[60] = player_statistics.get_player_buildings(j) <
+					                      player_statistics.get_max_buildings() &&
+					                   player_statistics.get_player_buildings(pn) <
+					                      player_statistics.get_max_buildings() ?
+					                5 :
+					                -2;
+					inputs[61] = player_statistics.get_player_buildings(j) * 3 +
+					                         player_statistics.get_player_land(j) <
+					                      player_statistics.get_max_buildings() * 3 +
+					                         player_statistics.get_max_land() &&
+					                   player_statistics.get_max_buildings() * 3 +
+					                         player_statistics.get_max_land() <
+					                      (player_statistics.get_player_buildings(j) +
+					                       player_statistics.get_player_buildings(pn)) *
+					                            3 +
+					                         player_statistics.get_player_land(j) +
+					                         player_statistics.get_player_land(pn) ?
+					                5 :
+					                -5;
+					inputs[62] = player_statistics.get_player_buildings(j) * 2 +
+					                         player_statistics.get_player_land(j) <
+					                      player_statistics.get_max_buildings() * 2 +
+					                         player_statistics.get_max_land() &&
+					                   player_statistics.get_max_buildings() * 2 +
+					                         player_statistics.get_max_land() <
+					                      (player_statistics.get_player_buildings(j) +
+					                       player_statistics.get_player_buildings(pn)) *
+					                            2 +
+					                         player_statistics.get_player_land(j) +
+					                         player_statistics.get_player_land(pn) ?
+					                4 :
+					                0;
+					inputs[63] = player_statistics.get_player_buildings(pn) >=
+					                   player_statistics.get_max_buildings() ?
+					                -6 :
+					                0;
+
+					for (uint8_t i = 0; i < kFNeuronBitSize; ++i) {
+						if (management_data.f_neuron_pool[28].get_position(i)) {
+							diplo_score += inputs[i];
+						}
+						if (management_data.f_neuron_pool[29].get_position(i)) {
+							diplo_score += inputs[i + kFNeuronBitSize];
+						}
+					}
+					verb_log_dbg_time(
+					   gametime, "AI Diplomacy: For player(%u), the player(%u) has the diploscore: %d\n",
+					   static_cast<unsigned int>(pn), static_cast<unsigned int>(j), diplo_score);
+				}
+
 				player_statistics.add(pn, j, me->team_number(), this_player->team_number(),
 				                      cur_strength, old_strength, old60_strength, cass, cur_land,
-				                      old_land, old60_land);
+				                      old_land, old60_land, diplo_score, buildings, player_def);
 			} catch (const std::out_of_range&) {
-				verb_log_warn_time(gametime, "ComputerPlayer(%d): genstats entry missing - size :%d\n",
+				verb_log_warn_time(gametime, "ComputerPlayer(%u): genstats entry missing - size :%u\n",
 				                   static_cast<unsigned int>(player_number()),
 				                   static_cast<unsigned int>(genstats.size()));
 			}
@@ -7020,12 +7611,13 @@ void DefaultAI::update_player_stat(const Time& gametime) {
 // This runs once in 15 minutes, and adjust wares targets based on number of
 // productionsites and ports
 void DefaultAI::review_wares_targets(const Time& gametime) {
-
-	player_ = game().get_player(player_number());
-	tribe_ = &player_->tribe();
+	if (tribe_ == nullptr) {
+		late_initialization();
+	}
 
 	// to avoid floats real multiplier is multiplier/10
-	const uint16_t multiplier = std::max<uint16_t>((productionsites.size() + num_ports * 5) / 5, 10);
+	const uint16_t multiplier =
+	   std::max<uint16_t>((static_cast<uint16_t>(productionsites.size()) + num_ports * 5) / 5, 10);
 
 	for (EconomyObserver* observer : economies) {
 		if (observer->economy.type() != Widelands::wwWARE) {
@@ -7050,7 +7642,7 @@ void DefaultAI::review_wares_targets(const Time& gametime) {
 				default_target = kTargetQuantCap;
 			}
 
-			const uint16_t new_target = std::max<uint16_t>(default_target * multiplier / 10, 3);
+			const uint16_t new_target = std::max<uint16_t>(multiplier * default_target / 10, 3);
 			assert(new_target > 1);
 
 			game().send_player_command(new Widelands::CmdSetWareTargetQuantity(
@@ -7061,10 +7653,10 @@ void DefaultAI::review_wares_targets(const Time& gametime) {
 
 // Sets due_time based on job ID
 void DefaultAI::set_taskpool_task_time(const Time& gametime, const SchedulerTaskId task) {
-	MutexLock m(MutexLock::ID::kAI);
+
 	for (auto& item : taskPool) {
-		if (item.id == task) {
-			item.due_time = gametime;
+		if (item->id == task) {
+			item->due_time = gametime;
 			return;
 		}
 	}
@@ -7073,10 +7665,9 @@ void DefaultAI::set_taskpool_task_time(const Time& gametime, const SchedulerTask
 
 // Retrieves due time of the task based on its ID
 const Time& DefaultAI::get_taskpool_task_time(const SchedulerTaskId task) {
-	MutexLock m(MutexLock::ID::kAI);
 	for (const auto& item : taskPool) {
-		if (item.id == task) {
-			return item.due_time;
+		if (item->id == task) {
+			return item->due_time;
 		}
 	}
 
@@ -7086,10 +7677,9 @@ const Time& DefaultAI::get_taskpool_task_time(const SchedulerTaskId task) {
 // This performs one "iteration" of sorting based on due_time
 // We by design do not need full sorting...
 void DefaultAI::sort_task_pool() {
-	MutexLock m(MutexLock::ID::kAI);
-	assert(!taskPool.empty());
+	assert(taskPool.size() >= 2);
 	for (int8_t i = taskPool.size() - 1; i > 0; --i) {
-		if (taskPool.at(i - 1).due_time > taskPool.at(i).due_time) {
+		if (taskPool[i - 1]->due_time > taskPool[i]->due_time) {
 			std::iter_swap(taskPool.begin() + i - 1, taskPool.begin() + i);
 		}
 	}
@@ -7133,14 +7723,9 @@ uint32_t DefaultAI::msites_built() const {
 // missing materials and counts of different types of buildings.
 // The main purpose of this is when a game creator needs to finetune a map
 // and needs to know what resourcess are missing for which player and so on.
-// By default it is off (see kPrintStats)
+// By default it is off (see kEnablePrintStats)
 // TODO(tiborb): - it would be nice to have this activated by a command line switch
 void DefaultAI::print_stats(const Time& gametime) {
-
-	if (!kPrintStats) {
-		set_taskpool_task_time(Time(), SchedulerTaskId::kPrintStats);
-		return;
-	}
 
 	Widelands::PlayerNumber const pn = player_number();
 
@@ -7219,7 +7804,7 @@ void DefaultAI::print_stats(const Time& gametime) {
 				btype = "?";
 			}
 
-			verb_log_dbg_time(gametime, " %1s %-30s %5d(%3d%%)  %6d %6d %6d %8s %5d %5d %5d %5d\n",
+			verb_log_dbg_time(gametime, " %1s %-30s %5u(%3u%%)  %6u %6u %6u %8s %5d %5d %5u %5u\n",
 			                  btype.c_str(), bo.name,
 			                  bo.total_count() - bo.cnt_under_construction - bo.unoccupied_count -
 			                     bo.unconnected_count,
@@ -7246,18 +7831,31 @@ void DefaultAI::print_stats(const Time& gametime) {
 	}
 
 	verb_log_dbg_time(
-	   gametime, "Prodsites in constr: %2d, mines in constr: %2d %s %s\n",
-	   numof_psites_in_constr.load(), mines_in_constr(),
+	   gametime, "Prodsites in constr: %2u, mines in constr: %2u %s %s\n", numof_psites_in_constr,
+	   mines_in_constr(),
 	   (expansion_type.get_expansion_type() != ExpansionMode::kEconomy) ? "NEW BUILDING STOP" : "",
 	   why.c_str());
 
 	verb_log_dbg_time(gametime,
-	                  "Least military score: %5d/%3d, msites in constr: %3d,"
-	                  "soldier st: %2d, strength: %3d\n",
+	                  "Least military score: %5d/%3d, msites in constr: %3u,"
+	                  "soldier st: %2d, strength: %3u\n",
 	                  persistent_data->least_military_score,
 	                  persistent_data->ai_personality_mil_upper_limit, msites_in_constr(),
 	                  static_cast<int8_t>(soldier_status_),
 	                  player_statistics.get_modified_player_power(player_number()));
+
+	// 5. printing some performance data
+	if (kCollectPerfData) {
+		log_dbg_time(gametime,
+		             "Player: %d, AI tasks statistics:  call count  ms total   avg     max\n",
+		             player_number());
+		for (const auto& task : taskPool) {
+			log_dbg_time(gametime, "  %-28s:  %6u   %8.0f  %6.0f %7.0f\n", task->descr.c_str(),
+			             task->call_count, task->total_exec_time_ms / 1000,
+			             (task->call_count) ? task->total_exec_time_ms / 1000 / task->call_count : 0,
+			             task->max_exec_time_ms / 1000);
+		}
+	}
 }
 
 template <typename T>
@@ -7270,7 +7868,7 @@ void DefaultAI::check_range(T value, T bottom_range, T upper_range, const char* 
 
 template <typename T> void DefaultAI::check_range(T value, T upper_range, const char* value_name) {
 	if (value > upper_range) {
-		verb_log_dbg_time(game().get_gametime(), " %d: unexpected value for %s: %d\n",
+		verb_log_dbg_time(game().get_gametime(), " %d: unexpected value for %s: %u\n",
 		                  player_number(), value_name, value.get());
 	}
 }
@@ -7304,15 +7902,19 @@ bool DefaultAI::critical_mine_unoccupied(const Time& gametime) {
 	}
 
 	// Now check that that there is no working mine of the critical type
-	for (auto& mine : mines_per_type) {
-		if (mine.second.is_critical && mine.second.finished > 0 &&
-		    mine.second.unoccupied == mine.second.finished) {
-			return true;
-		}
-		assert(mine.second.unoccupied <= mines_.size());
-		assert(mine.second.unoccupied <= mine.second.total_count());
-	}
-	return false;
+	return std::any_of(mines_per_type.begin(), mines_per_type.end(),
+#ifndef NDEBUG
+	                   [this]  // captured only for the asserts
+#else
+	[]
+#endif
+	                   (const auto& mine) {
+		                   const bool result = mine.second.is_critical && mine.second.finished > 0 &&
+		                                       mine.second.unoccupied == mine.second.finished;
+		                   assert(result || mine.second.unoccupied <= mines_.size());
+		                   assert(result || mine.second.unoccupied <= mine.second.total_count());
+		                   return result;
+	                   });
 }
 
 // Sets all inputs to zero and return true if inputs are already empty
@@ -7354,4 +7956,453 @@ Widelands::PlayerNumber DefaultAI::get_land_owner(const Widelands::Map& map,
 	Widelands::FCoords f = map.get_fcoords(Widelands::Coords::unhash(coords));
 	return f.field->get_owned_by();
 }
+
+void DefaultAI::update_avail_spots_stat() {
+	// Updating number of available spots per to BUILDCAPS (in spots_avail)
+	for (int32_t i = 0; i < 4; ++i) {
+		spots_avail.at(i) = 0;
+	}
+
+	// We calculate owned buildable spots, of course ignoring ones that are blocked
+	// for now
+	for (const BuildableField* bf : buildable_fields) {
+		if (blocked_fields.is_blocked(bf->coords)) {
+			continue;
+		}
+		++spots_avail.at(bf->coords.field->nodecaps() & Widelands::BUILDCAPS_SIZEMASK);
+	}
+
+	spots_ = spots_avail.at(Widelands::BUILDCAPS_SMALL);
+	spots_ += spots_avail.at(Widelands::BUILDCAPS_MEDIUM);
+	spots_ += spots_avail.at(Widelands::BUILDCAPS_BIG);
+}
+
+void DefaultAI::calculate_target_m_score(const Time& gametime) {
+	// *_military_scores are used as minimal score for a new military building
+	// to be built. As AI does not traverse all building fields at once, these thresholds
+	// are gradually going down until it finds a field&building that are above threshold
+	// and this combination is used...
+	// least_military_score is hardlimit, floating very slowly
+	// target_military_score is always set according to latest best building (using the same
+	// score) and quickly falling down until it reaches the least_military_score
+	// this one (=target_military_score) is actually used to decide if building&field is allowed
+	// candidate
+
+	const Widelands::PlayerNumber pn = player_number();
+
+	// helper variable - we need some proportion of free spots vs productionsites
+	// the proportion depends on size of economy
+	// this proportion defines how dense the buildings will be
+	// it is degressive (allows high density on the beginning)
+	static int32_t needed_spots = 0;
+	if (productionsites.size() < 50) {
+		needed_spots = productionsites.size();
+	} else if (productionsites.size() < 100) {
+		needed_spots = 50 + (productionsites.size() - 50) * 5;
+	} else if (productionsites.size() < 200) {
+		needed_spots = 300 + (productionsites.size() - 100) * 10;
+	} else {
+		needed_spots = 1300 + (productionsites.size() - 200) * 20;
+	}
+	const bool has_enough_space = (spots_ > needed_spots);
+
+	// Genetic algorithm is used here
+	static bool inputs[2 * kFNeuronBitSize] = {false};
+	// Resetting values as the variable is static
+	std::fill(std::begin(inputs), std::end(inputs), false);
+	inputs[0] = (pow(msites_in_constr(), 2) > militarysites.size() + 2);
+	inputs[1] = !(pow(msites_in_constr(), 2) > militarysites.size() + 2);
+	inputs[2] =
+	   (highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(29) / 10));
+	inputs[3] =
+	   !(highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(175) / 10));
+	inputs[4] = (highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(48)));
+	inputs[5] = !(highest_nonmil_prio_ > 18 + std::abs(management_data.get_military_number_at(49)));
+	inputs[6] = ((numof_psites_in_constr + mines_in_constr()) >
+	             (productionsites.size() + mines_built()) / productionsites_ratio_);
+	inputs[7] = !((numof_psites_in_constr + mines_in_constr()) >
+	              (productionsites.size() + mines_built()) / productionsites_ratio_);
+
+	inputs[8] = (has_enough_space);
+	inputs[9] = !(has_enough_space);
+	inputs[10] = (has_enough_space);
+	inputs[11] = !(has_enough_space);
+
+	inputs[12] = (gametime > Time(45 * 60 * 1000));
+	inputs[13] = !(gametime > Time(45 * 60 * 1000));
+
+	inputs[14] = (expansion_type.get_expansion_type() == ExpansionMode::kEconomy);
+	inputs[15] = !(expansion_type.get_expansion_type() == ExpansionMode::kEconomy);
+	inputs[16] = (expansion_type.get_expansion_type() == ExpansionMode::kSpace);
+	inputs[17] = !(expansion_type.get_expansion_type() == ExpansionMode::kSpace);
+
+	inputs[18] = (player_statistics.any_enemy_seen_lately(gametime));
+	inputs[19] = !(player_statistics.any_enemy_seen_lately(gametime));
+	inputs[20] = (player_statistics.get_player_power(pn) >
+	              player_statistics.get_old60_player_power(pn) +
+	                 std::abs(management_data.get_military_number_at(130)) / 10);
+	inputs[21] = !(player_statistics.get_player_power(pn) >
+	               player_statistics.get_old60_player_power(pn) +
+	                  std::abs(management_data.get_military_number_at(131)) / 10);
+	inputs[22] =
+	   (player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
+	inputs[23] =
+	   !(player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
+	inputs[24] = (highest_nonmil_prio_ > 18 + management_data.get_military_number_at(65) / 10);
+	inputs[25] = !(highest_nonmil_prio_ > 18 + management_data.get_military_number_at(176) / 10);
+	inputs[26] = (player_statistics.get_modified_player_power(pn) >
+	              player_statistics.get_visible_enemies_power(gametime));
+	inputs[27] = (player_statistics.get_modified_player_power(pn) <=
+	              player_statistics.get_visible_enemies_power(gametime));
+	inputs[28] =
+	   (player_statistics.get_player_power(pn) > player_statistics.get_enemies_average_power());
+	inputs[29] =
+	   !(player_statistics.get_player_power(pn) > player_statistics.get_enemies_average_power());
+	inputs[30] =
+	   (player_statistics.get_player_power(pn) > player_statistics.get_enemies_max_power());
+	inputs[31] =
+	   !(player_statistics.get_player_power(pn) > player_statistics.get_enemies_max_power());
+
+	inputs[32] = (persistent_data->least_military_score <
+	              persistent_data->ai_personality_mil_upper_limit *
+	                 std::abs(management_data.get_military_number_at(69)) / 100);
+	inputs[33] = !(persistent_data->least_military_score <
+	               persistent_data->ai_personality_mil_upper_limit *
+	                  std::abs(management_data.get_military_number_at(177)) / 100);
+	inputs[34] = player_statistics.strong_enough(pn);
+	inputs[35] = !player_statistics.strong_enough(pn);
+
+	inputs[36] = (player_statistics.get_player_land(pn) < 500);
+	inputs[37] = (player_statistics.get_player_land(pn) < 700);
+	inputs[38] = (player_statistics.get_player_land(pn) < 900);
+	inputs[39] = (player_statistics.get_player_land(pn) < 1100);
+	inputs[40] = (player_statistics.get_player_land(pn) > 500);
+	inputs[41] = (player_statistics.get_player_land(pn) > 700);
+	inputs[42] = (player_statistics.get_player_land(pn) > 900);
+	inputs[43] = (player_statistics.get_player_land(pn) > 1100);
+	inputs[44] = (player_statistics.get_player_power(pn) >
+	              player_statistics.get_old60_player_power(pn) +
+	                 std::abs(management_data.get_military_number_at(136)) / 10);
+	inputs[45] = !(player_statistics.get_player_power(pn) >
+	               player_statistics.get_old60_player_power(pn) +
+	                  std::abs(management_data.get_military_number_at(140)) / 10);
+	inputs[46] =
+	   (player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
+	inputs[47] =
+	   !(player_statistics.get_player_power(pn) > player_statistics.get_old_player_power(pn));
+	inputs[48] = (bakeries_count_ == 0);
+	inputs[49] = (bakeries_count_ <= 1);
+	inputs[50] = (bakeries_count_ <= 1);
+	inputs[51] = (numof_psites_in_constr > 8);
+	inputs[52] = (numof_psites_in_constr < 8);
+	inputs[53] = (mine_fields_stat.has_critical_ore_fields());
+	inputs[54] = (!mine_fields_stat.has_critical_ore_fields());
+	inputs[55] = (mine_fields_stat.count_types() == kMineTypes);
+	inputs[56] = (mine_fields_stat.count_types() != kMineTypes);
+	inputs[57] = (mine_fields_stat.has_critical_ore_fields());
+	inputs[58] = (!mine_fields_stat.has_critical_ore_fields());
+
+	static int16_t needs_boost_economy_score = management_data.get_military_number_at(61) / 5;
+	needs_boost_economy_score = management_data.get_military_number_at(61) / 5;
+	static int16_t increase_score_limit_score = 0;
+	increase_score_limit_score = 0;
+
+	for (uint8_t i = 0; i < kFNeuronBitSize; ++i) {
+		if (management_data.f_neuron_pool[51].get_position(i)) {
+			needs_boost_economy_score += (inputs[i]) ? 1 : -1;
+		}
+		if (management_data.f_neuron_pool[52].get_position(i)) {
+			increase_score_limit_score += (inputs[i]) ? 1 : -1;
+		}
+		if (management_data.f_neuron_pool[21].get_position(i)) {
+			needs_boost_economy_score += (inputs[kFNeuronBitSize + i]) ? 1 : -1;
+		}
+		if (management_data.f_neuron_pool[22].get_position(i)) {
+			increase_score_limit_score += (inputs[kFNeuronBitSize + i]) ? 1 : -1;
+		}
+	}
+
+	// Finding expansion policy
+	// Do we need basic resources? Do we have basic mines?
+	const bool needs_fishers = resource_necessity_water_needed_ && fishers_count_ < 1;
+
+	if (!mine_fields_stat.has_critical_ore_fields() ||
+	    mines_per_type[iron_resource_id].total_count() < 1 || needs_fishers) {
+		expansion_type.set_expantion_type(ExpansionMode::kResources);
+	} else {
+		// now we must decide if we go after spots or economy boost
+		if (needs_boost_economy_score >= 3) {
+			expansion_type.set_expantion_type(ExpansionMode::kEconomy);
+		} else if (needs_boost_economy_score >= -2) {
+			expansion_type.set_expantion_type(ExpansionMode::kBoth);
+		} else {
+			expansion_type.set_expantion_type(ExpansionMode::kSpace);
+		}
+	}
+
+	const bool increase_least_score_limit =
+	   (increase_score_limit_score > management_data.get_military_number_at(45) / 5);
+
+	// resetting highest_nonmil_prio_ so it can be recalculated anew
+	highest_nonmil_prio_ = 0;
+
+	if (increase_least_score_limit) {
+		if (persistent_data->least_military_score <
+		    persistent_data
+		       ->ai_personality_mil_upper_limit) {  // No sense in letting it grow too high
+			persistent_data->least_military_score += 20;
+			if (persistent_data->least_military_score > persistent_data->target_military_score) {
+				persistent_data->target_military_score = persistent_data->least_military_score;
+			}
+			if (persistent_data->target_military_score >
+			    persistent_data->ai_personality_mil_upper_limit) {
+				persistent_data->ai_personality_mil_upper_limit =
+				   persistent_data->target_military_score;
+			}
+		}
+	} else {
+
+		uint16_t divider = 1;  // this is to slow down decrementing the least military score
+		switch (expansion_type.get_expansion_type()) {
+		case ExpansionMode::kEconomy:
+			divider = 3;
+			break;
+		case ExpansionMode::kBoth:
+			divider = 2;
+			break;
+		default:
+			divider = 1;
+		}
+
+		// least_military_score is decreased, but depending on the size of territory
+		switch (static_cast<uint32_t>(log10(buildable_fields.size()))) {
+		case 0:
+			persistent_data->least_military_score -= 10 / divider;
+			break;
+		case 1:
+			persistent_data->least_military_score -= 8 / divider;
+			break;
+		case 2:
+			persistent_data->least_military_score -= 5 / divider;
+			break;
+		case 3:
+			persistent_data->least_military_score -= 3 / divider;
+			break;
+		default:
+			persistent_data->least_military_score -= 2 / divider;
+		}
+		if (persistent_data->least_military_score < 0) {
+			persistent_data->least_military_score = 0;
+		}
+	}
+
+	assert(persistent_data->least_military_score <= persistent_data->target_military_score);
+	assert(persistent_data->target_military_score <=
+	       persistent_data->ai_personality_mil_upper_limit);
+	persistent_data->target_military_score = 9 * persistent_data->target_military_score / 10;
+	if (persistent_data->target_military_score < persistent_data->least_military_score) {
+		persistent_data->target_military_score = persistent_data->least_military_score;
+	}
+	assert(persistent_data->target_military_score >= persistent_data->least_military_score);
+}
+
+void DefaultAI::set_rangers_policy(const Time& gametime) {
+	// We must calculate wood policy for each type of rangers
+	for (BuildingObserver& bo : rangers_) {
+		// stocked level of supported wares (only lowest counts) is to be in some proportion to
+		// productionsites and constructionsites (this proportion is bit artifical, or we can say
+		// it is proportion to the size of economy). Plus some positive 'margin'.
+		const int32_t stocked_wood_margin = get_stocklevel(bo, gametime) -
+		                                    productionsites.size() * 2 - numof_psites_in_constr +
+		                                    management_data.get_military_number_at(87) / 5;
+		if (gametime < Time(15 * 60 * 1000)) {  // NOLINT
+			wood_policy_[bo.id] = WoodPolicy::kAllowRangers;
+		} else if (stocked_wood_margin > 80) {
+			wood_policy_[bo.id] = WoodPolicy::kDismantleRangers;
+		} else if (stocked_wood_margin > 25) {
+			wood_policy_[bo.id] = WoodPolicy::kStopRangers;
+		} else {
+			wood_policy_[bo.id] = WoodPolicy::kAllowRangers;
+		}
+		verb_log_dbg_time(gametime,
+		                  "Name: %-30s id:%d stock: %d actual policy: %hhu policies(allow, stop, "
+		                  "dismantle): %hhu, %hhu, %hhu \n",
+		                  bo.name, bo.id, stocked_wood_margin,
+		                  static_cast<uint8_t>(wood_policy_.at(bo.id)),
+		                  static_cast<uint8_t>(WoodPolicy::kAllowRangers),
+		                  static_cast<uint8_t>(WoodPolicy::kStopRangers),
+		                  static_cast<uint8_t>(WoodPolicy::kDismantleRangers));
+	}
+}
+
+void DefaultAI::check_critical_material_of_ms() {
+	// Testing big military buildings, whether critical construction
+	// material is available (at least in amount of
+	// 2/3 of default target amount). Setting build_material_shortage accordingly
+	for (BuildingObserver& bo : buildings_) {
+		if (!bo.buildable(*player_)) {
+			continue;
+		}
+
+		// not doing this for non-military buildins
+		if (bo.type != BuildingObserver::Type::kMilitarysite &&
+		    bo.type != BuildingObserver::Type::kTrainingsite &&
+		    bo.type != BuildingObserver::Type::kProductionsite) {
+			continue;
+		}
+
+		// and neither for small military buildings
+		if (bo.type == BuildingObserver::Type::kMilitarysite &&
+		    bo.desc->get_size() == Widelands::BaseImmovable::SMALL) {
+			continue;
+		}
+
+		bo.build_material_shortage = false;
+
+		// checking we have enough critical material on stock
+		for (uint32_t m = 0; m < bo.critical_building_material.size(); ++m) {
+			Widelands::DescriptionIndex wt(static_cast<size_t>(bo.critical_building_material.at(m)));
+			uint32_t treshold = 7;
+			// generally trainingsites are more important
+			if (bo.type == BuildingObserver::Type::kTrainingsite) {
+				treshold = 4;
+			}
+
+			if (bo.type == BuildingObserver::Type::kProductionsite) {
+				treshold = 2;
+			}
+
+			if (calculate_stocklevel(wt) <= treshold) {
+				bo.build_material_shortage = true;
+				break;
+			}
+		}
+	}
+}
+
+void DefaultAI::pre_calculating_needness_of_buildings(const Time& gametime) {
+	// Calculating actual neededness for every building type
+	for (BuildingObserver& bo : buildings_) {
+		// we check if a previously not buildable Building of the basic economy is buildable again
+		// If so and we don't have basic economy achieved we add it to basic buildings list
+		// This should only happen in scenarios via scripting
+		if (!basic_economy_established && bo.basic_amount > bo.total_count() &&
+		    bo.buildable(*player_)) {
+			persistent_data->remaining_basic_buildings.emplace(bo.id, bo.basic_amount);
+		}
+		if (!bo.buildable(*player_)) {
+			bo.new_building = BuildingNecessity::kNotNeeded;
+			// This line removes buildings from basic economy if they are not allowed for the player
+			// this should only happen by scripting.
+			if (bo.basic_amount != 0u) {
+				persistent_data->remaining_basic_buildings.erase(bo.id);
+			}
+		} else if (bo.type == BuildingObserver::Type::kProductionsite ||
+		           bo.type == BuildingObserver::Type::kMine) {
+
+			bo.new_building = check_building_necessity(bo, PerfEvaluation::kForConstruction, gametime);
+
+			if (bo.is(BuildingAttribute::kShipyard)) {
+				assert(bo.new_building == BuildingNecessity::kAllowed ||
+				       bo.new_building == BuildingNecessity::kNeeded ||
+				       bo.new_building == BuildingNecessity::kForbidden);
+			}
+
+			if (bo.new_building == BuildingNecessity::kAllowed) {
+				bo.new_building_overdue = 0;
+			}
+
+			// Now verifying that all 'buildable' buildings has positive max_needed_preciousness
+			// if they have outputs, all other must have zero max_needed_preciousness
+
+			if (bo.new_building == BuildingNecessity::kForbidden) {
+				bo.max_needed_preciousness = 0;
+			} else if ((bo.new_building == BuildingNecessity::kNeeded ||
+			            bo.new_building == BuildingNecessity::kForced ||
+			            bo.new_building == BuildingNecessity::kAllowed ||
+			            bo.new_building == BuildingNecessity::kNeededPending) &&
+			           (!bo.ware_outputs.empty() ||
+			            bo.initial_preciousness >
+			               0)) {  // bo.initial_preciousness signals that we have a worker output
+				bo.max_needed_preciousness =
+				   std::max(bo.max_needed_preciousness, bo.initial_preciousness);
+				bo.max_preciousness = std::max(bo.max_preciousness, bo.initial_preciousness);
+
+				if (bo.max_needed_preciousness <= 0) {
+					throw wexception("AI: Max preciousness must not be <= 0 for building: %s",
+					                 bo.desc->name().c_str());
+				}
+			} else {
+				// For other situations we make sure max_needed_preciousness is zero
+				assert(bo.max_needed_preciousness == 0);
+			}
+
+			// Positive max_needed_preciousness says a building type is needed
+			// here we increase or reset the counter
+			// The counter is added to score when considering new building
+			if (bo.max_needed_preciousness > 0) {
+				++bo.new_building_overdue;
+			} else {
+				bo.new_building_overdue = 0;
+			}
+
+			// Here we consider a time how long a building needed
+			// We calculate primary_priority used later in construct_building(),
+			// it is basically max_needed_preciousness_ plus some 'bonus' for due time
+			// Following scenarios are possible:
+			// a) building is needed or forced: primary_priority grows with time
+			// b) building is allowed: primary_priority = max_needed_preciousness (no time
+			// consideration)
+			// c) all other cases: primary_priority = 0;
+			if (bo.max_needed_preciousness > 0) {
+				if (bo.new_building == BuildingNecessity::kAllowed) {
+					bo.primary_priority += bo.max_needed_preciousness;
+				} else {
+					bo.primary_priority += bo.primary_priority * bo.new_building_overdue *
+					                       std::abs(management_data.get_military_number_at(120)) / 25;
+					bo.primary_priority += bo.max_needed_preciousness +
+					                       bo.max_needed_preciousness * bo.new_building_overdue *
+					                          std::abs(management_data.get_military_number_at(70)) /
+					                          100 +
+					                       bo.new_building_overdue *
+					                          std::abs(management_data.get_military_number_at(71)) / 10;
+					if (bo.new_building == BuildingNecessity::kForced) {
+						bo.primary_priority += bo.new_building_overdue *
+						                       std::abs(management_data.get_military_number_at(119)) / 25;
+					}
+				}
+			} else {
+				bo.primary_priority = 0;
+			}
+
+		} else if (bo.type == BuildingObserver::Type::kMilitarysite) {
+			bo.new_building = check_building_necessity(bo, gametime);
+		} else if (bo.type == BuildingObserver::Type::kTrainingsite ||
+		           bo.type == BuildingObserver::Type::kMarket) {
+			bo.new_building = check_building_necessity(bo, PerfEvaluation::kForConstruction, gametime);
+		} else if (bo.type == BuildingObserver::Type::kWarehouse) {
+			bo.new_building = check_warehouse_necessity(bo, gametime);
+		} else if (bo.aimode_limit_status() != AiModeBuildings::kAnotherAllowed) {
+			bo.new_building = BuildingNecessity::kNotNeeded;
+		} else {
+			bo.new_building = BuildingNecessity::kAllowed;
+			bo.primary_priority = 0;
+		}
+
+		const bool log_needed = (bo.new_building == BuildingNecessity::kAllowed ||
+		                         bo.new_building == BuildingNecessity::kForced ||
+		                         bo.new_building == BuildingNecessity::kNeeded);
+		if (ai_training_mode_ && bo.type == BuildingObserver::Type::kProductionsite &&
+		    (gametime.get() % 20 == 0 || log_needed)) {
+			log_dbg_time(
+			   gametime,
+			   "AI %2d: %-35s(%2u now) %-11s: max prec: %2d/%2d, primary priority: %4d, overdue: "
+			   "%3u\n",
+			   player_number(), bo.name, bo.total_count(), (log_needed) ? "needed" : "not needed",
+			   bo.max_needed_preciousness, bo.max_preciousness, bo.primary_priority,
+			   bo.new_building_overdue);
+		}
+	}
+}
+
 }  // namespace AI

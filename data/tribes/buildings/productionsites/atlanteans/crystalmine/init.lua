@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_crystalmine",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Crystal Mine"),
@@ -22,14 +22,14 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
       empty = {
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
    },
 
@@ -50,8 +50,9 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 145 + 126 + 116 = 387 sec
             "call=mine_granite",
             "call=mine_quartz",
             "call=mine_diamond",
@@ -59,11 +60,12 @@ descriptions:new_productionsite_type {
       },
       mine_granite = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining granite because ...
-         descname = _"mining granite",
+         descname = _("mining granite"),
          actions = {
+            -- time: 38.4 + 5 * (15 + 3.6) + 1 * (10 + 3.6) = 145 sec
             "return=skipped unless economy needs granite",
             "consume=smoked_fish,smoked_meat:2 atlanteans_bread:2",
-            "sleep=duration:40s",
+            "sleep=duration:38s400ms",
             "call=a_mine_produce_granite",
             "call=a_mine_produce_granite",
             "call=a_mine_produce_granite",
@@ -74,11 +76,12 @@ descriptions:new_productionsite_type {
       },
       mine_quartz = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining quartz because ...
-         descname = _"mining quartz",
+         descname = _("mining quartz"),
          actions = {
+            -- time: 29.4 + 3 * (10 + 3.6) + 3 * (15 + 3.6) = 126 sec
             "return=skipped unless economy needs quartz",
             "consume=smoked_fish,smoked_meat:2 atlanteans_bread:2",
-            "sleep=duration:30s",
+            "sleep=duration:29s400ms",
             "call=a_mine_produce_quartz",
             "call=a_mine_produce_granite",
             "call=a_mine_produce_granite",
@@ -89,18 +92,19 @@ descriptions:new_productionsite_type {
       },
       mine_diamond = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining diamonds because ...
-         descname = _"mining diamonds",
+         descname = _("mining diamonds"),
          actions = {
+            -- time: 40.2 + 2 * (25 + 3.6) + 1 * (15 + 3.6) = 116 sec
             "return=skipped unless economy needs diamond",
             "consume=smoked_fish,smoked_meat:2 atlanteans_bread:2",
-            "sleep=duration:40s",
+            "sleep=duration:40s200ms",
             "call=a_mine_produce_diamond",
             "call=a_mine_produce_granite",
             "call=a_mine_produce_diamond",
          }
       },
       a_mine_produce_granite = {
-         descname = _"mining granite",
+         descname = _("mining granite"),
          actions = {
             "animate=working duration:15s",
             "mine=resource_stones radius:4 yield:100% when_empty:5%",
@@ -108,7 +112,7 @@ descriptions:new_productionsite_type {
          }
       },
       a_mine_produce_quartz = {
-         descname = _"mining quartz",
+         descname = _("mining quartz"),
          actions = {
             "animate=working duration:10s",
             "mine=resource_stones radius:4 yield:100% when_empty:5%",
@@ -116,7 +120,7 @@ descriptions:new_productionsite_type {
          }
       },
       a_mine_produce_diamond = {
-         descname = _"mining diamonds",
+         descname = _("mining diamonds"),
          actions = {
             "animate=working duration:25s",
             "mine=resource_stones radius:4 yield:100% when_empty:5%",
@@ -150,8 +154,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Crystals",
-      heading = _"Main Crystal Vein Exhausted",
+      title = _("No Crystals"),
+      heading = _("Main Crystal Vein Exhausted"),
       message =
          pgettext("atlanteans_building", "This crystal mine’s main vein is exhausted. Expect strongly diminished returns on investment. You should consider dismantling or destroying it."),
    },

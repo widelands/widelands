@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -26,8 +25,10 @@
 #include "base/macros.h"
 #include "base/wexception.h"
 #include "economy/economy.h"
+#include "economy/ferry_fleet.h"
 #include "economy/input_queue.h"
 #include "economy/request.h"
+#include "economy/ship_fleet.h"
 #include "economy/ware_instance.h"
 #include "economy/wares_queue.h"
 #include "economy/workers_queue.h"
@@ -36,7 +37,9 @@
 #include "logic/game.h"
 #include "logic/game_data_error.h"
 #include "logic/map.h"
+#include "logic/map_objects/checkstep.h"
 #include "logic/map_objects/descriptions.h"
+#include "logic/map_objects/findnode.h"
 #include "logic/map_objects/tribes/carrier.h"
 #include "logic/map_objects/tribes/soldier.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
@@ -68,7 +71,7 @@ void parse_working_positions(const Descriptions& descriptions,
 			if (!descriptions.worker_exists(woi)) {
 				throw GameDataError("not a worker");
 			}
-			working_positions->push_back(std::make_pair(woi, amount));
+			working_positions->emplace_back(woi, amount);
 		} catch (const WException& e) {
 			throw GameDataError("%s=\"%d\": %s", worker_name.c_str(), amount, e.what());
 		}
@@ -91,10 +94,12 @@ ProductionSite BUILDING
 ProductionSiteDescr::ProductionSiteDescr(const std::string& init_descname,
                                          MapObjectType init_type,
                                          const LuaTable& table,
+                                         const std::vector<std::string>& attribs,
                                          Descriptions& descriptions)
-   : BuildingDescr(init_descname, init_type, table, descriptions),
+   : BuildingDescr(init_descname, init_type, table, attribs, descriptions),
      ware_demand_checks_(new std::set<DescriptionIndex>()),
      worker_demand_checks_(new std::set<DescriptionIndex>()),
+     is_infinite_production_useful_(false),
      out_of_resource_productivity_threshold_(100) {
 
 	std::unique_ptr<LuaTable> items_table;
@@ -139,7 +144,7 @@ ProductionSiteDescr::ProductionSiteDescr(const std::string& init_descname,
 							   "ware type '%s' was declared multiple times", ware_or_worker_name.c_str());
 						}
 					}
-					input_wares_.push_back(WareAmount(wareworker.second, amount));
+					input_wares_.emplace_back(wareworker.second, amount);
 				} break;
 				case WareWorker::wwWORKER: {
 					for (const auto& temp_inputs : input_workers()) {
@@ -148,8 +153,10 @@ ProductionSiteDescr::ProductionSiteDescr(const std::string& init_descname,
 							                    ware_or_worker_name.c_str());
 						}
 					}
-					input_workers_.push_back(WareAmount(wareworker.second, amount));
+					input_workers_.emplace_back(wareworker.second, amount);
 				} break;
+				default:
+					NEVER_HERE();
 				}
 			} catch (const std::exception& e) {
 				throw GameDataError(
@@ -165,7 +172,7 @@ ProductionSiteDescr::ProductionSiteDescr(const std::string& init_descname,
 	items_table = table.get_table("programs");
 	for (std::string program_name : items_table->keys<std::string>()) {
 		program_name = to_lower(program_name);
-		if (programs_.count(program_name)) {
+		if (programs_.count(program_name) != 0u) {
 			throw GameDataError("Program '%s' has already been declared for productionsite '%s'",
 			                    program_name.c_str(), name().c_str());
 		}
@@ -209,8 +216,10 @@ ProductionSiteDescr::ProductionSiteDescr(const std::string& init_descname,
 
 ProductionSiteDescr::ProductionSiteDescr(const std::string& init_descname,
                                          const LuaTable& table,
+                                         const std::vector<std::string>& attribs,
                                          Descriptions& descriptions)
-   : ProductionSiteDescr(init_descname, MapObjectType::PRODUCTIONSITE, table, descriptions) {
+   : ProductionSiteDescr(
+        init_descname, MapObjectType::PRODUCTIONSITE, table, attribs, descriptions) {
 }
 
 /**
@@ -285,19 +294,19 @@ IMPLEMENTATION
 */
 
 ProductionSite::ProductionSite(const ProductionSiteDescr& ps_descr)
-   : Building(ps_descr),
-     working_positions_(ps_descr.nr_working_positions()),
-     fetchfromflag_(0),
-     program_timer_(false),
-     program_time_(0),
-     post_timer_(50),
-     last_stat_percent_(0),
-     actual_percent_(0),
-     last_program_end_time(0),
-     is_stopped_(false),
-     default_anim_("idle"),
-     main_worker_(-1) {
+   : Building(ps_descr), working_positions_(ps_descr.nr_working_positions()) {
 	format_statistics_string();
+
+	if (descr().has_ship_fleet_check() || descr().has_ferry_fleet_check()) {
+		field_terrain_changed_subscriber_ = Notifications::subscribe<NoteFieldTerrainChanged>(
+		   [this](const NoteFieldTerrainChanged& note) {
+			   if (note.action == NoteFieldTerrainChanged::Change::kTerrain &&
+			       owner().egbase().map().calc_distance(note.fc, get_position()) <=
+			          descr().workarea_info().rbegin()->first + 1) {
+				   init_yard_interfaces(get_owner()->egbase());
+			   }
+		   });
+	}
 }
 
 void ProductionSite::load_finish(EditorGameBase& egbase) {
@@ -305,31 +314,75 @@ void ProductionSite::load_finish(EditorGameBase& egbase) {
 	format_statistics_string();
 }
 
+void ProductionSite::postload(EditorGameBase& egbase) {
+	Building::postload(egbase);
+
+	// TODO(Nordfriese): This is only needed for v1.1 savegame compatibility
+	if ((descr().has_ship_fleet_check() && ship_fleet_interfaces_.empty()) ||
+	    (descr().has_ferry_fleet_check() && ferry_fleet_interfaces_.empty())) {
+		init_yard_interfaces(egbase);
+	}
+}
+
 /**
  * Display whether we're occupied.
  */
 void ProductionSite::update_statistics_string(std::string* s) {
+	uint32_t nr_xp_requests = 0;
 	uint32_t nr_requests = 0;
 	uint32_t nr_coming = 0;
+
+	auto worker_descr_it = descr().working_positions().begin();
+	uint32_t worker_descr_it_counter = worker_descr_it->second;
+
 	for (uint32_t i = 0; i < descr().nr_working_positions(); ++i) {
 		const Widelands::Request* request = working_positions_.at(i).worker_request;
 		// Check whether a request is being fulfilled or not
-		if (request) {
+		bool vacant = false;
+		if (request != nullptr) {
 			if (request->is_open()) {
-				++nr_requests;
+				vacant = true;
 			} else {
 				++nr_coming;
 			}
 		} else if (working_positions_.at(i).worker == nullptr) {
 			// We might have no request, but no worker either
-			++nr_requests;
+			vacant = true;
 		}
+
+		if (vacant) {
+			// Check if this worker can be built directly
+			const WorkerDescr& d =
+			   *owner().egbase().descriptions().get_worker_descr(worker_descr_it->first);
+			if (d.is_buildable() || d.has_demand_check()) {
+				++nr_requests;
+			} else {
+				++nr_xp_requests;
+			}
+		}
+
+		--worker_descr_it_counter;
+		if (worker_descr_it_counter == 0) {
+			++worker_descr_it;
+			if (worker_descr_it != descr().working_positions().end()) {
+				worker_descr_it_counter = worker_descr_it->second;
+			}
+		}
+	}
+
+	if (nr_xp_requests > 0) {
+		*s = StyleManager::color_tag(
+		   (nr_xp_requests == 1 ?
+		       owner().tribe().get_productionsite_experienced_worker_missing_string() :
+		       owner().tribe().get_productionsite_experienced_workers_missing_string()),
+		   g_style_manager->building_statistics_style().low_color());
+		return;
 	}
 
 	if (nr_requests > 0) {
 		*s = StyleManager::color_tag(
 		   (nr_requests == 1 ? owner().tribe().get_productionsite_worker_missing_string() :
-                             owner().tribe().get_productionsite_workers_missing_string()),
+		                       owner().tribe().get_productionsite_workers_missing_string()),
 		   g_style_manager->building_statistics_style().low_color());
 		return;
 	}
@@ -337,7 +390,7 @@ void ProductionSite::update_statistics_string(std::string* s) {
 	if (nr_coming > 0) {
 		*s = StyleManager::color_tag(
 		   (nr_coming == 1 ? owner().tribe().get_productionsite_worker_coming_string() :
-                           owner().tribe().get_productionsite_workers_coming_string()),
+		                     owner().tribe().get_productionsite_workers_coming_string()),
 		   g_style_manager->building_statistics_style().medium_color());
 		return;
 	}
@@ -359,7 +412,7 @@ bool ProductionSite::has_workers(DescriptionIndex targetSite, Game& game) {
 	// bld holds the description of the building we want to have
 	if (upcast(ProductionSiteDescr const, bld, owner().tribe().get_building_descr(targetSite))) {
 
-		if (bld->nr_working_positions()) {
+		if (bld->nr_working_positions() != 0u) {
 
 			// Iterating over workers positions in target building
 			for (const auto& wp : bld->working_positions()) {
@@ -375,7 +428,7 @@ bool ProductionSite::has_workers(DescriptionIndex targetSite, Game& game) {
 				bool worker_available = false;
 				for (unsigned int i = 0; i < descr().nr_working_positions(); ++i) {
 					const Worker* cw = working_positions()->at(i).worker.get(game);
-					if (cw) {
+					if (cw != nullptr) {
 						DescriptionIndex current_worker = cw->descr().worker_index();
 						if (owner().tribe().get_worker_descr(current_worker)->can_act_as(needed_worker)) {
 							worker_available = true;  // We found a worker for the position
@@ -393,13 +446,14 @@ bool ProductionSite::has_workers(DescriptionIndex targetSite, Game& game) {
 			return true;
 		}
 		throw wexception("Building, index: %d, needs no workers!\n", targetSite);
-	} else {
-		throw wexception("No such building, index: %d\n", targetSite);
 	}
+	throw wexception("No such building, index: %d\n", targetSite);
 }
 
-InputQueue&
-ProductionSite::inputqueue(DescriptionIndex const wi, WareWorker const type, const Request*) {
+InputQueue& ProductionSite::inputqueue(DescriptionIndex const wi,
+                                       WareWorker const type,
+                                       const Request* /* req */,
+                                       uint32_t /* disambiguator_id */) {
 	for (InputQueue* ip_queue : input_queues_) {
 		if (ip_queue->get_index() == wi && ip_queue->get_type() == type) {
 			return *ip_queue;
@@ -412,8 +466,8 @@ ProductionSite::inputqueue(DescriptionIndex const wi, WareWorker const type, con
 	throw wexception("%s (%u) has no InputQueue for %s %u: %s", descr().name().c_str(), serial(),
 	                 type == WareWorker::wwWARE ? "ware" : "worker", wi,
 	                 type == WareWorker::wwWARE ?
-                       owner().tribe().get_ware_descr(wi)->name().c_str() :
-                       owner().tribe().get_worker_descr(wi)->name().c_str());
+	                    owner().tribe().get_ware_descr(wi)->name().c_str() :
+	                    owner().tribe().get_worker_descr(wi)->name().c_str());
 }
 
 /**
@@ -424,13 +478,13 @@ void ProductionSite::format_statistics_string() {
 	// as a string and persists them into a string for reuse when the class is
 	// asked for the statistics string. However this string should only then be constructed.
 
-	// bformat would treat uint8_t as char
+	// format would treat uint8_t as char
 	const unsigned int percent = std::min(get_actual_statistics() * 100 / 98, 100);
 	const std::string perc_str = StyleManager::color_tag(
-	   bformat(_("%i%%"), percent),
+	   format(_("%i%%"), percent),
 	   (percent < 33) ? g_style_manager->building_statistics_style().low_color() :
 	   (percent < 66) ? g_style_manager->building_statistics_style().medium_color() :
-                       g_style_manager->building_statistics_style().high_color());
+	                    g_style_manager->building_statistics_style().high_color());
 
 	if (0 < percent && percent < 100) {
 		RGBColor color = g_style_manager->building_statistics_style().high_color();
@@ -451,7 +505,7 @@ void ProductionSite::format_statistics_string() {
 
 		// TODO(GunChleoc): We might need to reverse the order here for RTL languages
 		statistics_string_on_changed_statistics_ =
-		   bformat("%s\u2009%s", perc_str, StyleManager::color_tag(trend, color));
+		   format("%s\u2009%s", perc_str, StyleManager::color_tag(trend, color));
 	} else {
 		statistics_string_on_changed_statistics_ = perc_str;
 	}
@@ -480,7 +534,7 @@ bool ProductionSite::init(EditorGameBase& egbase) {
 	auto wp = working_positions_.begin();
 	for (const auto& temp_wp : descr().working_positions()) {
 		DescriptionIndex const worker_index = temp_wp.first;
-		for (uint32_t j = temp_wp.second; j; --j, ++wp) {
+		for (uint32_t j = temp_wp.second; j != 0u; --j, ++wp) {
 			if (Worker* const worker = wp->worker.get(egbase)) {
 				worker->set_location(this);
 			} else {
@@ -488,6 +542,8 @@ bool ProductionSite::init(EditorGameBase& egbase) {
 			}
 		}
 	}
+
+	init_yard_interfaces(egbase);
 
 	if (upcast(Game, game, &egbase)) {
 		try_start_working(*game);
@@ -510,7 +566,7 @@ void ProductionSite::set_economy(Economy* const e, WareWorker type) {
 	}
 
 	Building::set_economy(e, type);
-	for (uint32_t i = descr().nr_working_positions(); i;) {
+	for (uint32_t i = descr().nr_working_positions(); i != 0u;) {
 		if (Request* const r = working_positions_.at(--i).worker_request) {
 			if (r->get_type() == type) {
 				r->set_economy(e);
@@ -518,7 +574,7 @@ void ProductionSite::set_economy(Economy* const e, WareWorker type) {
 		}
 	}
 
-	if (e) {
+	if (e != nullptr) {
 		for (InputQueue* ip_queue : input_queues_) {
 			if (ip_queue->get_type() == type) {
 				ip_queue->add_to_economy(*e);
@@ -531,7 +587,9 @@ void ProductionSite::set_economy(Economy* const e, WareWorker type) {
  * Cleanup after a production site is removed
  */
 void ProductionSite::cleanup(EditorGameBase& egbase) {
-	for (uint32_t i = descr().nr_working_positions(); i;) {
+	field_terrain_changed_subscriber_.reset();
+
+	for (uint32_t i = descr().nr_working_positions(); i != 0u;) {
 		--i;
 		delete working_positions_.at(i).worker_request;
 		working_positions_.at(i).worker_request = nullptr;
@@ -541,7 +599,7 @@ void ProductionSite::cleanup(EditorGameBase& egbase) {
 		working_positions_.at(i).worker = nullptr;
 
 		// Actually remove the worker
-		if (w) {
+		if (w != nullptr) {
 			w->set_location(nullptr);
 		}
 	}
@@ -553,6 +611,13 @@ void ProductionSite::cleanup(EditorGameBase& egbase) {
 	}
 	input_queues_.clear();
 
+	while (!ship_fleet_interfaces_.empty()) {
+		ship_fleet_interfaces_.front()->remove(egbase);
+	}
+	while (!ferry_fleet_interfaces_.empty()) {
+		ferry_fleet_interfaces_.front()->remove(egbase);
+	}
+
 	Building::cleanup(egbase);
 }
 
@@ -563,9 +628,9 @@ void ProductionSite::cleanup(EditorGameBase& egbase) {
  */
 bool ProductionSite::warp_worker(EditorGameBase& egbase, const WorkerDescr& wdes, int32_t slot) {
 	auto current = working_positions_.begin();
-	for (int i = descr().nr_working_positions(); i; i--, ++current) {
+	for (int i = descr().nr_working_positions(); i != 0; i--, ++current) {
 		if (slot < 0) {
-			if (current->worker.get(egbase)) {
+			if (current->worker.get(egbase) != nullptr) {
 				continue;
 			}
 			assert(current->worker_request);
@@ -610,7 +675,7 @@ std::pair<int32_t, int32_t> ProductionSite::find_worker(OPtr<Worker> w) {
 	int32_t wp_index = 0;
 	int32_t bom_index = 0;
 	for (auto temp_wp = bom.begin(); temp_wp != bom.end(); ++temp_wp, ++bom_index) {
-		for (uint32_t j = temp_wp->second; j; --j, ++wp, ++wp_index) {
+		for (uint32_t j = temp_wp->second; j != 0u; --j, ++wp, ++wp_index) {
 			if (wp->worker == w) {
 				return std::pair<int32_t, int32_t>(bom_index, wp_index);
 			}
@@ -741,7 +806,7 @@ void ProductionSite::request_worker_callback(
 			auto wp = psite.working_positions_.begin();
 			for (; pos < nwp; ++wp, ++pos) {
 				// Find a fitting slot
-				if (!wp->worker.get(game) && !worker_placed) {
+				if ((wp->worker.get(game) == nullptr) && !worker_placed) {
 					if (wp->worker_request->get_index() == idx) {
 						delete wp->worker_request;
 						*wp = WorkingPosition(nullptr, w);
@@ -823,12 +888,9 @@ void ProductionSite::set_next_program_override(Game& game,
 }
 
 bool ProductionSite::has_forced_state() const {
-	for (const State& s : stack_) {
-		if (s.flags & State::StateFlags::kStateFlagIgnoreStopped) {
-			return true;
-		}
-	}
-	return false;
+	return std::any_of(stack_.begin(), stack_.end(), [](const State& s) {
+		return (s.flags & State::StateFlags::kStateFlagIgnoreStopped) != 0;
+	});
 }
 
 void ProductionSite::find_and_start_next_program(Game& game) {
@@ -848,7 +910,7 @@ void ProductionSite::program_act(Game& game) {
 	// new productions cycle. Otherwise it can lead to consumption
 	// of input wares without producing anything
 	if (is_stopped_ && state.ip == 0 &&
-	    !(state.flags & State::StateFlags::kStateFlagIgnoreStopped)) {
+	    ((state.flags & State::StateFlags::kStateFlagIgnoreStopped) == 0u)) {
 		program_end(game, ProgramResult::kFailed);
 		program_timer_ = true;
 		program_time_ = schedule_act(game, Duration(20000));
@@ -874,7 +936,7 @@ bool ProductionSite::fetch_from_flag(Game& game) {
 void ProductionSite::log_general_info(const EditorGameBase& egbase) const {
 	Building::log_general_info(egbase);
 
-	molog(egbase.get_gametime(), "is_stopped: %u\n", is_stopped_);
+	molog(egbase.get_gametime(), "is_stopped: %s\n", is_stopped_ ? "true" : "false");
 	molog(egbase.get_gametime(), "main_worker: %i\n", main_worker_);
 }
 
@@ -885,13 +947,18 @@ void ProductionSite::set_stopped(bool const stopped) {
 	Notifications::publish(NoteBuilding(serial(), NoteBuilding::Action::kChanged));
 }
 
+void ProductionSite::set_infinite_production(const bool i) {
+	infinite_production_ = i;
+	Notifications::publish(NoteBuilding(serial(), NoteBuilding::Action::kChanged));
+}
+
 /**
  * \return True if this production site could theoretically start working (if
  * all workers are present)
  */
 bool ProductionSite::can_start_working() const {
-	for (uint32_t i = descr().nr_working_positions(); i;) {
-		if (working_positions_.at(--i).worker_request) {
+	for (uint32_t i = descr().nr_working_positions(); i != 0u;) {
+		if (working_positions_.at(--i).worker_request != nullptr) {
 			return false;
 		}
 	}
@@ -938,7 +1005,7 @@ bool ProductionSite::get_building_work(Game& game, Worker& worker, bool const su
 		return true;
 	}
 
-	if (fetchfromflag_) {
+	if (fetchfromflag_ != 0) {
 		--fetchfromflag_;
 		worker.start_task_fetchfromflag(game);
 		return true;
@@ -1012,7 +1079,7 @@ bool ProductionSite::get_building_work(Game& game, Worker& worker, bool const su
 
 	// Start program if we haven't already done so
 	State* state = get_state();
-	if (!state) {
+	if (state == nullptr) {
 		find_and_start_next_program(game);
 	} else if (state->ip < state->program->size()) {
 		const ProductionProgram::Action& action = (*state->program)[state->ip];
@@ -1050,7 +1117,7 @@ void ProductionSite::program_start(Game& game,
 	if (force) {
 		state.flags |= State::StateFlags::kStateFlagIgnoreStopped;
 	}
-	if (extra_data) {
+	if (extra_data != nullptr) {
 		state.flags |= State::StateFlags::kStateFlagHasExtraData;
 	}
 
@@ -1109,6 +1176,8 @@ void ProductionSite::program_end(Game& game, ProgramResult const result) {
 	case ProgramResult::kNone:
 		failed_skipped_programs_.erase(program_name);
 		break;
+	default:
+		NEVER_HERE();
 	}
 
 	program_timer_ = true;
@@ -1116,7 +1185,7 @@ void ProductionSite::program_end(Game& game, ProgramResult const result) {
 }
 
 void ProductionSite::train_workers(Game& game) {
-	for (uint32_t i = descr().nr_working_positions(); i;) {
+	for (uint32_t i = descr().nr_working_positions(); i != 0u;) {
 		working_positions_.at(--i).worker.get(game)->gain_experience(game);
 	}
 	Notifications::publish(NoteBuilding(serial(), NoteBuilding::Action::kWorkersChanged));
@@ -1156,12 +1225,100 @@ void ProductionSite::unnotify_player() {
 	set_production_result("");
 }
 
+void ProductionSite::init_yard_interfaces(EditorGameBase& egbase) {
+	const Map& map = egbase.map();
+	// This is the deduplicated "list" of unique fields from a coords search
+	static std::set<Widelands::Coords> processed_fields;
+
+	while (!ship_fleet_interfaces_.empty()) {
+		ship_fleet_interfaces_.front()->remove(egbase);
+	}
+	while (!ferry_fleet_interfaces_.empty()) {
+		ferry_fleet_interfaces_.front()->remove(egbase);
+	}
+
+	if (descr().has_ship_fleet_check()) {
+		std::vector<Coords> result;
+		// 10 is a custom value to make sure the "ocean" is at least 10 nodes big.
+		constexpr int kMinOceanSize = 10;
+		map.find_reachable_fields(
+		   egbase,
+		   Area<FCoords>(map.get_fcoords(get_position()), descr().workarea_info().rbegin()->first),
+		   &result, CheckStepDefault(MOVECAPS_WALK), FindNodeShore(kMinOceanSize));
+
+		processed_fields.clear();
+
+		for (const Coords& coords : result) {
+			if (processed_fields.insert(coords).second) {
+				ship_fleet_interfaces_.push_back(ShipFleetYardInterface::create(egbase, *this, coords));
+			}
+		}
+
+		if (ship_fleet_interfaces_.empty()) {
+			if (upcast(Game, game, &egbase)) {
+				send_message(*game, Message::Type::kEconomy, pgettext("building", "No Shore"),
+				             descr().icon_filename(), _("Shipyard Without Shore"),
+				             _("Your shipyard has not been built close enough to a shore. It will not "
+				               "be able to build ships."));
+			}
+		}
+	}
+
+	if (descr().has_ferry_fleet_check()) {
+		std::vector<Coords> result;
+		map.find_reachable_fields(
+		   egbase,
+		   Area<FCoords>(map.get_fcoords(get_position()), descr().workarea_info().rbegin()->first),
+		   &result, CheckStepDefault(MOVECAPS_WALK), FindNodeFerry(0));
+
+		processed_fields.clear();
+
+		for (const Coords& coords : result) {
+			if (processed_fields.insert(coords).second) {
+				ferry_fleet_interfaces_.push_back(
+				   FerryFleetYardInterface::create(egbase, *this, coords));
+			}
+		}
+
+		if (ferry_fleet_interfaces_.empty()) {
+			if (upcast(Game, game, &egbase)) {
+				send_message(*game, Message::Type::kEconomy, pgettext("building", "No Shore"),
+				             descr().icon_filename(), _("Ferry Yard Without Shore"),
+				             _("Your ferry yard has not been built close enough to a shore. It will "
+				               "not be able to build ferries."));
+			}
+		}
+	}
+}
+
+void ProductionSite::remove_fleet_interface(EditorGameBase& /*egbase*/,
+                                            const ShipFleetYardInterface* interface) {
+	auto it = std::find(ship_fleet_interfaces_.begin(), ship_fleet_interfaces_.end(), interface);
+	if (it == ship_fleet_interfaces_.end()) {
+		throw wexception("Attempt to remove unknown ship fleet interface %u",
+		                 interface == nullptr ? 0 : interface->serial());
+	}
+	*it = ship_fleet_interfaces_.back();
+	ship_fleet_interfaces_.pop_back();
+}
+
+void ProductionSite::remove_fleet_interface(EditorGameBase& /*egbase*/,
+                                            const FerryFleetYardInterface* interface) {
+	auto it = std::find(ferry_fleet_interfaces_.begin(), ferry_fleet_interfaces_.end(), interface);
+	if (it == ferry_fleet_interfaces_.end()) {
+		throw wexception("Attempt to remove unknown ferry fleet interface %u",
+		                 interface == nullptr ? 0 : interface->serial());
+	}
+	*it = ferry_fleet_interfaces_.back();
+	ferry_fleet_interfaces_.pop_back();
+}
+
 std::unique_ptr<const BuildingSettings> ProductionSite::create_building_settings() const {
 	std::unique_ptr<ProductionsiteSettings> settings(
 	   new ProductionsiteSettings(descr(), owner().tribe()));
 	settings->stopped = is_stopped_;
 	for (auto& pair : settings->ware_queues) {
-		pair.second.priority = get_priority(wwWARE, pair.first);
+		pair.second.priority = get_priority(wwWARE, pair.first, 0);
 		for (const auto& queue : input_queues_) {
 			if (queue->get_type() == wwWARE && queue->get_index() == pair.first) {
 				pair.second.desired_fill = std::min(pair.second.max_fill, queue->get_max_fill());
@@ -1175,7 +1332,7 @@ std::unique_ptr<const BuildingSettings> ProductionSite::create_building_settings
 		}
 	}
 	for (auto& pair : settings->worker_queues) {
-		pair.second.priority = get_priority(wwWORKER, pair.first);
+		pair.second.priority = get_priority(wwWORKER, pair.first, 0);
 		for (const auto& queue : input_queues_) {
 			if (queue->get_type() == wwWORKER && queue->get_index() == pair.first) {
 				pair.second.desired_fill = std::min(pair.second.max_fill, queue->get_max_fill());
@@ -1215,7 +1372,8 @@ void ProductionSite::update_actual_statistics(Duration duration, const bool prod
 		duration = kStatsDurationCap;
 	}
 	const Duration past_duration = kStatsEntireDuration - duration;
-	actual_percent_ = (actual_percent_ * past_duration.get() + produced * duration.get() * 1000) /
+	actual_percent_ = (actual_percent_ * past_duration.get() +
+	                   static_cast<unsigned int>(produced) * duration.get() * 1000) /
 	                  kStatsEntireDuration.get();
 	assert(actual_percent_ <= 1000);  // be sure we do not go above 100%
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -26,30 +25,32 @@
 // system, this is easier to guarantee when they are all listed in
 // one place.
 enum class NoteId : uint32_t {
-	ChatMessage,
-	Immovable,
-	ConstructionsiteEnhanced,
-	FieldPossession,
-	FieldTerrainChanged,
-	ProductionSiteOutOfResources,
-	TrainingSiteSoldierTrained,
-	Ship,
 	Building,
+	ChatMessage,
+	Dropdown,
 	Economy,
 	EconomyProfile,
-	GraphicResolutionChanged,
-	NoteExpeditionCanceled,
-	Sound,
-	Dropdown,
+	ExpeditionCanceled,
+	FieldPossession,
+	FieldTerrainChanged,
 	GameSettings,
-	MapOptions,
+	GraphicResolutionChanged,
+	Hyperlink,
+	Immovable,
+	LoadingMessage,
 	MapObjectDescription,
 	MapObjectDescriptionTypeCheck,
-	LoadingMessage,
+	MapOptions,
+	PinnedNoteMoved,
+	PlayerDetailsEvent,
+	ProductionSiteOutOfResources,
+	QuicknavChangedEvent,
+	Ship,
+	Sound,
 	ThreadSafeFunction,
 	ThreadSafeFunctionHandled,
-	Panel,
-	PlayerDetailsEvent
+	TradeChanged,
+	TrainingSiteSoldierTrained,
 };
 
 #endif  // end of include guard: WL_NOTIFICATIONS_NOTE_IDS_H

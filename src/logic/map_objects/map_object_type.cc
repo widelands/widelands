@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -38,6 +37,14 @@ std::string to_string(const MapObjectType type) {
 		return "critter";
 	case MapObjectType::SHIP:
 		return "ship";
+	case MapObjectType::PINNED_NOTE:
+		return "pinned_note";
+	case MapObjectType::SHIP_FLEET_YARD_INTERFACE:
+		return "ship_fleet_yard_interface";
+	case MapObjectType::FERRY_FLEET_YARD_INTERFACE:
+		return "ferry_fleet_yard_interface";
+	case MapObjectType::NAVAL_INVASION_BASE:
+		return "naval_invasion_base";
 	case MapObjectType::WORKER:
 		return "worker";
 	case MapObjectType::CARRIER:
@@ -82,9 +89,8 @@ std::string to_string(const MapObjectType type) {
 		return "militarysite";
 	case MapObjectType::TRAININGSITE:
 		return "trainingsite";
-	case MapObjectType::MAPOBJECT:
+	default:
 		throw wexception("Unknown MapObjectType %d.", static_cast<int>(type));
 	}
-	NEVER_HERE();
 }
 }  // namespace Widelands

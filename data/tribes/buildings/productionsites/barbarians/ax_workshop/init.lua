@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_ax_workshop",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Ax Workshop"),
@@ -66,8 +66,10 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- "return=skipped" causes 10 sec delay
+            -- time total: 3 * 58 + 10 = 184 sec
             "call=produce_ax",
             "call=produce_ax_sharp",
             "call=produce_ax_broad",
@@ -76,12 +78,12 @@ descriptions:new_productionsite_type {
       },
       produce_ax = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging an ax because ...
-         descname = _"forging an ax",
+         descname = _("forging an ax"),
          actions = {
-            -- time total: 57 + 3.6
+            -- time: 23.4 + 22 + 9 + 3.6 = 58 sec
             "return=skipped unless economy needs ax",
             "consume=coal iron",
-            "sleep=duration:26s",
+            "sleep=duration:23s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:22s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -91,12 +93,12 @@ descriptions:new_productionsite_type {
       },
       produce_ax_sharp = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a sharp ax because ...
-         descname = _"forging a sharp ax",
+         descname = _("forging a sharp ax"),
          actions = {
-            -- time total: 57 + 3.6
+            -- time: 23.4 + 22 + 9 + 3.6 = 58 sec
             "return=skipped unless economy needs ax_sharp",
             "consume=coal iron:2",
-            "sleep=duration:26s",
+            "sleep=duration:23s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:22s",
             "playsound=sound/smiths/sharpening priority:90%",
@@ -106,12 +108,12 @@ descriptions:new_productionsite_type {
       },
       produce_ax_broad = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a broad ax because ...
-         descname = _"forging a broad ax",
+         descname = _("forging a broad ax"),
          actions = {
-            -- time total: 57 + 3.6
+            -- time: 23.4 + 22 + 9 + 3.6 = 58 sec
             "return=skipped unless economy needs ax_broad",
             "consume=coal:2 iron:2",
-            "sleep=duration:26s",
+            "sleep=duration:23s400ms",
             "playsound=sound/smiths/smith priority:50% allow_multiple",
             "animate=working duration:22s",
             "playsound=sound/smiths/sharpening priority:90%",

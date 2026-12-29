@@ -142,6 +142,11 @@ function test_descr:test_immovable_probability_to_grow()
    assert_near(0.000037, alder:probability_to_grow(terrain), 0.000001)
 end
 
+function test_descr:test_immovable_descriptions()
+   local immovable_descrs = wl.Descriptions().immovable_descriptions
+   assert_true(#immovable_descrs > 10)
+   assert_equal(immovable_descrs[3].type_name, "immovable")
+end
 
 --  =======================================================
 --  ***************** BuildingDescription *****************
@@ -280,6 +285,24 @@ function test_descr:test_vision_range()
    assert_equal(2, egbase:get_building_description("constructionsite").vision_range)
    assert_equal(4+11, egbase:get_building_description("barbarians_fortress").vision_range)
    assert_equal(17, egbase:get_building_description("barbarians_tower").vision_range)
+end
+
+function test_descr:test_building_descriptions()
+   local building_descrs = wl.Descriptions().building_descriptions
+   assert_true(#building_descrs > 10)
+   if building_descrs[3].type_name == "productionsite" or
+      building_descrs[3].type_name == "militarysite" or
+      building_descrs[3].type_name == "trainingsite" or
+      building_descrs[3].type_name == "warehouse" or
+      building_descrs[3].type_name == "market" or
+      building_descrs[3].type_name == "constructionsite" or
+      building_descrs[3].type_name == "dismantlesite"
+   then -- any building with an implemented type
+      assert_true(true)
+   else
+       -- fail:
+       assert_equal(building_descrs[3].type_name, "productionsite or militarysite or ...")
+   end
 end
 
 --  =======================================================
@@ -526,34 +549,36 @@ end
 
 function test_descr:test_max_attack()
    assert_equal(nil, egbase:get_building_description("barbarians_battlearena").max_attack)
-   assert_equal(4, egbase:get_building_description("barbarians_trainingcamp").max_attack)
+   assert_equal(5, egbase:get_building_description("barbarians_trainingcamp").max_attack)
 end
 
 function test_descr:test_max_defense()
    assert_equal(nil, egbase:get_building_description("barbarians_battlearena").max_defense)
    assert_equal(nil, egbase:get_building_description("barbarians_trainingcamp").max_defense)
-   assert_equal(1, egbase:get_building_description("atlanteans_labyrinth").max_defense)
+   assert_equal(2, egbase:get_building_description("atlanteans_labyrinth").max_defense)
 end
 
 function test_descr:test_max_evade()
-   assert_equal(1, egbase:get_building_description("barbarians_battlearena").max_evade)
+   assert_equal(2, egbase:get_building_description("barbarians_battlearena").max_evade)
    assert_equal(nil, egbase:get_building_description("barbarians_trainingcamp").max_evade)
 end
 
 function test_descr:test_max_health()
    assert_equal(nil, egbase:get_building_description("barbarians_battlearena").max_health)
-   assert_equal(2, egbase:get_building_description("barbarians_trainingcamp").max_health)
+   assert_equal(3, egbase:get_building_description("barbarians_trainingcamp").max_health)
 end
 
 function test_descr:test_min_attack()
    assert_equal(nil, egbase:get_building_description("barbarians_battlearena").min_attack)
    assert_equal(0, egbase:get_building_description("barbarians_trainingcamp").min_attack)
+   assert_equal(3, egbase:get_building_description("frisians_training_arena").min_attack)
 end
 
 function test_descr:test_min_defense()
    assert_equal(nil, egbase:get_building_description("barbarians_battlearena").min_defense)
    assert_equal(nil, egbase:get_building_description("barbarians_trainingcamp").min_defense)
    assert_equal(0, egbase:get_building_description("atlanteans_labyrinth").min_defense)
+   assert_equal(1, egbase:get_building_description("frisians_training_arena").min_defense)
 end
 
 function test_descr:test_min_evade()
@@ -564,10 +589,18 @@ end
 function test_descr:test_min_health()
    assert_equal(nil, egbase:get_building_description("barbarians_battlearena").min_health)
    assert_equal(0, egbase:get_building_description("barbarians_trainingcamp").min_health)
+   assert_equal(1, egbase:get_building_description("frisians_training_arena").min_health)
 end
 
 function test_descr:test_type()
    assert_equal("trainingsite", egbase:get_building_description("barbarians_battlearena").descr.type_name)
+end
+
+function test_descr:test_trained_soldiers()
+   trained = egbase:get_building_description("barbarians_battlearena"):trained_soldiers("upgrade_soldier_evade_0")
+   assert_equal("Evade", trained[1])
+   assert_equal(0, trained[2])
+   assert_equal(1, trained[3])
 end
 
 

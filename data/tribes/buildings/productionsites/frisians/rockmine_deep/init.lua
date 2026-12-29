@@ -1,18 +1,17 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_rockmine_deep",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("frisians_building", "Deep Rock Mine"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "mine",
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {28, 74},
          frames = 10,
          columns = 5,
@@ -20,8 +19,6 @@ descriptions:new_productionsite_type {
          fps = 10
       },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {28, 74},
          frames = 10,
          columns = 5,
@@ -29,8 +26,6 @@ descriptions:new_productionsite_type {
          fps = 10
       },
       empty = {
-         directory = dirname,
-         basename = "empty",
          hotspot = {28, 74},
          frames = 10,
          columns = 5,
@@ -40,8 +35,6 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {28, 57}
       }
    },
@@ -60,12 +53,14 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining granite because ...
-         descname = _"mining granite",
+         descname = _("mining granite"),
          actions = {
+            -- "return=skipped" causes 10 sec delay
+            -- time total: 5 + 24.9 + 7 * (8.7 + 3.6) + 10 = 126 sec
             "sleep=duration:5s",
             "return=skipped unless economy needs granite",
             "consume=meal",
-            "sleep=duration:34s900ms",
+            "sleep=duration:24s900ms",
             "call=mine_produce",
             "call=mine_produce",
             "call=mine_produce",
@@ -77,7 +72,7 @@ descriptions:new_productionsite_type {
          }
       },
       mine_produce = {
-         descname = _"mining granite",
+         descname = _("mining granite"),
          actions = {
             "animate=working duration:8s700ms",
             "mine=resource_stones radius:3 yield:100% when_empty:10% experience_on_fail:5%",
@@ -95,8 +90,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Granite",
-      heading = _"Main Granite Vein Exhausted",
+      title = _("No Granite"),
+      heading = _("Main Granite Vein Exhausted"),
       message =
          pgettext("frisians_building", "This rock mine’s main vein is exhausted. Expect strongly diminished returns on investment. This mine can’t be enhanced any further, so you should consider dismantling or destroying it."),
    },

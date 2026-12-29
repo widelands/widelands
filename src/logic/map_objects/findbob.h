@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2011-2021 by the Widelands Development Team
+ * Copyright (C) 2011-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -24,6 +23,7 @@
 
 namespace Widelands {
 
+class Game;
 class Player;
 
 struct FindBobAttribute : public FindBob {
@@ -33,8 +33,7 @@ struct FindBobAttribute : public FindBob {
 	bool accept(Bob*) const override;
 
 	uint32_t attrib;
-	~FindBobAttribute() override {
-	}  // make gcc shut up
+	~FindBobAttribute() override = default;  // make gcc shut up
 };
 
 /**
@@ -47,6 +46,7 @@ struct FindBobEnemySoldier : public FindBob {
 
 	bool accept(Bob*) const override;
 
+private:
 	Player* player;
 };
 
@@ -56,6 +56,20 @@ struct FindBobShip : FindBob {
 
 struct FindBobCritter : FindBob {
 	bool accept(Bob* bob) const override;
+};
+
+/**
+ * Accept Bob when is a Soldier alive that is attacking the Player.
+ */
+struct FindBobSoldierAttackingPlayer : public FindBob {
+	FindBobSoldierAttackingPlayer(Game& g, Player& p) : player(p), game(g) {
+	}
+
+	[[nodiscard]] bool accept(Bob* bob) const override;
+
+private:
+	Player& player;
+	Game& game;
 };
 
 }  // namespace Widelands

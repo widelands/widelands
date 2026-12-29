@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "amazons_gardening_center",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Gardening Center"),
@@ -35,7 +35,6 @@ descriptions:new_productionsite_type {
    },
 
    aihints = {
-      --supports_production_of = { "balsa", "rubber", "ironwood" },
       prohibited_till = 460
    },
 
@@ -51,7 +50,7 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start enhancing the fertility of land because ...
-         descname = _"enhancing the fertility of land",
+         descname = _("enhancing the fertility of land"),
          actions = {
             "callworker=check",
             "consume=coal fish",
@@ -65,8 +64,11 @@ descriptions:new_productionsite_type {
       },
       terraform = {
          -- TRANSLATORS: Completed/Skipped/Did not start enhancing the fertility of land because ...
-         descname = _"enhancing the fertility of land",
+         descname = _("enhancing the fertility of land"),
          actions = {
+            -- time of worker: 11.2-36.4 sec
+            -- min. time: 11.2 + 8 = 19.2 sec
+            -- max. time: 36.4 + 8 = 44.4 sec
             "callworker=terraform",
             "sleep=duration:8s"
          }

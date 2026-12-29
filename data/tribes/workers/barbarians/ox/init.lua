@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_carrier_type {
+wl.Descriptions():new_carrier_type {
    name = "barbarians_ox",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext("barbarians_worker", "Ox"),
@@ -10,7 +10,7 @@ descriptions:new_carrier_type {
    icon = dirname .. "menu.png",
    vision_range = 2,
 
-   ware_hotspot = { -2, 13 },
+   ware_hotspot = { -2, 21 },
 
    spritesheets = {
       idle = {

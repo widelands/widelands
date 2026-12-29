@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -26,10 +25,12 @@
 
 #include "network/network.h"
 
-#define LAN_PROMOTION_PROTOCOL_VERSION 1
+constexpr uint8_t kLanPromotionProtocolVersion = 1;
 
-#define LAN_GAME_CLOSED 0
-#define LAN_GAME_OPEN 1
+enum {
+	kLanGameClosed = 0,
+	kLanGameOpen = 1,
+};
 
 struct NetGameInfo {
 	char magic[6];
@@ -124,22 +125,21 @@ private:
 	 * \param version Whether a IPv4 or IPv6 socket should be opened.
 	 * \param port The port to listen on.
 	 */
-	void
-	start_socket(boost::asio::ip::udp::socket* socket, boost::asio::ip::udp version, uint16_t port);
+	void start_socket(asio::ip::udp::socket* socket, asio::ip::udp version, uint16_t port);
 
 	/**
 	 * Closes the given socket.
 	 * Does nothing if the socket already has been closed.
 	 * \param socket The socket to close.
 	 */
-	void close_socket(boost::asio::ip::udp::socket* socket);
+	void close_socket(asio::ip::udp::socket* socket);
 
 	/// No idea what this does. I think it is only really used when asynchronous operations are done.
-	boost::asio::io_service io_service;
+	asio::io_context io_context;
 	/// The socket for IPv4.
-	boost::asio::ip::udp::socket socket_v4;
+	asio::ip::udp::socket socket_v4;
 	/// The socket for IPv6.
-	boost::asio::ip::udp::socket socket_v6;
+	asio::ip::udp::socket socket_v6;
 	/// The found broadcast addresses for IPv4.
 	/// No addresses for v6, there is only one fixed address.
 	std::set<std::string> broadcast_addresses_v4;
@@ -181,7 +181,8 @@ struct LanGameFinder : LanBase {
 private:
 	std::list<std::unique_ptr<NetOpenGame>> opengames;
 
-	void (*callback)(int32_t, const NetOpenGame* const, void*);
+	void (*callback)(int32_t, const NetOpenGame* const, void*)  // linebreak to make codecheck happy
+	   {nullptr};
 	void* userdata;
 };
 

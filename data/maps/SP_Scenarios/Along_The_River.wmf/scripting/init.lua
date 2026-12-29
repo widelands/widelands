@@ -13,6 +13,7 @@ include "scripting/richtext_scenarios.lua"
 include "scripting/table.lua"
 include "scripting/ui.lua"
 
+wl.Game().allow_diplomacy = false
 p1 = wl.Game().players[1]
 p2 = wl.Game().players[2]
 p3 = wl.Game().players[3]
@@ -207,7 +208,7 @@ function mission_thread()
       o_bring_shovels_1 = add_campaign_objective(obj_bring_shovels_1)
       while not wares_collected_at_field(warehouse, "shovel", 4) do sleep(2027) end
       push_textdomain("map_along_the_river.wmf")
-      send_to_inbox(p1, _"Shovels", li_image("tribes/buildings/warehouses/barbarians/warehouse/idle_1.png", _"Four shovels for removing the swamps have been collected at the warehouse."), { field = warehouse, popup = true, })
+      send_to_inbox(p1, _("Shovels"), li_image("tribes/buildings/warehouses/barbarians/warehouse/idle_1.png", _("Four shovels for removing the swamps have been collected at the warehouse.")), { field = warehouse, popup = true, })
       pop_textdomain()
       o_bring_shovels_1.done = true
       sleep(180000)
@@ -216,7 +217,7 @@ function mission_thread()
       o_bring_shovels_2 = add_campaign_objective(obj_bring_shovels_2)
       while not wares_collected_at_field(warehouse, "shovel", 4) do sleep(2027) end
       push_textdomain("map_along_the_river.wmf")
-      send_to_inbox(p1, _"Shovels", li_image("tribes/buildings/warehouses/barbarians/warehouse/idle_1.png", _"Four more shovels for removing the swamps have been collected at the warehouse."), { field = warehouse, popup = true, })
+      send_to_inbox(p1, _("Shovels"), li_image("tribes/buildings/warehouses/barbarians/warehouse/idle_1.png", _("Four more shovels for removing the swamps have been collected at the warehouse.")), { field = warehouse, popup = true, })
       pop_textdomain()
       remove_swamps(p1)
       sleep(198000)
@@ -237,7 +238,7 @@ function mission_thread()
       while not p3.defeated do sleep(2089) end
       if not p4.defeated then
          p4:allow_buildings("all")
-         p4:forbid_buildings{"barbarians_shipyard","barbarians_weaving_mill","barbarians_scouts_hut"}
+         p4:forbid_buildings{"barbarians_shipyard","barbarians_weaving_mill","barbarians_scouts_hut","barbarians_market"}
       end
    end)
 
@@ -379,7 +380,7 @@ function mission_thread()
             p3:place_building("barbarians_tower", map:get_field(116, 19), true, true)
          end
          p3:allow_buildings("all")
-         p3:forbid_buildings{"barbarians_shipyard","barbarians_weaving_mill","barbarians_scouts_hut"}
+         p3:forbid_buildings{"barbarians_shipyard","barbarians_weaving_mill","barbarians_scouts_hut","barbarians_market"}
          campaign_message_box(briefing_defeat_yellow)
          o_defeat_yellow = add_campaign_objective(obj_defeat_yellow)
          -- Show barriers on mountain to yellow.

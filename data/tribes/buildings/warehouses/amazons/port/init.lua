@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_warehouse_type {
+wl.Descriptions():new_warehouse_type {
    name = "amazons_port",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Port"),
@@ -12,7 +12,8 @@ descriptions:new_warehouse_type {
 
    buildcost = {
       balsa = 3,
-      granite = 3,
+      granite = 2,
+      quartz = 1,
       log = 4,
       rubber = 3,
       gold = 2,
@@ -39,6 +40,7 @@ descriptions:new_warehouse_type {
 
    conquers = 5,
    heal_per_second = 170,
+   max_garrison = 20,
 }
 
 pop_textdomain()

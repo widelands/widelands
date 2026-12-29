@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -21,6 +20,7 @@
 #define WL_GRAPHIC_IMAGE_H
 
 #include "base/macros.h"
+#include "base/rect.h"
 #include "graphic/gl/blit_data.h"
 
 /**
@@ -30,17 +30,20 @@
 class Image {
 public:
 	Image() = default;
-	virtual ~Image() {
-	}
+	virtual ~Image() = default;
 
 	// Dimensions of this Image in pixels.
-	virtual int width() const = 0;
-	virtual int height() const = 0;
+	[[nodiscard]] virtual int width() const = 0;
+	[[nodiscard]] virtual int height() const = 0;
+
+	[[nodiscard]] Recti rect() const {
+		return Recti(0, 0, width(), height());
+	}
 
 	// OpenGL texture and texture coordinates backing this Image. This can
-	// change at any time, so do not hold one to this value for more than one
+	// change at any time, so do not hold on to this value for more than one
 	// frame.
-	virtual const BlitData& blit_data() const = 0;
+	[[nodiscard]] virtual const BlitData& blit_data() const = 0;
 
 private:
 	DISALLOW_COPY_AND_ASSIGN(Image);

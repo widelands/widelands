@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,7 +33,7 @@ class Bob;
  */
 class MapObjectLoader {
 public:
-	bool is_object_known(uint32_t) const;
+	[[nodiscard]] bool is_object_known(uint32_t) const;
 
 	/// Registers the object as a new one.
 	///
@@ -63,13 +62,14 @@ public:
 
 	template <typename T> T& get(Serial const serial) {
 		ReverseMapObjectMap::iterator const it = objects_.find(serial);
-		if (it == objects_.end())
+		if (it == objects_.end()) {
 			throw GameDataError("not found");
-		else if (upcast(T, result, it->second))
+		}
+		if (upcast(T, result, it->second)) {
 			return *result;
-		else
-			throw GameDataError("is a %s, expected a %s",
-			                    to_string(it->second->descr().type()).c_str(), typeid(T).name());
+		}
+		throw GameDataError(
+		   "is a %s, expected a %s", to_string(it->second->descr().type()).c_str(), typeid(T).name());
 	}
 
 	int32_t get_nr_unloaded_objects();
@@ -93,6 +93,20 @@ private:
 	std::vector<MapObject*> schedule_destroy_;
 	std::vector<Bob*> schedule_act_;
 };
+
+// Returns the serial number of the object with the given "object_index" as
+// registered by the mol. If object_index is zero (because the object that was
+// saved to the file did no longer exist on saving) zero will be returned. That
+// means that get_object will always return nullptr and all upcasts will fail -
+// so the commands will never do anything when executed.
+template <typename T>
+inline Serial get_object_serial_or_zero(uint32_t object_index, MapObjectLoader& mol) {
+	if (!object_index) {
+		return 0;
+	}
+	return mol.get<T>(object_index).serial();
+}
+
 }  // namespace Widelands
 
 #endif  // end of include guard: WL_MAP_IO_MAP_OBJECT_LOADER_H

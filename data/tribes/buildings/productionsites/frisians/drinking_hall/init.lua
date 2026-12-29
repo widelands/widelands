@@ -1,18 +1,17 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_drinking_hall",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Drinking Hall"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {50, 82},
          frames = 10,
          columns = 5,
@@ -20,8 +19,6 @@ descriptions:new_productionsite_type {
          fps = 10
       },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {50, 82},
          frames = 10,
          columns = 5,
@@ -31,9 +28,7 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
-         hotspot = {50, 72}
+         hotspot = {50, 73}
       }
    },
 
@@ -56,20 +51,21 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 37 + 44 = 81 sec
             "call=produce_ration",
             "call=produce_meal",
          }
       },
       produce_ration = {
          -- TRANSLATORS: Completed/Skipped/Did not start preparing a ration because ...
-         descname = _"preparing a ration",
+         descname = _("preparing a ration"),
          actions = {
-            -- time total: 33
+            -- time: 5.4 + 18 + 10 + 3.6 = 37 sec
             "return=skipped unless economy needs ration",
             "consume=fruit,smoked_fish,smoked_meat",
-            "sleep=duration:5s",
+            "sleep=duration:5s400ms",
             "animate=working duration:18s",
             "sleep=duration:10s",
             "produce=ration"
@@ -77,12 +73,12 @@ descriptions:new_productionsite_type {
       },
       produce_meal = {
          -- TRANSLATORS: Completed/Skipped/Did not start preparing a meal because ...
-         descname = _"preparing a meal",
+         descname = _("preparing a meal"),
          actions = {
-            --time total: 40
+            -- time: 30.4 + 10 + 3.6 = 44 sec
             "return=skipped unless economy needs meal",
             "consume=beer honey_bread smoked_fish,smoked_meat",
-            "animate=working duration:30s",
+            "animate=working duration:30s400ms",
             "sleep=duration:10s",
             "produce=meal"
          }

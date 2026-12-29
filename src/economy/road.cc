@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,12 +12,13 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "economy/road.h"
+
+#include <cstddef>
 
 #include "base/log.h"
 #include "base/macros.h"
@@ -44,16 +45,10 @@ bool Road::is_road_descr(MapObjectDescr const* const descr) {
 	return descr == &g_road_descr;
 }
 
-Road::CarrierSlot::CarrierSlot()
-   : carrier(nullptr),
-     carrier_request(nullptr),
-     carrier_type_id(std::numeric_limits<uint8_t>::max()) {
-}
-
 /**
  * Most of the actual work is done in init.
  */
-Road::Road() : RoadBase(g_road_descr), busy_(false), wallet_(0), last_wallet_charge_(0) {
+Road::Road() : RoadBase(g_road_descr) {
 }
 
 /**
@@ -66,7 +61,7 @@ Road::~Road() {
 }
 
 bool Road::init(EditorGameBase& egbase) {
-	if (get_owner()) {  // Skip during loading
+	if (get_owner() != nullptr) {  // Skip during loading
 		const size_t nr_slots = owner().tribe().carriers().size();
 		for (size_t i = 0; i < nr_slots; ++i) {
 			carrier_slots_.emplace_back();
@@ -115,7 +110,7 @@ void Road::cleanup(EditorGameBase& egbase) {
 	RoadBase::cleanup(egbase);
 }
 
-void Road::link_into_flags(EditorGameBase& egbase, bool) {
+void Road::link_into_flags(EditorGameBase& egbase, bool /* loading */) {
 	RoadBase::link_into_flags(egbase);
 	Economy::check_merge(*flags_[FlagStart], *flags_[FlagEnd], wwWARE);
 	Economy::check_merge(*flags_[FlagStart], *flags_[FlagEnd], wwWORKER);
@@ -125,7 +120,7 @@ void Road::link_into_flags(EditorGameBase& egbase, bool) {
 				// This happens after a road split. Tell the carrier what's going on.
 				carrier->set_location(this);
 				carrier->update_task_road(*game);
-			} else if (!slot.carrier_request && (slot.carrier_type_id == 0 || busy_)) {
+			} else if ((slot.carrier_request == nullptr) && (slot.carrier_type_id == 0 || busy_)) {
 				// Normal carriers are requested at once, second carriers only for busy roads
 				request_carrier(slot);
 			}
@@ -144,7 +139,7 @@ void Road::set_economy(Economy* const e, WareWorker type) {
 	RoadBase::set_economy(e, type);
 	if (type == wwWORKER) {
 		for (CarrierSlot& slot : carrier_slots_) {
-			if (slot.carrier_request) {
+			if (slot.carrier_request != nullptr) {
 				slot.carrier_request->set_economy(e);
 			}
 		}
@@ -165,8 +160,11 @@ void Road::request_carrier(CarrierSlot& slot) {
 /**
  * The carrier has arrived successfully.
  */
-void Road::request_carrier_callback(
-   Game& game, Request& rq, DescriptionIndex, Worker* const w, PlayerImmovable& target) {
+void Road::request_carrier_callback(Game& game,
+                                    Request& rq,
+                                    DescriptionIndex /* index */,
+                                    Worker* const w,
+                                    PlayerImmovable& target) {
 	assert(w);
 
 	Road& road = dynamic_cast<Road&>(target);
@@ -305,7 +303,7 @@ void Road::postsplit(Game& game, Flag& flag) {
 		// end flag, he can be reassigned to the other road.
 		if (idx < 0) {
 			const MapObject* mo = map.get_immovable(w->get_position());
-			if (mo && mo->descr().type() >= Widelands::MapObjectType::BUILDING) {
+			if ((mo != nullptr) && mo->descr().type() >= Widelands::MapObjectType::BUILDING) {
 				Coords pos;
 				map.get_brn(w->get_position(), &pos);
 				if (pos == path.get_start()) {
@@ -327,7 +325,8 @@ void Road::postsplit(Game& game, Flag& flag) {
 				if (carrier == w) {
 					old_slot.carrier = nullptr;
 					for (CarrierSlot& new_slot : newroad.carrier_slots_) {
-						if (!new_slot.carrier.get(game) && !new_slot.carrier_request &&
+						if ((new_slot.carrier.get(game) == nullptr) &&
+						    (new_slot.carrier_request == nullptr) &&
 						    new_slot.carrier_type_id == old_slot.carrier_type_id) {
 							upcast(Carrier, new_carrier, w);
 							new_slot.carrier = new_carrier;
@@ -356,7 +355,7 @@ void Road::postsplit(Game& game, Flag& flag) {
 	//  _after_ the new road initializes, otherwise request routing might not
 	//  work correctly
 	for (CarrierSlot& slot : carrier_slots_) {
-		if (!slot.carrier.get(game) && !slot.carrier_request &&
+		if ((slot.carrier.get(game) == nullptr) && (slot.carrier_request == nullptr) &&
 		    (slot.carrier_type_id == 0 || busy_)) {
 			request_carrier(slot);
 		}
@@ -409,7 +408,8 @@ bool Road::is_bridge(const EditorGameBase& egbase, const FCoords& field, uint8_t
 		return false;
 	}
 
-	FCoords fr, fd;
+	FCoords fr;
+	FCoords fd;
 	switch (dir) {
 	case WALK_SW:
 		fd = field;
@@ -438,10 +438,10 @@ bool Road::is_bridge(const EditorGameBase& egbase, const FCoords& field, uint8_t
 	default:
 		NEVER_HERE();
 	}
-	return (egbase.descriptions().get_terrain_descr(fd.field->terrain_d())->get_is() &
-	        TerrainDescription::Is::kUnwalkable) &&
-	       (egbase.descriptions().get_terrain_descr(fr.field->terrain_r())->get_is() &
-	        TerrainDescription::Is::kUnwalkable);
+	return ((egbase.descriptions().get_terrain_descr(fd.field->terrain_d())->get_is() &
+	         TerrainDescription::Is::kUnwalkable) != 0) &&
+	       ((egbase.descriptions().get_terrain_descr(fr.field->terrain_r())->get_is() &
+	         TerrainDescription::Is::kUnwalkable) != 0);
 }
 
 /**
@@ -503,7 +503,7 @@ void Road::add_to_wallet(int32_t sum) {
  * Add carrying payment, and check for promotion.
  */
 void Road::pay_for_road(Game& game, uint8_t queue_length) {
-	wallet_ += 2 * (carriers_count() + 1) * (4 * queue_length + path_.get_nsteps());
+	wallet_ += 2UL * (carriers_count() + 1) * (4UL * queue_length + path_.get_nsteps());
 	charge_wallet(game);
 
 	if (!busy_ && wallet_ > 1.5 * kRoadAnimalPrice) {
@@ -514,7 +514,8 @@ void Road::pay_for_road(Game& game, uint8_t queue_length) {
 		flags_[1]->propagate_promoted_road(this);
 		mark_map(game);
 		for (CarrierSlot& slot : carrier_slots_) {
-			if (!slot.carrier.get(game) && !slot.carrier_request && slot.carrier_type_id > 0) {
+			if ((slot.carrier.get(game) == nullptr) && (slot.carrier_request == nullptr) &&
+			    slot.carrier_type_id > 0) {
 				request_carrier(slot);
 			}
 		}

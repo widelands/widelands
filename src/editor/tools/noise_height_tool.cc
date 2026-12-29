@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,32 +12,31 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "editor/tools/noise_height_tool.h"
 
 #include <cstdlib>
+#include <sstream>
 
-#include "editor/editorinteractive.h"
 #include "editor/tools/decrease_height_tool.h"
 #include "editor/tools/increase_height_tool.h"
 #include "editor/tools/set_height_tool.h"
 #include "logic/field.h"
 #include "logic/mapregion.h"
+#include "ui/editor/editorinteractive.h"
 
 /// Sets the heights to random values. Changes surrounding nodes if necessary.
 int32_t EditorNoiseHeightTool::handle_click_impl(const Widelands::NodeAndTriangle<>& center,
-                                                 EditorInteractive& eia,
                                                  EditorActionArgs* args,
                                                  Widelands::Map* map) {
 	if (args->original_heights.empty()) {
 		Widelands::MapRegion<Widelands::Area<Widelands::FCoords>> mr(
 		   *map, Widelands::Area<Widelands::FCoords>(
 		            map->get_fcoords(center.node),
-		            args->sel_radius + MAX_FIELD_HEIGHT / MAX_FIELD_HEIGHT_DIFF + 1));
+		            args->sel_radius + MAX_FIELD_HEIGHT / map->max_field_height_diff() + 1));
 		do {
 			args->original_heights.push_back(mr.location().field->get_height());
 		} while (mr.advance(*map));
@@ -47,9 +46,14 @@ int32_t EditorNoiseHeightTool::handle_click_impl(const Widelands::NodeAndTriangl
 
 	Widelands::MapRegion<Widelands::Area<Widelands::FCoords>> mr(
 	   *map, Widelands::Area<Widelands::FCoords>(map->get_fcoords(center.node), args->sel_radius));
+	auto gap_it = args->selection_gaps.cbegin();  // NOLINT
 	do {
+		if (Widelands::kEditorGapAffectsHeightTool && *gap_it++) {
+			continue;
+		}
+
 		max = std::max(
-		   max, map->set_height(eia.egbase(), mr.location(),
+		   max, map->set_height(parent_.egbase(), mr.location(),
 		                        args->interval.min +
 		                           RNG::static_rand(args->interval.max - args->interval.min + 1)));
 	} while (mr.advance(*map));
@@ -58,14 +62,19 @@ int32_t EditorNoiseHeightTool::handle_click_impl(const Widelands::NodeAndTriangl
 
 int32_t
 EditorNoiseHeightTool::handle_undo_impl(const Widelands::NodeAndTriangle<Widelands::Coords>& center,
-                                        EditorInteractive& parent,
                                         EditorActionArgs* args,
                                         Widelands::Map* map) {
-	return set_tool_.handle_undo_impl(center, parent, args, map);
+	return set_tool_.handle_undo_impl(center, args, map);
 }
 
-EditorActionArgs EditorNoiseHeightTool::format_args_impl(EditorInteractive& parent) {
-	EditorActionArgs a(parent);
+EditorActionArgs EditorNoiseHeightTool::format_args_impl() {
+	EditorActionArgs a(parent_);
 	a.interval = interval_;
 	return a;
+}
+
+std::string EditorNoiseHeightTool::format_conf_description_impl(const ToolConf& conf) {
+	/** TRANSLATORS: An entry in the tool history list. */
+	return format(_("Noise height: %1$d–%2$d"), static_cast<int>(conf.interval.min),
+	              static_cast<int>(conf.interval.max));
 }

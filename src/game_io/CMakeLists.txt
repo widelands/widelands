@@ -17,15 +17,16 @@ wl_library(game_io
     game_player_economies_packet.h
     game_player_info_packet.cc
     game_player_info_packet.h
+    game_player_trades_packet.cc
+    game_player_trades_packet.h
     game_preload_packet.cc
     game_preload_packet.h
     game_saver.cc
     game_saver.h
   DEPENDS
+    base
     base_exceptions
-    base_log
     base_macros
-    base_multithreading
     base_scoped_timer
     base_times
     build_info
@@ -37,7 +38,7 @@ wl_library(game_io
     io_profile
     logic
     logic_addons
-    logic_commands
+    commands
     logic_exceptions
     logic_game_controller
     logic_map
@@ -47,6 +48,8 @@ wl_library(game_io
     map_io_map_loader
     scripting_lua_table
     ui_basic
-    wui
-    wui_mapview
+    wui_interactive
+    wui_main_ui
+    wui_mapviewpixelfunctions
+    wui_minimap
 )

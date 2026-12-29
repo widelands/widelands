@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_spiderfarm",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Spider Farm"),
@@ -22,11 +22,11 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 87, 75 },
+         hotspot = { 86, 78 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 87, 75 },
+         hotspot = { 86, 78 },
       }
    },
 
@@ -47,11 +47,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 25.4 + 30 + 3.6 = 59 sec
             "return=skipped unless economy needs spider_silk",
             "consume=corn water",
-            "sleep=duration:25s",
+            "sleep=duration:25s400ms",
             "animate=working duration:30s",
             "produce=spider_silk"
          }

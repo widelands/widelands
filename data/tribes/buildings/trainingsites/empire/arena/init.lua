@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_trainingsite_type {
+wl.Descriptions():new_trainingsite_type {
    name = "empire_arena",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Arena"),
@@ -44,18 +44,18 @@ descriptions:new_trainingsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
-      idle = {
-         hotspot = { 81, 82 }
-      },
-   },
-
    spritesheets = {
+      idle = {
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 91, 89 }
+      },
       build = {
          frames = 4,
-         rows = 2,
-         columns = 2,
-         hotspot = { 81, 83 }
+         columns = 4,
+         rows = 1,
+         hotspot = { 91, 89 }
       },
    },
 
@@ -76,18 +76,13 @@ descriptions:new_trainingsite_type {
       { name = "empire_bread", amount = 10 }
    },
 
-   ["soldier evade"] = {
-      food = {
-         {"fish", "meat"},
-         {"empire_bread"}
-      }
-   },
-
-
    programs = {
+      -- Calculation of complete training of one soldier:
+      -- each partial training takes additional 6 sec - see TrainingSite::TrainingSite()
+      -- time total: 36 sec
       sleep = {
          -- TRANSLATORS: Completed/Skipped/Did not start sleeping because ...
-         descname = _"sleeping",
+         descname = _("sleeping"),
          actions = {
             "sleep=duration:5s",
             "return=skipped",

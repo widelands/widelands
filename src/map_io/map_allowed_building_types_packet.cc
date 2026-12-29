@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,7 +33,7 @@ constexpr int32_t kCurrentPacketVersion = 1;
 void MapAllowedBuildingTypesPacket::read(FileSystem& fs,
                                          EditorGameBase& egbase,
                                          bool const skip,
-                                         MapObjectLoader&) {
+                                         MapObjectLoader& /* mol */) {
 	if (skip) {
 		return;
 	}
@@ -63,14 +62,14 @@ void MapAllowedBuildingTypesPacket::read(FileSystem& fs,
 				const TribeDescr& tribe = player->tribe();
 				//  All building types default to false in the game (not in the
 				//  editor).
-				if (game) {
+				if (game != nullptr) {
 					for (DescriptionIndex i = 0; i < game->descriptions().nr_buildings(); ++i) {
 						player->allow_building_type(i, false);
 					}
 				}
 				try {
 					Section& s =
-					   prof.get_safe_section(bformat("player_%u", static_cast<unsigned int>(p)));
+					   prof.get_safe_section(format("player_%u", static_cast<unsigned int>(p)));
 
 					bool allowed;
 					while (const char* const name = s.get_next_bool(nullptr, &allowed)) {
@@ -96,14 +95,16 @@ void MapAllowedBuildingTypesPacket::read(FileSystem& fs,
 	}
 }
 
-void MapAllowedBuildingTypesPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObjectSaver&) {
+void MapAllowedBuildingTypesPacket::write(FileSystem& fs,
+                                          EditorGameBase& egbase,
+                                          MapObjectSaver& /* mos */) {
 	Profile prof;
 	prof.create_section("global").set_int("packet_version", kCurrentPacketVersion);
 
 	PlayerNumber const nr_players = egbase.map().get_nrplayers();
 	iterate_players_existing_const(p, nr_players, egbase, player) {
 		const TribeDescr& tribe = player->tribe();
-		const std::string section_key = bformat("player_%u", static_cast<unsigned int>(p));
+		const std::string section_key = format("player_%u", static_cast<unsigned int>(p));
 		Section& section = prof.create_section(section_key.c_str());
 
 		//  Write for all buildings if it is enabled.

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,7 +33,7 @@
 #include "logic/map_objects/tribes/constructionsite.h"
 #include "logic/map_objects/tribes/dismantlesite.h"
 #include "logic/map_objects/tribes/militarysite.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/soldier.h"
 #include "logic/map_objects/tribes/trainingsite.h"
 #include "logic/map_objects/tribes/warehouse.h"
@@ -42,7 +41,7 @@
 #include "logic/map_objects/world/critter.h"
 #include "logic/map_objects/world/resource_description.h"
 #include "scripting/lua_table.h"
-#include "ui_basic/note_loading_message.h"
+#include "ui/basic/note_loading_message.h"
 
 namespace {
 
@@ -91,7 +90,7 @@ void walk_immovables(Widelands::DescriptionIndex index,
 
 namespace Widelands {
 
-void TribeDescr::load_helptexts(Widelands::MapObjectDescr* descr, const LuaTable& table) {
+void TribeDescr::load_helptexts(Widelands::MapObjectDescr* descr, const LuaTable& table) const {
 	std::map<std::string, std::string> helptexts;
 	if (table.has_key("helptexts")) {
 		std::unique_ptr<LuaTable> helptext_table = table.get_table("helptexts");
@@ -142,9 +141,6 @@ TribeDescr::TribeDescr(const Widelands::TribeBasicInfo& info,
                        const LuaTable* scenario_table)
    : name_(table.get_string("name")),
      descname_(info.descname),
-     military_capacity_script_(table.has_key<std::string>("military_capacity_script") ?
-                                  table.get_string("military_capacity_script") :
-                                  ""),
      descriptions_(descriptions),
      bridge_height_(table.get_int("bridge_height")),
      builder_(Widelands::INVALID_INDEX),
@@ -158,16 +154,10 @@ TribeDescr::TribeDescr(const Widelands::TribeBasicInfo& info,
 	verb_log_info("┏━ Loading %s", name_.c_str());
 	ScopedTimer timer("┗━ took %ums", true);
 
-	if (military_capacity_script_.empty() || !g_fs->file_exists(military_capacity_script_)) {
-		// TODO(GunChleoc): API compatibility - require after v 1.0
-		log_warn("File '%s' for military_capacity_script for tribe '%s' does not exist",
-		         military_capacity_script_.c_str(), name().c_str());
-	}
-
 	auto set_progress_message = [this](const std::string& str, int i) {
 		Notifications::publish(UI::NoteLoadingMessage(
 		   /** TRANSLATORS: Example: Loading Barbarians: Buildings (2/6) */
-		   bformat(_("Loading %1%: %2% (%3%/%4%)"), descname(), str, i, 6)));
+		   format(_("Loading %1%: %2% (%3%/%4%)"), descname(), str, i, 6)));
 	};
 
 	try {
@@ -223,6 +213,12 @@ TribeDescr::TribeDescr(const Widelands::TribeBasicInfo& info,
 			}
 		}
 
+		if (table.has_key("warehouse_names")) {
+			warehouse_names_ = table.get_table("warehouse_names")->array_entries<std::string>();
+		} else {
+			log_warn("Tribe %s specifies no warehouse_names", name().c_str());
+		}
+
 		// TODO(Nordfriese): Require these strings after v1.1
 		auto load_productionsite_string = [this, &table](std::string& target, const std::string& key,
 		                                                 const std::string& default_value) {
@@ -252,6 +248,38 @@ TribeDescr::TribeDescr(const Widelands::TribeBasicInfo& info,
 		   /** TRANSLATORS: Productivity label on a building if there is more than 1 worker coming. If
 		      you need plural forms here, please let us know. */
 		   _("Workers are coming"));
+		load_productionsite_string(productionsite_experienced_worker_missing_,
+		                           "productionsite_experienced_worker_missing",
+		                           /** TRANSLATORS: Productivity label on a building if there is 1
+		                              experienced worker missing. */
+		                           _("Expert missing"));
+		load_productionsite_string(
+		   productionsite_experienced_workers_missing_, "productionsite_experienced_workers_missing",
+		   /** TRANSLATORS: Productivity label on a building if there is more than 1 experienced
+		      worker missing. If you need plural forms here, please let us know. */
+		   _("Experts missing"));
+
+		auto load_soldier_string = [this, &table](std::string& target, const std::string& key,
+		                                          const std::string& default_value) {
+			if (table.has_key(key)) {
+				target = table.get_string(key);
+			} else {
+				log_warn("Tribe '%s' defines no soldier string '%s'", name().c_str(), key.c_str());
+				target = default_value;
+			}
+		};
+
+		load_soldier_string(soldier_context_, "soldier_context", "empire_soldier");
+		load_soldier_string(soldier_capacity_strings_sg_[0], "soldier_0_sg", "%1% soldier (+%2%)");
+		load_soldier_string(soldier_capacity_strings_pl_[0], "soldier_0_pl", "%1% soldiers (+%2%)");
+		load_soldier_string(soldier_capacity_strings_sg_[1], "soldier_1_sg", "%1% soldier");
+		load_soldier_string(soldier_capacity_strings_pl_[1], "soldier_1_pl", "%1% soldiers");
+		load_soldier_string(
+		   soldier_capacity_strings_sg_[2], "soldier_2_sg", "%1%(+%2%) soldier (+%3%)");
+		load_soldier_string(
+		   soldier_capacity_strings_pl_[2], "soldier_2_pl", "%1%(+%2%) soldiers (+%3%)");
+		load_soldier_string(soldier_capacity_strings_sg_[3], "soldier_3_sg", "%1%(+%2%) soldier");
+		load_soldier_string(soldier_capacity_strings_pl_[3], "soldier_3_pl", "%1%(+%2%) soldiers");
 
 		std::unique_ptr<LuaTable> collectors_points_table =
 		   table.get_table("collectors_points_table");
@@ -261,7 +289,7 @@ TribeDescr::TribeDescr(const Widelands::TribeBasicInfo& info,
 			if (!has_ware(descriptions.safe_ware_index(ware))) {
 				throw GameDataError("Collectors: Tribe does not use ware '%s'", ware.c_str());
 			}
-			collectors_points_table_.push_back(std::make_pair(ware, t->get_int("points")));
+			collectors_points_table_.emplace_back(ware, t->get_int("points"));
 		}
 	} catch (const GameDataError& e) {
 		throw GameDataError("tribe %s: %s", name_.c_str(), e.what());
@@ -338,6 +366,12 @@ void TribeDescr::load_frontiers_flags_roads(const LuaTable& table) {
 			   g_animation_manager->load(name_ + std::string("_flag"), *animation_table, "flag",
 			                             animation_directory, animation_type);
 		}
+		if (animations_table.has_key("pinned_note")) {
+			std::unique_ptr<LuaTable> animation_table = animations_table.get_table("pinned_note");
+			pinned_note_animation_id_ =
+			   g_animation_manager->load(name_ + std::string("_pinned_note"), *animation_table,
+			                             "pinned_note", animation_directory, animation_type);
+		}
 		load_bridge_if_present(
 		   animations_table, animation_directory, animation_type, "e", "normal", &bridges_normal_.e);
 		load_bridge_if_present(animations_table, animation_directory, animation_type, "se", "normal",
@@ -359,6 +393,16 @@ void TribeDescr::load_frontiers_flags_roads(const LuaTable& table) {
 	if (table.has_key("spritesheets")) {
 		load_animations(
 		   *table.get_table("spritesheets"), animation_directory, Animation::Type::kSpritesheet);
+	}
+
+	if (flag_animation_id_ == 0U) {
+		throw GameDataError("Tribe has no flag animation.");
+	}
+	if (frontier_animation_id_ == 0U) {
+		throw GameDataError("Tribe has no frontier animation.");
+	}
+	if (pinned_note_animation_id_ == 0U) {
+		throw GameDataError("Tribe has no pinned note animation.");
 	}
 }
 
@@ -388,11 +432,19 @@ void TribeDescr::load_wares(const LuaTable& table, Descriptions& descriptions) {
 
 				// Set default_target_quantity (optional) and preciousness
 				WareDescr* ware_descr = descriptions.get_mutable_ware_descr(wareindex);
-				if (ware_table->has_key("default_target_quantity")) {
+				// if the target quantity was already set by an addon we keep the addon value
+				if (ware_table->has_key("default_target_quantity") &&
+				    ware_descr->default_target_quantity(name()) == kInvalidWare) {
 					ware_descr->set_default_target_quantity(
 					   name(), ware_table->get_int("default_target_quantity"));
 				}
-				ware_descr->set_preciousness(name(), ware_table->get_int("preciousness"));
+				int tribe_preciousness = ware_table->get_int("preciousness");
+				// we have a valid value if addon defined it, as it is postloaded first
+				int addon_preciousness = ware_descr->preciousness(name());
+				// if previously defined by an addon set addon preciousnes again
+				ware_descr->set_preciousness(name(), addon_preciousness == kInvalidWare ?
+				                                        tribe_preciousness :
+				                                        addon_preciousness);
 
 				// Add helptexts
 				load_helptexts(ware_descr, *ware_table);
@@ -455,12 +507,14 @@ void TribeDescr::load_workers(const LuaTable& table, Descriptions& descriptions)
 			try {
 				DescriptionIndex workerindex = descriptions.load_worker(workername);
 				if (has_worker(workerindex)) {
-					throw GameDataError("Duplicate definition of worker");
+					throw GameDataError("Duplicate definition of worker '%s'", workername.c_str());
 				}
 
 				// Set default_target_quantity and preciousness (both optional)
 				WorkerDescr* worker_descr = descriptions.get_mutable_worker_descr(workerindex);
-				if (worker_table->has_key("default_target_quantity")) {
+				// if the target quantity was already set by an addon we keep the addon value
+				if (worker_table->has_key("default_target_quantity") &&
+				    worker_descr->default_target_quantity() == kInvalidWare) {
 					if (!worker_table->has_key("preciousness")) {
 						throw GameDataError(
 						   "It has a default_target_quantity but no preciousness for tribe '%s'",
@@ -469,12 +523,20 @@ void TribeDescr::load_workers(const LuaTable& table, Descriptions& descriptions)
 					worker_descr->set_default_target_quantity(
 					   worker_table->get_int("default_target_quantity"));
 				}
-				if (worker_table->has_key("preciousness")) {
+				// if the preciousness was already set by an addon we keep the addon value
+				if (worker_table->has_key("preciousness") &&
+				    worker_descr->preciousness(name()) == kInvalidWare) {
 					worker_descr->set_preciousness(name(), worker_table->get_int("preciousness"));
 				}
 
 				// Add helptexts
 				load_helptexts(worker_descr, *worker_table);
+
+				// Register at promoted worker
+				const DescriptionIndex& becomes = worker_descr->becomes();
+				if (becomes != INVALID_INDEX) {
+					descriptions.get_mutable_worker_descr(becomes)->set_promoted_from(workerindex);
+				}
 
 				// Add to tribe
 				workers_.insert(workerindex);
@@ -581,9 +643,6 @@ const std::string& TribeDescr::name() const {
 }
 const std::string& TribeDescr::descname() const {
 	return descname_;
-}
-const std::string& TribeDescr::military_capacity_script() const {
-	return military_capacity_script_;
 }
 
 size_t TribeDescr::get_nrwares() const {
@@ -715,11 +774,12 @@ const std::vector<DescriptionIndex>& TribeDescr::worker_types_without_cost() con
 uint32_t TribeDescr::frontier_animation() const {
 	return frontier_animation_id_;
 }
-
 uint32_t TribeDescr::flag_animation() const {
 	return flag_animation_id_;
 }
-
+uint32_t TribeDescr::pinned_note_animation() const {
+	return pinned_note_animation_id_;
+}
 uint32_t TribeDescr::bridge_animation(uint8_t dir, bool busy) const {
 	switch (dir) {
 	case WALK_E:
@@ -741,6 +801,15 @@ const RoadTextures& TribeDescr::road_textures() const {
 	return road_textures_;
 }
 
+std::string TribeDescr::get_soldiers_format_string(const CapacityStringIndex index,
+                                                   const int number_to_format) const {
+	std::unique_ptr<i18n::GenericTextdomain> td(
+	   AddOns::create_textdomain_for_addon(basic_info().addon, "tribes_encyclopedia"));
+	const int i = static_cast<int>(index);
+	return npgettext(soldier_context_.c_str(), soldier_capacity_strings_sg_[i].c_str(),
+	                 soldier_capacity_strings_pl_[i].c_str(), number_to_format);
+}
+
 /*
 ==============
 Find the best matching indicator for the given amount.
@@ -748,7 +817,7 @@ Find the best matching indicator for the given amount.
 */
 DescriptionIndex TribeDescr::get_resource_indicator(ResourceDescription const* const res,
                                                     const ResourceAmount amount) const {
-	if (!res || !amount) {
+	if ((res == nullptr) || (amount == 0u)) {
 		auto list = resource_indicators_.find("");
 		if (list == resource_indicators_.end() || list->second.empty()) {
 			throw GameDataError("Tribe '%s' has no indicator for no resources!", name_.c_str());
@@ -773,8 +842,8 @@ DescriptionIndex TribeDescr::get_resource_indicator(ResourceDescription const* c
 	}
 
 	if (lowest < amount) {
-		throw GameDataError("Tribe '%s' has no indicators for amount %i of resource '%s' (highest "
-		                    "possible amount is %i)!",
+		throw GameDataError("Tribe '%s' has no indicators for amount %u of resource '%s' (highest "
+		                    "possible amount is %u)!",
 		                    name_.c_str(), amount, res->name().c_str(), lowest);
 	}
 
@@ -790,7 +859,7 @@ ToolbarImageset* TribeDescr::toolbar_image_set() const {
  */
 
 DescriptionIndex TribeDescr::add_special_worker(const std::string& workername,
-                                                Descriptions& descriptions) {
+                                                Descriptions& descriptions) const {
 	try {
 		DescriptionIndex worker = descriptions.load_worker(workername);
 		if (!has_worker(worker)) {
@@ -803,7 +872,7 @@ DescriptionIndex TribeDescr::add_special_worker(const std::string& workername,
 }
 
 DescriptionIndex TribeDescr::add_special_building(const std::string& buildingname,
-                                                  Descriptions& descriptions) {
+                                                  Descriptions& descriptions) const {
 	try {
 		DescriptionIndex building = descriptions.load_building(buildingname);
 		if (!has_building(building)) {
@@ -849,7 +918,7 @@ void TribeDescr::finalize_loading(Descriptions& descriptions) {
 }
 
 // Set default trainingsites proportions for AI. Make sure that we get a sum of ca. 100
-void TribeDescr::calculate_trainingsites_proportions(const Descriptions& descriptions) {
+void TribeDescr::calculate_trainingsites_proportions(const Descriptions& descriptions) const {
 	unsigned int trainingsites_without_percent = 0;
 	int used_percent = 0;
 	std::vector<BuildingDescr*> traingsites_with_percent;
@@ -919,6 +988,12 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 			building->set_owning_tribe(name());
 		}
 
+		if (building->workarea_info().size() > 3) {
+			// InteractiveBase cannot visualize more than 3 workarea rings
+			throw GameDataError("%s: Building cannot have more than 3 workareas, found %" PRIuS,
+			                    name().c_str(), building->workarea_info().size());
+		}
+
 		// Calculate largest possible workarea radius
 		for (const auto& pair : building->workarea_info()) {
 			descriptions.increase_largest_workarea(pair.first);
@@ -971,8 +1046,6 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 
 	const DescriptionMaintainer<ImmovableDescr>& all_immovables = descriptions.immovables();
 
-	descriptions.postload_immovable_relations();
-
 	// Find all attributes that we need to collect from map
 	std::set<MapObjectDescr::AttributeIndex> needed_attributes;
 	for (ProductionSiteDescr* prod : productionsites) {
@@ -988,7 +1061,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 					const ImmovableDescr& immovable_descr = all_immovables.get(i);
 					if (immovable_descr.has_attribute(attribute_id)) {
 						prod->add_needed_immovable(immovable_descr.name());
-						if (prod->collected_attributes().count(attribinfo)) {
+						if (prod->collected_attributes().count(attribinfo) != 0u) {
 							prod->add_collected_immovable(immovable_descr.name());
 						}
 						const_cast<ImmovableDescr&>(immovable_descr)
@@ -1118,7 +1191,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 
 		// Sites that create a bob should not overlap sites that create the same bob
 		for (const std::string& item : prod->created_bobs()) {
-			if (creators.count(item)) {
+			if (creators.count(item) != 0u) {
 				for (ProductionSiteDescr* creator : creators.at(item)) {
 					prod->add_competing_productionsite(creator->name());
 					creator->add_competing_productionsite(prod->name());
@@ -1129,7 +1202,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 		for (const std::string& item : prod->needed_immovables()) {
 			// Sites that collect immovables and sites of other types that create immovables for them
 			// should overlap each other
-			if (creators.count(item)) {
+			if (creators.count(item) != 0u) {
 				for (ProductionSiteDescr* creator : creators.at(item)) {
 					if (creator != prod) {
 						prod->add_supported_by_productionsite(creator->name());
@@ -1138,7 +1211,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 				}
 			}
 			// Sites that collect immovables should not overlap sites that collect the same immovable
-			if (collectors.count(item)) {
+			if (collectors.count(item) != 0u) {
 				for (const ProductionSiteDescr* collector : collectors.at(item)) {
 					prod->add_competing_productionsite(collector->name());
 				}
@@ -1147,7 +1220,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 		for (const std::string& item : prod->collected_bobs()) {
 			// Sites that collect bobs and sites of other types that create bobs for them should
 			// overlap each other
-			if (creators.count(item)) {
+			if (creators.count(item) != 0u) {
 				for (ProductionSiteDescr* creator : creators.at(item)) {
 					if (creator != prod) {
 						prod->add_supported_by_productionsite(creator->name());
@@ -1156,7 +1229,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 				}
 			}
 			// Sites that collect bobs should not overlap sites that collect the same bob
-			if (collectors.count(item)) {
+			if (collectors.count(item) != 0u) {
 				for (const ProductionSiteDescr* collector : collectors.at(item)) {
 					prod->add_competing_productionsite(collector->name());
 				}
@@ -1165,7 +1238,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 		for (const auto& item : prod->collected_resources()) {
 			// Sites that collect resources and sites of other types that create resources for them
 			// should overlap each other
-			if (creators.count(item.first)) {
+			if (creators.count(item.first) != 0u) {
 				for (ProductionSiteDescr* creator : creators.at(item.first)) {
 					if (creator != prod) {
 						prod->add_supported_by_productionsite(creator->name());
@@ -1174,7 +1247,7 @@ void TribeDescr::process_productionsites(Descriptions& descriptions) {
 				}
 			}
 			// Sites that collect resources should not overlap sites that collect the same resource
-			if (collectors.count(item.first)) {
+			if (collectors.count(item.first) != 0u) {
 				for (const ProductionSiteDescr* collector : collectors.at(item.first)) {
 					prod->add_competing_productionsite(collector->name());
 				}

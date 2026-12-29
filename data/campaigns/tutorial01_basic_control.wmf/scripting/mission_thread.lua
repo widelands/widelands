@@ -36,22 +36,32 @@ local function wait_for_quarry_road_connection(field, cs, objective)
 end
 
 function starting_infos()
+   -- Let's always start like the default options
+   -- (except for automatic road building mode, which is handled by the
+   --  scripts)
+   wl.ui.MapView().buildhelp = false
+   wl.ui.MapView().census = false
+   wl.ui.MapView().statistics = false
+
    -- So that the player cannot build anything here
    map:place_immovable("debris00", second_quarry_field)
    reveal_concentric(plr, sf, 13, true, 80)
    sleep(1000)
 
    -- Welcome and teach objectives
-   objective_to_explain_objectives = campaign_message_with_objective(initial_message_01, obj_initial_close_objectives_window)
+   campaign_message_box(initial_message_01, 200)
+   objective_to_explain_objectives = add_campaign_objective(obj_initial_close_objectives_window)
+   sleep(100)
 
    wl.ui.MapView().buttons.objectives:click()
    while not wl.ui.MapView().windows.objectives do sleep(100) end
    while wl.ui.MapView().windows.objectives do sleep(100) end
    -- TODO(Nordfriese): Re-add training wheels code after v1.0
    -- plr:mark_training_wheel_as_solved("objectives")
-   sleep(500)
+   set_objective_done(objective_to_explain_objectives, 500)
 
    -- Teach building spaces
+   wl.ui.MapView().buildhelp = false
    campaign_message_box(initial_message_02, 200)
    show_item_from_dropdown("dropdown_menu_showhide", 1)
    local o = campaign_message_with_objective(initial_message_03, obj_initial_toggle_building_spaces)
@@ -90,6 +100,9 @@ function build_lumberjack()
    click_on_panel(wl.ui.MapView().windows.field_action.buttons.barbarians_lumberjacks_hut)
 
    sleep(500)
+
+   -- We will need this for its window
+   first_lumberjack_field.immovable.destruction_blocked = true
 
    if wl.ui.MapView().is_building_road then
       campaign_message_box(lumberjack_message_03a)
@@ -142,22 +155,21 @@ function build_lumberjack()
    scroll_to_field(first_lumberjack_field)
    mouse_to_field(first_lumberjack_field)
 
-   while not wl.ui.MapView().windows.building_window do sleep(100) end
+   while lumberjack_window() == nil do sleep(100) end
    -- demonstrate work area button
    blocker = UserInputDisabler:new()
    sleep(1000)
    campaign_message_box(lumberjack_message_07b, 1000)
-   click_on_panel(wl.ui.MapView().windows.building_window.buttons.workarea)
+   click_on_panel(lumberjack_window().buttons.workarea)
    blocker:lift_blocks()
-
-   while wl.ui.MapView().windows.building_window do sleep(100) end
    set_objective_done(o)
-   sleep(3000)
+
+   sleep(10*1000) -- let the player experiment a bit with the window
 
    campaign_message_box(lumberjack_message_08)
    show_item_from_dropdown("dropdown_menu_gamespeed", 1)
 
-   sleep(20*1000) -- let the player experiment a bit with the window
+   sleep(20*1000) -- let the player experiment with the gamespeed even if the building is ready
 
    while #plr:get_buildings("barbarians_lumberjacks_hut") < 1 do sleep(300) end
 
@@ -345,7 +357,17 @@ function census_and_statistics()
 
    -- Wait for statistics to come on
    while not wl.ui.MapView().statistics do sleep(200) end
-   set_objective_done(o, 5 * wl.Game().desired_speed)
+   set_objective_done(o, 3 * wl.Game().desired_speed)
+
+   local o2 = campaign_message_with_objective(census_and_statistics_hq, obj_edit_hq_name)
+   while sf.immovable.warehousename == hq_original_name do
+      while hq_window() == nil do sleep(100) end
+      while hq_window() ~= nil do sleep(100) end
+      if sf.immovable.warehousename == hq_original_name then
+         campaign_message_box(hq_not_changed)
+      end
+   end
+   set_objective_done(o2, 3 * wl.Game().desired_speed)
 
    if (#plr:get_buildings("barbarians_quarry") < 2) then
       campaign_message_box(census_and_statistics_02, 200)
@@ -430,16 +452,14 @@ function expansion()
       sleep(500)
    end
 
-   set_objective_done(o, 4 * wl.Game().desired_speed)
+   set_objective_done(o, 2 * wl.Game().desired_speed)
    campaign_message_box(military_building_finished)
 
    conclusion()
 end
 
 function conclusion()
-   set_objective_done(objective_to_explain_objectives)
-
-   sleep(5000) -- to give the player time to see his expanded area
+   sleep(5 * wl.Game().desired_speed) -- to give the player time to see his expanded area
 
    -- Conclude the tutorial with final words and information
    -- on how to quit

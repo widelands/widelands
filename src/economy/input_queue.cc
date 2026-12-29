@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -41,11 +40,7 @@ InputQueue::InputQueue(PlayerImmovable& init_owner,
      index_(init_index),
      max_size_(init_max_size),
      max_fill_(init_max_size),
-     type_(init_type),
-     consume_interval_(0),
-     request_(nullptr),
-     callback_fn_(nullptr),
-     callback_data_(nullptr) {
+     type_(init_type) {
 }
 
 void InputQueue::update() {
@@ -79,11 +74,11 @@ void InputQueue::request_callback(Game& game,
 		type = wwWORKER;
 	}
 
-	InputQueue& iq = dynamic_cast<Building&>(target).inputqueue(index, type, &r);
+	InputQueue& iq = dynamic_cast<Building&>(target).inputqueue(index, type, &r, 0);
 
 	iq.entered(index, worker);
 
-	if (iq.callback_fn_) {
+	if (iq.callback_fn_ != nullptr) {
 		(*iq.callback_fn_)(game, &iq, index, worker, iq.callback_data_);
 	}
 }
@@ -116,6 +111,8 @@ void InputQueue::set_max_fill(Quantity size) {
 	max_fill_ = size;
 
 	update();
+
+	owner_.inputqueue_max_fill_changed();
 }
 
 void InputQueue::set_consume_interval(const Duration& time) {
@@ -149,7 +146,7 @@ void InputQueue::read(FileRead& fr, Game& game, MapObjectLoader& mol) {
 			max_size_ = fr.unsigned_32();
 			max_fill_ = fr.signed_32();
 			consume_interval_ = Duration(fr);
-			if (fr.unsigned_8()) {
+			if (fr.unsigned_8() != 0u) {
 				request_.reset(new Request(owner_, 0, InputQueue::request_callback, type_));
 				request_->read(fr, game, mol);
 			} else {
@@ -161,7 +158,7 @@ void InputQueue::read(FileRead& fr, Game& game, MapObjectLoader& mol) {
 			throw UnhandledVersionError("InputQueue", packet_version, kCurrentPacketVersion);
 		}
 		//  Now Economy stuff. We have to add our filled items to the economy.
-		if (owner_.get_economy(type_)) {
+		if (owner_.get_economy(type_) != nullptr) {
 			add_to_economy(*owner_.get_economy(type_));
 		}
 	} catch (const GameDataError& e) {
@@ -183,6 +180,8 @@ void InputQueue::write(FileWrite& fw, Game& game, MapObjectSaver& mos) {
 		fw.unsigned_8(1);
 		fw.c_string(owner().tribe().get_worker_descr(index_)->name().c_str());
 		break;
+	default:
+		NEVER_HERE();
 	}
 	fw.signed_32(max_size_);
 	fw.signed_32(max_fill_);

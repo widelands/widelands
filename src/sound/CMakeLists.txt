@@ -18,6 +18,8 @@ wl_library(sound
   SRCS
     fxset.cc
     fxset.h
+    song.cc
+    song.h
     songset.cc
     songset.h
     sound_handler.cc
@@ -25,8 +27,7 @@ wl_library(sound
   USES_SDL2
   USES_SDL2_MIXER
   DEPENDS
-    base_i18n
-    base_log
+    base
     base_macros
     base_random
     io_fileread
@@ -35,3 +36,4 @@ wl_library(sound
     sound_constants
     widelands_options
 )
+

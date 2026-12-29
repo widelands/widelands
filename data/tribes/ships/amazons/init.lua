@@ -1,14 +1,21 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_ship_type {
+wl.Descriptions():new_ship_type {
    name = "amazons_ship",
    -- TRANSLATORS: This is the ship's name used in lists of units
-   descname = _"Ship",
+   descname = _("Ship"),
    capacity = 30,
    vision_range = 4,
    icon = dirname .. "menu.png",
+
+   hitpoints    = 50000,
+   min_attack   =   100,
+   max_attack   = 10000,
+   defense         =  5,
+   attack_accuracy = 60,
+   heal_per_second = 100,
 
    animation_directory = dirname,
    spritesheets = {
@@ -22,9 +29,9 @@ descriptions:new_ship_type {
       sinking = {
          hotspot = {73, 49},
          fps = 7,
-         frames = 21,
-         columns = 3,
-         rows = 7
+         frames = 22,
+         columns = 6,
+         rows = 4
       },
       sail = {
          directional = true,
@@ -146,8 +153,6 @@ descriptions:new_ship_type {
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Demini"),
       -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Dos Marmelos"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Eiru"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Endimari"),
@@ -165,6 +170,8 @@ descriptions:new_ship_type {
       pgettext("shipname", "Içá"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Içana"),
+      -- TRANSLATORS: This Amazonian ship is named after a river
+      pgettext("shipname", "Igapó-Açu"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Inauini"),
       -- TRANSLATORS: This Amazonian ship is named after a river
@@ -220,13 +227,7 @@ descriptions:new_ship_type {
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Jutaizinho"),
       -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Liberdade"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Luna"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Madeira"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Madeirinha"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Maiá"),
       -- TRANSLATORS: This Amazonian ship is named after a river
@@ -246,7 +247,7 @@ descriptions:new_ship_type {
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Mapari"),
       -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Mapiá Grande"),
+      pgettext("shipname", "Mapiá"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Maracanã"),
       -- TRANSLATORS: This Amazonian ship is named after a river
@@ -304,10 +305,6 @@ descriptions:new_ship_type {
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Preto"),
       -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Preto da Eva"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Prêto do Igapó-Açu"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Puduari"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Pureté"),
@@ -317,10 +314,6 @@ descriptions:new_ship_type {
       pgettext("shipname", "Purus"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Quixito"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Rio Negro"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Riozinho"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Sepatini"),
       -- TRANSLATORS: This Amazonian ship is named after a river
@@ -348,7 +341,7 @@ descriptions:new_ship_type {
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Toototobi"),
       -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Traira"),
+      pgettext("shipname", "Traíra"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Tumiã"),
       -- TRANSLATORS: This Amazonian ship is named after a river
@@ -381,9 +374,61 @@ descriptions:new_ship_type {
       pgettext("shipname", "Xeruã"),
       -- TRANSLATORS: This Amazonian ship is named after a river
       pgettext("shipname", "Xie"),
-      -- TRANSLATORS: This Amazonian ship is named after a river
-      pgettext("shipname", "Zinho"),
-   },
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Apu Illapu"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Ayar Cachi"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Illapa"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Inti"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Kuychi"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Mama Killa"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Mama Occlo"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Manco Cápac"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Pachamama"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Quchamama"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Sachamama"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Viracocha"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca god
+      pgettext("shipname", "Yakumama"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Atahuallpa"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Lloqe Yupanki"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Manqo Qhapaq"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Mayta Qhapaq"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Pachakuti"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Qhapaq Yupanki"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Thupa"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Urqon"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Washkar"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Wayna Qhapaq"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Yawar Waqaq"),
+      -- TRANSLATORS: This Amazonian ship is named after an Inca ruler
+      pgettext("shipname", "Zinchi Roqa"),
+      -- TRANSLATORS: This Amazonian ship is named after the lake in the Andes
+      pgettext("shipname", "Lake Titicaca"),
+      -- TRANSLATORS: This Amazonian ship is named after the main Inca temple
+      pgettext("shipname", "Koricancha"),
+   }
 }
 
 pop_textdomain()

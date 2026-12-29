@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2007-2021 by the Widelands Development Team
+ * Copyright (C) 2007-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -32,15 +31,17 @@ namespace Widelands {
 /// \note The order in which nodes are returned is not guarantueed.
 template <typename AreaType = Area<>> struct MapDifferenceRegion {
 	MapDifferenceRegion(const Map& map, AreaType area, Direction direction)
-	   : area_(area), remaining_in_edge_(area.radius), passed_corner_(false) {
+	   : area_(area), remaining_in_edge_(area.radius) {
 		assert(1 <= direction);
 		assert(direction <= 6);
 		--direction;
-		if (!direction)
+		if (direction == 0u) {
 			direction = 6;
+		}
 		--direction;
-		if (!direction)
+		if (direction == 0u) {
 			direction = 6;
+		}
 		switch (direction) {
 #define DIRECTION_CASE(dir, neighbour_function)                                                    \
 	case dir:                                                                                       \
@@ -55,17 +56,21 @@ template <typename AreaType = Area<>> struct MapDifferenceRegion {
 			DIRECTION_CASE(WALK_SW, get_bln)
 			DIRECTION_CASE(WALK_W, get_ln)
 #undef DIRECTION_CASE
+		default:
+			NEVER_HERE();
 		}
 		--direction;
-		if (!direction)
+		if (direction == 0u) {
 			direction = 6;
+		}
 		--direction;
-		if (!direction)
+		if (direction == 0u) {
 			direction = 6;
+		}
 		direction_ = direction;
 	}
 
-	typename AreaType::CoordsType& location() const {
+	[[nodiscard]] typename AreaType::CoordsType& location() const {
 		return area_;
 	}
 
@@ -79,14 +84,14 @@ template <typename AreaType = Area<>> struct MapDifferenceRegion {
 	 */
 	bool advance(const Map& map);
 
-	typename AreaType::RadiusType radius() const {
+	[[nodiscard]] typename AreaType::RadiusType radius() const {
 		return area_.radius;
 	}
 
 private:
 	AreaType area_;
 	typename AreaType::RadiusType remaining_in_edge_;
-	bool passed_corner_;
+	bool passed_corner_{false};
 	Direction direction_;
 };
 }  // namespace Widelands

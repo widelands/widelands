@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,9 +33,7 @@ enum class StockPolicy;
 
 /// Per-player and per-field constructionsite information
 struct ConstructionsiteInformation {
-	ConstructionsiteInformation()
-	   : becomes(nullptr), was(nullptr), intermediates(), totaltime(0), completedtime(0) {
-	}
+	ConstructionsiteInformation() = default;
 
 	/// Draw the partly finished constructionsite
 	void draw(const Vector2f& point_on_dst,
@@ -46,13 +43,12 @@ struct ConstructionsiteInformation {
 	          const RGBColor& player_color,
 	          RenderTarget* dst) const;
 
-	const BuildingDescr*
-	   becomes;  // Also works as a marker telling whether there is a construction site.
-	const BuildingDescr* was;  // only valid if "becomes" is an enhanced building.
+	const BuildingDescr* becomes{
+	   nullptr};  // Also works as a marker telling whether there is a construction site.
+	const BuildingDescr* was{nullptr};  // only valid if "becomes" is an enhanced building.
 	std::vector<const BuildingDescr*>
 	   intermediates;  // If we enhance a building while it's still under construction
-	Duration totaltime;
-	Duration completedtime;
+	uint32_t progress_64k{0U};
 };
 
 /*
@@ -77,13 +73,13 @@ class ConstructionSiteDescr : public BuildingDescr {
 public:
 	ConstructionSiteDescr(const std::string& init_descname,
 	                      const LuaTable& t,
+	                      const std::vector<std::string>& attribs,
 	                      Descriptions& descriptions);
-	~ConstructionSiteDescr() override {
-	}
+	~ConstructionSiteDescr() override = default;
 
-	Building& create_object() const override;
+	[[nodiscard]] Building& create_object() const override;
 
-	FxId creation_fx() const;
+	[[nodiscard]] FxId creation_fx() const;
 
 private:
 	const FxId creation_fx_;
@@ -103,7 +99,8 @@ public:
 		return info_;
 	}
 
-	InputQueue& inputqueue(DescriptionIndex, WareWorker, const Request*) override;
+	InputQueue&
+	inputqueue(DescriptionIndex, WareWorker, const Request*, uint32_t disambiguator_id) override;
 
 	void set_building(const BuildingDescr&) override;
 	const BuildingDescr& building() const {
@@ -132,7 +129,7 @@ public:
 	}
 	void apply_settings(const BuildingSettings&);
 
-	void enhance(const Game&);
+	void enhance(const EditorGameBase&);
 
 	void add_dropout_wares(const std::map<DescriptionIndex, Quantity>&);
 
@@ -154,9 +151,9 @@ protected:
 	          RenderTarget* dst) override;
 
 private:
-	int32_t fetchfromflag_;  // # of wares to fetch from flag
+	int32_t fetchfromflag_{0};  // # of wares to fetch from flag
 
-	bool builder_idle_;                 // used to determine whether the builder is idle
+	bool builder_idle_{false};          // used to determine whether the builder is idle
 	ConstructionsiteInformation info_;  // asked for by player point of view for the gameview
 
 	std::map<DescriptionIndex, uint8_t> additional_wares_;

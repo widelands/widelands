@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_reindeer_farm",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Reindeer Farm"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "big",
 
@@ -24,8 +25,6 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {84, 81},
          frames = 20,
          columns = 5,
@@ -33,20 +32,22 @@ descriptions:new_productionsite_type {
          fps = 10
       },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {84, 81},
          frames = 20,
          columns = 5,
          rows = 4,
          fps = 10
+      },
+      build = {
+         hotspot = {84, 61},
+         frames = 4,
+         columns = 2,
+         rows = 2,
       }
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
-         hotspot = {84, 59}
+         hotspot = {84, 61}
       }
    },
 
@@ -66,8 +67,9 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 30 + 38.6 + 30 + 38.6 + 30 + 42.2 = 209.4 sec
             "call=recruit_deer",
             "call=make_fur",
             "call=recruit_deer",
@@ -80,6 +82,7 @@ descriptions:new_productionsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start rearing reindeer because ...
          descname = pgettext("frisians_building", "rearing reindeer"),
          actions = {
+            -- time: 15 + 15 = 30 sec
             "return=skipped unless economy needs frisians_reindeer",
             "consume=barley water",
             "sleep=duration:15s",
@@ -91,6 +94,7 @@ descriptions:new_productionsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start producing fur because ...
          descname = pgettext("frisians_building", "producing fur"),
          actions = {
+            -- time: 15 + 20 + 3.6 = 38.6 sec
             "return=skipped unless economy needs fur",
             "consume=barley water",
             "sleep=duration:15s",
@@ -102,6 +106,7 @@ descriptions:new_productionsite_type {
          -- TRANSLATORS: Completed/Skipped/Did not start producing fur because ...
          descname = pgettext("frisians_building", "producing fur"),
          actions = {
+            -- time: 15 + 20 + 2 * 3.6 = 42.2 sec
             "return=skipped unless economy needs fur",
             "consume=barley water",
             "sleep=duration:15s",

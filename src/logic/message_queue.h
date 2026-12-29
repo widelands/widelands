@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -24,7 +23,7 @@
 #include <memory>
 
 #include "base/macros.h"
-#include "base/multithreading.h"
+#include "base/mutex.h"
 #include "logic/message.h"
 #include "logic/message_id.h"
 
@@ -42,19 +41,24 @@ struct MessageQueue {
 		counts_[static_cast<int>(Message::Status::kArchived)] = 0;
 	}
 
-	~MessageQueue() {
-	}
+	~MessageQueue() = default;
 
 	//  Make some selected inherited members public.
+	//  Exporting begin() and end() this way allows iterating through all of messages_.
 	//  TODO(sirver): This is weird design. Instead pass out a const ref& to
 	//  'messages_'?
-	MessageMap::const_iterator begin() const {
+	[[nodiscard]] MessageMap::const_iterator begin() const {
 		return messages_.begin();
 	}
-	MessageMap::const_iterator end() const {
+	[[nodiscard]] MessageMap::const_iterator end() const {
 		return messages_.end();
 	}
-	size_t count(uint32_t const i) const {
+	[[nodiscard]] bool empty() const {
+		MutexLock m(MutexLock::ID::kMessages);
+		assert_counts();
+		return messages_.empty();
+	}
+	[[nodiscard]] size_t count(uint32_t const i) const {
 		MutexLock m(MutexLock::ID::kMessages);
 		assert_counts();
 		return messages_.count(MessageId(i));
@@ -65,11 +69,11 @@ struct MessageQueue {
 		MutexLock m(MutexLock::ID::kMessages);
 		assert_counts();
 		const auto it = messages_.find(MessageId(id));
-		return it != end() ? it->second.get() : nullptr;
+		return it != messages_.end() ? it->second.get() : nullptr;
 	}
 
 	/// \returns the number of messages with the given status.
-	uint32_t nr_messages(Message::Status const status) const {
+	[[nodiscard]] uint32_t nr_messages(Message::Status const status) const {
 		MutexLock m(MutexLock::ID::kMessages);
 		assert_counts();
 		assert(static_cast<int>(status) < 3);
@@ -125,14 +129,14 @@ struct MessageQueue {
 		assert_counts();
 	}
 
-	MessageId current_message_id() const {
+	[[nodiscard]] MessageId current_message_id() const {
 		return current_message_id_;
 	}
 
 	/// \returns whether all messages with id 1, 2, 3, ..., current_message_id
 	/// exist. This should be the case when messages have been loaded from a map
 	/// file/savegame but the simulation has not started to run yet.
-	bool is_continuous() const {
+	[[nodiscard]] bool is_continuous() const {
 		MutexLock m(MutexLock::ID::kMessages);
 		assert_counts();
 		return current_message_id().value() == messages_.size();
@@ -165,10 +169,12 @@ private:
 	uint32_t counts_[3];
 
 	void assert_counts() const {
+#ifndef NDEBUG
 		MutexLock m(MutexLock::ID::kMessages);
 		assert(messages_.size() == counts_[static_cast<int>(Message::Status::kNew)] +
 		                              counts_[static_cast<int>(Message::Status::kRead)] +
 		                              counts_[static_cast<int>(Message::Status::kArchived)]);
+#endif
 	}
 
 	DISALLOW_COPY_AND_ASSIGN(MessageQueue);

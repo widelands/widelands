@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -53,8 +52,9 @@ MapGenLandResource::get_bob_category(MapGenAreaInfo::Terrain terrain_type) const
 	case MapGenAreaInfo::Terrain::kMountainsMountain:
 	case MapGenAreaInfo::Terrain::kMountainsSnow:
 		return nullptr;
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 MapGenLandResource::MapGenLandResource(const LuaTable& table, MapGenInfo& map_gen_info) {
@@ -118,6 +118,9 @@ MapGenAreaInfo::MapGenAreaInfo(const LuaTable& table,
 		read_terrains("inner_terrains", &terrains1_);
 		read_terrains("outer_terrains", &terrains2_);
 		break;
+
+	default:
+		NEVER_HERE();
 	}
 }
 
@@ -148,8 +151,10 @@ size_t MapGenAreaInfo::get_num_terrains(Terrain const terrain_type) const {
 		return terrains2_.size();
 	case MapGenAreaInfo::Terrain::kMountainsSnow:
 		return terrains3_.size();
+
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 DescriptionIndex MapGenAreaInfo::get_terrain(Terrain const terrain_type,
@@ -180,8 +185,10 @@ DescriptionIndex MapGenAreaInfo::get_terrain(Terrain const terrain_type,
 		return terrains2_[index];
 	case MapGenAreaInfo::Terrain::kMountainsSnow:
 		return terrains3_[index];
+
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 uint32_t MapGenInfo::get_sum_land_weight() const {
@@ -232,8 +239,9 @@ size_t MapGenInfo::get_num_areas(MapGenAreaInfo::Area const area_type) const {
 		return mountain_areas_.size();
 	case MapGenAreaInfo::Area::kWasteland:
 		return wasteland_areas_.size();
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 const MapGenAreaInfo& MapGenInfo::get_area(MapGenAreaInfo::Area const area_type,
@@ -247,8 +255,9 @@ const MapGenAreaInfo& MapGenInfo::get_area(MapGenAreaInfo::Area const area_type,
 		return mountain_areas_.at(index);
 	case MapGenAreaInfo::Area::kWasteland:
 		return wasteland_areas_.at(index);
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 const MapGenBobCategory* MapGenInfo::get_bob_category(const std::string& bob_category) const {
@@ -290,7 +299,7 @@ MapGenInfo::MapGenInfo(const LuaTable& table, const Descriptions& descriptions) 
 			for (std::unique_ptr<LuaTable>& entry : entries) {
 				entry->get_string("name");  // name is only for debugging really. Touch it so LuaTable
 				                            // will not complain.
-				area_vector->push_back(MapGenAreaInfo(*entry, descriptions, area_type));
+				area_vector->emplace_back(*entry, descriptions, area_type);
 			}
 		};
 
@@ -332,7 +341,7 @@ MapGenInfo::MapGenInfo(const LuaTable& table, const Descriptions& descriptions) 
 		     land_resources->array_entries<std::unique_ptr<LuaTable>>()) {
 			entry->get_string(
 			   "name");  // name is only for debugging really. Touch it so LuaTable will not complain.
-			land_resources_.push_back(MapGenLandResource(*entry, *this));
+			land_resources_.emplace_back(*entry, *this);
 		}
 	}
 

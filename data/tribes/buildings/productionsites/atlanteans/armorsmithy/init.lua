@@ -84,8 +84,8 @@
 --
 --            out_of_resource_notification = {
 --                -- Translators: Short for "Out of ..." for a resource
---                title = _"No Fields",
---                heading = _"Out of Fields",
+--                title = _("No Fields"),
+--                heading = _("Out of Fields"),
 --                message = pgettext("atlanteans_building", "The farmer working at this farm has no cleared soil to plant his seeds."),
 --                productivity_threshold = 30
 --            },
@@ -105,7 +105,7 @@
 --
 --    dirname = path.dirname(__file__)
 --
---    descriptions:new_productionsite_type {
+--    wl.Descriptions():new_productionsite_type {
 --       name = "atlanteans_well",
 --       descname = pgettext("atlanteans_building", "Well"),
 --       animation_directory = dirname,
@@ -141,7 +141,7 @@
 --
 --       programs = {
 --          main = {
---             descname = _"working",
+--             descname = _("working"),
 --             actions = {
 --                "sleep=duration:20s",
 --                "animate=working duration:20s",
@@ -151,8 +151,8 @@
 --          },
 --       },
 --       out_of_resource_notification = {
---          title = _"No Water",
---          heading = _"Out of Water",
+--          title = _("No Water"),
+--          heading = _("Out of Water"),
 --          message = pgettext("atlanteans_building", "The carrier working at this well can’t find any water in his well."),
 --          productivity_threshold = 33
 --       },
@@ -162,9 +162,9 @@
 
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_armorsmithy",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Armor Smithy"),
@@ -186,11 +186,11 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 53, 60 },
+         hotspot = { 56, 61 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 53, 60 },
+         hotspot = { 56, 61 },
       }
    },
 
@@ -211,32 +211,33 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 71 + 81 = 152 sec
             "call=produce_shield_steel",
             "call=produce_shield_advanced",
          }
       },
       produce_shield_steel = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging a steel shield because ...
-         descname = _"forging a steel shield",
+         descname = _("forging a steel shield"),
          actions = {
-            -- time total: 67 + 3.6
+            -- time: 32.4 + 35 + 3.6 = 71 sec
             "return=skipped unless economy needs shield_steel",
             "consume=iron:2 coal:2",
-            "sleep=duration:32s",
+            "sleep=duration:32s400ms",
             "animate=working duration:35s",
             "produce=shield_steel"
          }
       },
       produce_shield_advanced = {
          -- TRANSLATORS: Completed/Skipped/Did not start forging an advanced shield because ...
-         descname = _"forging an advanced shield",
+         descname = _("forging an advanced shield"),
          actions = {
-            -- time total: 77 + 3.6
+            -- time: 32.4 + 45 + 3.6 = 81 sec
             "return=skipped unless economy needs shield_advanced",
             "consume=iron:2 coal:2 gold",
-            "sleep=duration:32s",
+            "sleep=duration:32s400ms",
             "animate=working duration:45s",
             "produce=shield_advanced"
          }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -40,45 +39,53 @@ struct WorkerProgram : public MapObjectProgram {
 	              Descriptions& descriptions);
 
 	using Actions = std::vector<Worker::Action>;
-	Actions::size_type get_size() const {
+	[[nodiscard]] Actions::size_type get_size() const {
 		return actions_.size();
 	}
-	const Actions& actions() const {
+	[[nodiscard]] const Actions& actions() const {
 		return actions_;
 	}
-	Worker::Action const* get_action(int32_t idx) const {
+	[[nodiscard]] Worker::Action const* get_action(int32_t idx) const {
 		assert(idx >= 0);
 		assert(static_cast<uint32_t>(idx) < actions_.size());
 		return &actions_[idx];
 	}
 
-	const WorkareaInfo& get_workarea_info() const {
+	[[nodiscard]] const WorkareaInfo& get_workarea_info() const {
 		return workarea_info_;
 	}
-	const std::set<std::pair<MapObjectType, MapObjectDescr::AttributeIndex>>&
+	[[nodiscard]] const std::set<std::pair<MapObjectType, MapObjectDescr::AttributeIndex>>&
 	needed_attributes() const {
 		return needed_attributes_;
 	}
-	const std::set<std::pair<MapObjectType, MapObjectDescr::AttributeIndex>>&
+	[[nodiscard]] const std::set<std::pair<MapObjectType, MapObjectDescr::AttributeIndex>>&
 	collected_attributes() const {
 		return collected_attributes_;
 	}
-	const std::set<std::pair<MapObjectType, MapObjectDescr::AttributeIndex>>&
+	[[nodiscard]] const std::set<std::pair<MapObjectType, MapObjectDescr::AttributeIndex>>&
 	created_attributes() const {
 		return created_attributes_;
 	}
-	const std::set<std::string>& collected_resources() const {
+	[[nodiscard]] const std::set<std::string>& collected_resources() const {
 		return collected_resources_;
 	}
-	const std::set<std::string>& created_resources() const {
+	[[nodiscard]] const std::set<std::string>& created_resources() const {
 		return created_resources_;
 	}
-	const std::set<std::string>& created_bobs() const {
+	[[nodiscard]] const std::set<std::string>& created_bobs() const {
 		return created_bobs_;
+	}
+	[[nodiscard]] const std::set<std::pair<MapObjectType, std::string>>&
+	needed_named_map_objects() const {
+		return needed_named_map_objects_;
+	}
+	[[nodiscard]] const std::set<std::pair<MapObjectType, std::string>>&
+	collected_named_map_objects() const {
+		return collected_named_map_objects_;
 	}
 
 	/// Set of ware types produced by this program
-	const std::set<DescriptionIndex>& produced_ware_types() const {
+	[[nodiscard]] const std::set<DescriptionIndex>& produced_ware_types() const {
 		return produced_ware_types_;
 	}
 
@@ -90,6 +97,8 @@ private:
 	std::set<std::string> collected_resources_;
 	std::set<std::string> created_resources_;
 	std::set<std::string> created_bobs_;
+	std::set<std::pair<MapObjectType, std::string>> needed_named_map_objects_;
+	std::set<std::pair<MapObjectType, std::string>> collected_named_map_objects_;
 
 	struct ParseMap {
 		const char* name;
@@ -107,7 +116,6 @@ private:
 	void parse_callobject(Worker::Action* act, const std::vector<std::string>& cmd);
 	void parse_plant(Worker::Action* act, const std::vector<std::string>& cmd);
 	void parse_createbob(Worker::Action* act, const std::vector<std::string>& cmd);
-	void parse_buildferry(Worker::Action* act, const std::vector<std::string>& cmd);
 	void parse_removeobject(Worker::Action* act, const std::vector<std::string>& cmd);
 	void parse_repeatsearch(Worker::Action* act, const std::vector<std::string>& cmd);
 	void parse_findresources(Worker::Action* act, const std::vector<std::string>& cmd);
@@ -115,6 +123,7 @@ private:
 	void parse_playsound(Worker::Action* act, const std::vector<std::string>& cmd);
 	void parse_construct(Worker::Action* act, const std::vector<std::string>& cmd);
 	void parse_terraform(Worker::Action* act, const std::vector<std::string>& cmd);
+	void parse_script(Worker::Action* act, const std::vector<std::string>& cmd);
 
 	const WorkerDescr& worker_;
 	Descriptions& descriptions_;

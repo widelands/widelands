@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_vineyard",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Vineyard"),
@@ -21,9 +21,12 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
+   spritesheets = {
       idle = {
-         hotspot = { 53, 53 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 59, 65 },
       },
    },
 
@@ -43,24 +46,40 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- nominal transition from tiny to ripe field (the longest possible transition is double):
+            --   22 + 28 + 40 = 90 sec
+            --   see data/tribes/immovables/grapevine/ and src/logic/map_objects/immovable_program.cc - ImmovableProgram::ActAnimate::execute()
+            -- estimation of number of nearest fields for optimal productivity (nominal + 1):
+            --   2 + (90 - (5 + 2.5 * 1.8 + 5)) / 48 = 3.57
+            -- procedure how to make verification measurement:
+            --   https://codeberg.org/wl/widelands/pulls/4725#issuecomment-4062998
+            -- min. time total (avg. for 4 nearest fields): 24   + 24   = 48   sec
+            -- min. time total:                             22.2 + 22.2 = 44.4 sec
+            -- max. time total:                             29.4 + 29.4 = 58.8 sec
             "call=plant",
             "call=harvest",
          }
       },
       plant = {
          -- TRANSLATORS: Completed/Skipped/Did not start planting grapevines because ...
-         descname = _"planting grapevines",
+         descname = _("planting grapevines"),
          actions = {
+            -- time of worker: 17.2-24.4 sec
+            -- min. time: 17.2 + 5 = 22.2 sec
+            -- max. time: 24.4 + 5 = 29.4 sec
             "callworker=plant",
             "sleep=duration:5s"
          }
       },
       harvest = {
          -- TRANSLATORS: Completed/Skipped/Did not start harvesting grapevines because ...
-         descname = _"harvesting grapes",
+         descname = _("harvesting grapes"),
          actions = {
+            -- time of worker: 17.2-24.4 sec
+            -- min. time: 17.2 + 5 = 22.2 sec
+            -- max. time: 24.4 + 5 = 29.4 sec
             "callworker=harvest",
             "sleep=duration:5s"
          }
@@ -68,8 +87,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Fields",
-      heading = _"Out of Fields",
+      title = _("No Fields"),
+      heading = _("Out of Fields"),
       message = pgettext("empire_building", "The vine farmer working at this vineyard has no cleared soil to plant his grapevines."),
       productivity_threshold = 30
    },

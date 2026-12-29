@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -22,13 +21,13 @@
 
 #include <functional>
 
-#include <boost/asio.hpp>
+#include <asio.hpp>
 
 #include "base/string.h"
 #include "base/wexception.h"
+#include "commands/command.h"
 #include "io/streamread.h"
 #include "io/streamwrite.h"
-#include "logic/cmd_queue.h"
 #include "network/network_protocol.h"
 
 constexpr size_t kNetworkBufferSize = 512;
@@ -73,35 +72,16 @@ struct NetAddress {
 	 * @return \c true if the stored IP is in IPv6 format, \c false otherwise.
 	 *   If it isn't an IPv6 address, it is an IPv4 address.
 	 */
-	bool is_ipv6() const;
+	[[nodiscard]] bool is_ipv6() const;
 
 	/**
 	 * Returns whether valid IP address and port are stored.
 	 * @return \c true if valid, \c false otherwise.
 	 */
-	bool is_valid() const;
+	[[nodiscard]] bool is_valid() const;
 
-	boost::asio::ip::address ip;
+	asio::ip::address ip;
 	uint16_t port;
-};
-
-using SyncReportCallback = std::function<void()>;
-
-/**
- * This non-gamelogic command is used by \ref GameHost and \ref GameClient
- * to schedule taking a synchronization hash.
- */
-struct CmdNetCheckSync : public Widelands::Command {
-	CmdNetCheckSync(const Time& dt, SyncReportCallback);
-
-	void execute(Widelands::Game&) override;
-
-	Widelands::QueueCommandTypes id() const override {
-		return Widelands::QueueCommandTypes::kNetCheckSync;
-	}
-
-private:
-	SyncReportCallback callback_;
 };
 
 /**
@@ -121,8 +101,8 @@ public:
 	void fastforward();
 
 	void think(uint32_t speed);
-	const Time& time() const;
-	const Time& networktime() const;
+	[[nodiscard]] const Time& time() const;
+	[[nodiscard]] const Time& networktime() const;
 	void receive(const Time& ntime);
 
 private:
@@ -161,7 +141,7 @@ private:
 struct RecvPacket : public StreamRead {
 public:
 	size_t data(void* data, size_t bufsize) override;
-	bool end_of_file() const override;
+	[[nodiscard]] bool end_of_file() const override;
 
 private:
 	friend class BufferedConnection;
@@ -174,11 +154,25 @@ struct FilePart {
 };
 
 struct NetTransferFile {
-	NetTransferFile() : bytes(0), filename(""), md5sum("") {
-	}
+	NetTransferFile() = default;
 	~NetTransferFile() = default;
 
-	uint32_t bytes;
+	/**
+	 * Whether a file that is offered by the host may be stored under this name, i.e. whether it is
+	 * a map or a saved game in one of the directories that a host sends files from.
+	 * \param path must have been treated with \ref FileSystem::fix_cross_file before.
+	 */
+	[[nodiscard]] static bool is_valid_filename(const std::string& path);
+
+	/**
+	 * Reads the payload of a \ref NETCMD_FILE_PART packet sent by the host and appends it to
+	 * \ref parts. Parts that do not continue the file are skipped.
+	 * \throws DisconnectException if the packet violates the protocol
+	 * \returns \c true if this was the last missing part
+	 */
+	[[nodiscard]] bool receive_part(StreamRead& packet);
+
+	uint32_t bytes{0U};
 	std::string filename;
 	std::string md5sum;
 	std::vector<FilePart> parts;
@@ -194,7 +188,7 @@ struct NetTransferFile {
 struct DisconnectException : public std::exception {
 	explicit DisconnectException(const char* fmt, ...) PRINTF_FORMAT(2, 3);
 
-	const char* what() const noexcept override;
+	[[nodiscard]] const char* what() const noexcept override;
 
 private:
 	std::string what_;
@@ -210,7 +204,7 @@ struct ProtocolException : public std::exception {
 	}
 
 	/// \returns the command number of the received message
-	const char* what() const noexcept override {
+	[[nodiscard]] const char* what() const noexcept override {
 		return what_.c_str();
 	}
 

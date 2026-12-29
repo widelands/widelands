@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,21 +12,20 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "game_io/game_cmd_queue_packet.h"
 
 #include "base/macros.h"
-#include "base/multithreading.h"
+#include "base/mutex.h"
+#include "commands/cmd_queue.h"
+#include "commands/command.h"
 #include "io/fileread.h"
 #include "io/filewrite.h"
-#include "logic/cmd_queue.h"
 #include "logic/game.h"
 #include "logic/game_data_error.h"
-#include "logic/queue_cmd_factory.h"
 
 namespace Widelands {
 
@@ -51,7 +50,7 @@ void GameCmdQueuePacket::read(FileSystem& fs, Game& game, MapObjectLoader* const
 			for (;;) {
 				uint32_t const packet_id = fr.unsigned_16();
 
-				if (!packet_id) {
+				if (packet_id == 0u) {
 					break;
 				}
 
@@ -59,8 +58,8 @@ void GameCmdQueuePacket::read(FileSystem& fs, Game& game, MapObjectLoader* const
 				item.category = fr.signed_32();
 				item.serial = fr.unsigned_32();
 
-				GameLogicCommand& cmd = QueueCmdFactory::create_correct_queue_command(
-				   static_cast<QueueCommandTypes>(packet_id));
+				GameLogicCommand& cmd =
+				   create_correct_queue_command(static_cast<QueueCommandTypes>(packet_id));
 				cmd.read(fr, game, *ol);
 
 				item.cmd = &cmd;

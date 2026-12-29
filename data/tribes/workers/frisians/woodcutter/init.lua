@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    name = "frisians_woodcutter",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext ("frisians_worker", "Woodcutter"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    vision_range = 2,
 
@@ -16,6 +17,11 @@ descriptions:new_worker_type {
 
    programs = {
       harvest = {
+         -- steps from building to tree: 2-13, min+max average 7.5
+         -- min. worker time: 2 * 2 * 1.8 + 20 + 2 = 29.2 sec
+         -- max. worker time: 2 * 13 * 1.8 + 20 + 2 = 68.8 sec
+         -- avg. worker time: 2 * 7.5 * 1.8 + 20 + 2 = 49 sec
+         -- some of trees delay woodcutting by 1-1.4 sec (aspen, balsa, ironwood, oak, rubber)
          "findobject=attrib:tree radius:10",
          "walk=object",
          "playsound=sound/woodcutting/woodcutting priority:100% allow_multiple",
@@ -32,8 +38,6 @@ descriptions:new_worker_type {
 
    spritesheets = {
       walk = {
-         directory = dirname,
-         basename = "walk",
          fps = 15,
          frames = 10,
          columns = 5,
@@ -42,8 +46,6 @@ descriptions:new_worker_type {
          hotspot = {16, 23}
       },
       walkload = {
-         directory = dirname,
-         basename = "walkload",
          fps = 15,
          frames = 10,
          columns = 5,
@@ -52,8 +54,6 @@ descriptions:new_worker_type {
          hotspot = {12, 26}
       },
       idle = {
-         directory = dirname,
-         basename = "idle",
          fps = 10,
          frames = 20,
          columns = 5,
@@ -61,8 +61,6 @@ descriptions:new_worker_type {
          hotspot = {9, 23}
       },
       hacking = {
-         directory = dirname,
-         basename = "hacking",
          fps = 10,
          frames = 10,
          columns = 5,

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2010-2021 by the Widelands Development Team
+ * Copyright (C) 2010-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -21,8 +20,6 @@
 #define WL_LOGIC_MESSAGE_ID_H
 
 #include <cstdint>
-
-#include "base/macros.h"
 
 namespace Widelands {
 
@@ -37,52 +34,39 @@ namespace Widelands {
 /// the id that it has to the sequence number in the savegame of that message.
 /// MapMessageSaver does that.
 struct MessageId {
-	MessageId() : id(0) {
-	}
-	explicit MessageId(uint32_t const init_id) : id(init_id) {
+	MessageId() = default;
+	explicit MessageId(uint32_t const init_id) : id_(init_id) {
 	}
 
 	/// Constant value for no message.
-	static MessageId null() {
-		MessageId result;
-		result.id = 0;
-		return result;
+	[[nodiscard]] static MessageId null() {
+		return MessageId(0);
 	}
 
-	bool operator==(const MessageId& other) const {
-		return id == other.id;
+	[[nodiscard]] bool operator==(const MessageId& other) const {
+		return id_ == other.id_;
 	}
-	bool operator!=(const MessageId& other) const {
-		return id != other.id;
+	[[nodiscard]] bool operator!=(const MessageId& other) const {
+		return id_ != other.id_;
 	}
-	bool operator<(const MessageId& other) const {
-		return id < other.id;
+	[[nodiscard]] bool operator<(const MessageId& other) const {
+		return id_ < other.id_;
 	}
-	operator bool() const {
+	[[nodiscard]] bool valid() const {
 		return *this != null();
 	}
-	uint32_t value() const {
-		return id;
+	[[nodiscard]] uint32_t value() const {
+		return id_;
 	}
 
 private:
-	//  This is needed to prevent operator bool from being applied when someone
-	//  tries to use a MessageId where an int*_t is needed. It will try to use
-	//  this operator instead and fail because it is private. As an extra line
-	//  of defense, it is marked as deprectated. In any case, the linking will
-	//  fail because the function body is missing.
-	operator int8_t() const __attribute__((deprecated));
-	operator int16_t() const __attribute__((deprecated));
-	operator int32_t() const __attribute__((deprecated));
-	operator int64_t() const __attribute__((deprecated));
-
 	friend struct MapMessageSaver;
 	friend struct MessageQueue;
 	MessageId operator++() {
-		++id;
+		++id_;
 		return *this;
 	}
-	uint32_t id;
+	uint32_t id_{0U};
 };
 }  // namespace Widelands
 

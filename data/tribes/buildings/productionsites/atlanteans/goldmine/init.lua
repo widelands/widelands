@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_goldmine",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Gold Mine"),
@@ -22,14 +22,14 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
       empty = {
-         hotspot = { 50, 56 },
+         hotspot = { 53, 61 },
       },
    },
 
@@ -50,18 +50,19 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining gold because ...
-         descname = _"mining gold",
+         descname = _("mining gold"),
          actions = {
+            -- time total: 40.2 + 3 * (22 + 3.6) = 117 sec
             "return=skipped unless economy needs gold_ore",
             "consume=smoked_fish,smoked_meat:2 atlanteans_bread:2",
-            "sleep=duration:39s",
+            "sleep=duration:40s200ms",
             "call=mine_produce",
             "call=mine_produce",
             "call=mine_produce",
          }
       },
       mine_produce = {
-         descname = _"mining gold",
+         descname = _("mining gold"),
          actions = {
             "animate=working duration:22s",
             "mine=resource_gold radius:4 yield:100% when_empty:5%",
@@ -79,8 +80,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Gold",
-      heading = _"Main Gold Vein Exhausted",
+      title = _("No Gold"),
+      heading = _("Main Gold Vein Exhausted"),
       message =
          pgettext("atlanteans_building", "This gold mine’s main vein is exhausted. Expect strongly diminished returns on investment. You should consider dismantling or destroying it."),
    },

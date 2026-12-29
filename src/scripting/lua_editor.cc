@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -21,7 +20,7 @@
 
 #include "logic/game.h"
 #include "logic/player.h"
-#include "wui/interactive_player.h"
+#include "ui/wui/interactive_player.h"
 
 namespace LuaEditor {
 
@@ -37,7 +36,7 @@ namespace LuaEditor {
 .. currentmodule:: wl.editor
 
 The :mod:`wl.editor` module contains functionality that integrates Lua into the
-editor. This module is not loaded inside the game, that is if wl.editor is
+editor. This module is not loaded inside the game, that is if ``wl.editor`` is
 :const:`nil` the script is run inside a game, else in the editor.
 */
 
@@ -58,8 +57,6 @@ Player
 ------
 
 .. class:: Player
-
-   Child of: :class:`wl.bases.PlayerBase`
 
    This class represents one of the players in the editor.
    Note that you cannot instantiate a class of this type directly, use

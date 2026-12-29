@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2011-2021 by the Widelands Development Team
+ * Copyright (C) 2011-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -32,6 +31,7 @@ struct BaseRouteAStar {
 	BaseRouteAStar(Router& router, WareWorker type);
 
 	void routeto(RoutingNode& to, IRoute& route);
+	RoutingNode& route_start(RoutingNode& to);
 
 protected:
 	RoutingNode::Queue open_;
@@ -128,12 +128,15 @@ void RouteAStar<Est_>::push(RoutingNode& node, int32_t cost, RoutingNode* backli
 			open_.decrease_key(&node);
 		}
 	} break;
+	default:
+		NEVER_HERE();
 	}
 }
 
 template <typename Est_> RoutingNode* RouteAStar<Est_>::step() {
-	if (open_.empty())
+	if (open_.empty()) {
 		return nullptr;
+	}
 
 	// Keep the neighbours vector around to avoid excessive amounts of memory
 	// allocations and frees.

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -33,10 +32,9 @@ inline int program_result_index(ProgramResult result) {
 		return 1;
 	case ProgramResult::kSkipped:
 		return 2;
-	case ProgramResult::kNone:
+	default:
 		NEVER_HERE();
 	}
-	return 0;
 }
 
 enum class ProgramResultHandlingMethod { kFail, kComplete, kSkip, kContinue, kRepeat };

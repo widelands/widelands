@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -26,12 +25,12 @@ namespace RT {
 
 struct EndOfTextImpl : public EndOfText {
 	EndOfTextImpl(size_t pos, const std::string& text)
-	   : EndOfText(bformat("Unexpected End of Text, starting at %1%. Text is: '%2%'", pos, text)) {
+	   : EndOfText(format("Unexpected End of Text, starting at %1%. Text is: '%2%'", pos, text)) {
 	}
 };
 
 void TextStream::consume(size_t cnt) {
-	while (cnt) {
+	while (cnt != 0u) {
 		if (text_[pos_] == '\n') {
 			++line_;
 			col_ = 0;
@@ -50,12 +49,12 @@ void TextStream::consume(size_t cnt) {
  * r* means skip_ws starting from the back of the string
  */
 void TextStream::skip_ws() {
-	while (pos_ < end_ && isspace(text_[pos_])) {
+	while (pos_ < end_ && (isspace(static_cast<unsigned char>(text_[pos_])) != 0)) {
 		consume(1);
 	}
 }
 void TextStream::rskip_ws() {
-	while (pos_ < end_ && isspace(text_[end_ - 1])) {
+	while (pos_ < end_ && (isspace(static_cast<unsigned char>(text_[end_ - 1])) != 0)) {
 		--end_;
 	}
 }
@@ -77,7 +76,7 @@ void TextStream::expect(std::string n, bool skip_whitespace) {
 	}
 
 	if (peek(n.size()) != n) {
-		throw SyntaxErrorImpl(line_, col_, bformat("'%s'", n), peek(n.size()), peek(100));
+		throw SyntaxErrorImpl(line_, col_, format("'%s'", n), peek(n.size()), peek(100));
 	}
 	consume(n.size());
 }
@@ -87,7 +86,6 @@ void TextStream::expect(std::string n, bool skip_whitespace) {
  * Return the substring we went over
  */
 std::string TextStream::till_any(std::string chars) {
-	// Boost should provide a function here, but I was unable to figure it out
 	// Sticking with a double loop because chars will likely be short
 	std::string rv;
 
@@ -156,9 +154,8 @@ std::string TextStream::parse_string() {
 		std::string rv = till_any(delim);
 		consume(1);
 		return rv;
-	} else {
-		return till_any(" \t>");
 	}
+	return till_any(" \t>");
 }
 
 /*

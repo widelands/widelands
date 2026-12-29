@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_farm",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Farm"),
@@ -62,16 +62,28 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- nominal transition from tiny to ripe field (the longest possible transition is double):
+            --   30 + 45 + 50 = 125 sec
+            --   see data/tribes/immovables/wheatfield/ and src/logic/map_objects/immovable_program.cc - ImmovableProgram::ActAnimate::execute()
+            -- estimation of number of nearest fields for optimal productivity (nominal + 1):
+            --   2 + (125 - (6 + 2 * 1.8 + 10)) / 54.4 = 3.94
+            -- procedure how to make verification measurement:
+            --   https://codeberg.org/wl/widelands/pulls/4725#issuecomment-4062998
+            -- min. time total: 29.2 + 25.2 = 54.4 sec
+            -- max. time total: 43.6 + 39.6 = 83.2 sec
             "call=plant",
             "call=harvest",
          }
       },
       plant = {
          -- TRANSLATORS: Completed/Skipped/Did not start planting wheat because ...
-         descname = _"planting wheat",
+         descname = _("planting wheat"),
          actions = {
+            -- time of worker: 19.2-33.6 sec
+            -- min. time: 19.2 + 10 = 29.2 sec
+            -- max. time: 33.6 + 10 = 43.6 sec
             "callworker=plant",
             "animate=working duration:7s",
             "sleep=duration:3s"
@@ -79,8 +91,11 @@ descriptions:new_productionsite_type {
       },
       harvest = {
          -- TRANSLATORS: Completed/Skipped/Did not start harvesting wheat because ...
-         descname = _"harvesting wheat",
+         descname = _("harvesting wheat"),
          actions = {
+            -- time of worker: 21.2-35.6 sec
+            -- min. time: 21.2 + 4 = 25.2 sec
+            -- max. time: 35.6 + 4 = 39.6 sec
             "callworker=harvest",
             "animate=working duration:3s",
             "sleep=duration:1s"
@@ -89,8 +104,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Fields",
-      heading = _"Out of Fields",
+      title = _("No Fields"),
+      heading = _("Out of Fields"),
       message = pgettext("barbarians_building", "The farmer working at this farm has no cleared soil to plant his seeds."),
       productivity_threshold = 30
    },

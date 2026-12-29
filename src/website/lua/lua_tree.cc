@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018-2021 by the Widelands Development Team
+ * Copyright (C) 2018-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -44,7 +43,8 @@ void Element::add_bool(const std::string& key, bool value) {
 
 void Element::add_double(const std::string& key, double value) {
 	if (key.empty()) {
-		keyless_values_.push_back(std::unique_ptr<LuaTree::Value>(new LuaTree::Boolean(value)));
+		keyless_values_.push_back(
+		   std::unique_ptr<LuaTree::Value>(new LuaTree::Boolean(value != 0.0)));
 	} else {
 		values_.push_back(
 		   std::unique_ptr<KeyValuePair>(new KeyValuePair(key, new LuaTree::Double(value))));

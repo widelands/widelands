@@ -12,7 +12,7 @@ wl_library(graphic_toolbar_imageset
     toolbar_imageset.cc
     toolbar_imageset.h
   DEPENDS
-    graphic_image_cache
+    graphic
     graphic_surface
     scripting_lua_table
 )
@@ -23,6 +23,7 @@ wl_library(graphic_align
     align.cc
   DEPENDS
     base_geometry
+    base_exceptions
 )
 
 wl_library(graphic_color
@@ -30,8 +31,18 @@ wl_library(graphic_color
     color.h
     color.cc
   DEPENDS
-    base_string
+    base
   USES_SDL2
+)
+
+wl_library(graphic_color_palette
+  SRCS
+    color_palette.h
+    color_palette.cc
+  DEPENDS
+    base
+    base_exceptions
+    graphic_color
 )
 
 wl_library(graphic_playercolor
@@ -39,9 +50,9 @@ wl_library(graphic_playercolor
     playercolor.cc
     playercolor.h
   DEPENDS
-    base_string
+    base
+    graphic
     graphic_color
-    graphic_image_cache
     graphic_surface
     io_filesystem
 )
@@ -54,8 +65,7 @@ wl_library(graphic_build_texture_atlas
     build_texture_atlas.h
     build_texture_atlas.cc
   DEPENDS
-    base_log
-    base_string
+    base
     graphic
     graphic_image_io
     graphic_surface
@@ -79,17 +89,6 @@ wl_library(graphic_image_io
     io_stream
 )
 
-wl_library(graphic_image_cache
-  SRCS
-    image_cache.cc
-    image_cache.h
-  DEPENDS
-    base_macros
-    base_multithreading
-    graphic_image_io
-    graphic_surface
-)
-
 wl_library(graphic_sdl_utils
   SRCS
     sdl_utils.h
@@ -109,10 +108,9 @@ wl_library(graphic_gl_utils
   USES_SDL2
   USES_OPENGL
   DEPENDS
+    base
     base_exceptions
     base_geometry
-    base_i18n
-    base_log
     base_macros
     graphic_text
     io_fileread
@@ -130,10 +128,10 @@ wl_library(graphic_surface
     texture.h
   USES_SDL2
   DEPENDS
+    base
     base_exceptions
     base_geometry
     base_macros
-    base_multithreading
     graphic_color
     graphic_draw_programs
     graphic_gl_utils
@@ -164,7 +162,9 @@ wl_library(graphic_draw_programs
   DEPENDS
     base_exceptions
     base_macros
+    base_math
     base_geometry
+    graphic_fields_to_draw
     graphic_gl_utils
     graphic_color
 )
@@ -205,6 +205,7 @@ wl_library(graphic_minimap_renderer
   SRCS
     minimap_renderer.cc
     minimap_renderer.h
+  USES_SDL2
   DEPENDS
     base_geometry
     economy
@@ -214,7 +215,7 @@ wl_library(graphic_minimap_renderer
     logic_constants
     logic_map
     logic_map_objects
-    wui_mapview_pixelfunctions
+    wui_mapviewpixelfunctions
 )
 
 wl_library(graphic_fields_to_draw
@@ -222,15 +223,15 @@ wl_library(graphic_fields_to_draw
     gl/fields_to_draw.cc
     gl/fields_to_draw.h
   DEPENDS
+    base
     base_geometry
-    base_log
     graphic
     graphic_gl_utils
     logic
     logic_constants
     logic_map_objects
     logic_widelands_geometry
-    wui_mapview_pixelfunctions
+    wui_mapviewpixelfunctions
 )
 
 wl_library(graphic_terrain_programs
@@ -259,7 +260,7 @@ wl_library(graphic_terrain_programs
     logic
     logic_map_objects
     logic_map_objects_description_maintainer
-    wui_mapview_pixelconstants
+    wui_mapviewpixelfunctions
 )
 
 
@@ -269,9 +270,9 @@ wl_library(graphic_fonthandler
     font_handler.cc
     font_handler.h
   DEPENDS
+    base
     base_macros
-    base_multithreading
-    graphic_image_cache
+    graphic
     graphic_text
 )
 
@@ -280,7 +281,7 @@ wl_library(graphic_text_layout
     text_layout.cc
     text_layout.h
   DEPENDS
-    base_string
+    base
     graphic # TODO(Gunchleoc): For text_width safety only - rewrite that function
     graphic_align
     graphic_color
@@ -288,7 +289,6 @@ wl_library(graphic_text_layout
     graphic_styles
     graphic_text
     graphic_fonthandler
-    graphic_styles
 )
 
 wl_library(graphic_wordwrap
@@ -297,14 +297,15 @@ wl_library(graphic_wordwrap
     wordwrap.h
   USES_ICU
   DEPENDS
+    base
     base_geometry
-    base_string
     graphic
     graphic_align
     graphic_color
     graphic_fonthandler
     graphic_text
     graphic_text_layout
+    ui_basic
 )
 
 
@@ -318,7 +319,6 @@ wl_library(graphic_mouse_cursor
   DEPENDS
     base_geometry
     graphic
-    graphic_image_cache
     graphic_image_io
     io_filesystem
 )
@@ -334,6 +334,7 @@ wl_library(graphic_functions
     graphic
     graphic_fonthandler
     graphic_text_layout
+    widelands_options
 )
 
 # Base library
@@ -344,6 +345,9 @@ wl_library(graphic
     graphic.cc
     graphic.h
     note_graphic_resolution_changed.h
+    hyperlink.h
+    image_cache.cc
+    image_cache.h
     style_manager.cc
     style_manager.h
     rendertarget.cc
@@ -352,10 +356,10 @@ wl_library(graphic
     road_segments.h
   USES_SDL2
   DEPENDS
+    base
     base_exceptions
     base_geometry
-    base_i18n
-    base_log
+    base_macros
     base_scoped_timer
     base_times
     build_info
@@ -365,7 +369,6 @@ wl_library(graphic
     graphic_color
     graphic_draw_programs
     graphic_gl_utils
-    graphic_image_cache
     graphic_image_io
     graphic_render_queue
     graphic_styles
@@ -376,5 +379,6 @@ wl_library(graphic
     notifications
     scripting_lua_interface
     scripting_lua_table
+    widelands_options
 )
 

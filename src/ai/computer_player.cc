@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,47 +12,18 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "ai/computer_player.h"
 
-#include <SDL_timer.h>
-
 #include "ai/defaultai.h"
 
 namespace AI {
 
-constexpr uint32_t kMinAIThinkDelay = 80;  ///< Minimum delay between two think() calls by the same
-                                           ///< AI instance in milliseconds realtime.
-
 ComputerPlayer::ComputerPlayer(Widelands::Game& g, Widelands::PlayerNumber const pid)
-   : game_(g), player_number_(pid), thread_running_(false) {
-}
-
-ComputerPlayer::~ComputerPlayer() {
-	thread_running_.store(false);
-	if (thread_ != nullptr) {
-		thread_->join();
-		thread_.reset(nullptr);
-	}
-}
-
-void ComputerPlayer::start_thread() {
-	if (thread_ != nullptr) {
-		throw wexception("Thread for AI #%u already running", static_cast<unsigned>(player_number_));
-	}
-	thread_running_.store(true);
-	thread_.reset(new std::thread(&ComputerPlayer::thread_function, this));
-}
-
-void ComputerPlayer::thread_function() {
-	while (thread_running_.load()) {
-		think();
-		SDL_Delay(kMinAIThinkDelay);
-	}
+   : game_(g), player_number_(pid) {
 }
 
 struct EmptyAI : ComputerPlayer {
@@ -67,7 +38,7 @@ struct EmptyAI : ComputerPlayer {
 		   : Implementation(
 		        "empty",
 		        /** TRANSLATORS: This is the name of an AI used in the game setup screens */
-		        _("No AI"),
+		        gettext_noop("No AI"),
 		        "images/ai/ai_empty.png",
 		        Implementation::Type::kEmpty) {
 		}

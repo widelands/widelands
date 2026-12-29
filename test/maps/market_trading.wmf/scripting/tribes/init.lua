@@ -6,13 +6,6 @@ return {
    barbarians = {
       buildings = {
          {
-            name = "barbarians_market",
-            helptexts = {
-               -- TRANSLATORS: Purpose helptext for an barbarians market: Market
-               purpose = pgettext("barbarians_building", "A market enables trading with other tribes.")
-            }
-         },
-         {
             name = "barbarians_custom_building",
             helptexts = {}
          }
@@ -22,7 +15,7 @@ return {
             {
                name = "barbarians_custom_worker",
                helptexts = {
-                  -- TRANSLATORS: Helptext for a barbarian worker: Custom Worker
+                  -- TRANSLATORS: Helptext for a Barbarian worker: Custom Worker
                   purpose = pgettext("barbarians_worker", "Custom Worker.")
                }
             }

@@ -1,55 +1,40 @@
-project (widelands)
+cmake_minimum_required (VERSION 3.15...3.31)
 
-cmake_minimum_required (VERSION 3.5)
-cmake_policy(VERSION 3.5)
+project (widelands)
 
 message(STATUS "Using CMake version ${CMAKE_VERSION}")
 
+# Detailed help is in README.md
+# Please update it if you change anything here
 option(OPTION_USE_GLBINDING "Use glbinding instead of GLEW" OFF)
 option(OPTION_GLEW_STATIC "Use static GLEW Library" OFF)
 option(OPTION_BUILD_WEBSITE_TOOLS "Build website-related tools" ON)
-option(OPTION_BUILD_TRANSLATIONS "Build translations" ON)
 option(OPTION_BUILD_TESTS "Build tests" ON)
 option(OPTION_BUILD_CODECHECK "Build codecheck" ON)
 option(OPTION_BUILD_WINSTATIC "Build a static linked .exe on windows" OFF)
 option(OPTION_TSAN "Build with ThreadSanitizer" OFF)
+option(OPTION_FORCE_EMBEDDED_MINIZIP "Use embedded minizip sources" OFF)
 option(USE_XDG "Follow XDG-Basedir specification" ON) # Enabled by default
+
+set(CMAKE_FIND_FRAMEWORK LAST)
 
 # Absolute path reference for submodules
 set(WL_ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-include("${CMAKE_SOURCE_DIR}/cmake/UseSystemInfo.cmake")
-include("${CMAKE_SOURCE_DIR}/cmake/WlFunctions.cmake")
 
-# This policy is not known to versions prior 3.11 and would result in errors,
-# if set on such systems. This can be removed when cmake_minimum_required is set
-# to 3.11 or newer  by using:
-# cmake_policy(VERSION 3.11)
-if(POLICY CMP0072)
-  cmake_policy(SET CMP0072 NEW)
-
-  # TODO(stonerl): Check on later Ubuntu releases whether this workaround is
-  # still needed or not.
-  # --- Seems to work fine on 21.04
-  if (CMAKE_SYSTEM MATCHES "Linux")
-    distro_name (DISTRO_NAME)
-    # DISTRO_NAME is different on the build-servers.
-    if ((DISTRO_NAME MATCHES "Ubuntu 18.10" OR DISTRO_NAME MATCHES "Cosmic"
-         OR DISTRO_NAME MATCHES "Ubuntu 19.04" OR DISTRO_NAME MATCHES "Disco"
-         OR DISTRO_NAME MATCHES "Ubuntu 19.10" OR DISTRO_NAME MATCHES "Eoan"
-         OR DISTRO_NAME MATCHES "Ubuntu 20.04" OR DISTRO_NAME MATCHES "Focal")
-        AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-      cmake_policy(SET CMP0072 OLD)
-    endif()
+# Add custom includes to override system libs
+FILE(GLOB custom_include_directories auto_dependencies/*)
+foreach(custom_include_dir ${custom_include_directories})
+  if(IS_DIRECTORY "${custom_include_dir}")
+    message(STATUS "Using custom include directory '${custom_include_dir}'.")
+    list(INSERT CMAKE_INCLUDE_PATH 0 "${custom_include_dir}")
+    include_directories(BEFORE SYSTEM "${custom_include_dir}")
+  else()
+    message(WARNING "Not a directory: '${custom_include_dir}' - Ignored.")
   endif()
-endif(POLICY CMP0072)
+endforeach()
 
-# This policy is not known to versions prior 3.12 and would result in errors,
-# if set on such systems. This can be removed when cmake_minimum_required is set
-# to 3.12 or newer  by using:
-# cmake_policy(VERSION 3.12)
-if(POLICY CMP0074)
-  cmake_policy(SET CMP0074 NEW)
-endif(POLICY CMP0074)
+#include("${CMAKE_SOURCE_DIR}/cmake/UseSystemInfo.cmake")
+include("${CMAKE_SOURCE_DIR}/cmake/WlFunctions.cmake")
 
 IF(USE_XDG AND NOT APPLE AND NOT WIN32)
   ADD_DEFINITIONS(-DUSE_XDG)
@@ -72,89 +57,93 @@ wl_set_if_unset(WL_INSTALL_BASEDIR ".")
 # Packagers (or people using make install) have to set this variable to an absolute path.
 wl_set_if_unset(WL_INSTALL_DATADIR "./data")
 
-if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-  if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 4.8)
-    message(FATAL_ERROR "Widelands needs GCC >= 4.8 to compile.")
+# To override this, use '-DWL_INSTALL_BINDIR=<absolute path>' when configuring or change
+# 'CMAKE_INSTALL_PREFIX'.
+# Example: to have the bin installed to "/usr/games", just use '-DCMAKE_INSTALL_PREFIX=/usr'
+# and don't specify '-DWL_INSTALL_BINDIR' when configuring.
+# Note: 'CMAKE_INSTALL_PREFIX' defaults to /usr/local on UNIX and c:/Program Files/${PROJECT_NAME} on Windows
+wl_set_if_unset(WL_INSTALL_BINDIR "${CMAKE_INSTALL_PREFIX}/games")
+
+if(NOT CMAKE_C_COMPILER_LAUNCHER)
+  find_program(CCACHE_PROGRAM ccache)
+  if(CCACHE_PROGRAM)
+    set(CMAKE_C_COMPILER_LAUNCHER ${CCACHE_PROGRAM} CACHE STRING "C Compiler Launcher" FORCE)
+    set(CMAKE_CXX_COMPILER_LAUNCHER ${CCACHE_PROGRAM} CACHE STRING "CXX Compiler Launcher" FORCE)
   endif()
-elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-  if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 3.4)
-    message(FATAL_ERROR "Clang version must be at least 3.4!")
+endif()
+
+if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
+  if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 8)
+    message(FATAL_ERROR "Widelands needs GCC >= 8 to compile.")
+  endif()
+elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "AppleClang")
+  if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 7)
+    message(FATAL_ERROR "Clang version must be at least 7!")
   endif()
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-  message(WARNING "MSVC is not fully supported. Use with care!")
+  if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 3.4)
+    message(FATAL_ERROR "MSVC version must be at least 19!")
+  endif()
 else()
   message(WARNING "You are using an unsupported compiler! Supported are Clang and GCC.")
 endif()
 
+if(OPTION_BUILD_WINSTATIC)
+  if(MSVC)
+    # Set correct MSVC runtime library, this influences compiler flags
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+  endif()
+endif()
+
+message(STATUS "Picking up default CXX flags:
+    - CMAKE_CXX_FLAGS='${CMAKE_CXX_FLAGS}'
+    - CMAKE_CXX_FLAGS_RELEASE='${CMAKE_CXX_FLAGS_RELEASE}'
+    - CMAKE_CXX_FLAGS_DEBUG='${CMAKE_CXX_FLAGS_DEBUG}'")
+
 SET(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules)
 
-set (Boost_USE_STATIC_LIBS  OFF)
 if (WIN32)
-  set (Boost_USE_STATIC_LIBS  ON)
   link_libraries(wsock32 ws2_32 bcrypt)
 endif()
 if (OPTION_BUILD_WINSTATIC)
-  add_definitions(-DGLBINDING_STATIC_DEFINE -DNGHTTP2_STATICLIB)
-  if(NOT MSVC)
-    if (CMAKE_SIZEOF_VOID_P EQUAL 8)
-      set(PNG_LIBRARY_RELEASE "C:/msys64/mingw64/lib/libpng.a" CACHE INTERNAL "")
-      set(SDL2_IMAGE_LIBRARY "C:/msys64/mingw64/lib/libSDL2_image.a" CACHE INTERNAL "")
-      set(ZLIB_LIBRARY_RELEASE "C:/msys64/mingw64/lib/libz.a" CACHE INTERNAL "")
-      set(SDL2_TTF_LIBRARY "C:/msys64/mingw64/lib/libSDL2_ttf.a" CACHE INTERNAL "")
-      set(SDL2_MIXER_LIBRARY "C:/msys64/mingw64/lib/libSDL2_mixer.a" CACHE INTERNAL "")
-      set(SDL2_LIBRARY "C:/msys64/mingw64/lib/libSDL2.a" CACHE INTERNAL "")
-      set(SDL2MAIN_LIBRARY "C:/msys64/mingw64/lib/libSDL2main.a" CACHE INTERNAL "")
-      set(ICU_UC_LIBRARY_RELEASE "C:/msys64/mingw64/lib/libicuuc.a" CACHE INTERNAL "")
-      set(ICU_DT_LIBRARY_RELEASE "C:/msys64/mingw64/lib/libicudt.a" CACHE INTERNAL "")
-      set(Intl_LIBRARY "C:/msys64/mingw64/lib/libintl.a" CACHE INTERNAL "")
-    else()
-      set(PNG_LIBRARY_RELEASE "C:/msys64/mingw32/lib/libpng.a" CACHE INTERNAL "")
-      set(SDL2_IMAGE_LIBRARY "C:/msys64/mingw32/lib/libSDL2_image.a" CACHE INTERNAL "")
-      set(ZLIB_LIBRARY_RELEASE "C:/msys64/mingw32/lib/libz.a" CACHE INTERNAL "")
-      set(SDL2_TTF_LIBRARY "C:/msys64/mingw32/lib/libSDL2_ttf.a" CACHE INTERNAL "")
-      set(SDL2_MIXER_LIBRARY "C:/msys64/mingw32/lib/libSDL2_mixer.a" CACHE INTERNAL "")
-      set(SDL2_LIBRARY "C:/msys64/mingw32/lib/libSDL2.a" CACHE INTERNAL "")
-      set(SDL2MAIN_LIBRARY "C:/msys64/mingw32/lib/libSDL2main.a" CACHE INTERNAL "")
-      set(ICU_UC_LIBRARY_RELEASE "C:/msys64/mingw32/lib/libicuuc.a" CACHE INTERNAL "")
-      set(ICU_DT_LIBRARY_RELEASE "C:/msys64/mingw32/lib/libicudt.a" CACHE INTERNAL "")
-      set(Intl_LIBRARY "C:/msys64/mingw32/lib/libintl.a" CACHE INTERNAL "")
-    endif()
-  endif()
+  add_definitions(-DGLBINDING_STATIC_DEFINE -DNGHTTP2_STATICLIB -DU_STATIC_IMPLEMENTATION)
   set (OPTION_GLEW_STATIC ON)
+  if(MSVC)
+    set(CMAKE_FIND_LIBRARY_SUFFIXES ".lib")
+  else()
+    set(CMAKE_FIND_LIBRARY_PREFIXES "lib")
+    set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
+  endif()
 endif()
-set (Boost_USE_MULTITHREADED ON)
-set (Boost_DETAILED_FAILURE_MSG ON)
-find_package(Boost 1.48 COMPONENTS REQUIRED system)
 
-find_package (PythonInterp REQUIRED)
+find_package (Python3 REQUIRED)
 
-find_package(Gettext REQUIRED)
 find_package(OpenGL REQUIRED)
-find_package(PNG REQUIRED)
+find_package(PNG 1.6 REQUIRED)
 
 find_package(SDL2 REQUIRED)
 find_package(SDL2_image REQUIRED)
 find_package(SDL2_mixer REQUIRED)
 find_package(SDL2_ttf REQUIRED)
 find_package(ZLIB REQUIRED)
-if(${CMAKE_VERSION} VERSION_LESS 3.9.0)
-    find_package(ICU_old REQUIRED)
-else()
-    find_package(ICU REQUIRED COMPONENTS uc dt)
-endif()
+find_package(ICU REQUIRED COMPONENTS uc dt)
 if(OPTION_USE_GLBINDING)
   find_package(glbinding REQUIRED)
 else()
   find_package(GLEW REQUIRED)
 endif()
 
-if (APPLE OR WIN32 OR
-    CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR
-    CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
-  if (NOT CMAKE_SYSTEM_NAME MATCHES "kFreeBSD")
-    find_package(Intl REQUIRED)
+# Check that Asio is installed. Asio does not have (or need) a Find… CMake Module, so we "only" need to check if the header exists.
+if(NOT asio_location OR asio_location STREQUAL "")
+  unset(asio_location CACHE)
+  find_path(asio_location "asio.hpp")
+  if(asio_location)
+    message(STATUS "Found Asio in '${asio_location}'.")
+  else()
+    message(FATAL_ERROR "Could NOT find Asio (missing: asio.hpp). Please run:\n./install-dependencies.sh\nwhich will attempt to install all missing dependencies automatically, or provide further instructions if this not supported on your system.")
   endif()
 endif()
+add_definitions(-DASIO_STANDALONE)
 
 # Disable no symbols warning on macOS, but only on versions where this is
 # supported. It is not supported on OS X 10.7 (DARWIN_MAJOR_VERSION == 11).
@@ -180,34 +169,35 @@ if (NOT CMAKE_BUILD_TYPE OR CMAKE_BUILD_TYPE STREQUAL "")
 endif (NOT CMAKE_BUILD_TYPE OR CMAKE_BUILD_TYPE STREQUAL "")
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-  if(MSVC)
-    set(WL_DEBUG_FLAGS "-DDEBUG")
-  else()
-    set(WL_DEBUG_FLAGS "-g -DDEBUG")
+  set(WL_DEBUG_FLAGS "-DDEBUG")
+  if(NOT MSVC)
+    wl_add_flag(WL_DEBUG_FLAGS "-g")
+    if(NOT OPTION_TSAN)
+      option(OPTION_ASAN "Build with AddressSanitizer" ON)
+    endif()
   endif()
-  if(NOT OPTION_TSAN)
-    option(OPTION_ASAN "Build with AddressSanitizer" ON)
-  endif()
-elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
-  if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 6.2))
-    message(STATUS "GCC >6.2.0 breaks -03, setting -02")
+elseif((CMAKE_BUILD_TYPE STREQUAL "Release") OR (CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo"))
+  if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 7.5))
+    message(STATUS "GCC >7.5.0 breaks -O3, setting -O2")
     set(WL_OPTIMIZE_FLAGS "-O2")
+  elseif(MSVC)
+    set(WL_OPTIMIZE_FLAGS "/O2")
+    if(CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
+      # Workaround for buggy MSVC behavior with default /Ob1.
+      # Replace it in the default flags instead of appending /Ob2 to avoid warning D9025.
+      foreach(lang C CXX)
+        string(REPLACE "/Ob1" "/Ob2" CMAKE_${lang}_FLAGS_RELWITHDEBINFO "${CMAKE_${lang}_FLAGS_RELWITHDEBINFO}")
+      endforeach()
+    endif()
   else()
     set(WL_OPTIMIZE_FLAGS "-O3")
-  endif ()
+  endif()
+  if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 7.6))
+    message(WARNING "GCC <7.6.0 is known to cause segfaults in release builds. Please consider upgrading to GCC version 7.6 or newer or using Clang. Adding selected overrides to suppress reporting of known bugs.")
+    wl_add_flag(WL_OPTIMIZE_FLAGS "--param asan-stack=0")
+  endif()
   set(WL_DEBUG_FLAGS "-DNDEBUG -DNOPARACHUTE")
   option(OPTION_ASAN "Build with AddressSanitizer" OFF)
-elseif(CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
-  if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 6.2))
-    message(STATUS "GCC >6.2.0 breaks -03, setting -02")
-    set(WL_OPTIMIZE_FLAGS "-O2")
-  else()
-    set(WL_OPTIMIZE_FLAGS "-O3")
-  endif ()
-  set(WL_DEBUG_FLAGS "-DNDEBUG -DNOPARACHUTE")
-  if(NOT OPTION_TSAN)
-    option(OPTION_ASAN "Build with AddressSanitizer" ON)
-  endif()
 elseif(CMAKE_BUILD_TYPE STREQUAL "None")
   message(STATUS "Not setting any default flags.")
 else()
@@ -227,8 +217,16 @@ if(OPTION_ASAN)
   message(STATUS "Using AddressSanitizer https://clang.llvm.org/docs/AddressSanitizer.html")
   # See https://clang.llvm.org/docs/AddressSanitizer.html
   wl_add_flag(WL_COMPILE_DIAGNOSTICS "-fsanitize=address")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-fno-omit-frame-pointer")
-  set (CMAKE_EXE_LINKER_FLAGS "-fsanitize=address" CACHE STRING "Set by widelands CMakeLists.txt" FORCE)
+  if(MSVC)
+    # Disabling annotations macros to be able to link glbindingd, icuucd and tinygettext
+    # https://learn.microsoft.com/en-us/cpp/sanitizers/error-container-overflow?view=msvc-170
+    add_compile_definitions(_DISABLE_STRING_ANNOTATION)
+    add_compile_definitions(_DISABLE_VECTOR_ANNOTATION)
+  else()
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-fno-omit-frame-pointer")
+    set (CMAKE_EXE_LINKER_FLAGS "-fsanitize=address" CACHE STRING "Set by widelands CMakeLists.txt" FORCE)
+  endif()
+  add_definitions(-DUSE_ASAN)
 else()
   message(STATUS "Not using AddressSanitizer.")
 endif(OPTION_ASAN)
@@ -239,49 +237,75 @@ endif()
 
 # This is set to avoid linker errors when using GLVND-libs on Linux
 if("${OpenGL_GL_PREFERENCE}" STREQUAL "GLVND")
-   link_libraries("GL")
+   link_libraries(OpenGL::GL)
    add_compile_definitions(WL_USE_GLVND)
    message(STATUS "Adding linker flags for GLVND.")
 endif()
 
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Weverything")
+  set(warn_disable_flags
+    "-Weverything"
 
-  # Disabled warnings that are overly verbose right now or just do not make sense.
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-c++98-compat")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-c++98-compat-pedantic")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-conversion")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-exit-time-destructors")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-global-constructors")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-padded")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-sign-conversion")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-missing-noreturn")
+    # Disabled warnings that are overly verbose right now or just do not make sense.
+    "-Wno-c++98-compat"
+    "-Wno-c++98-compat-pedantic"
+    "-Wno-conversion"
+    "-Wno-exit-time-destructors"
+    "-Wno-global-constructors"
+    "-Wno-padded"
+    "-Wno-sign-conversion"
+    "-Wno-missing-noreturn"
 
-  # It is impossible to write code that both GCC and Clang will like,
-  # so we have to switch off the warning for one of them.
-  # http://clang-developers.42468.n3.nabble.com/Question-on-Wswitch-enum-td4025927.html
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-switch-enum")
+    # It is impossible to write code that both GCC and Clang will like,
+    # so we have to switch off the warning for one of them.
+    # http://clang-developers.42468.n3.nabble.com/Question-on-Wswitch-enum-td4025927.html
+    "-Wno-switch-enum"
+    "-Wno-covered-switch-default"
 
-  # TODO(sirver): weak-vtables should be enabled, but leads to lot of errors right now.
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-weak-vtables")
+    # TODO(sirver: weak-vtables should be enabled, but leads to lot of errors right now.
+    "-Wno-weak-vtables"
+    "-Wno-unreachable-code"
+    "-Wno-documentation"
+    "-Qunused-arguments"
+    "-Wint-to-void-pointer-cast"
+  )
+  foreach(flag IN LISTS warn_disable_flags)
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS ${flag})
+  endforeach()
 
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-unreachable-code")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-documentation")
-
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Qunused-arguments")
-
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wint-to-void-pointer-cast")
   if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 3.8)
-      wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Winconsistent-missing-override")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Winconsistent-missing-override")
+  endif()
+  if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 16)
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-unsafe-buffer-usage")
+  endif()
+  if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 21)
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-nrvo")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-thread-safety-negative")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-disabled-macro-expansion")
+  endif()
+  if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 23)
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-lifetime-safety-intra-tu-suggestions")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-lifetime-safety-cross-tu-suggestions")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-lifetime-safety-invalidation")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-lifetime-safety-return-stack-addr-moved")
   endif()
 elseif(MSVC)
-  # TODO compiler warning options
-  # wl_add_flag(WL_COMPILE_DIAGNOSTICS "/Wall")
+  wl_add_flag(WL_GENERIC_CXX_FLAGS "/std:c++17")
+  wl_add_flag(WL_GENERIC_C_LIBRARY_FLAGS "/std:c11")
+  # https://docs.microsoft.com/en-us/cpp/error-messages/compiler-warnings/
+  # Disabled warnings that are overly verbose right now or just do not make sense.
+  wl_add_flag(WL_COMPILE_DIAGNOSTICS "/wd4244")
+  wl_add_flag(WL_COMPILE_DIAGNOSTICS "/wd4267")
+  wl_add_flag(WL_COMPILE_DIAGNOSTICS "/wd4018")
+  # Use correct code page
+  wl_add_flag(WL_GENERIC_CXX_FLAGS "/utf-8")
 else()
   # Assuming GCC 4.8 or higher.
   if(WIN32)
     # This is needed for getenv().
-    wl_add_flag(WL_GENERIC_CXX_FLAGS "-std=gnu++11")
+    wl_add_flag(WL_GENERIC_CXX_FLAGS "-std=gnu++17")
+    wl_add_flag(WL_GENERIC_C_LIBRARY_FLAGS "-std=c11")
     if (OPTION_BUILD_WINSTATIC)
       set(CMAKE_CXX_STANDARD_LIBRARIES "-static-libgcc -static-libstdc++ ${CMAKE_CXX_STANDARD_LIBRARIES}")
       set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-Bstatic")
@@ -291,114 +315,191 @@ else()
     wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wredundant-decls")
   endif()
 
-  # Because of: https://svn.boost.org/trac/boost/ticket/9240.
-  wl_add_flag(WL_GENERIC_CXX_FLAGS "-fext-numeric-literals")
+  set(warn_flags
+    "-Wall"
+    "-Wpedantic"
+    "-Wdeprecated-declarations"
+    "-Wextra"
+    "-Wformat"
+    "-Wformat-nonliteral"
+    "-Wformat-security"
+    "-Wformat-y2k"
+    "-Winit-self"
+    "-Winvalid-pch"
+    "-Wmissing-include-dirs"
+    "-Wno-undef"
+    "-Wold-style-cast"
+    "-Woverlength-strings"
+    "-Wpacked"
+    "-Wpointer-arith"
+    "-Wsign-promo"
+    "-Wundef"
+    "-Wunused"
+    "-Wunused-macros"
+    "-fno-elide-constructors" # Detect invalid constexpr initialization
+  )
+  foreach(flag IN LISTS warn_flags)
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS ${flag})
+  endforeach()
+  if (NOT APPLE)
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wlogical-op")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wsync-nand")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wtrampolines")
+  endif()
+endif()
 
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wall")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wpedantic")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wdeprecated-declarations")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wextra")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wformat")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wformat-nonliteral")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wformat-security")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wformat-y2k")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Winit-self")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Winvalid-pch")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wlogical-op")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wmissing-include-dirs")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-undef")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wold-style-cast")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Woverlength-strings")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wpacked")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wpointer-arith")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wsign-promo")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wsync-nand")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wtrampolines")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wundef")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wunused")
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wunused-macros")
-
-  # Detect invalid constexpr initialization
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-fno-elide-constructors")
+# Some compilers need an extra library for filesystem support, while others don't know about it.
+# If the detection is incorrect, you can override it by setting `-DNEEDS_EXTERNAL_FILESYSTEM=ON|OFF` explicitly.
+if (NOT DEFINED NEEDS_EXTERNAL_FILESYSTEM)
+  if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.1))
+    set(NEEDS_EXTERNAL_FILESYSTEM ON CACHE BOOL "Use linker flag for stdc++fs")
+  else()
+    set(NEEDS_EXTERNAL_FILESYSTEM OFF CACHE BOOL "Don't use linker flag for stdc++fs")
+  endif()
+endif()
+if (NEEDS_EXTERNAL_FILESYSTEM)
+  message(STATUS "Linking with external stdc++fs")
 endif()
 
 if(NOT MSVC)
-  # Turn some warnings into errors.
-  wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Werror")
-  if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 10.0))
-    # Silence some false positives on older g++
-    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=unused-variable")
-    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=unused-but-set-parameter")
-  endif()
-  if (APPLE)  # Our Mac CI needs these
-    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=poison-system-directories")
-    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=disabled-macro-expansion")
+  if((CMAKE_BUILD_TYPE STREQUAL "Release") OR (CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo"))
+    message(STATUS "Compiler warnings will be ignored.")
+  elseif(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (
+         ((NOT (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 12.0)) AND (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 12.2))
+         OR (NOT (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 13.0)) AND (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 13.1)))
+    # Skip this on g++ versions 12.0, 12.1, and 13.0 because of false-positives from system headers.
+    message(WARNING "This compiler is known to cause false-positive warnings.")
+  else()
+    # Turn some warnings into errors.
+    message(STATUS "Warnings will be treated as errors.")
+    wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Werror")
+    if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 10.0))
+      # Silence some false positives on older g++
+      message(STATUS "Disabling known false-positive warnings for this compiler.")
+      wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=unused-variable")
+      wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=unused-but-set-parameter")
+    endif()
+    if (APPLE)  # Our Mac CI needs these
+      message(STATUS "Disabling known false-positive warnings for this environment.")
+      wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=poison-system-directories")
+      wl_add_flag(WL_COMPILE_DIAGNOSTICS "-Wno-error=disabled-macro-expansion")
+    endif()
   endif()
 
-  wl_add_flag(WL_GENERIC_CXX_FLAGS "-std=c++11")
+  wl_add_flag(WL_GENERIC_CXX_FLAGS "-std=c++17")
+  wl_add_flag(WL_GENERIC_C_LIBRARY_FLAGS "-std=c11")
 endif()
 
-# Cross-compile-unit optimization slows linking significantly.
+# Link-time optimization slows linking significantly.
 # Therefore, impatient user may want to prevent that.
-if(USE_FLTO_IF_AVAILABLE STREQUAL "yes")
-# Cross-compile-unit optimization not supported by gcc with debug on!
-# Therefore, this may only be done with Release builds.
-if(CMAKE_BUILD_TYPE STREQUAL "Release")
-  # Only tested on Linux. Might work also on other platforms.
-  # If tested and found good, remove this check
-  if (CMAKE_SYSTEM MATCHES "Linux")
-    # Usage of -flto tested only with gcc 8.3 and 9.3 (2020-04); when in doubt, leaving it out..
-    if(("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 8.0))
-      #
-      # The execution jumps between compile units rather often. -flot allows optimization across
-      # comple units. Binary size reduced by >15% on tested environments. This does not directly
-      # translate to execution speed, but might still be noticeable.
-      #
-      # This is not related to -O2 or -O3 discussion, and not enable by either.
-      #
-      # If using lto, it needs to happen both during compile and link, else no benefits.
-      wl_add_flag(WL_GENERIC_CXX_FLAGS "-flto")
-      SET(CMAKE_EXE_LINKER_FLAGS  "${CMAKE_EXE_LINKER_FLAGS} -flto")
-      message(STATUS "Enabling link-time optimizations")
-    endif()
-  endif(CMAKE_SYSTEM MATCHES "Linux")
-endif(CMAKE_BUILD_TYPE STREQUAL "Release")
-endif(USE_FLTO_IF_AVAILABLE STREQUAL  "yes")
+
+if(NOT (
+        # after successful tests add here other platforms from https://cmake.org/cmake/help/latest/variable/CMAKE_SYSTEM_NAME.html
+        CMAKE_SYSTEM_NAME STREQUAL "Linux" OR
+        WIN32
+       ))
+  if(USE_FLTO_IF_AVAILABLE)
+    message(WARNING "Link-time optimization is experimental on this platform.")
+  endif()
+elseif(CMAKE_BUILD_TYPE STREQUAL "Debug")
+  # Example of problem on MSYS2+MINGW64, gcc 15.2.0, Debug build:
+  # lto1.exe: error: two or more sections for .gnu.lto__ZNSt11_Deque_baseISt10unique_ptrIN8AddOnsUI20AddOnSortingCriteriaESt14default_deleteIS2_EESaIS5_EE17_M_deallocate_mapEPPS5_y.167901
+  if(USE_FLTO_IF_AVAILABLE)
+    message(WARNING "Debug build with link-time optimization is not recommended.")
+  endif()
+elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" AND OPTION_ASAN)
+  # Example of problem on Ubuntu 24.04, clang 18.1.3, linker GNU ld 2.42, using AddressSanitizer:
+  # /usr/bin/ld: error: Failed to link module libwidelands_ball_of_mud.a.llvm.54194.wlapplication.cc: Expected at most one ThinLTO module per bitcode file
+  if(USE_FLTO_IF_AVAILABLE)
+    message(WARNING " Link-time optimization may fail if you use AddressSanitizer together with Clang compiler and GNU ld linker."
+                    " In case your build fails, you can try installing another linker (e.g. lld, mold or gold).\n"
+                    " Hint: to specify non-default linker (in this example lld), extend CMAKE_EXE_LINKER_FLAGS with -fuse-ld=lld"
+                    " (for cmake 3.29+ set CMAKE_LINKER_TYPE to LLD).")
+  endif()
+elseif(MSVC)
+  # Tested with Visual Studio 2022 and 2026, both Release and RelWithDebInfo build types
+  if(USE_FLTO_IF_AVAILABLE)
+    message(WARNING " Release and RelWithDebInfo builds with link-time optimization may produce invalid binary, see bug"
+                    " https://codeberg.org/wl/widelands/issues/5283")
+  endif()
+else()
+  if(NOT DEFINED USE_FLTO_IF_AVAILABLE)
+    # In case user doesn't specify USE_FLTO_IF_AVAILABLE, it is safe to turn it on
+    set(USE_FLTO_IF_AVAILABLE ON)
+  endif()
+endif()
+
+if(USE_FLTO_IF_AVAILABLE)
+  include(CheckIPOSupported)
+  check_ipo_supported(RESULT result OUTPUT output LANGUAGES C CXX)
+  if(result)
+    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
+    message(STATUS "Enabling link-time optimization")
+  else()
+    message(WARNING "Link-time optimization is not supported: ${output}")
+  endif()
+endif()
+
+# if you want to force cmake to use specific linker (e.g. for Clang+lld combination, if lld is not the default linker):
+#set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fuse-ld=lld")
+# for cmake 3.29+
+#set(CMAKE_LINKER_TYPE "LLD")
 
 IF (WIN32)
+  add_definitions(-D_WIN32_WINNT=0x0601)
   if(MSVC)
-    add_definitions(-D_WIN32_WINNT=0x0601 -DWIN32_LEAN_AND_MEAN -D__STDC_FORMAT_MACROS -DNOMINMAX)
+    add_definitions(-DWIN32_LEAN_AND_MEAN -D__STDC_FORMAT_MACROS -DNOMINMAX)
     # Needed for minizip
     add_definitions(-Dor=|| -Dand=&& -Dnot=!)
-    if (OPTION_BUILD_WINSTATIC)
-      set(ZSTD zstd_static)
-      set(BROTLI brotlidec-static brotlicommon-static brotlienc-static)
-      set(SDL_EXTRA_LIBS charset)
-      if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-        wl_add_flag(TARGET_COMPILE_FLAGS "/MTd")
-      else()
-        wl_add_flag(TARGET_COMPILE_FLAGS "/MT")
-      endif()
-    endif()
   else()
-    # Fix static library dependencies
-    set(ZSTD zstd)
-    set(BROTLI brotlidec brotlicommon brotlienc)
-    set(SDL_MIXER_EXTRA_LIBS ssp)
-    set(SDL_EXTRA_LIBS mingw32 dxerr8)
-    set(SDL_IMG_EXTRA_LIBS jbig deflate)
     add_definitions(-DMINGW_HAS_SECURE_API -DWIN32_LEAN_AND_MEAN -D__STDC_FORMAT_MACROS -D__USE_MINGW_ANSI_STDIO)
-    if (CMAKE_SIZEOF_VOID_P EQUAL 4)
-      set (CMAKE_EXE_LINKER_FLAGS "-Wl,--large-address-aware" CACHE STRING "Set by widelands CMakeLists.txt" FORCE)
-      message (STATUS "Enabled large address awareness on mingw32")
-    else (CMAKE_SIZEOF_VOID_P EQUAL 4)
-      message (STATUS "Detected mingw32-w64")
-    endif (CMAKE_SIZEOF_VOID_P EQUAL 4)
   endif()
-endif (WIN32)
+else()
+  add_definitions(-DLUA_USE_POSIX)
+endif()
+
+if(OPTION_BUILD_WINSTATIC)
+  # Add required libraries for statical linking
+  if(MSVC)
+    # The vcpkg CMake packages of the SDL libraries carry their complete static dependency graphs,
+    # including per-configuration (debug/release) library variants.
+    find_package(SDL2 CONFIG REQUIRED)
+    find_package(SDL2_image CONFIG REQUIRED)
+    find_package(SDL2_mixer CONFIG REQUIRED)
+    find_package(SDL2_ttf CONFIG REQUIRED)
+    set(SDL_STATIC_LIBS SDL2::SDL2-static)
+    set(SDL_IMG_STATIC_LIBS SDL2_image::SDL2_image-static)
+    set(SDL_MIXER_STATIC_LIBS SDL2_mixer::SDL2_mixer-static)
+    set(SDL_TTF_STATIC_LIBS SDL2_ttf::SDL2_ttf-static)
+    # CMAKE_CXX_FLAGS already contains this flag for Visual Studio 2022, so it probably could be deleted
+    wl_add_flag(TARGET_COMPILE_FLAGS "/EHsc")
+  else()
+    # The codec backends and support libraries compiled into the static MSYS2 SDL packages change
+    # between package releases, so take the complete, link-ordered dependency lists from pkg-config.
+    wl_add_pkgconfig_static_libs(SDL_STATIC_LIBS sdl2)
+    wl_add_pkgconfig_static_libs(SDL_IMG_STATIC_LIBS SDL2_image)
+    wl_add_pkgconfig_static_libs(SDL_MIXER_STATIC_LIBS SDL2_mixer)
+    wl_add_pkgconfig_static_libs(SDL_TTF_STATIC_LIBS SDL2_ttf)
+  endif(MSVC)
+endif(OPTION_BUILD_WINSTATIC)
+
+if(NOT OPTION_ASAN)
+  # Allow self-diagnosis for crashes if the system supports it (uses a GNU extension)
+  find_path(has_execinfo "execinfo.h")
+  if(has_execinfo)
+    message(STATUS "Adding crash self-diagnosis handler.")
+    add_definitions(-DPRINT_SEGFAULT_BACKTRACE)
+    if(NOT WIN32)
+      # Needed for human-readable-ish symbolizing; doesn't hurt performance, see https://stackoverflow.com/q/12634114
+      SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -rdynamic")
+    endif()
+  endif()
+endif()
 
 # on BSD this must be explicitly linked
-if (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
+if (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR
+    CMAKE_SYSTEM_NAME MATCHES "NetBSD" OR
+    CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
   # Not needed on Debian GNU/kFreeBSD..
   if (NOT CMAKE_SYSTEM_NAME MATCHES "kFreeBSD")
     find_library(EXECINFO_LIBRARY NAMES execinfo)
@@ -409,7 +510,9 @@ if (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
     find_package(X11 REQUIRED)
     include_directories(${X11_INCLUDE_DIR})
   endif ()
-endif (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
+endif (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR
+       CMAKE_SYSTEM_NAME MATCHES "NetBSD" OR
+       CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
 
 if (NOT DEFINED WL_VERSION)
   include (${CMAKE_SOURCE_DIR}/cmake/BzrRevision.cmake)
@@ -438,15 +541,22 @@ endif (OPTION_BUILD_TESTS)
 install (
   FILES ${CMAKE_CURRENT_BINARY_DIR}/VERSION
   DESTINATION ${WL_INSTALL_BASEDIR}
-  CONFIGURATIONS Debug;Release;None
+  CONFIGURATIONS Debug;Release;RelWithDebInfo;None
   COMPONENT CoreVersionFile
 )
 
+# TODO(Nordfriese): Use this consistently in places in code that use various other tests for endianness
+include(TestBigEndian)
+TEST_BIG_ENDIAN(IS_BIG_ENDIAN)
+if(IS_BIG_ENDIAN)
+  message(STATUS "Byte order is big-endian")
+  ADD_DEFINITIONS(-DWORDS_BIGENDIAN)
+else()
+  message(STATUS "Byte order is little-endian")
+endif()
+
 # Installation.
 add_subdirectory(doc)
-if(OPTION_BUILD_TRANSLATIONS)
-  add_subdirectory(po)
-endif(OPTION_BUILD_TRANSLATIONS)
 add_subdirectory(src)
 
 # install files to the correct locations here
@@ -454,7 +564,7 @@ install(
   FILES
     data/datadirversion
   DESTINATION ${WL_INSTALL_DATADIR}
-  CONFIGURATIONS Debug;Release;None
+  CONFIGURATIONS Debug;Release;RelWithDebInfo;None
   COMPONENT VersionFile
 )
 
@@ -471,7 +581,7 @@ install(
     data/txts
     data/world
   DESTINATION ${WL_INSTALL_DATADIR}
-  CONFIGURATIONS Debug;Release;None
+  CONFIGURATIONS Debug;Release;RelWithDebInfo;None
   COMPONENT CoreDataFiles
 )
 
@@ -479,7 +589,7 @@ install(
   DIRECTORY
     data/maps
   DESTINATION ${WL_INSTALL_DATADIR}
-  CONFIGURATIONS Debug;Release;None
+  CONFIGURATIONS Debug;Release;RelWithDebInfo;None
   COMPONENT MapFiles
 )
 
@@ -488,7 +598,7 @@ install(
     data/music
     data/sound
   DESTINATION ${WL_INSTALL_DATADIR}
-  CONFIGURATIONS Debug;Release;None
+  CONFIGURATIONS Debug;Release;RelWithDebInfo;None
   COMPONENT MusicFiles
 )
 
@@ -498,7 +608,7 @@ install(
     CREDITS
     ChangeLog
   DESTINATION ${WL_INSTALL_BASEDIR}
-  CONFIGURATIONS Debug;Release;None
+  CONFIGURATIONS Debug;Release;RelWithDebInfo;None
   COMPONENT CoreLicenseFiles
 )
 
@@ -511,16 +621,17 @@ install(
   PATTERN "CMakeLists.txt" EXCLUDE
 )
 
-set_directory_properties(PROPERTIES ADDITIONAL_MAKE_CLEAN_FILES ${WL_INSTALL_DATADIR}/locale)
-
-install(
-  DIRECTORY
-    ${CMAKE_CURRENT_BINARY_DIR}/locale/
-  DESTINATION ${WL_INSTALL_DATADIR}/locale
-  CONFIGURATIONS Debug;Release;None
-  COMPONENT CoreLanguageFiles
-)
-
 if (UNIX AND NOT APPLE)
   add_subdirectory(xdg)
 endif (UNIX AND NOT APPLE)
+
+# uninstall target
+# see https://gitlab.kitware.com/cmake/community/-/wikis/FAQ#can-i-do-make-uninstall-with-cmake
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake"
+  IMMEDIATE @ONLY)
+
+add_custom_target(wl_uninstall
+  COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake)
+

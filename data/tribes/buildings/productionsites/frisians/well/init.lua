@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_well",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Well"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "small",
 
@@ -21,8 +22,6 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {19, 33},
          frames = 10,
          columns = 5,
@@ -32,8 +31,6 @@ descriptions:new_productionsite_type {
    },
    animations = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {19, 33}
       }
    },
@@ -49,8 +46,11 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time total: 20 + 20 + 3.6 = 43.6 sec
+            -- average time if water resource is depleted:
+            --   (65 * (20 + 20 + 3.6) + 35 * (20 + 20 + 10)) / 65 = 70.523 sec
             "sleep=duration:20s",
             "animate=working duration:20s",
             "mine=resource_water radius:1 yield:100% when_empty:65%",
@@ -61,8 +61,8 @@ descriptions:new_productionsite_type {
 
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Water",
-      heading = _"Out of Water",
+      title = _("No Water"),
+      heading = _("Out of Water"),
       message = pgettext ("frisians_building", "The carrier working at this well can’t find any water in his well."),
       productivity_threshold = 33
    },

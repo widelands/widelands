@@ -8,9 +8,9 @@ push_textdomain("tribes")
 
 init = {
    -- TRANSLATORS: This is the name of a starting condition
-   descname = _ "Village",
+   descname = _("Village"),
    -- TRANSLATORS: This is the tooltip for the "Village" starting condition
-   tooltip = _"Start the game with a peaceful village",
+   tooltip = _("Start the game with a peaceful village"),
    func =  function(plr, shared_in_start)
 
       local sf = wl.Game().map.player_slots[plr.number].starting_field
@@ -86,7 +86,7 @@ init = {
 
       place_building_in_region(plr, "atlanteans_toolsmithy", sf:region(7), {
          inputs = {log = 5 ,
-      spidercloth = 3 ,
+      spider_silk = 3 ,
       iron = 5
    },
       })

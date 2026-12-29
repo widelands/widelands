@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "amazons_cassava_root_cooker",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Cassava Root Cooker"),
@@ -51,19 +51,19 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
             "call=produce_bread",
          }
       },
       produce_bread = {
          -- TRANSLATORS: Completed/Skipped/Did not start preparing a ration because ...
-         descname = _"baking bread",
+         descname = _("baking bread"),
          actions = {
-            -- time total: 33
+            -- time total: 5.4 + 18 + 10 + 3.6 = 37 sec
             "return=skipped unless economy needs amazons_bread",
             "consume=cassavaroot water:2",
-            "sleep=duration:5s",
+            "sleep=duration:5s400ms",
             "animate=working duration:18s",
             "sleep=duration:10s",
             "produce=amazons_bread"

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016-2021 by the Widelands Development Team
+ * Copyright (C) 2016-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -70,5 +69,7 @@ const RGBColor kTeamColors[kMaxPlayers / 2 + 1] = {
 /// 'foo_pc.png'.
 const Image* playercolor_image(const RGBColor& clr, const std::string& image_filename);
 const Image* playercolor_image(int player_number, const std::string& image_filename);
+std::pair<const Image*, float /* scale of the selected mipmap */>
+playercolor_image(const RGBColor& clr, const std::string& image_filename, float scale);
 
 #endif  // end of include guard: WL_GRAPHIC_PLAYERCOLOR_H

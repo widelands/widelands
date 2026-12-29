@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -35,15 +34,15 @@ namespace Widelands {
 struct RoadBase;
 struct Road;
 struct Waterway;
+class Warehouse;
 class WareInstance;
 
 class FlagDescr : public MapObjectDescr {
 public:
 	FlagDescr(char const* const init_name, char const* const init_descname)
-	   : MapObjectDescr(MapObjectType::FLAG, init_name, init_descname) {
+	   : MapObjectDescr(MapObjectType::FLAG, init_name, init_descname, std::vector<std::string>()) {
 	}
-	~FlagDescr() override {
-	}
+	~FlagDescr() override = default;
 
 private:
 	DISALLOW_COPY_AND_ASSIGN(FlagDescr);
@@ -83,7 +82,7 @@ struct Flag : public PlayerImmovable, public RoutingNode {
 	/// Create a new flag. Only specify an economy during saveloading.
 	/// Otherwise, a new economy will be created automatically if needed.
 	Flag(EditorGameBase&,
-	     Player* owner,
+	     Player* owning_player,
 	     const Coords&,
 	     Economy* ware_economy = nullptr,
 	     Economy* worker_economy = nullptr);
@@ -92,76 +91,87 @@ struct Flag : public PlayerImmovable, public RoutingNode {
 	void load_finish(EditorGameBase&) override;
 	void destroy(EditorGameBase&) override;
 
-	int32_t get_size() const override;
-	bool get_passable() const override;
+	[[nodiscard]] int32_t get_size() const override;
+	[[nodiscard]] bool get_passable() const override;
 
-	Flag& base_flag() override;
+	[[nodiscard]] Flag& base_flag() override;
+	[[nodiscard]] const Flag& base_flag() const override;
 
-	const Coords& get_position() const override {
+	[[nodiscard]] const Coords& get_position() const override {
 		return position_;
 	}
-	PositionList get_positions(const EditorGameBase&) const override;
+	[[nodiscard]] PositionList get_positions(const EditorGameBase&) const override;
 	void get_neighbours(WareWorker type, RoutingNodeNeighbours&) override;
-	int32_t get_waitcost() const {
+	[[nodiscard]] int32_t get_waitcost() const {
 		return ware_filled_;
 	}
 
 	void set_economy(Economy*, WareWorker) override;
 
-	Building* get_building() const {
+	[[nodiscard]] Building* get_building() const {
 		return building_;
 	}
 	void attach_building(EditorGameBase&, Building&);
 	void detach_building(EditorGameBase&);
 
-	bool has_roadbase() const {
+	[[nodiscard]] bool has_roadbase() const {
 		return std::any_of(std::begin(roads_), std::end(roads_),
 		                   [](const RoadBase* road) { return road != nullptr; });
 	}
-	bool has_waterway() const {
+	[[nodiscard]] bool has_waterway() const {
 		return nr_of_waterways() > 0;
 	}
-	bool has_road() const {
+	[[nodiscard]] bool has_road() const {
 		return nr_of_roads() > 0;
 	}
-	RoadBase* get_roadbase(uint8_t dir) const {
+	[[nodiscard]] RoadBase* get_roadbase(uint8_t dir) const {
 		return roads_[dir - 1];
 	}
-	Road* get_road(uint8_t dir) const;
-	Waterway* get_waterway(uint8_t dir) const;
-	uint8_t nr_of_roadbases() const;
-	uint8_t nr_of_roads() const;
-	uint8_t nr_of_waterways() const;
+	[[nodiscard]] Road* get_road(uint8_t dir) const;
+	[[nodiscard]] Waterway* get_waterway(uint8_t dir) const;
+	[[nodiscard]] uint8_t nr_of_roadbases() const;
+	[[nodiscard]] uint8_t nr_of_roads() const;
+	[[nodiscard]] uint8_t nr_of_waterways() const;
 	void attach_road(int32_t dir, RoadBase*);
 	void detach_road(int32_t dir);
 
-	RoadBase* get_roadbase(Flag&);
-	Road* get_road(Flag&);
+	[[nodiscard]] RoadBase* get_roadbase(Flag&);
+	[[nodiscard]] Road* get_road(Flag&) const;
 
-	bool is_dead_end() const;
+	[[nodiscard]] bool is_dead_end() const;
 
-	bool has_capacity() const;
-	uint32_t total_capacity() {
+	[[nodiscard]] bool has_capacity() const;
+	[[nodiscard]] uint32_t total_capacity() const {
 		return ware_capacity_;
 	}
-	uint32_t current_wares() const {
+	[[nodiscard]] uint32_t current_wares() const {
 		return ware_filled_;
 	}
 	void wait_for_capacity(Game&, Worker&);
 	void skip_wait_for_capacity(Game&, Worker&);
 	void add_ware(EditorGameBase&, WareInstance&);
-	bool has_pending_ware(Game&, Flag& destflag);
-	bool ack_pickup(Game&, Flag& destflag);
+	[[nodiscard]] bool has_pending_ware(Game&, Flag& destflag);
+	[[nodiscard]] bool ack_pickup(Game&, Flag& destflag);
 	bool cancel_pickup(Game&, Flag& destflag);
-	WareInstance* fetch_pending_ware(Game&, PlayerImmovable& dest);
+	[[nodiscard]] WareInstance* fetch_pending_ware(Game&, PlayerImmovable& dest);
 	void propagate_promoted_road(Road* promoted_road);
-	Wares get_wares();
-	uint8_t count_wares_in_queue(PlayerImmovable& dest) const;
+	[[nodiscard]] Wares get_wares();
+	[[nodiscard]] uint8_t count_wares_in_queue(PlayerImmovable& dest) const;
+
+	[[nodiscard]] const Warehouse* get_district_center(WareWorker ww) const {
+		return district_center_[ww];
+	}
+	[[nodiscard]] Warehouse* get_district_center(WareWorker ww) {
+		return district_center_[ww];
+	}
+	void set_district_center(WareWorker ww, Warehouse* wh) {
+		district_center_[ww] = wh;
+	}
 
 	void call_carrier(Game&, WareInstance&, PlayerImmovable* nextstep);
 	void update_wares(Game&, Flag* other);
 
-	void remove_ware(EditorGameBase&, WareInstance* const);
+	void remove_ware(EditorGameBase&, WareInstance*);
 
 	void log_general_info(const EditorGameBase&) const override;
 
@@ -183,7 +193,7 @@ protected:
 
 	void draw(const Time& gametime,
 	          InfoToDraw info_to_draw,
-	          const Vector2f& point_on_dst,
+	          const Vector2f& field_on_dst,
 	          const Coords& coords,
 	          float scale,
 	          RenderTarget* dst) override;
@@ -204,25 +214,30 @@ private:
 	};
 
 	Coords position_;
-	Time animstart_;
+	Time animstart_{0};
 
-	Building* building_;  ///< attached building (replaces road WALK_NW)
+	Warehouse* district_center_[2] = {
+	   nullptr,
+	   nullptr};  ///< Warehouse at the center of our district, indexed by WareWorker (may be null).
+	static_assert((wwWARE | wwWORKER) == 1, "WareWorker is not a suitable array index type");
+
+	Building* building_{nullptr};  ///< attached building (replaces road WALK_NW)
 	RoadBase* roads_[WalkingDir::LAST_DIRECTION];
 
-	int32_t ware_capacity_;  ///< size of wares_ array
-	int32_t ware_filled_;    ///< number of wares currently on the flag
-	PendingWare* wares_;     ///< wares currently on the flag
+	int32_t ware_capacity_{8};                             ///< size of wares_ array
+	int32_t ware_filled_{0};                               ///< number of wares currently on the flag
+	PendingWare* wares_{new PendingWare[ware_capacity_]};  ///< wares currently on the flag
 
 	/// call_carrier() will always call a carrier when the destination is
 	/// the given flag
-	Flag* always_call_for_flag_;
+	Flag* always_call_for_flag_{nullptr};
 
 	using CapacityWaitQueue = std::deque<OPtr<Worker>>;
 	CapacityWaitQueue capacity_wait_;  ///< workers waiting for capacity
 
 	using FlagJobs = std::list<FlagJob>;
 	FlagJobs flag_jobs_;
-	bool act_pending_;
+	bool act_pending_{false};
 	void do_schedule_act(Game&, const Duration&);
 };
 

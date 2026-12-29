@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    name = "barbarians_ranger",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext("barbarians_worker", "Ranger"),
@@ -17,6 +17,10 @@ descriptions:new_worker_type {
 
    programs = {
       plant = {
+         -- steps from building to tree: 2-8, mean 4.94
+         -- min. worker time: 2 * 2 * 1.8 + 3.5 + 2.5 + 3.5 = 16.7 sec
+         -- max. worker time: 2 * 8 * 1.8 + 3.5 + 2.5 + 3.5 = 38.3 sec
+         -- mean worker time: 2 * 4.94 * 1.8 + 3.5 + 2.5 + 3.5 = 27.284 sec
          "findspace=size:any radius:5 avoid:field saplingsearches:5",
          "walk=coords",
          "animate=dig duration:3s500ms",

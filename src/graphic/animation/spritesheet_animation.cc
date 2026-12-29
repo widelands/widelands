@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2021 by the Widelands Development Team
+ * Copyright (C) 2019-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,14 +12,14 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "graphic/animation/spritesheet_animation.h"
 
 #include <cassert>
+#include <cstddef>
 #include <memory>
 
 #include "graphic/image.h"
@@ -40,12 +40,9 @@ SpriteSheetAnimation::MipMapEntry IMPLEMENTATION
 SpriteSheetAnimation::SpriteSheetMipMapEntry::SpriteSheetMipMapEntry(const std::string& file,
                                                                      int init_rows,
                                                                      int init_columns)
-   : sheet(nullptr),
-     playercolor_mask_sheet(nullptr),
-     rows(init_rows),
+   : rows(init_rows),
      columns(init_columns),
-     w(0),
-     h(0),
+
      sheet_file(file) {
 
 	assert(g_fs->file_exists(file));
@@ -132,7 +129,7 @@ SpriteSheetAnimation::SpriteSheetMipMapEntry::frame_textures(bool return_playerc
 	std::vector<std::unique_ptr<const Texture>> result;
 	const Rectf rect(Vector2f::zero(), width(), height());
 	if (!return_playercolor_masks || has_playercolor_masks) {
-		const size_t no_of_frames = rows * columns;
+		const size_t no_of_frames = static_cast<size_t>(rows) * columns;
 		for (size_t i = 0; i < no_of_frames; ++i) {
 			std::unique_ptr<Texture> texture(new Texture(width(), height()));
 
@@ -170,8 +167,6 @@ SpriteSheetAnimation::SpriteSheetAnimation(const LuaTable& table,
    : Animation(table) {
 	try {
 		// Get image files
-		// TODO(GunChleoc): When all animations have been converted, require that animation_directory
-		// is not empty.
 		const std::string directory =
 		   animation_directory.empty() ? table.get_string("directory") : animation_directory;
 
@@ -235,7 +230,7 @@ const Image* SpriteSheetAnimation::representative_image(const RGBColor* clr) con
 
 	Texture* rv = new Texture(w, h);
 	Rectf rect(Vector2f::zero(), w, h);
-	if (mipmap.has_playercolor_masks && clr) {
+	if (mipmap.has_playercolor_masks && (clr != nullptr)) {
 		rv->fill_rect(rect, RGBAColor(0, 0, 0, 0));
 		rv->blit_blended(rect, *mipmap.sheet, *mipmap.playercolor_mask_sheet,
 		                 Rectf(column * w, row * h, w, h), *clr);

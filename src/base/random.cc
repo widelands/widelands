@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -24,9 +23,6 @@
 #include "base/wexception.h"
 #include "io/streamread.h"
 #include "io/streamwrite.h"
-
-RNG::RNG() : state0(0), state1(0) {
-}
 
 void RNG::seed(uint32_t s) {
 	state0 ^= state1;
@@ -81,21 +77,20 @@ const uint32_t rng_sbox[256] = {
    0x3219513E, 0x2CFE02A5, 0x8A999232, 0x430D4573, 0x67B78D6D, 0x45821BAB, 0xC2062462, 0xB3F67619,
    0xC4CBEF3D, 0xDD3A14AF, 0xC69B82FA, 0xC029B1BF, 0xEE51E8E4, 0x0493CB60, 0x572CC720, 0x8EEED424};
 
-#define RNG_SAVE_MAGIC 0xf0057763
+constexpr uint32_t kRngSaveMagic = 0xf0057763;
 
 void RNG::read_state(StreamRead& sr) {
 	uint32_t const magic = sr.unsigned_32();
-	if (magic != RNG_SAVE_MAGIC) {
-		throw wexception(
-		   "Different RNG version (magic = %08x, expected %08x)", magic, RNG_SAVE_MAGIC);
+	if (magic != kRngSaveMagic) {
+		throw wexception("Different RNG version (magic = %08x, expected %08x)", magic, kRngSaveMagic);
 	}
 
 	state0 = sr.unsigned_32();
 	state1 = sr.unsigned_32();
 }
 
-void RNG::write_state(StreamWrite& sw) {
-	sw.unsigned_32(RNG_SAVE_MAGIC);
+void RNG::write_state(StreamWrite& sw) const {
+	sw.unsigned_32(kRngSaveMagic);
 	sw.unsigned_32(state0);
 	sw.unsigned_32(state1);
 }

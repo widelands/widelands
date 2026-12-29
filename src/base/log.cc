@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -33,14 +32,21 @@
 #include <SDL_timer.h>
 #ifdef _WIN32
 #include <windows.h>
+#endif
 
+#include "base/multithreading.h"
+#include "base/string.h"
+#ifdef _WIN32
 #include "build_info.h"
 #endif
 
 namespace {
 
 // Forward declaration to work around cyclic dependency.
-void sdl_logging_func(void* userdata, int, SDL_LogPriority, const char* message);
+void sdl_logging_func(void* userdata,
+                      int /*unused*/,
+                      SDL_LogPriority /*unused*/,
+                      const char* message);
 
 #ifdef _WIN32
 std::string get_output_directory() {
@@ -50,7 +56,7 @@ std::string get_output_directory() {
 #else
 	char path[MAX_PATH];
 #endif
-	auto pathlen = GetModuleFileName(NULL, path, MAX_PATH);
+	auto pathlen = GetModuleFileName(nullptr, path, MAX_PATH);
 	while (pathlen > 0 && path[pathlen] != '\\') {
 		--pathlen;
 	}
@@ -72,12 +78,8 @@ public:
 		SDL_LogSetOutputFunction(sdl_logging_func, this);
 		std::cout << "Log output will be written to: " << stdout_filename_ << std::endl;
 
-		// Configure redirection
-		std::cout.rdbuf(stdout_.rdbuf());
-		std::cerr.rdbuf(stderr_.rdbuf());
 		// Repeat version info so that we'll have it available in the log file too
-		std::cout << "This is Widelands Version " << build_id() << " (" << build_type() << ")"
-		          << std::endl;
+		stdout_ << "This is Widelands version " << build_ver_details() << std::endl;
 		stdout_.flush();
 	}
 
@@ -124,16 +126,6 @@ void sdl_logging_func(void* userdata,
 }
 #endif
 
-std::vector<std::string> split(const std::string& s) {
-	std::vector<std::string> result;
-	for (std::string::size_type pos = 0, endpos;
-	     (pos = s.find_first_not_of('\n', pos)) != std::string::npos; pos = endpos) {
-		endpos = s.find('\n', pos);
-		result.push_back(s.substr(pos, endpos - pos));
-	}
-	return result;
-}
-
 }  // namespace
 
 // Default to stdout for logging.
@@ -155,7 +147,7 @@ bool set_logging_dir(const std::string& homedir) {
 }
 
 // Set the logging dir to the program's dir. For running test cases where we don't have a homedir.
-void set_logging_dir() {
+void set_testcase_logging_dir() {
 	logger.reset(new WindowsLogger(get_output_directory()));
 }
 
@@ -169,19 +161,23 @@ static const char* to_string(const LogType& type) {
 		return "INFO";
 	case LogType::kDebug:
 		return "DEBUG";
+	case LogType::kLua:
+		return "LUA";
 	case LogType::kWarning:
 		return "WARNING";
 	case LogType::kError:
 		return "ERROR";
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 void do_log(const LogType type, const Time& gametime, const char* const fmt, ...) {
+	MutexLock m(MutexLock::ID::kLog);
 	assert(logger != nullptr);
 
 	// message type and timestamp
-	char buffer_prefix[32];
+	char buffer_prefix[256];
 	{
 		uint32_t t = gametime.is_valid() ? gametime.get() : SDL_GetTicks();
 		const uint32_t hours = t / (1000 * 60 * 60);
@@ -201,13 +197,14 @@ void do_log(const LogType type, const Time& gametime, const char* const fmt, ...
 	vsnprintf(buffer, sizeof(buffer), fmt, va);
 	va_end(va);
 
-	// split by '\n'
-	for (std::string str : split(buffer)) {
+	std::vector<std::string> vec;
+	split(vec, buffer, {'\n'});
+	for (std::string& str : vec) {
 		if (str.find_first_not_of(' ') == std::string::npos) {
 			continue;
 		}
 		logger->log_cstring(buffer_prefix);
-		str.push_back('\n');
 		logger->log_cstring(str.c_str());
+		logger->log_cstring("\n");
 	}
 }

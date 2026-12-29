@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -46,6 +45,8 @@ struct ImmovableAction;
 struct ImmovableActionData;
 struct ImmovableProgram;
 struct PlayerImmovable;
+
+constexpr float kImmovableSilhouetteOpacity = 0.3f;
 
 struct NoteImmovable {
 	CAN_BE_SENT_AS_NOTE(NoteId::Immovable)
@@ -130,51 +131,51 @@ public:
 	               Descriptions& descriptions);
 	~ImmovableDescr() override;
 
-	int32_t get_size() const {
+	[[nodiscard]] int32_t get_size() const {
 		return size_;
 	}
-	ImmovableProgram const* get_program(const std::string&) const;
+	[[nodiscard]] ImmovableProgram const* get_program(const std::string&) const;
 
 	Immovable& create(EditorGameBase&,
 	                  const Coords&,
 	                  const Widelands::BuildingDescr* former_building_descr) const;
 
-	const Buildcost& buildcost() const {
+	[[nodiscard]] const Buildcost& buildcost() const {
 		return buildcost_;
 	}
 
 	// A basic localized name for the immovable, used by trees
-	const std::string& species() const {
+	[[nodiscard]] const std::string& species() const {
 		return species_;
 	}
 
 	// Every immovable that can 'grow' needs to have terrain affinity defined,
 	// all others do not. Returns true if this one has it defined.
-	bool has_terrain_affinity() const;
+	[[nodiscard]] bool has_terrain_affinity() const;
 
 	// Returns the terrain affinity. If !has_terrain_affinity() this will return
 	// an undefined value.
-	const TerrainAffinity& terrain_affinity() const;
+	[[nodiscard]] const TerrainAffinity& terrain_affinity() const;
 
 	// Map object names that the immovable can transform/grow into
-	const std::set<std::pair<MapObjectType, std::string>>& becomes() const {
+	[[nodiscard]] const std::set<std::pair<MapObjectType, std::string>>& becomes() const {
 		return becomes_;
 	}
 
 	// A set of all productionsites that gather this immovable or any of its future types
-	const std::set<std::string> collected_by() const {
+	[[nodiscard]] const std::set<std::string> collected_by() const {
 		return collected_by_;
 	}
-	void add_collected_by(const Descriptions& descriptions, const std::string& prodsite);
+	void add_collected_by(const Descriptions& descriptions,
+	                      const std::string& prodsite,
+	                      std::set<const ImmovableDescr*> recursion_protect = {});
 
 	void register_immovable_relation(const std::string&, const std::string&);
-	void add_became_from(const std::string& s) {
-		became_from_.insert(s);
-	}
+	void add_became_from(const Descriptions& descriptions, const std::string&);
 
 protected:
 	Descriptions& descriptions_;
-	int32_t size_;
+	int32_t size_{BaseImmovable::NONE};
 	Programs programs_;
 
 	/// Buildcost for externally constructible immovables (for ship construction)
@@ -235,16 +236,18 @@ public:
 	          float scale,
 	          RenderTarget* dst) override;
 
-	void switch_program(Game& game, const std::string& programname);
+	void switch_program(Game& game, const std::string& program_name);
 	bool construct_ware(Game& game, DescriptionIndex index);
-	bool construct_remaining_buildcost(Game& game, Buildcost* buildcost);
+	bool construct_remaining_buildcost(Buildcost* buildcost);
 
 	void set_action_data(ImmovableActionData* data);
 	template <typename T> T* get_action_data() {
-		if (!action_data_)
+		if (action_data_ == nullptr) {
 			return nullptr;
-		if (T* data = dynamic_cast<T*>(action_data_.get()))
+		}
+		if (T* data = dynamic_cast<T*>(action_data_.get()); data != nullptr) {
 			return data;
+		}
 		set_action_data(nullptr);
 		return nullptr;
 	}
@@ -266,11 +269,11 @@ protected:
 
 	Coords position_;
 
-	std::atomic<uint32_t> anim_;
-	Time animstart_;
+	std::atomic<uint32_t> anim_{0U};
+	Time animstart_{0U};
 
-	const ImmovableProgram* program_;
-	uint32_t program_ptr_;  ///< index of next instruction to execute
+	const ImmovableProgram* program_{nullptr};
+	uint32_t program_ptr_{0U};  ///< index of next instruction to execute
 
 	// Whether a worker was told to remove this object ASAP.
 	// A set of all players who want this object gone.
@@ -285,15 +288,15 @@ protected:
  */
 #if (__GNUC__ == 4) && (__GNUC_MINOR__ == 0)
 public:
-	uint32_t anim_construction_total_;
-	uint32_t anim_construction_done_;
-	Time program_step_;
+	uint32_t anim_construction_total_{0U};
+	uint32_t anim_construction_done_{0U};
+	Time program_step_{0U};
 
 protected:
 #else
-	std::atomic<uint32_t> anim_construction_total_;
-	std::atomic<uint32_t> anim_construction_done_;
-	Time program_step_;  ///< time of next step
+	std::atomic<uint32_t> anim_construction_total_{0U};
+	std::atomic<uint32_t> anim_construction_done_{0U};
+	Time program_step_{0U};  ///< time of next step
 #endif
 
 	/**
@@ -304,7 +307,7 @@ protected:
 	std::unique_ptr<ImmovableActionData> action_data_;
 
 private:
-	Duration growth_delay_;
+	Duration growth_delay_{0U};
 
 	// Load/save support
 protected:
@@ -357,11 +360,14 @@ struct PlayerImmovable : public BaseImmovable {
 	}
 
 	virtual Flag& base_flag() = 0;
+	virtual const Flag& base_flag() const = 0;
 
 	virtual void set_economy(Economy*, WareWorker);
 
 	virtual void add_worker(Worker&);
 	virtual void remove_worker(Worker&);
+
+	virtual void kickout_worker_from_queue(Game& game, Worker& worker);
 
 	using Workers = std::vector<Worker*>;
 
@@ -389,6 +395,8 @@ struct PlayerImmovable : public BaseImmovable {
 	/*@{*/
 	virtual void receive_ware(Game&, DescriptionIndex ware);
 	virtual void receive_worker(Game&, Worker& worker);
+	virtual void inputqueue_max_fill_changed() {
+	}
 	/*@}*/
 
 	void set_owner(Player*) override;
@@ -398,8 +406,8 @@ protected:
 	void cleanup(EditorGameBase&) override;
 
 private:
-	Economy* ware_economy_;
-	Economy* worker_economy_;
+	Economy* ware_economy_{nullptr};
+	Economy* worker_economy_{nullptr};
 
 	Workers workers_;
 

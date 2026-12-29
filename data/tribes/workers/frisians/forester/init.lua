@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    name = "frisians_forester",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext ("frisians_worker", "Forester"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    vision_range = 2,
 
@@ -16,6 +17,10 @@ descriptions:new_worker_type {
 
    programs = {
       plant = {
+         -- steps from building to tree: 2-8, mean 4.94
+         -- min. worker time: 2 * 2 * 1.8 + 2 + 1 + 2 = 12.2 sec
+         -- max. worker time: 2 * 8 * 1.8 + 2 + 1 + 2 = 33.8 sec
+         -- mean worker time: 2 * 4.94 * 1.8 + 2 + 1 + 2 = 22.784 sec
          "findspace=size:any radius:5 avoid:field saplingsearches:7",
          "walk=coords",
          "animate=dig duration:2s",
@@ -29,8 +34,6 @@ descriptions:new_worker_type {
 
    spritesheets = {
       walk = {
-         directory = dirname,
-         basename = "walk",
          fps = 15,
          frames = 10,
          columns = 5,
@@ -39,8 +42,6 @@ descriptions:new_worker_type {
          hotspot = {11, 24}
       },
       dig = {
-         directory = dirname,
-         basename = "dig",
          fps = 20,
          frames = 10,
          columns = 5,
@@ -48,8 +49,6 @@ descriptions:new_worker_type {
          hotspot = {15, 20}
       },
       water = {
-         directory = dirname,
-         basename = "water",
          fps = 10,
          frames = 10,
          columns = 5,
@@ -57,7 +56,6 @@ descriptions:new_worker_type {
          hotspot = {14, 20}
       },
       planting = {
-         directory = dirname,
          basename = "plant",
          fps = 10,
          frames = 10,
@@ -68,8 +66,6 @@ descriptions:new_worker_type {
    },
    animations = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {8, 23}
       },
    },

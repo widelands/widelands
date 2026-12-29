@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_goldmine_deep",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Deep Gold Mine"),
@@ -10,22 +10,26 @@ descriptions:new_productionsite_type {
    size = "mine",
 
    animation_directory = dirname,
-   animations = {
-      idle = {
-         hotspot = { 49, 61 },
-      },
-      empty = {
-         hotspot = { 49, 61 },
-      },
-   },
 
    spritesheets = {
+      idle = {
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 51, 66 },
+      },
+      empty = {
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 51, 66 },
+      },
       working = {
          fps = 10,
          frames = 10,
-         rows = 4,
-         columns = 3,
-         hotspot = { 49, 61 }
+         columns = 10,
+         rows = 1,
+         hotspot = { 51, 66 },
       },
    },
 
@@ -44,11 +48,13 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining gold because ...
-         descname = _"mining gold",
+         descname = _("mining gold"),
          actions = {
+            -- "return=skipped" causes 10 sec delay
+            -- time total: 30.2 + 3 * (13 + 3.6) + 10 = 90 sec
             "return=skipped unless economy needs gold_ore",
             "consume=meal wine",
-            "sleep=duration:40s",
+            "sleep=duration:30s200ms",
             "call=mine_produce",
             "call=mine_produce",
             "call=mine_produce",
@@ -56,7 +62,7 @@ descriptions:new_productionsite_type {
          }
       },
       mine_produce = {
-         descname = _"mining gold",
+         descname = _("mining gold"),
          actions = {
             "animate=working duration:13s",
             "mine=resource_gold radius:2 yield:100% when_empty:5% experience_on_fail:2%",
@@ -74,8 +80,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Gold",
-      heading = _"Main Gold Vein Exhausted",
+      title = _("No Gold"),
+      heading = _("Main Gold Vein Exhausted"),
       message =
          pgettext("empire_building", "This gold mine’s main vein is exhausted. Expect strongly diminished returns on investment. This mine can’t be enhanced any further, so you should consider dismantling or destroying it."),
    },

@@ -55,9 +55,9 @@ local r = {
                   msg = msg .. losing_status_header(plrs)
                end
             else
-               msg = p(_"Currently no faction owns more than half of the map’s area.")
+               msg = p(_("Currently no faction owns more than half of the map’s area."))
             end
-            msg = msg .. vspace(8) .. game_status.body .. territory_status(fields, "has")
+            msg = msg .. msg_vspace() .. game_status.body .. territory_status(fields, "has")
             send_to_inbox(player, game_status.title, msg, {popup = show_popup})
          end
          pop_textdomain()

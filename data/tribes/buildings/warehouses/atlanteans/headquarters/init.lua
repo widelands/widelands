@@ -31,6 +31,9 @@
 --    **heal_per_second**
 --        *Mandatory*. The number of health points that a garrisoned soldier will heal each second.
 --
+--    **max_garrison**
+--        *Optional. Default:* ``0``. The maximum number of soldiers who can be garrisoned here.
+--
 --    **conquers**
 --        *Optional. Default:* ``0``. The conquer radius for this building.
 --
@@ -47,7 +50,7 @@
 --
 --    dirname = path.dirname(__file__)
 --
---    descriptions:new_warehouse_type {
+--    wl.Descriptions():new_warehouse_type {
 --       name = "atlanteans_headquarters",
 --       descname = pgettext("atlanteans_building", "Headquarters"),
 --       animation_directory = dirname,
@@ -65,15 +68,16 @@
 --
 --       heal_per_second = 220,
 --       conquers = 9,
+--       max_garrison = 20,
 --    }
 --
 --    pop_textdomain()
 
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_warehouse_type {
+wl.Descriptions():new_warehouse_type {
    name = "atlanteans_headquarters",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Headquarters"),
@@ -84,7 +88,7 @@ descriptions:new_warehouse_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 81, 110 },
+         hotspot = { 84, 117 },
       },
    },
 
@@ -92,6 +96,7 @@ descriptions:new_warehouse_type {
 
    heal_per_second = 220,
    conquers = 9,
+   max_garrison = 20,
 }
 
 pop_textdomain()

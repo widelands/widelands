@@ -8,9 +8,9 @@ push_textdomain("tribes")
 
 init = {
    -- TRANSLATORS: This is the name of a starting condition
-   descname = _ "Headquarters",
+   descname = _("Headquarters"),
    -- TRANSLATORS: This is the tooltip for the "Headquarters" starting condition
-   tooltip = _"Start the game with your headquarters only",
+   tooltip = _("Start the game with your headquarters only"),
    func = function(player, shared_in_start)
 
    local sf = wl.Game().map.player_slots[player.number].starting_field
@@ -23,7 +23,8 @@ init = {
    hq = prefilled_buildings(player, { "amazons_headquarters", sf.x, sf.y,
       wares = {
          log = 100,
-         granite = 50,
+         granite = 40,
+         quartz = 14,
          rope = 30,
          liana = 15,
          ironwood = 15,
@@ -34,7 +35,7 @@ init = {
          meat = 10,
          cassavaroot = 15,
          ration = 5,
-         coal = 5,
+         coal = 12,
          gold = 4,
          amazons_bread = 5,
          chocolate = 6,
@@ -48,6 +49,7 @@ init = {
          spear_wooden = 6,
          stone_bowl = 2,
          needles = 2,
+         firestones = 3,
       },
       workers = {
          amazons_cook = 3,

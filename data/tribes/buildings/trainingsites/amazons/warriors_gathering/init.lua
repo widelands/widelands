@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_trainingsite_type {
+wl.Descriptions():new_trainingsite_type {
    name = "amazons_warriors_gathering",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Warriors’ Gathering"),
@@ -62,22 +62,13 @@ descriptions:new_trainingsite_type {
       { name = "spear_hardened", amount = 3 },
    },
 
-   ["soldier attack"] = {
-      food = {
-         {"fish", "meat"},
-         {"chocolate"},
-         {"amazons_bread"}
-      },
-      weapons = {
-         "spear_stone_tipped",
-         "spear_hardened",
-      }
-   },
-
    programs = {
+      -- Calculation of complete training of one soldier:
+      -- each partial training takes additional 6 sec - see TrainingSite::TrainingSite()
+      -- time total: 2 * 36 = 72 sec
       sleep = {
          -- TRANSLATORS: Completed/Skipped/Did not start sleeping because ...
-         descname = _"sleeping",
+         descname = _("sleeping"),
          actions = {
             "sleep=duration:5s",
             "return=skipped",
@@ -121,7 +112,7 @@ descriptions:new_trainingsite_type {
       -- TRANSLATORS: Amazon training site tooltip when it has no soldiers assigned
       no_soldier = pgettext("amazons_building", "No soldier to train!"),
       -- TRANSLATORS: Amazon training site tooltip when none of the present soldiers match the current training program
-      no_soldier_for_level = pgettext("amazons_building", "No soldier found for this training level!"),
+      no_soldier_for_level = pgettext("amazons_building", "No soldier found for the possible training levels!"),
    },
 }
 

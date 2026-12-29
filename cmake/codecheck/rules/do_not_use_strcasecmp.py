@@ -1,13 +1,13 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
-"""strcasecmp isn't available on win32."""
+"""strcasecmp isn't available on windows."""
 
-error_msg = 'Do not use strcasecmp/strncasecmp. Use boost::iequals instead.'
+error_msg = 'Do not use strcasecmp/strncasecmp. Use iequals instead.'
 
 regexp = r'\bstrn?casecmp\s*\('
 
 allowed = [
-    'boost::iequals(a, b)',
+    'iequals(a, b)',
 ]
 
 forbidden = [

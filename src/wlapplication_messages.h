@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2012-2021 by the Widelands Development Team
+ * Copyright (C) 2012-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -36,6 +35,8 @@ enum class CmdLineVerbosity { None, Normal, All };
 void fill_parameter_vector();
 bool is_parameter(const std::string&);
 const std::vector<std::string> get_all_parameters();
-void show_usage(const std::string&, const std::string&, CmdLineVerbosity verbosity);
+void show_usage(const std::string&, CmdLineVerbosity verbosity);
+
+bool use_last(const std::string& filename_arg);
 
 #endif  // end of include guard: WL_WLAPPLICATION_MESSAGES_H

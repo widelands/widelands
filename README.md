@@ -21,7 +21,7 @@ On how to download Widelands, see https://www.widelands.org/wiki/Download/
 
 ## Compiling
 
-We support compiling Widelands for Linux, Windows under MSys2, and MacOs with GCC >= 5 or Clang/LLVM >= 6, though it might work with other compilers too. We have more detailed documentation available at: https://www.widelands.org/wiki/BuildingWidelands/
+We support compiling Widelands for Linux, Windows under MSys2 and MSVC, and MacOS with GCC >= 8 or Clang/LLVM >= 7, though it might work with other compilers too. We have more detailed documentation available at: https://www.widelands.org/wiki/BuildingWidelands/
 
 
 ### Dependencies
@@ -36,9 +36,17 @@ You will need to install the following dependencies:
 * libiconv (on same mirrors as gettext)
 *  [zlib](https://www.zlib.net/)
 *  [libpng](http://www.libpng.org/pub/png/libpng.html)
-*  [Boost](https://www.boost.org/) >= 1.48
+*  [Asio](https://think-async.com/Asio/)
 *  [Python](https://www.python.org) >= 1.5.2
 *  [libglew](http://glew.sourceforge.net) or [glbinding](https://glbinding.org/)
+
+On most common systems, you can install these automatically by running:
+
+~~~~
+./install-dependencies.sh
+~~~~
+
+It auto-detects your OS, or you can pass it explicitly, e.g. `./install-dependencies.sh debian`.
 
 
 ### Compiling with our convenience script
@@ -49,6 +57,7 @@ You can then compile by running our convenience script.
 | --- | --- |
 | `./compile.sh` | Full debug build |
 | `./compile.sh -r -w` | Release build |
+| `./compile.sh -e -w` | Release build with debugging symbols |
 | `./compile.sh -h` | List available options |
 
 When compiling has finished, you can call Widelands with
@@ -99,21 +108,26 @@ Note that CMake options are prefixed with `-D`. These are the available options:
 
 | Name | Values | Default| Function
 | --- | --- | --- | --- |
-| `CMAKE_BUILD_TYPE` | `Debug`/`Release` | `Debug` | Create a release or debug build |
+| `CMAKE_BUILD_TYPE` | `Debug`/`Release`/`RelWithDebInfo` | `Debug` | Create a release or debug build |
 | `OPTION_ASAN` | `ON`/`OFF` | `ON` for Debug builds /`OFF` for Release builds | Use AddressSanitizer. Switching this off only works once. You will have to clear the `build` directory if you want to switch this off again in a later build. |
-| `OPTION_BUILD_TRANSLATIONS` | `ON`/`OFF` | `ON` | Build translations |
+| `OPTION_TSAN` | `ON`/`OFF` | `OFF` | Use ThreadSanitizer. Mutually exclusive with `OPTION_ASAN`. |
 | `OPTION_BUILD_CODECHECK` | `ON`/`OFF` | `ON` | Build codecheck. Only available in Debug builds. |
 | `OPTION_BUILD_WEBSITE_TOOLS` | `ON`/`OFF` | `ON` | Build website-related tools |
-| `OPTION_BUILD_TESTS` | `ON`/`OFF` | `ON` | Build Boost tests |
+| `OPTION_BUILD_TESTS` | `ON`/`OFF` | `ON` | Build unit tests |
 | `CMAKE_INSTALL_PREFIX` | A directory | See [CMake documentation](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html) | Define the target directory for the "install" target, e.g. `-DCMAKE_INSTALL_PREFIX=~/widelands-install`. |
+| `WL_INSTALL_BINDIR` | A directory | `${CMAKE_INSTALL_PREFIX}/games` | Define the destination of executables files (if installing) |
 | `WL_VERSION` | A version string | Autodetected from git/bzr, or set by adding a `VERSION` file | Define the Widelands version |
+| `USE_FLTO_IF_AVAILABLE` | `ON`/`OFF` | Autodetected | Use link-time optimization |
 | `USE_XDG` | `ON`/`OFF` | `ON` | Follow XDG-Basedir specification. Only available on Linux. |
 | `OPTION_USE_GLBINDING` | `ON`/`OFF` | `OFF` | Use glbinding instead of GLEW |
 | `OPTION_GLEW_STATIC` | `ON`/`OFF` | `OFF` | Use static GLEW Library |
+| `OPTION_BUILD_WINSTATIC` | `ON`/`OFF` | `OFF` | Build a static linked .exe on windows |
+| `OPTION_FORCE_EMBEDDED_MINIZIP` | `ON`/`OFF` | `OFF` | Used embedded minizip sources (skip checking for installed minizip library) |
+| `NEEDS_EXTERNAL_FILESYSTEM` | `ON`/`OFF` | Autodetected from compiler version | Whether `std::filesystem` needs to be linked against an extra library |
 
 #### make/ninja targets
 
-You can add targets to the `make` or `ninja` command, e.g. `make lang` to build only the translations. These are the available targets:
+You can add targets to the `make` or `ninja` command, e.g. `make codecheck` to only run the code check suite. These are the available targets:
 
 | Name | Function |
 | --- | --- |
@@ -121,23 +135,14 @@ You can add targets to the `make` or `ninja` command, e.g. `make lang` to build 
 | `codecheck` | Run the codechecks |
 | `doc` | Generate Doxygen documentation. Currently only with Build Type Debug, but this is easily changed if necessary. |
 | `install` | Install into the target dir, this is `/usr/local` per default (you need root privileges!) unless you change it (see CMake options above) |
-| `lang` | Generate the translations |
 
 ## Contributing
 
-We have some instructions on how to use Git to help you if you're new to GitHub: https://www.widelands.org/wiki/GitPrimer/
+We have some instructions on how to use Git to help you if you're new to Git: https://www.widelands.org/wiki/GitPrimer/
 
 ### Code
 
-The master branch and open pull requests will be formatted automatically by a GitHub action that runs `clang-format`. When you push to an open pull request, the formatting changes will be pushed back to the branch after about four minutes. Don't forget to run 'git pull' before you push again. Formatting is only triggered the first time you push *after* you opened the PR.
-
-You need to enable *local and third-party actions* in the Actions tab of your fork's settings to enable automatic formatting. If you disable actions, no formatting will take place on your branches.
-
-In order to ensure that our continuous integration suite will work properly for branches in your fork, it is strongly recommened that you create a personal access token for our formatting action:
-1. Create a Personal Access Token in your **profile** (https://github.com/settings/tokens). Select the scope `Repo → public_repo` for the new token. The token's note does not matter (use e.g. "Widelands Formatting Bot"). Copy the token's hash.
-2. Create a secret in your **widelands fork** (`https://github.com/<username>/widelands/settings/secrets`). The secret must be named `WIDELANDS_FORMAT_TOKEN`. Its value must be the hash of the token you just created.
-
-More information about [Personal Access Tokens may be found here](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token). More information about [secrets may be found here](https://docs.github.com/en/free-pro-team@latest/github/automating-your-workflow-with-github-actions/creating-and-using-encrypted-secrets).
+The master branch and all issues and pull requests are mirrored bidirectionally between our developer environments on Codeberg and GitHub by bunnybot. Bunnybot also formats the code (C++, Lua, and Python) in all mirrored branches.
 
 We follow the [Google Styleguide](https://google.github.io/styleguide/cppguide.html).
 
@@ -161,6 +166,16 @@ For helping with testing, see https://www.widelands.org/wiki/TestingBranches/
 
 For helping with issue management, see https://www.widelands.org/wiki/TriagingBugs/
 
+### AI-Generated Content Policy
+
+Please do not submit content generated purely or largely by or with Artificial Intelligence, Machine Learning, or Large Language Models (AI, ML, LLMs). We will not accept such content as it conflicts with the objectives of the Widelands project.
+
+We hold that AI-generated content generally stands on dubious ethical and legal grounds, as it violates the copyright of creators whose work was scraped for the AI's training data set without their permission and without due attribution. Also, we find that it is frequently of low overall quality and/or is overly generic and fails to embrace requirements specific to Widelands.
+
+Pull requests that have been generated by AI may be closed immediately in order to prevent their time-consuming and often fruitless reviews and discussions.
+
+Widelands is created by people, for people.
+
 ## Directory Structure
 
 | Directory | Contents |
@@ -169,10 +184,10 @@ For helping with issue management, see https://www.widelands.org/wiki/TriagingBu
 | data | The game's data files. Images, sounds, music, scripting, maps, campaigns, tribes, ... |
 | debian | Packaging for Debian-based Linux distributions |
 | doc | Sphinx [documentation](https://www.widelands.org/documentation/index.html) |
-| po | Translation files |
 | [src](https://github.com/widelands/widelands/tree/master/src) | C++ source code |
 | test | Scripted maps for our regression test suite |
 | utils | Diverse utilities: Building translations, code formatting, packaging Mac & Windows, ... |
+| xdg | Files related to X Desktop Group Base Directory Specification |
 
 
 ## Obtaining MacOS and MS-Windows builds and testsuite runs

@@ -1,10 +1,10 @@
 push_textdomain("world")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
 wl.Descriptions():new_critter_type{
    name = "brownbear",
-   descname = _ "Brown bear",
+   descname = _("Brown bear"),
    icon = dirname .. "menu.png",
    animation_directory = dirname,
    programs = {

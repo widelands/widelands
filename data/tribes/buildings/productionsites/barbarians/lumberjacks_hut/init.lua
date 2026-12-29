@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_lumberjacks_hut",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Lumberjack’s Hut"),
@@ -46,8 +46,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start felling trees because ...
-         descname = _"felling trees",
+         descname = _("felling trees"),
          actions = {
+            -- time of worker: 24.2-63.8 sec, min+max average 44 sec
+            -- min. time total: 24.2 + 20 = 44.2 sec
+            -- max. time total: 63.8 + 20 = 83.8 sec
+            -- avg. time total: 44 + 20 = 64 sec
             "callworker=harvest",
             "sleep=duration:20s"
          }
@@ -55,8 +59,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Trees",
-      heading = _"Out of Trees",
+      title = _("No Trees"),
+      heading = _("Out of Trees"),
       message = pgettext("barbarians_building", "The lumberjack working at this lumberjack’s hut can’t find any trees in his work area. You should consider dismantling or destroying the building or building a ranger’s hut."),
       productivity_threshold = 60
    },

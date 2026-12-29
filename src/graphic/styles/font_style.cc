@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018-2021 by the Widelands Development Team
+ * Copyright (C) 2018-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -52,14 +51,14 @@ FontStyleInfo::FontStyleInfo(const FontStyleInfo& other)
 
 const std::string FontStyleInfo::face_to_string() const {
 	switch (face_) {
-	case Face::kSans:
-		return "sans";
 	case Face::kSerif:
 		return "serif";
 	case Face::kCondensed:
 		return "condensed";
+	case Face::kSans:
+	default:
+		return "sans";
 	}
-	return "sans";
 }
 
 FontStyleInfo::Face FontStyleInfo::string_to_face(const std::string& init_face) {
@@ -78,6 +77,10 @@ FontStyleInfo::Face FontStyleInfo::string_to_face(const std::string& init_face) 
 }
 
 std::string FontStyleInfo::as_font_tag(const std::string& text) const {
+	return format("%s%s</font>", as_font_open(), text);
+}
+
+std::string FontStyleInfo::as_font_open() const {
 	std::string optionals;
 	if (bold_) {
 		optionals += " bold=1";
@@ -91,8 +94,8 @@ std::string FontStyleInfo::as_font_tag(const std::string& text) const {
 	if (underline_) {
 		optionals += " underline=1";
 	}
-	return bformat("<font face=%s size=%d color=%s%s>%s</font>", face_to_string(), size_,
-	               color_.hex_value(), optionals, text);
+	return format(
+	   "<font face=%s size=%d color=%s%s>", face_to_string(), size_, color_.hex_value(), optionals);
 }
 
 FontStyleInfo::Face FontStyleInfo::face() const {

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -27,14 +26,20 @@
 #include "logic/player.h"
 #include "map_io/map_object_loader.h"
 #include "map_io/map_object_saver.h"
-#include "wui/interactive_player.h"
-#include "wui/mapview.h"
+#include "ui/wui/interactive_player.h"
+#include "ui/wui/mapview.h"
+#include "ui/wui/mapviewpixelfunctions.h"
 
 namespace Widelands {
 
 namespace {
 
-constexpr uint16_t kCurrentPacketVersion = 6;
+/* Changelog:
+ * 6: v1.1
+ * 7: Changed landmark handling
+ * 8: Naval Warfare: Removed expedition port spaces
+ */
+constexpr uint16_t kCurrentPacketVersion = 8;
 
 }  // namespace
 
@@ -45,18 +50,18 @@ void GameInteractivePlayerPacket::read(FileSystem& fs, Game& game, MapObjectLoad
 		uint16_t const packet_version = fr.unsigned_16();
 		if (packet_version <= kCurrentPacketVersion && packet_version >= 4) {
 			PlayerNumber player_number = fr.unsigned_8();
-			if (!(0 < player_number && player_number <= game.map().get_nrplayers())) {
+			if (player_number < 1 || player_number > game.map().get_nrplayers()) {
 				throw GameDataError("Invalid player number: %i.", player_number);
 			}
 
-			if (!game.get_player(player_number)) {
+			if (game.get_player(player_number) == nullptr) {
 				// This happens if the player, that saved the game, was a spectator
 				// and the slot for player 1 was not used in the game.
 				// So now we try to create an InteractivePlayer object for another
 				// player instead.
 				const PlayerNumber max = game.map().get_nrplayers();
 				for (player_number = 1; player_number <= max; ++player_number) {
-					if (game.get_player(player_number)) {
+					if (game.get_player(player_number) != nullptr) {
 						break;
 					}
 				}
@@ -74,44 +79,62 @@ void GameInteractivePlayerPacket::read(FileSystem& fs, Game& game, MapObjectLoad
 			InteractivePlayer* ipl = game.get_ipl();
 			if (InteractiveBase* const ibase = game.get_ibase()) {
 				ibase->map_view()->scroll_to_map_pixel(center_map_pixel, MapView::Transition::Jump);
-#ifndef NDEBUG
-				display_flags |= InteractiveBase::dfDebug;
-#else
-				display_flags &= ~InteractiveBase::dfDebug;
-#endif
-				ibase->set_display_flags(display_flags);
 			}
-			if (ipl) {
+			if (ipl != nullptr) {  // Not in replays
+				if (g_allow_script_console) {
+					display_flags |= InteractiveBase::dfDebug;
+				} else {
+					display_flags &= ~InteractiveBase::dfDebug;
+				}
+				ipl->set_display_flags(display_flags);
 				ipl->set_player_number(player_number);
 			}
 
 			// Map landmarks
+			// TODO(Nordfriese): Savegame compatibility v1.1
 			if (InteractiveBase* const ibase = game.get_ibase()) {
-				size_t no_of_landmarks = fr.unsigned_8();
+				const size_t no_of_landmarks =
+				   (packet_version >= 7) ? fr.unsigned_32() : fr.unsigned_8();
+				auto& quicknav = ibase->quick_navigation();
+				quicknav.landmarks().resize(no_of_landmarks);
+
+				// TODO(tothxa): Only needed for savegame compatibility code for v1.1 below
+				const Vector2f viewpoint_offset(
+				   ibase->map_view()->get_w() / 2.f, ibase->map_view()->get_h() / 2.f);
+
 				for (size_t i = 0; i < no_of_landmarks; ++i) {
 					uint8_t set = fr.unsigned_8();
 					const float x = fr.float_32();
 					const float y = fr.float_32();
 					const float zoom = fr.float_32();
 					MapView::View view = {Vector2f(x, y), zoom};
-					if (set > 0 && i < kQuicknavSlots) {
-						ibase->set_landmark(i, view);
+					// TODO(tothxa): Savegame compatibility, remove after v1.2
+					if (packet_version < 7) {
+						// Reference point was top left up to v1.1, is center starting with v1.2.
+						// The landmarks are shifted if the window size is different between saving and
+						// restoring. (same as pre v1.2 behavior)
+						view.viewpoint =
+						   MapviewPixelFunctions::panel_to_map(view.viewpoint, zoom, viewpoint_offset);
+					}
+					if (set > 0) {
+						quicknav.set_landmark(i, view);
+					}
+					if (packet_version >= 7) {
+						quicknav.landmarks()[i].name = fr.string();
 					}
 				}
 
-				if (packet_version >= 5) {
+				// TODO(tothxa): Savegame compatibility, remove after v1.2
+				//               This used to be a cache of expedition ships' primary seen port spaces
+				if (packet_version < 8) {
 					size_t nr_port_spaces = fr.unsigned_32();
 					for (size_t i = 0; i < nr_port_spaces; ++i) {
-						uint32_t serial = fr.unsigned_32();
-						int16_t x = fr.signed_16();
-						int16_t y = fr.signed_16();
-						if (ipl) {
-							ipl->get_expedition_port_spaces().emplace(
-							   &mol->get<Widelands::Ship>(serial), Widelands::Coords(x, y));
-						}
+						/* serial */ fr.unsigned_32();
+						/* x */ fr.signed_16();
+						/* y */ fr.signed_16();
 					}
 				}
-				if (packet_version >= 6 && fr.unsigned_8() && ipl) {
+				if (packet_version >= 6 && (fr.unsigned_8() != 0u) && (ipl != nullptr)) {
 					ibase->load_windows(fr, *mol);
 				}
 			}
@@ -136,7 +159,7 @@ void GameInteractivePlayerPacket::write(FileSystem& fs, Game& game, MapObjectSav
 	InteractivePlayer* const iplayer = game.get_ipl();
 
 	// Player number
-	fw.unsigned_8(iplayer ? iplayer->player_number() : 1);
+	fw.unsigned_8(iplayer != nullptr ? iplayer->player_number() : 1);
 
 	if (ibase != nullptr) {
 		const Vector2f center = ibase->map_view()->view_area().rect().center();
@@ -152,28 +175,18 @@ void GameInteractivePlayerPacket::write(FileSystem& fs, Game& game, MapObjectSav
 
 	// Map landmarks
 	if (ibase != nullptr) {
-		const QuickNavigation::Landmark* landmarks = ibase->landmarks();
-		fw.unsigned_8(kQuicknavSlots);
-		for (size_t i = 0; i < kQuicknavSlots; ++i) {
-			fw.unsigned_8(landmarks[i].set ? 1 : 0);
-			fw.float_32(landmarks[i].view.viewpoint.x);
-			fw.float_32(landmarks[i].view.viewpoint.y);
-			fw.float_32(landmarks[i].view.zoom);
-		}
-
-		if (iplayer) {
-			fw.unsigned_32(iplayer->get_expedition_port_spaces().size());
-			for (const auto& pair : iplayer->get_expedition_port_spaces()) {
-				fw.unsigned_32(mos->get_object_file_index(*pair.first.get(game)));
-				fw.signed_16(pair.second.x);
-				fw.signed_16(pair.second.y);
-			}
-		} else {
-			fw.unsigned_32(0);
+		const auto& landmarks = ibase->quick_navigation().landmarks();
+		fw.unsigned_32(landmarks.size());
+		for (const auto& lm : landmarks) {
+			fw.unsigned_8(lm.set ? 1 : 0);
+			fw.float_32(lm.view.viewpoint.x);
+			fw.float_32(lm.view.viewpoint.y);
+			fw.float_32(lm.view.zoom);
+			fw.string(lm.name);
 		}
 	}
 
-	if (iplayer) {
+	if (iplayer != nullptr) {
 		fw.unsigned_8(1);
 		iplayer->save_windows(fw, *mos);
 	} else {

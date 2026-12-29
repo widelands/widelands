@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_sewing_room",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Sewing Room"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
 
@@ -36,17 +37,19 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {50, 82},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
       },
+      build = {
+         hotspot = {50, 64},
+         frames = 3,
+         columns = 3,
+         rows = 1,
+      },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {50, 82},
          frames = 10,
          columns = 5,
@@ -56,8 +59,6 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 64}
       }
    },
@@ -77,12 +78,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start sewing fur garment because ...
-         descname = _"sewing fur garment",
+         descname = _("sewing fur garment"),
          actions = {
-            -- time total: 40 + 3.6
+            -- time total: 20.4 + 20 + 3.6 = 44 sec
             "return=skipped unless economy needs fur_garment or workers need experience",
             "consume=fur:2",
-            "sleep=duration:20s",
+            "sleep=duration:20s400ms",
             "animate=working duration:20s",
             "produce=fur_garment"
          },

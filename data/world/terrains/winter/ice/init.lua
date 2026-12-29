@@ -2,7 +2,7 @@ push_textdomain("world")
 
 wl.Descriptions():new_terrain_type{
    name = "ice",
-   descname = _ "Ice",
+   descname = _("Ice"),
    is = "walkable",
    valid_resources = {},
    default_resource = "",
@@ -12,7 +12,7 @@ wl.Descriptions():new_terrain_type{
    temperature = 25,
    humidity = 500,
    fertility = 100,
-   enhancement = { diking = "summer_beach" }
+   enhancement = { diking = "winter_beach" }
 }
 
 pop_textdomain()

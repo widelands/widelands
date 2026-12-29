@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -61,11 +60,9 @@ Request::Request(PlayerImmovable& init_target,
      target_constructionsite_(dynamic_cast<ConstructionSite*>(&init_target)),
      economy_(init_target.get_economy(w)),
      index_(index),
-     count_(1),
-     exact_match_(false),
+
      callbackfn_(cbfn),
      required_time_(init_target.owner().egbase().get_gametime()),
-     required_interval_(0),
      last_request_time_(required_time_) {
 	assert(type_ == wwWARE || type_ == wwWORKER);
 	if (w == wwWARE && !init_target.owner().egbase().descriptions().ware_exists(index)) {
@@ -77,14 +74,14 @@ Request::Request(PlayerImmovable& init_target,
 		   "creating worker request with index %u, but the worker for this index doesn't exist",
 		   index);
 	}
-	if (economy_) {
+	if (economy_ != nullptr) {
 		economy_->add_request(*this);
 	}
 }
 
 Request::~Request() {
 	// Remove from the economy
-	if (is_open() && economy_) {
+	if (economy_ != nullptr) {
 		economy_->remove_request(*this);
 	}
 
@@ -94,7 +91,7 @@ Request::~Request() {
 	}
 }
 
-// Modified to allow Requirements and SoldierRequests
+// Modified to allow Requirements and SoldierRequestManagers
 constexpr uint16_t kCurrentPacketVersion = 6;
 
 /**
@@ -128,10 +125,12 @@ void Request::read(FileRead& fr, Game& game, MapObjectLoader& mol) {
 					                    target_.owner().tribe().name().c_str(), wareworker_name.c_str());
 				}
 			} break;
+			default:
+				NEVER_HERE();
 			}
 
 			// Overwrite initial economy because our WareWorker type may have changed
-			if (economy_) {
+			if (economy_ != nullptr) {
 				economy_->remove_request(*this);
 			}
 			economy_ = target_.get_economy(type_);
@@ -165,7 +164,7 @@ void Request::read(FileRead& fr, Game& game, MapObjectLoader& mol) {
 						throw wexception("transfer target %u is neither ware nor worker", obj->serial());
 					}
 
-					if (!transfer) {
+					if (transfer == nullptr) {
 						log_warn(
 						   "loading request, transferred object %u has no transfer\n", obj->serial());
 					} else {
@@ -177,9 +176,7 @@ void Request::read(FileRead& fr, Game& game, MapObjectLoader& mol) {
 				}
 			}
 			requirements_.read(fr, game, mol);
-			if (is_open()) {
-				economy_->add_request(*this);
-			}
+			economy_->add_request(*this);
 		} else {
 			throw UnhandledVersionError("Request", packet_version, kCurrentPacketVersion);
 		}
@@ -206,6 +203,8 @@ void Request::write(FileWrite& fw, Game& game, MapObjectSaver& mos) const {
 		assert(game.descriptions().worker_exists(index_));
 		fw.c_string(game.descriptions().get_worker_descr(index_)->name());
 		break;
+	default:
+		NEVER_HERE();
 	}
 
 	fw.unsigned_32(count_);
@@ -217,10 +216,10 @@ void Request::write(FileWrite& fw, Game& game, MapObjectSaver& mos) const {
 
 	fw.unsigned_16(transfers_.size());  //  Write number of current transfers.
 	for (const Transfer* trans : transfers_) {
-		if (trans->ware_) {  //  write ware/worker
+		if (trans->ware_ != nullptr) {  //  write ware/worker
 			assert(mos.is_object_known(*trans->ware_));
 			fw.unsigned_32(mos.get_object_file_index(*trans->ware_));
-		} else if (trans->worker_) {
+		} else if (trans->worker_ != nullptr) {
 			assert(mos.is_object_known(*trans->worker_));
 			fw.unsigned_32(mos.get_object_file_index(*trans->worker_));
 		}
@@ -241,7 +240,7 @@ Flag& Request::target_flag() const {
  */
 Time Request::get_base_required_time(const EditorGameBase& egbase, uint32_t const nr) const {
 	if (count_ <= nr) {
-		if (!(count_ == 1 && nr == 1)) {
+		if (count_ != 1 || nr != 1) {
 			log_warn_time(egbase.get_gametime(),
 			              "Request::get_base_required_time: WARNING nr = %u but count is %u, "
 			              "which is not allowed according to the comment for this function\n",
@@ -250,7 +249,7 @@ Time Request::get_base_required_time(const EditorGameBase& egbase, uint32_t cons
 	}
 	const Time& curtime = egbase.get_gametime();
 
-	if (!nr || required_interval_.get() == 0) {
+	if ((nr == 0u) || required_interval_.get() == 0) {
 		return required_time_;
 	}
 
@@ -283,10 +282,12 @@ constexpr Duration kBlacklistDurationAfterEvict(18000);
 uint32_t Request::get_priority(const int32_t cost) const {
 	assert(cost >= 0);
 	const WarePriority& priority =
-	   (target_building_ ? target_building_->get_priority(get_type(), get_index()) :
-                          WarePriority::kNormal);
+	   (target_building_ != nullptr ?
+	       target_building_->get_priority(
+	          get_type(), get_index(), target_building_->get_priority_disambiguator_id(this)) :
+	       WarePriority::kNormal);
 
-	// Workaround for bug #4809 Kicking a worker let him go the building where he was kicked off
+	// Don't allow evicted workers to go straight back inside (bug #4809)
 	const Time& cur_time = economy_->owner().egbase().get_gametime();
 	if (target_building_ != nullptr && get_type() == wwWORKER &&
 	    target_building_->get_worker_evicted().is_valid() &&
@@ -298,14 +299,15 @@ uint32_t Request::get_priority(const int32_t cost) const {
 		// Always serve requests with the highest priority first,
 		// even if other requests have to wait then.
 		return std::numeric_limits<uint32_t>::max();
-	} else if (priority <= WarePriority::kVeryLow) {
+	}
+	if (priority <= WarePriority::kVeryLow) {
 		// Requests with priority 0 are processed by the
 		// Economy only if there are no other requests.
 		return 0;
 	}
 
-	const uint32_t req_time =
-	   (target_constructionsite_ ? get_required_time().get() : get_last_request_time().get());
+	const uint32_t req_time = (target_constructionsite_ != nullptr ? get_required_time().get() :
+	                                                                 get_last_request_time().get());
 	return
 	   // Linear scaling of request priority depending on
 	   // the building's user-specified ware priority.
@@ -325,7 +327,7 @@ uint32_t Request::get_priority(const int32_t cost) const {
  * normalized on a scale from 0 (lowest) to Flag::kMaxTransferPriority (highest).
  */
 uint32_t Request::get_normalized_transfer_priority() const {
-	if (!target_building_) {
+	if (target_building_ == nullptr) {
 		return 0;
 	}
 
@@ -338,10 +340,12 @@ uint32_t Request::get_normalized_transfer_priority() const {
 	// High               4096                 12
 	// VeryHigh         2^32-1                 16
 
-	const WarePriority& priority = target_building_->get_priority(get_type(), get_index());
+	const WarePriority& priority = target_building_->get_priority(
+	   get_type(), get_index(), target_building_->get_priority_disambiguator_id(this));
 	if (WarePriority::kVeryHigh <= priority) {
 		return Flag::kMaxTransferPriority;
-	} else if (priority <= WarePriority::kVeryLow) {
+	}
+	if (priority <= WarePriority::kVeryLow) {
 		return 0;
 	}
 
@@ -354,11 +358,11 @@ uint32_t Request::get_normalized_transfer_priority() const {
  */
 void Request::set_economy(Economy* const e) {
 	if (economy_ != e) {
-		if (economy_ && is_open()) {
+		if (economy_ != nullptr) {
 			economy_->remove_request(*this);
 		}
 		economy_ = e;
-		if (economy_ && is_open()) {
+		if (economy_ != nullptr) {
 			economy_->add_request(*this);
 		}
 	}
@@ -368,8 +372,6 @@ void Request::set_economy(Economy* const e) {
  * Change the number of wares we need.
  */
 void Request::set_count(uint32_t const count) {
-	bool const wasopen = is_open();
-
 	count_ = count;
 
 	// Cancel unneeded transfers. This should be more clever about which
@@ -377,15 +379,6 @@ void Request::set_count(uint32_t const count) {
 	// normal play anyway
 	while (count_ < transfers_.size()) {
 		cancel_transfer(transfers_.size() - 1);
-	}
-
-	// Update the economy
-	if (economy_) {
-		if (wasopen && !is_open()) {
-			economy_->remove_request(*this);
-		} else if (!wasopen && is_open()) {
-			economy_->add_request(*this);
-		}
 	}
 }
 
@@ -444,12 +437,11 @@ void Request::start_transfer(Game& game, Supply& supp) {
 		t = new Transfer(game, *this, ware);
 		break;
 	}
+	default:
+		NEVER_HERE();
 	}
 
 	transfers_.push_back(t);
-	if (!is_open()) {
-		economy_->remove_request(*this);
-	}
 }
 
 /**
@@ -460,7 +452,7 @@ void Request::start_transfer(Game& game, Supply& supp) {
 void Request::transfer_finish(Game& game, Transfer& t) {
 	Worker* const w = t.worker_;
 
-	if (t.ware_) {
+	if (t.ware_ != nullptr) {
 		t.ware_->destroy(game);
 	}
 
@@ -484,17 +476,11 @@ void Request::transfer_finish(Game& game, Transfer& t) {
  *
  * Re-open the request.
  */
-void Request::transfer_fail(Game&, Transfer& t) {
-	bool const wasopen = is_open();
-
+void Request::transfer_fail(Game& /* game */, Transfer& t) {
 	t.worker_ = nullptr;
 	t.ware_ = nullptr;
 
 	remove_transfer(find_transfer(t));
-
-	if (!wasopen) {
-		economy_->add_request(*this);
-	}
 }
 
 /// Cancel the transfer with the given index.

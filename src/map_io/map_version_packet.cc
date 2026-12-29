@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2013-2021 by the Widelands Development Team
+ * Copyright (C) 2013-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -30,7 +29,7 @@ namespace Widelands {
 
 constexpr uint16_t kCurrentPacketVersion = 1;
 // Map compatibility information for the website
-constexpr const char* const kCurrentMinimumRequiredWidelandsVersion = "1.1";
+constexpr const char* const kCurrentMinimumRequiredWidelandsVersion = "1.2";
 
 void MapVersionPacket::read(FileSystem& fs,
                             EditorGameBase& egbase,
@@ -73,9 +72,13 @@ void MapVersionPacket::pre_read(FileSystem& fs, Map* map, bool skip, bool is_pos
 				map->map_version_.minimum_required_widelands_version =
 				   globv.get_safe_string("minimum_required_widelands_version");
 			} else if (globv.has_val("needs_widelands_version_after")) {
-				map->map_version_.minimum_required_widelands_version = "build ";
-				map->map_version_.minimum_required_widelands_version +=
-				   std::to_string(globv.get_safe_int("needs_widelands_version_after") + 1);
+				const int minver = globv.get_safe_int("needs_widelands_version_after") + 1;
+				if (minver < 22) {
+					map->map_version_.minimum_required_widelands_version = "build ";
+					map->map_version_.minimum_required_widelands_version += std::to_string(minver);
+				} else {
+					map->map_version_.minimum_required_widelands_version = "1.0";
+				}
 			}
 			map->calculate_minimum_required_widelands_version(is_post_one_world);
 		} else {

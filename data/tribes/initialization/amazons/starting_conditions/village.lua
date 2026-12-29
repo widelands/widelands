@@ -8,9 +8,9 @@ push_textdomain("tribes")
 
 init = {
    -- TRANSLATORS: This is the name of a starting condition
-   descname = _ "Village",
+   descname = _("Village"),
    -- TRANSLATORS: This is the tooltip for the "Village" starting condition
-   tooltip = _"Start the game with a peaceful village",
+   tooltip = _("Start the game with a peaceful village"),
    func = function(plr, shared_in_start)
 
    local sf = wl.Game().map.player_slots[plr.number].starting_field
@@ -23,7 +23,8 @@ init = {
    hq = prefilled_buildings(plr, { "amazons_headquarters", sf.x, sf.y,
       wares = {
          log = 100,
-         granite = 50,
+         granite = 40,
+         quartz = 14,
          rope = 30,
          liana = 15,
          ironwood = 15,
@@ -34,7 +35,7 @@ init = {
          meat = 10,
          cassavaroot = 15,
          ration = 5,
-         coal = 5,
+         coal = 12,
          gold = 4,
          amazons_bread = 5,
          chocolate = 6,
@@ -48,6 +49,7 @@ init = {
          spear_wooden = 6,
          stone_bowl = 2,
          needles = 2,
+         firestones = 3,
       },
       workers = {
          amazons_cook = 3,
@@ -77,7 +79,8 @@ init = {
 
       place_building_in_region(plr, "amazons_stone_workshop", sf:region(11), {
          inputs = {
-            granite = 6,
+            granite = 3,
+            quartz = 5,
             log = 5,
             ironwood = 4,
          },

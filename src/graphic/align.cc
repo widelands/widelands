@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,12 +12,13 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "graphic/align.h"
+
+#include "base/wexception.h"
 
 namespace UI {
 
@@ -60,20 +61,25 @@ Align mirror_alignment(Align alignment, bool is_rtl) {
 			break;
 		case Align::kCenter:
 			break;
+		default:
+			NEVER_HERE();
 		}
 	}
 	return alignment;
 }
 
-Rectf fit_image(float img_w, float img_h, float available_w, float available_h) {
-	if (img_w < available_w || img_h < available_h) {
+Rectf fit_image(float img_w, float img_h, float available_w, float available_h, bool crop) {
+	if (crop ? (img_w < available_w || img_h < available_h) :
+	           (img_w < available_w && img_h < available_h)) {
 		return Rectf((available_w - img_w) / 2.f, (available_h - img_h) / 2.f, img_w, img_h);
 	}
+
 	const float new_h = img_h * available_w / img_w;
-	if (new_h < available_h) {
+	if (crop ? (new_h < available_h) : (new_h > available_h)) {
 		const float new_w = img_w * available_h / img_h;
 		return Rectf((available_w - new_w) / 2.f, 0, new_w, available_h);
 	}
+
 	return Rectf(0, (available_h - new_h) / 2.f, available_w, new_h);
 }
 }  // namespace UI

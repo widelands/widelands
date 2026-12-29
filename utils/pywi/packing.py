@@ -7,6 +7,7 @@ class Packer(object):
 
     The best description of the algorithm I found is here
     http://codeincomplete.com/posts/2011/5/7/bin_packing/.
+
     """
 
     def fit(self, blocks):
@@ -19,7 +20,7 @@ class Packer(object):
                 b.node = self.split_node(node, b.w, b.h)
             else:
                 b.node = self.grow_node(b.w, b.h)
-            assert(b.node)
+            assert (b.node)
 
     def find_node(self, root, w, h):
         if root['used']:
@@ -56,7 +57,7 @@ class Packer(object):
         elif (can_grow_down):
             return self.grow_down(w, h)
         # Damn, no space for this. Should never happen.
-        assert(0)
+        assert (0)
 
     def grow_right(self, w, h):
         self.root = {
@@ -86,7 +87,6 @@ class Packer(object):
 
 
 class Block(object):
-
     def __init__(self, w, h):
         self.w = w
         self.h = h
@@ -99,6 +99,7 @@ def pack(rectangles):
 
     Returns a tuple (w, h, offsets), where offsets is a list of (x, y)
     tuples describing where to put the given rectangles.
+
     """
     p = Packer()
     p.fit([Block(r[0], r[1]) for r in rectangles])

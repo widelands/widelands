@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_quarry",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Quarry"),
@@ -18,9 +18,12 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
+   spritesheets = {
       idle = {
-         hotspot = { 42, 57 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 40, 57 },
       },
    },
 
@@ -33,8 +36,11 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- min. time total: 7 * 42.2 = 295.4 sec
+            -- max. time total: 7 * 67.4 = 471.8 sec
+            -- avg. time total: 7 * 54.8 = 383.6 sec
             "call=mine_granite on failure fail",
             "call=mine_granite on failure fail",
             "call=mine_granite on failure fail",
@@ -46,16 +52,24 @@ descriptions:new_productionsite_type {
       },
       mine_granite = {
          -- TRANSLATORS: Completed/Skipped/Did not start quarrying granite because ...
-         descname = _"quarrying granite",
+         descname = _("quarrying granite"),
          actions = {
+            -- time of worker: 24.7-49.9 sec, min+max average 37.3 sec
+            -- min. time: 24.7 + 17.5 = 42.2 sec
+            -- max. time: 49.9 + 17.5 = 67.4 sec
+            -- avg. time: 37.3 + 17.5 = 54.8 sec
             "callworker=cut_granite",
             "sleep=duration:17s500ms"
          }
       },
       mine_marble = {
          -- TRANSLATORS: Completed/Skipped/Did not start quarrying marble because ...
-         descname = _"quarrying marble",
+         descname = _("quarrying marble"),
          actions = {
+            -- time of worker: 24.7-49.9 sec, min+max average 37.3 sec
+            -- min. time: 24.7 + 17.5 = 42.2 sec
+            -- max. time: 49.9 + 17.5 = 67.4 sec
+            -- avg. time: 37.3 + 17.5 = 54.8 sec
             "callworker=cut_marble",
             "sleep=duration:17s500ms"
          }
@@ -63,8 +77,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Rocks",
-      heading = _"Out of Rocks",
+      title = _("No Rocks"),
+      heading = _("Out of Rocks"),
       message = pgettext("empire_building", "The stonemason working at this quarry can’t find any rocks in his work area."),
       productivity_threshold = 75
    },

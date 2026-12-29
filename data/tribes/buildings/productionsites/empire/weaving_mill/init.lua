@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_weaving_mill",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Weaving Mill"),
@@ -60,11 +60,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start weaving because ...
-         descname = _"weaving",
+         descname = _("weaving"),
          actions = {
+            -- time total: 20.4 + 15 + 5 + 3.6 = 44 sec
             "return=skipped unless economy needs cloth",
             "consume=wool",
-            "sleep=duration:20s",
+            "sleep=duration:20s400ms",
             "playsound=sound/mill/weaving priority:90%",
             "animate=working duration:15s", -- Unsure of balancing CW
             "sleep=duration:5s",

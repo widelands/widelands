@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -25,6 +24,7 @@
 #include "economy/flag.h"
 #include "logic/filesystem_constants.h"
 #include "logic/game_controller.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
 #include "logic/message.h"
 #include "logic/objective.h"
@@ -33,10 +33,11 @@
 #include "logic/player_end_result.h"
 #include "logic/playersmanager.h"
 #include "scripting/globals.h"
-#include "scripting/lua_map.h"
+#include "scripting/map/lua_field.h"
+#include "scripting/map/lua_tribe_description.h"
+#include "ui/game/story_message_box.h"
+#include "ui/wui/interactive_player.h"
 #include "wlapplication_options.h"
-#include "wui/interactive_player.h"
-#include "wui/story_message_box.h"
 
 namespace LuaGame {
 
@@ -70,8 +71,6 @@ Player
 
 .. class:: Player
 
-   Child of: :class:`wl.bases.PlayerBase`
-
    This class represents one of the players in the game. You can access
    information about this player or act on his behalf. Note that you cannot
    instantiate a class of this type directly. To get an object of a player index the
@@ -81,7 +80,13 @@ Player
 
       local plr = wl.Game().players[1]                            -- the first player (usually blue)
       local plr = wl.Game().players[2]                            -- the second player
-      local plr = wl.Game().players[wl.Game().interactive_player] -- the interactive player
+      local i_plr
+      for p_idx, player in pairs(wl.Game().players) do
+         if player.number == wl.Game().interactive_player then
+            i_plr = player                                        -- the interactive player
+            break
+         end
+      end
 
 */
 const char LuaPlayer::className[] = "Player";
@@ -112,6 +117,13 @@ const MethodType<LuaPlayer> LuaPlayer::Methods[] = {
    METHOD(LuaPlayer, get_produced_wares_count),
    METHOD(LuaPlayer, set_attack_forbidden),
    METHOD(LuaPlayer, is_attack_forbidden),
+   METHOD(LuaPlayer, cancel_trade),
+   METHOD(LuaPlayer, reject_trade),
+   METHOD(LuaPlayer, retract_trade),
+   METHOD(LuaPlayer, propose_trade_extension),
+   METHOD(LuaPlayer, accept_trade_extension),
+   METHOD(LuaPlayer, reject_trade_extension),
+   METHOD(LuaPlayer, retract_trade_extension),
    {nullptr, nullptr},
 };
 const PropertyType<LuaPlayer> LuaPlayer::Properties[] = {
@@ -119,6 +131,8 @@ const PropertyType<LuaPlayer> LuaPlayer::Properties[] = {
    PROP_RO(LuaPlayer, allowed_buildings),
    PROP_RO(LuaPlayer, objectives),
    PROP_RO(LuaPlayer, defeated),
+   PROP_RO(LuaPlayer, resigned),
+   PROP_RO(LuaPlayer, end_result),
    PROP_RO(LuaPlayer, messages),
    PROP_RO(LuaPlayer, inbox),
    PROP_RO(LuaPlayer, color),
@@ -127,6 +141,7 @@ const PropertyType<LuaPlayer> LuaPlayer::Properties[] = {
    PROP_RW(LuaPlayer, see_all),
    PROP_RW(LuaPlayer, allow_additional_expedition_items),
    PROP_RW(LuaPlayer, hidden_from_general_statistics),
+   PROP_RO(LuaPlayer, ai_type),
    {nullptr, nullptr, nullptr},
 };
 
@@ -163,7 +178,7 @@ int LuaPlayer::get_allowed_buildings(lua_State* L) {
 	for (Widelands::DescriptionIndex i = 0; i < egbase.descriptions().nr_buildings(); ++i) {
 		const Widelands::BuildingDescr* building_descr = egbase.descriptions().get_building_descr(i);
 		lua_pushstring(L, building_descr->name().c_str());
-		lua_pushboolean(L, player.is_building_type_allowed(i));
+		lua_pushboolean(L, static_cast<int>(player.is_building_type_allowed(i)));
 		lua_settable(L, -3);
 	}
 	return 1;
@@ -175,9 +190,15 @@ int LuaPlayer::get_allowed_buildings(lua_State* L) {
       (RO) A :class:`table` of :class:`objectives <wl.game.Objective>` in form of
       ``{objectivename=objective}``. You can change the objectives in this :class:`table`
       and it will be reflected in the game. To add a new item, use :meth:`add_objective`.
+
+      .. note:: The actual implementation of objectives has a single list that is shared
+         by all players, so it's not possible to have different objectives for different
+         players.
 */
 int LuaPlayer::get_objectives(lua_State* L) {
 	lua_newtable(L);
+	// TODO(tothxa): either make each player have their own objectives vector, or move this
+	//               to LuaMap
 	for (const auto& pair : get_egbase(L).map().objectives()) {
 		lua_pushstring(L, pair.second->name());
 		to_lua<LuaObjective>(L, new LuaObjective(*pair.second));
@@ -192,7 +213,40 @@ int LuaPlayer::get_objectives(lua_State* L) {
       (RO) :const:`true` if this player was defeated, :const:`false` otherwise
 */
 int LuaPlayer::get_defeated(lua_State* L) {
-	lua_pushboolean(L, get(L, get_egbase(L)).is_defeated());
+	lua_pushboolean(L, static_cast<int>(get(L, get_egbase(L)).is_defeated()));
+	return 1;
+}
+
+/* RST
+   .. attribute:: resigned
+
+      .. versionadded:: 1.1
+
+      (RO) :const:`true` if this player has resigned, :const:`false` otherwise
+*/
+int LuaPlayer::get_resigned(lua_State* L) {
+	const Widelands::PlayerEndStatus* p =
+	   get_egbase(L).player_manager()->get_player_end_status(player_number());
+	lua_pushboolean(L, p != nullptr && p->result == Widelands::PlayerEndResult::kResigned ? 1 : 0);
+	return 1;
+}
+
+/* RST
+   .. attribute:: end_result
+
+      .. versionadded:: 1.2
+
+      (RO) This player's end status: :const:`0`: lost, :const:`1`: won, :const:`2`: resigned,
+           :const:`255`: end status is not set
+*/
+int LuaPlayer::get_end_result(lua_State* L) {
+	const Widelands::PlayerEndStatus* p =
+	   get_egbase(L).player_manager()->get_player_end_status(player_number());
+	if (p == nullptr) {
+		lua_pushinteger(L, 255);
+	} else {
+		lua_pushinteger(L, static_cast<int>(p->result));
+	}
 	return 1;
 }
 
@@ -292,7 +346,7 @@ int LuaPlayer::set_see_all(lua_State* const L) {
 	return 0;
 }
 int LuaPlayer::get_see_all(lua_State* const L) {
-	lua_pushboolean(L, get(L, get_egbase(L)).see_all());
+	lua_pushboolean(L, static_cast<int>(get(L, get_egbase(L)).see_all()));
 	return 1;
 }
 
@@ -302,7 +356,8 @@ int LuaPlayer::get_see_all(lua_State* const L) {
       (RW) Whether the player may take additional items onto expeditions.
 */
 int LuaPlayer::get_allow_additional_expedition_items(lua_State* L) {
-	lua_pushboolean(L, get(L, get_egbase(L)).additional_expedition_items_allowed());
+	lua_pushboolean(
+	   L, static_cast<int>(get(L, get_egbase(L)).additional_expedition_items_allowed()));
 	return 1;
 }
 int LuaPlayer::set_allow_additional_expedition_items(lua_State* L) {
@@ -317,12 +372,30 @@ int LuaPlayer::set_allow_additional_expedition_items(lua_State* L) {
       disclosed to other players in the general statistics menu.
 */
 int LuaPlayer::get_hidden_from_general_statistics(lua_State* L) {
-	lua_pushboolean(L, get(L, get_egbase(L)).is_hidden_from_general_statistics());
+	lua_pushboolean(L, static_cast<int>(get(L, get_egbase(L)).is_hidden_from_general_statistics()));
 	return 1;
 }
 int LuaPlayer::set_hidden_from_general_statistics(lua_State* L) {
 	get(L, get_egbase(L)).set_hidden_from_general_statistics(luaL_checkboolean(L, -1));
 	return 0;
+}
+
+/* RST
+   .. attribute:: ai_type
+
+      .. versionadded:: 1.2
+
+      (RO) Type of the AI controlling this player
+      ("normal", "weak", "very_weak", "empty"; "" if human controlled only)
+
+      This information is reliable for multi player games. For single player games,
+      the value for an ai player may also be "random" or even "".
+*/
+int LuaPlayer::get_ai_type(lua_State* L) {
+	Widelands::Game& game = get_game(L);
+	const Widelands::Player& p = get(L, game);
+	lua_pushstring(L, p.get_ai());
+	return 1;
 }
 
 /*
@@ -538,14 +611,19 @@ int LuaPlayer::message_box(lua_State* L) {
 	}
 #undef CHECK_UINT
 
+	InteractivePlayer* ipl = game.get_ipl();
+	if (ipl != nullptr) {
+		ipl->map_view()->stop_dragging();
+	}
+
 	if (is_modal) {
 		std::unique_ptr<StoryMessageBox> mb(new StoryMessageBox(&game, coords, luaL_checkstring(L, 2),
 		                                                        luaL_checkstring(L, 3), posx, posy, w,
-		                                                        h, allow_next_scenario));
-		mb->run<UI::Panel::Returncodes>();
+		                                                        h, is_modal, allow_next_scenario));
+		NoteThreadSafeFunction::instantiate([&mb]() { mb->run<UI::Panel::Returncodes>(); }, true);
 	} else {
 		new StoryMessageBox(&game, coords, luaL_checkstring(L, 2), luaL_checkstring(L, 3), posx, posy,
-		                    w, h, allow_next_scenario);
+		                    w, h, is_modal, allow_next_scenario);
 	}
 
 	return 1;
@@ -565,7 +643,7 @@ int LuaPlayer::sees_field(lua_State* L) {
 	Widelands::MapIndex const i =
 	   (*get_user_class<LuaMaps::LuaField>(L, 2))->fcoords(L).field - &egbase.map()[0];
 
-	lua_pushboolean(L, get(L, egbase).is_seeing(i));
+	lua_pushboolean(L, static_cast<int>(get(L, egbase).is_seeing(i)));
 	return 1;
 }
 
@@ -584,7 +662,8 @@ int LuaPlayer::seen_field(lua_State* L) {
 	Widelands::MapIndex const i =
 	   (*get_user_class<LuaMaps::LuaField>(L, 2))->fcoords(L).field - &egbase.map()[0];
 
-	lua_pushboolean(L, get(L, egbase).get_vision(i) != Widelands::VisibleState::kUnexplored);
+	lua_pushboolean(
+	   L, static_cast<int>(get(L, egbase).get_vision(i) != Widelands::VisibleState::kUnexplored));
 	return 1;
 }
 
@@ -623,10 +702,17 @@ int LuaPlayer::forbid_buildings(lua_State* L) {
 /* RST
    .. method:: add_objective(name, title, body)
 
-      Add a new :class:`~wl.game.Objective` for this player. Will report an error, if an
-      Objective with the same name is already registered - note that the names
-      for the objectives are shared internally for all players, so not even
-      another player can have an objective with the same name.
+      Add a new :class:`~wl.game.Objective` for the game. Will report an error, if an objective
+      with the same name is already registered.
+
+      .. note:: Objectives are shared by all players, so it's not possible to have
+         different objectives for different players.
+
+         This function has two kind of users currently:
+
+         1. Scenarios where the objective is only relevant for the interactive player,
+            but it doesn't matter that it's also set for the AI players
+         2. Win conditions where it is assumed that all players have the same goal
 
       :arg name: The name of the objective. Has to be unique.
       :type name: :class:`string`
@@ -639,12 +725,15 @@ int LuaPlayer::forbid_buildings(lua_State* L) {
       :rtype: :class:`wl.game.Objective`
 */
 int LuaPlayer::add_objective(lua_State* L) {
+	// TODO(tothxa): either make each player have their own objectives vector, or move this
+	//               to LuaMap
+
 	Widelands::Game& game = get_game(L);
 
 	Widelands::Map::Objectives* objectives = game.mutable_map()->mutable_objectives();
 
 	const std::string name = luaL_checkstring(L, 2);
-	if (objectives->count(name)) {
+	if (objectives->count(name) != 0u) {
 		report_error(L, "An objective with the name '%s' already exists!", name.c_str());
 	}
 
@@ -696,10 +785,6 @@ int LuaPlayer::reveal_fields(lua_State* L) {
 
       See also :ref:`field_animations` for animated hiding.
 
-      .. note:: Passing a :class:`boolean` as the **state** argument is deprecated.
-         Use :const:`"permanent"` instead of :const:`true` and :const:`"seen"` instead of
-         :const:`false`.
-
       :arg fields: The fields to hide.
       :type fields: :class:`array` of :class:`fields <wl.map.Field>`.
 
@@ -720,15 +805,11 @@ int LuaPlayer::hide_fields(lua_State* L) {
 	Widelands::Player& p = get(L, game);
 
 	luaL_checktype(L, 2, LUA_TTABLE);
-	// TODO(hessenfarmer): Boolean check for compatibility. Remove after v1.0
-	const std::string state = lua_isnone(L, 3)        ? "seen" :
-	                          !lua_isboolean(L, 3)    ? luaL_checkstring(L, 3) :
-	                          luaL_checkboolean(L, 3) ? "permanent" :
-                                                       "seen";
+	const std::string state = lua_isnone(L, 3) ? "seen" : luaL_checkstring(L, 3);
 	const Widelands::HideOrRevealFieldMode mode =
 	   (state == "permanent")  ? Widelands::HideOrRevealFieldMode::kHide :
 	   (state == "explorable") ? Widelands::HideOrRevealFieldMode::kUnexplore :
-                                Widelands::HideOrRevealFieldMode::kUnreveal;
+	                             Widelands::HideOrRevealFieldMode::kUnreveal;
 	if (mode == Widelands::HideOrRevealFieldMode::kUnreveal && state != "seen") {
 		report_error(L, "'%s' is no valid parameter for hide_fields!", state.c_str());
 	}
@@ -891,8 +972,8 @@ int LuaPlayer::get_ships(lua_State* L) {
 
       **which** can be either a single name or an :class:`array` of names. In the first
       case, the method returns an :class:`array` of all Buildings that the player has of
-      this kind. If **which** is an :class:`array`, the function returns a :class:`table` of
-      ``{name=array_of_buildings}`` pairs.
+      this kind. If **which** is an :class:`array` or "all", the function returns a
+      :class:`table` of ``{name=array_of_buildings}`` pairs.
 
       :arg which: The name of a building or an :class:`array` of building names.
       :type which: :class:`string` or :class:`array`
@@ -909,11 +990,11 @@ int LuaPlayer::get_buildings(lua_State* L) {
 
       **which** can be either a single name or an :class:`array` of names. In the first
       case, the method returns an :class:`array` of all constructionsites that the
-      player has of this kind. If which is an :class:`array`, the function returns a
+      player has of this kind. If which is an :class:`array` or "all", the function returns a
       :class:`table` of ``{name=array_of_constructionsites}`` pairs.
 
       :arg which: The internal name of a constructionsites building or an :class:`array` of
-         building names.
+         building names or "all".
       :type which: :class:`string` or :class:`array`
       :returns: Information about the player's constructionsites,
          see :class:`wl.map.ConstructionSite`.
@@ -950,8 +1031,8 @@ int LuaPlayer::get_suitability(lua_State* L) {
 		report_error(L, "Unknown building type: <%s>", name);
 	}
 
-	lua_pushboolean(L, descriptions.get_building_descr(i)->suitability(
-	                      game.map(), (*get_user_class<LuaMaps::LuaField>(L, 3))->fcoords(L)));
+	lua_pushboolean(L, static_cast<int>(descriptions.get_building_descr(i)->suitability(
+	                      game.map(), (*get_user_class<LuaMaps::LuaField>(L, 3))->fcoords(L))));
 	return 1;
 }
 
@@ -1010,7 +1091,7 @@ int LuaPlayer::allow_workers(lua_State* L) {
       full control over the player given by **playernumber** and loosing control over the
       formerly interactive player.
 
-      :arg playernumber: An index in the :class:`array` of :attr:`~wl.bases.EditorGameBase.players`.
+      :arg playernumber: The :attr:`wl.bases.PlayerBase.number` of the player to switch to.
       :type playernumber: :class:`integer`
 */
 int LuaPlayer::switchplayer(lua_State* L) {
@@ -1026,15 +1107,15 @@ int LuaPlayer::switchplayer(lua_State* L) {
 }
 
 /* RST
-   .. method:: produced_wares_count(what)
+   .. method:: get_produced_wares_count(what)
 
       Returns count of wares produced by the player up to now.
 
-      :arg what: This can be either :const:`"all"` or a single name of a ware or an :class`array`
+      :arg what: This can be either :const:`"all"` or a single name of a ware or an :class:`array`
          of ware names.
       :type what: :class:`string` or :class:`array`
-      :returns: If a single ware name is given, integer is returned, otherwise a :class:`table`
-         is returned.
+      :returns: If a single ware name is given, :class:`integer` is returned,
+         otherwise a :class:`table` is returned.
       :rtype: :class:`integer` or :class:`table`
 */
 int LuaPlayer::get_produced_wares_count(lua_State* L) {
@@ -1074,12 +1155,13 @@ int LuaPlayer::get_produced_wares_count(lua_State* L) {
       necessarily mean that this player *can* attack the other player, as they might for
       example be in the same team.
 
-      :arg playernumber: An index in the :class:`array` of :attr:`~wl.bases.EditorGameBase.players`.
+      :arg playernumber: The value of :attr:`wl.bases.PlayerBase.number` of the other player.
       :type playernumber: :class:`int`
       :rtype: :class:`boolean`
 */
 int LuaPlayer::is_attack_forbidden(lua_State* L) {
-	lua_pushboolean(L, get(L, get_egbase(L)).is_attack_forbidden(luaL_checkinteger(L, 2)));
+	lua_pushboolean(
+	   L, static_cast<int>(get(L, get_egbase(L)).is_attack_forbidden(luaL_checkinteger(L, 2))));
 	return 1;
 }
 
@@ -1090,7 +1172,7 @@ int LuaPlayer::is_attack_forbidden(lua_State* L) {
       **playernumber**. Note that setting this to :const:`false` does not necessarily mean that this
       player *can* attack the other player, as they might for example be in the same team.
 
-      :arg playernumber: An index in the :class:`array` of :attr:`~wl.bases.EditorGameBase.players`.
+      :arg playernumber: The value of :attr:`wl.bases.PlayerBase.number` of the other player.
       :type playernumber: :class:`int`
       :arg forbid: If this is :const:`true` forbids attacking, :const:`false` allows
          attacking (if the player is not in the same team).
@@ -1098,6 +1180,151 @@ int LuaPlayer::is_attack_forbidden(lua_State* L) {
 */
 int LuaPlayer::set_attack_forbidden(lua_State* L) {
 	get(L, get_egbase(L)).set_attack_forbidden(luaL_checkinteger(L, 2), luaL_checkboolean(L, 3));
+	return 0;
+}
+
+/* RST
+   .. method:: cancel_trade(id)
+
+      .. versionadded:: 1.3
+
+      Cancel the trade agreement with the provided ID.
+
+      Only active trade agreements can be cancelled.
+      Either of the two players between whom the agreement exists may cancel it at any time.
+
+      :arg id: Unique ID of the trade to cancel.
+      :type id: :class:`integer`
+
+      :see also: :attr:`wl.Game.trades`
+*/
+int LuaPlayer::cancel_trade(lua_State* L) {
+	Widelands::Game& game = get_game(L);
+	game.cancel_trade(luaL_checkinteger(L, 2), false, &get(L, game));
+	return 0;
+}
+
+/* RST
+   .. method:: reject_trade(id)
+
+      .. versionadded:: 1.3
+
+      Reject the proposed trade with the provided ID.
+
+      Only proposed trade offers can be rejected.
+      Only the recipient of the offer may reject it.
+
+      :arg id: Unique ID of the trade to reject.
+      :type id: :class:`integer`
+
+      :see also: :attr:`wl.Game.trades`
+*/
+int LuaPlayer::reject_trade(lua_State* L) {
+	get_game(L).reject_trade(luaL_checkinteger(L, 2));
+	return 0;
+}
+
+/* RST
+   .. method:: retract_trade(id)
+
+      .. versionadded:: 1.3
+
+      Retract the proposed trade with the provided ID.
+
+      Only proposed trade offers can be retracted.
+      Only the player who initiated the offer may retract it.
+
+      :arg id: Unique ID of the trade to retract.
+      :type id: :class:`integer`
+
+      :see also: :attr:`wl.Game.trades`
+*/
+int LuaPlayer::retract_trade(lua_State* L) {
+	get_game(L).retract_trade(luaL_checkinteger(L, 2));
+	return 0;
+}
+
+/* RST
+   .. method:: propose_trade_extension(id, batches)
+
+      .. versionadded:: 1.3
+
+      Propose to extend the trade with the given ID by the given number of batches.
+
+      :arg id: Unique ID of the trade to propose to extend.
+      :type id: :class:`integer`
+      :arg batches: Number of batches to add to the trade.
+         Maximum 100. Use :const:`-1` to make the trade indefinite.
+      :type batches: :class:`integer`
+
+      :see also: :attr:`wl.Game.trade_extension_proposals`
+*/
+int LuaPlayer::propose_trade_extension(lua_State* L) {
+	get_game(L).propose_trade_extension(
+	   player_number(), luaL_checkinteger(L, 2), luaL_checkinteger(L, 3));
+	return 0;
+}
+
+/* RST
+   .. method:: accept_trade_extension(id, batches)
+
+      .. versionadded:: 1.3
+
+      Accept the proposal to extend the trade with the given ID by the given number of batches.
+
+      :arg id: Unique ID of the trade to propose to extend.
+      :type id: :class:`integer`
+      :arg batches: Number of batches to add to the trade.
+         Maximum 100. Use :const:`-1` to make the trade indefinite.
+      :type batches: :class:`integer`
+
+      :see also: :attr:`wl.Game.trade_extension_proposals`
+*/
+int LuaPlayer::accept_trade_extension(lua_State* L) {
+	get_game(L).accept_trade_extension(
+	   player_number(), luaL_checkinteger(L, 2), luaL_checkinteger(L, 3));
+	return 0;
+}
+
+/* RST
+   .. method:: reject_trade_extension(id, batches)
+
+      .. versionadded:: 1.3
+
+      Reject the proposal to extend the trade with the given ID by the given number of batches.
+
+      :arg id: Unique ID of the trade to propose to extend.
+      :type id: :class:`integer`
+      :arg batches: Number of batches to add to the trade.
+         Maximum 100. Use :const:`-1` to make the trade indefinite.
+      :type batches: :class:`integer`
+
+      :see also: :attr:`wl.Game.trade_extension_proposals`
+*/
+int LuaPlayer::reject_trade_extension(lua_State* L) {
+	get_game(L).reject_trade_extension(
+	   player_number(), luaL_checkinteger(L, 2), luaL_checkinteger(L, 3));
+	return 0;
+}
+
+/* RST
+   .. method:: retract_trade_extension(id, batches)
+
+      .. versionadded:: 1.3
+
+      Retract the proposal to extend the trade with the given ID by the given number of batches.
+
+      :arg id: Unique ID of the trade to propose to extend.
+      :type id: :class:`integer`
+      :arg batches: Number of batches to add to the trade.
+         Maximum 100. Use :const:`-1` to make the trade indefinite.
+      :type batches: :class:`integer`
+
+      :see also: :attr:`wl.Game.trade_extension_proposals`
+*/
+int LuaPlayer::retract_trade_extension(lua_State* L) {
+	get_game(L).retract_trade_extension(
+	   player_number(), luaL_checkinteger(L, 2), luaL_checkinteger(L, 3));
 	return 0;
 }
 
@@ -1111,7 +1338,7 @@ void LuaPlayer::parse_building_list(lua_State* L,
                                     std::vector<Widelands::DescriptionIndex>& rv) {
 	Widelands::EditorGameBase& egbase = get_egbase(L);
 	const Widelands::Descriptions& descriptions = egbase.descriptions();
-	if (lua_isstring(L, -1)) {
+	if (lua_isstring(L, -1) != 0) {
 		std::string opt = luaL_checkstring(L, -1);
 		if (opt != "all") {
 			report_error(L, "'%s' was not understood as argument!", opt.c_str());
@@ -1165,14 +1392,16 @@ int LuaPlayer::do_get_buildings(lua_State* L, const bool csites) {
 	// if only one string, convert to array so that we can use
 	// parse_building_list
 	bool return_array = true;
-	if (lua_isstring(L, -1)) {
-		const char* name = luaL_checkstring(L, -1);
-		lua_pop(L, 1);
-		lua_newtable(L);
-		lua_pushuint32(L, 1);
-		lua_pushstring(L, name);
-		lua_rawset(L, -3);
-		return_array = false;
+	if (lua_isstring(L, -1) != 0) {
+		const std::string name = luaL_checkstring(L, -1);
+		if (name != "all") {
+			lua_pop(L, 1);
+			lua_newtable(L);
+			lua_pushuint32(L, 1);
+			lua_pushstring(L, name);
+			lua_rawset(L, -3);
+			return_array = false;
+		}
 	}
 
 	std::vector<Widelands::DescriptionIndex> houses;
@@ -1213,10 +1442,10 @@ Objective
 
 .. class:: Objective
 
-   This represents an Objective, a goal for the player in the game. This is
+   This represents an Objective, a goal for the player(s) in the game. This is
    mainly for displaying to the user, but each objective also has an attribute
    :attr:`done` which can be set by the scripter to define if this is done. Use
-   :attr:`visible` to hide it from the user.
+   :attr:`visible` to hide it from the users.
 */
 const char LuaObjective::className[] = "Objective";
 const MethodType<LuaObjective> LuaObjective::Methods[] = {
@@ -1249,6 +1478,9 @@ void LuaObjective::__unpersist(lua_State* L) {
 
       (RO) The internal name. You can reference this object via
       :attr:`wl.game.Player.objectives` with :attr:`name` as key.
+
+      .. note:: Although objectives are accessible through :class:`~wl.game.Player`, they are
+         actually shared by all players.
 */
 int LuaObjective::get_name(lua_State* L) {
 	const Widelands::Objective& o = get(L, get_game(L));
@@ -1294,7 +1526,7 @@ int LuaObjective::set_body(lua_State* L) {
 */
 int LuaObjective::get_visible(lua_State* L) {
 	const Widelands::Objective& o = get(L, get_game(L));
-	lua_pushboolean(L, o.visible());
+	lua_pushboolean(L, static_cast<int>(o.visible()));
 	return 1;
 }
 int LuaObjective::set_visible(lua_State* L) {
@@ -1306,14 +1538,14 @@ int LuaObjective::set_visible(lua_State* L) {
    .. attribute:: done
 
       (RW) Defines if this objective is already fulfilled. If done is
-      :const:`true`, the objective will not be shown to the user, no matter what
+      :const:`true`, the objective will not be shown to the users, no matter what
       :attr:`visible` is set to. A savegame will be created when this attribute
       is changed to :const:`true`.
 
 */
 int LuaObjective::get_done(lua_State* L) {
 	const Widelands::Objective& o = get(L, get_game(L));
-	lua_pushboolean(L, o.done());
+	lua_pushboolean(L, static_cast<int>(o.done()));
 	return 1;
 }
 int LuaObjective::set_done(lua_State* L) {
@@ -1330,7 +1562,7 @@ int LuaObjective::set_done(lua_State* L) {
 		/** TRANSLATORS: %1% = map name. %2% = achievement name */
 		std::string filename = _("%1% (%2%)");
 		i18n::Textdomain td("maps");  // TODO(Nordfriese): What if the scenario is in an add-on?
-		filename = bformat(filename, _(get_egbase(L).map().get_name()), o.descname());
+		filename = format(filename, _(get_egbase(L).map().get_name()), o.descname());
 		get_game(L).save_handler().request_save(filename);
 	}
 	return 0;
@@ -1356,8 +1588,8 @@ int LuaObjective::__eq(lua_State* L) {
 	const Widelands::Map::Objectives::const_iterator other =
 	   objectives.find((*get_user_class<LuaObjective>(L, 2))->name_);
 
-	lua_pushboolean(L, (me != objectives.end() && other != objectives.end()) &&
-	                      (me->second->name() == other->second->name()));
+	lua_pushboolean(L, static_cast<int>((me != objectives.end() && other != objectives.end()) &&
+	                                    (me->second->name() == other->second->name())));
 	return 1;
 }
 
@@ -1479,6 +1711,8 @@ int LuaInboxMessage::get_status(lua_State* L) {
 	case Widelands::Message::Status::kArchived:
 		lua_pushstring(L, "archived");
 		break;
+	default:
+		NEVER_HERE();
 	}
 	return 1;
 }
@@ -1526,7 +1760,8 @@ int LuaInboxMessage::get_icon_name(lua_State* L) {
  ==========================================================
  */
 int LuaInboxMessage::__eq(lua_State* L) {
-	lua_pushboolean(L, message_id_ == (*get_user_class<LuaInboxMessage>(L, 2))->message_id_);
+	lua_pushboolean(
+	   L, static_cast<int>(message_id_ == (*get_user_class<LuaInboxMessage>(L, 2))->message_id_));
 	return 1;
 }
 
@@ -1535,19 +1770,19 @@ int LuaInboxMessage::__eq(lua_State* L) {
  C METHODS
  ==========================================================
  */
-Widelands::Player& LuaInboxMessage::get_plr(lua_State* L, const Widelands::Game& game) {
+Widelands::Player& LuaInboxMessage::get_plr(lua_State* L, const Widelands::Game& game) const {
 	if (player_number_ > kMaxPlayers) {
 		report_error(L, "Illegal player number %i", player_number_);
 	}
 	Widelands::Player* rv = game.get_player(player_number_);
-	if (!rv) {
+	if (rv == nullptr) {
 		report_error(L, "Player with the number %i does not exist", player_number_);
 	}
 	return *rv;
 }
 const Widelands::Message& LuaInboxMessage::get(lua_State* L, Widelands::Game& game) {
 	const Widelands::Message* rv = get_plr(L, game).messages()[message_id_];
-	if (!rv) {
+	if (rv == nullptr) {
 		report_error(L, "This message has been deleted!");
 	}
 	return *rv;

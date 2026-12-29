@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -31,7 +30,8 @@
 namespace Widelands {
 
 TribeBasicInfo::TribeBasicInfo(std::unique_ptr<LuaTable> table)
-   : name(table->get_string("name")),
+   : addon(table->has_key("addon") ? table->get_string("addon") : ""),
+     name(table->get_string("name")),
      icon(table->get_string("icon")),
      script(table->get_string("script")),
      suited_for_ai(!table->has_key("suited_for_ai") || table->get_bool("suited_for_ai")) {
@@ -61,11 +61,10 @@ TribeBasicInfo::TribeBasicInfo(std::unique_ptr<LuaTable> table)
 					incompatible_wc.insert(w->get_string(key));
 				}
 			}
-			initializations.push_back(
-			   Initialization(script_path, script_table->get_string("descname"),
-			                  script_table->get_string("tooltip"), tags, incompatible_wc,
-			                  !script_table->has_key("uses_map_starting_position") ||
-			                     script_table->get_bool("uses_map_starting_position")));
+			initializations.emplace_back(script_path, script_table->get_string("descname"),
+			                             script_table->get_string("tooltip"), tags, incompatible_wc,
+			                             !script_table->has_key("uses_map_starting_position") ||
+			                                script_table->get_bool("uses_map_starting_position"));
 		}
 		for (const auto& pair : AddOns::g_addons) {
 			if (pair.first->category == AddOns::AddOnCategory::kStartingCondition && pair.second) {
@@ -92,11 +91,10 @@ TribeBasicInfo::TribeBasicInfo(std::unique_ptr<LuaTable> table)
 						incompatible_wc.insert(w->get_string(key));
 					}
 				}
-				initializations.push_back(
-				   Initialization(script_path, script_table->get_string("descname"),
-				                  script_table->get_string("tooltip"), tags, incompatible_wc,
-				                  !script_table->has_key("uses_map_starting_position") ||
-				                     script_table->get_bool("uses_map_starting_position")));
+				initializations.emplace_back(script_path, script_table->get_string("descname"),
+				                             script_table->get_string("tooltip"), tags, incompatible_wc,
+				                             !script_table->has_key("uses_map_starting_position") ||
+				                                script_table->get_bool("uses_map_starting_position"));
 			}
 		}
 	} catch (const WException& e) {
@@ -114,7 +112,7 @@ AllTribes get_all_tribeinfos(const AddOns::AddOnsList* addons_to_consider) {
 		for (const std::string& dir : dirs) {
 			for (const std::string& file : g_fs->list_directory(dir)) {
 				if (strcmp(FileSystem::fs_filename(file.c_str()), "init.lua") == 0) {
-					tribeinfos.push_back(Widelands::TribeBasicInfo(lua.run_script(file)));
+					tribeinfos.emplace_back(lua.run_script(file));
 				}
 			}
 		}
@@ -126,7 +124,7 @@ AllTribes get_all_tribeinfos(const AddOns::AddOnsList* addons_to_consider) {
 
 	const AddOns::AddOnsList* addons;
 	AddOns::AddOnsList enabled_tribe_addons;
-	if (addons_to_consider) {
+	if (addons_to_consider != nullptr) {
 		addons = addons_to_consider;
 	} else {
 		for (auto& pair : AddOns::g_addons) {
@@ -144,7 +142,7 @@ AllTribes get_all_tribeinfos(const AddOns::AddOnsList* addons_to_consider) {
 			for (const std::string& tribe : g_fs->list_directory(dirname)) {
 				const std::string script_path = tribe + FileSystem::file_separator() + "init.lua";
 				if (g_fs->file_exists(script_path)) {
-					tribeinfos.push_back(Widelands::TribeBasicInfo(lua.run_script(script_path)));
+					tribeinfos.emplace_back(lua.run_script(script_path));
 				}
 			}
 		}
@@ -163,12 +161,8 @@ TribeBasicInfo get_tribeinfo(const std::string& tribename, const AllTribes& all)
 }
 
 bool tribe_exists(const std::string& tribename, const AllTribes& tribeinfos) {
-	for (const auto& tribeinfo : tribeinfos) {
-		if (tribeinfo.name == tribename) {
-			return true;
-		}
-	}
-	return false;
+	return std::any_of(tribeinfos.begin(), tribeinfos.end(),
+	                   [&tribename](const auto& tribeinfo) { return tribeinfo.name == tribename; });
 }
 
 }  // namespace Widelands

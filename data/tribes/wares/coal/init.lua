@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_ware_type {
+wl.Descriptions():new_ware_type {
    name = "coal",
    -- TRANSLATORS: This is a ware name used in lists of wares
    descname = pgettext("ware", "Coal"),
@@ -11,7 +11,7 @@ descriptions:new_ware_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 4, 6 },
+         hotspot = { 7, 7 },
       },
    }
 }

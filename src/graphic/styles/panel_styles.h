@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2017-2021 by the Widelands Development Team
+ * Copyright (C) 2017-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -37,14 +36,14 @@ struct PanelStyleInfo {
 	   : margin_(other.margin()), image_(other.image()), color_(other.color()) {
 	}
 
-	const RGBAColor& color() const {
+	[[nodiscard]] const RGBAColor& color() const {
 		return color_;
 	}
-	const Image* image() const {
+	[[nodiscard]] const Image* image() const {
 		return image_;
 	}
 
-	int margin() const {
+	[[nodiscard]] int margin() const {
 		return margin_;
 	}
 

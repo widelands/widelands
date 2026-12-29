@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_militarysite_type {
+wl.Descriptions():new_militarysite_type {
    name = "empire_blockhouse",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Blockhouse"),
@@ -29,9 +29,12 @@ descriptions:new_militarysite_type {
    },
 
    animation_directory = dirname,
-   animations = {
+   spritesheets = {
       idle = {
-         hotspot = { 37, 58 }
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 39, 61 }
       }
    },
 
@@ -44,7 +47,7 @@ descriptions:new_militarysite_type {
 
    messages = {
       -- TRANSLATORS: Message sent by an Empire military site
-      occupied = pgettext("empire_building", "Your soldiers have occupied your blockhouse."),
+      occupied = pgettext("empire_building", "Your soldier has occupied your blockhouse."),
       -- TRANSLATORS: Message sent by an Empire military site
       aggressor = pgettext("empire_building", "Your blockhouse discovered an aggressor."),
       -- TRANSLATORS: Message sent by an Empire military site

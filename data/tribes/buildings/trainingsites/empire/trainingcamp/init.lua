@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_trainingsite_type {
+wl.Descriptions():new_trainingsite_type {
    name = "empire_trainingcamp",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Training Camp"),
@@ -27,9 +27,12 @@ descriptions:new_trainingsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
+   spritesheets = {
       idle = {
-         hotspot = { 82, 105 }
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 87, 113 }
       }
    },
 
@@ -57,35 +60,13 @@ descriptions:new_trainingsite_type {
       { name = "armor_gilded", amount = 2 },
    },
 
-   ["soldier attack"] = {
-      food = {
-         {"fish", "meat"},
-         {"empire_bread"}
-      },
-      weapons = {
-         "spear",
-         "spear_advanced",
-         "spear_heavy",
-         "spear_war"
-      }
-   },
-   ["soldier health"] = {
-      food = {
-         {"fish", "meat"},
-         {"empire_bread"}
-      },
-      weapons = {
-         "armor_helmet",
-         "armor",
-         "armor_chain",
-         "armor_gilded"
-      }
-   },
-
    programs = {
+      -- Calculation of complete training of one soldier:
+      -- each partial training takes additional 6 sec - see TrainingSite::TrainingSite()
+      -- time total: 8 * 36 = 288 sec
       sleep = {
          -- TRANSLATORS: Completed/Skipped/Did not start sleeping because ...
-         descname = _"sleeping",
+         descname = _("sleeping"),
          actions = {
             "sleep=duration:5s",
             "return=skipped",
@@ -211,7 +192,7 @@ descriptions:new_trainingsite_type {
       -- TRANSLATORS: Empire training site tooltip when it has no soldiers assigned
       no_soldier = pgettext("empire_building", "No soldier to train!"),
       -- TRANSLATORS: Empire training site tooltip when none of the present soldiers match the current training program
-      no_soldier_for_level = pgettext("empire_building", "No soldier found for this training level!"),
+      no_soldier_for_level = pgettext("empire_building", "No soldier found for the possible training levels!"),
    },
 }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2005-2021 by the Widelands Development Team
+ * Copyright (C) 2005-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -22,6 +21,7 @@
 #include <memory>
 
 #include <SDL.h>
+#include <SDL_mixer.h>
 #ifdef _WIN32
 #include <windows.h>
 #endif
@@ -50,8 +50,7 @@ SoundHandler::SoundHandler()
                     {SoundType::kMessage, SoundOptions(kDefaultFxVolume, "message")},
                     {SoundType::kChat, SoundOptions(kDefaultFxVolume, "chat")},
                     {SoundType::kAmbient, SoundOptions(kDefaultFxVolume, "ambient")},
-                    {SoundType::kMusic, SoundOptions(kDefaultMusicVolume, "music")}},
-     fx_lock_(nullptr) {
+                    {SoundType::kMusic, SoundOptions(kDefaultMusicVolume, "music")}} {
 	// Ensure that we don't lose our config for when we start with sound the next time
 	read_config();
 
@@ -76,7 +75,7 @@ SoundHandler::SoundHandler()
 	SDL_version sdl_version;
 	SDL_GetVersion(&sdl_version);
 	log_info("**** SOUND REPORT ****\n");
-	log_info("SDL version: %d.%d.%d\n", static_cast<unsigned int>(sdl_version.major),
+	log_info("SDL version: %u.%u.%u\n", static_cast<unsigned int>(sdl_version.major),
 	         static_cast<unsigned int>(sdl_version.minor),
 	         static_cast<unsigned int>(sdl_version.patch));
 
@@ -88,7 +87,7 @@ SoundHandler::SoundHandler()
 	}
 
 	SDL_MIXER_VERSION(&sdl_version)
-	log_info("SDL_mixer version: %d.%d.%d\n", static_cast<unsigned int>(sdl_version.major),
+	log_info("SDL_mixer version: %u.%u.%u\n", static_cast<unsigned int>(sdl_version.major),
 	         static_cast<unsigned int>(sdl_version.minor),
 	         static_cast<unsigned int>(sdl_version.patch));
 
@@ -142,10 +141,12 @@ SoundHandler::~SoundHandler() {
 	Mix_ChannelFinished(nullptr);
 	Mix_HookMusicFinished(nullptr);
 	stop_music();
-	songs_.clear();
+	songsets_.clear();
 	fxs_.clear();
 
-	int numtimesopened, frequency, channels;
+	int numtimesopened;
+	int frequency;
+	int channels;
 	uint16_t format;
 	numtimesopened = Mix_QuerySpec(&frequency, &format, &channels);
 	log_info("SoundHandler: Closing %i time%s, %i Hz, format %i, %i channel%s\n", numtimesopened,
@@ -170,7 +171,7 @@ SoundHandler::~SoundHandler() {
 		Mix_CloseAudio();
 	}
 
-	if (fx_lock_) {
+	if (fx_lock_ != nullptr) {
 		SDL_DestroyMutex(fx_lock_);
 		fx_lock_ = nullptr;
 	}
@@ -200,6 +201,7 @@ void SoundHandler::read_config() {
 		   get_config_bool("sound", "enable_" + option.second.name, option.second.enabled);
 	}
 	use_custom_songset_instead_ingame_ = get_config_bool("sound", "custom_ingame_music", false);
+	shuffle_ = get_config_bool("sound", "shuffle", true);
 }
 
 /// Save the current sound options to config cache
@@ -255,9 +257,8 @@ FxId SoundHandler::do_register_fx(SoundType type, const std::string& fx_path) {
 		fxs_[type].insert(
 		   std::make_pair(new_id, std::unique_ptr<FXset>(new FXset(fx_path, rng_.rand()))));
 		return new_id;
-	} else {
-		return fx_ids_[type].at(fx_path);
 	}
+	return fx_ids_[type].at(fx_path);
 }
 
 /**
@@ -412,8 +413,9 @@ void SoundHandler::register_songs(const std::string& dir, const std::string& bas
 	if (SoundHandler::is_backend_disabled()) {
 		return;
 	}
-	if (songs_.count(basename) == 0) {
-		songs_.insert(std::make_pair(basename, std::unique_ptr<Songset>(new Songset(dir, basename))));
+	if (songsets_.count(basename) == 0) {
+		songsets_.insert(
+		   std::make_pair(basename, std::unique_ptr<Songset>(new Songset(dir, basename))));
 	}
 }
 
@@ -428,16 +430,18 @@ void SoundHandler::start_music(const std::string& songset_name) {
 		return;
 	}
 
-	if (Mix_PlayingMusic()) {
+	if (Mix_PlayingMusic() != 0) {
 		change_music(songset_name, kMinimumMusicFade);
 	}
 
-	if (songs_.count(songset_name) == 0) {
+	if (songsets_.count(songset_name) == 0) {
 		log_err("SoundHandler: songset \"%s\" does not exist!\n", songset_name.c_str());
 	} else {
-		if (Mix_Music* const m = songs_[songset_name]->get_song(rng_.rand())) {
-			Mix_FadeInMusic(m, 1, kMinimumMusicFade);
+		uint32_t n = shuffle_ ? rng_.rand() : 0;
+		if (Mix_Music* const m = songsets_[songset_name]->get_song(n); m != nullptr) {
 			current_songset_ = songset_name;
+			Mix_FadeInMusic(m, 1, kMinimumMusicFade);
+			current_song_ = songsets_[songset_name]->get_title();
 		} else {
 			log_err(
 			   "SoundHandler: songset \"%s\" exists but contains no files!\n", songset_name.c_str());
@@ -455,9 +459,22 @@ void SoundHandler::stop_music(int fadeout_ms) {
 		return;
 	}
 
-	if (Mix_PlayingMusic()) {
+	if (Mix_PlayingMusic() != 0) {
 		Mix_FadeOutMusic(std::max(fadeout_ms, kMinimumMusicFade));
 	}
+}
+
+std::string SoundHandler::current_song() {
+	return current_song_;
+}
+
+bool SoundHandler::is_shuffle() const {
+	return shuffle_;
+}
+
+void SoundHandler::set_shuffle(bool on) {
+	shuffle_ = on;
+	set_config_bool("sound", "shuffle", on);
 }
 
 /**
@@ -482,12 +499,34 @@ void SoundHandler::change_music(const std::string& songset_name, int const fadeo
 		}
 	}
 
-	if (Mix_PlayingMusic()) {
+	if (Mix_PlayingMusic() != 0) {
 		stop_music(fadeout_ms);
 	} else {
 		start_music(current_songset_);
 	}
 }
+
+void SoundHandler::set_music_track_enabled(std::string& filename, bool on) {
+	if (SoundHandler::is_backend_disabled()) {
+		return;
+	}
+	songsets_[current_songset_]->set_song_enabled(filename, on);
+}
+bool SoundHandler::is_music_track_enabled(std::string& filename) {
+	if (SoundHandler::is_backend_disabled()) {
+		return false;
+	}
+	return songsets_[current_songset_]->is_song_enabled(filename);
+}
+
+std::vector<Song> SoundHandler::get_music_data() {
+	if (SoundHandler::is_backend_disabled()) {
+		std::vector<Song> v;
+		return v;
+	}
+	return songsets_[current_songset_]->get_song_data();
+}
+
 bool SoundHandler::use_custom_songset() const {
 	return use_custom_songset_instead_ingame_;
 }
@@ -535,7 +574,7 @@ void SoundHandler::set_enable_sound(SoundType type, bool const enable) {
 	switch (type) {
 	case SoundType::kMusic:
 		if (enable) {
-			if (!Mix_PlayingMusic()) {
+			if (Mix_PlayingMusic() == 0) {
 				start_music(current_songset_);
 			}
 		} else {
@@ -612,14 +651,14 @@ void SoundHandler::fx_finished_callback(int32_t const channel) {
 /// Lock the SDL mutex. Access to 'active_fx_' is protected by mutex because it can be accessed both
 /// from callbacks or from the main thread.
 void SoundHandler::lock_fx() {
-	if (fx_lock_) {
+	if (fx_lock_ != nullptr) {
 		SDL_LockMutex(fx_lock_);
 	}
 }
 
 /// Release the SDL mutex
 void SoundHandler::release_fx_lock() {
-	if (fx_lock_) {
+	if (fx_lock_ != nullptr) {
 		SDL_UnlockMutex(fx_lock_);
 	}
 }

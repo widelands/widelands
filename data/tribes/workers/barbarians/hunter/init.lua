@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    name = "barbarians_hunter",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext("barbarians_worker", "Hunter"),
@@ -17,6 +17,11 @@ descriptions:new_worker_type {
 
    programs = {
       hunt = {
+         -- steps from building to animal: 2-16, min+max average 9
+         -- min. worker time: 2 * 2 * 1.8 + 1 = 8.2 sec
+         -- max. worker time: 2 * 16 * 1.8 + 1 = 58.6 sec
+         -- avg. worker time: 2 * 9 * 1.8 + 1 = 33.4 sec
+         -- chasing of the game also changes time, average should remain the same
          "findobject=type:bob radius:13 attrib:eatable",
          "walk=object",
          "animate=idle duration:1s",

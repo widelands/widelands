@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -73,10 +72,10 @@ void RenderTarget::set_window(const Recti& rc, const Vector2i& ofs) {
 bool RenderTarget::enter_window(const Recti& rc, Recti* previous, Vector2i* prevofs) {
 	Rectf newrect_f = rc.cast<float>();
 	if (clip(newrect_f)) {
-		if (previous) {
+		if (previous != nullptr) {
 			*previous = rect_;
 		}
-		if (prevofs) {
+		if (prevofs != nullptr) {
 			*prevofs = offset_;
 		}
 
@@ -86,9 +85,8 @@ bool RenderTarget::enter_window(const Recti& rc, Recti* previous, Vector2i* prev
 		rect_ = newrect;
 
 		return true;
-	} else {
-		return false;
 	}
+	return false;
 }
 
 /**
@@ -186,15 +184,16 @@ void RenderTarget::blit_monochrome(const Vector2i& dst,
  */
 void RenderTarget::blitrect(const Vector2i& dst,
                             const Image* image,
-                            const Recti& gsrcrc,
+                            const Recti& rectangle,
                             BlendMode blend_mode) {
-	assert(0 <= gsrcrc.x);
-	assert(0 <= gsrcrc.y);
+	assert(0 <= rectangle.x);
+	assert(0 <= rectangle.y);
 
 	// We want to use the given srcrc, but we must make sure that we are not
 	// blitting outside of the boundaries of 'image'.
-	Rectf source_rect(gsrcrc.x, gsrcrc.y, std::min<int32_t>(image->width() - gsrcrc.x, gsrcrc.w),
-	                  std::min<int32_t>(image->height() - gsrcrc.y, gsrcrc.h));
+	Rectf source_rect(rectangle.x, rectangle.y,
+	                  std::min<int32_t>(image->width() - rectangle.x, rectangle.w),
+	                  std::min<int32_t>(image->height() - rectangle.y, rectangle.h));
 	Rectf destination_rect(dst.x, dst.y, source_rect.w, source_rect.h);
 
 	if (to_surface_geometry(&destination_rect, &source_rect)) {
@@ -211,6 +210,14 @@ void RenderTarget::blitrect_scale(Rectf destination_rect,
 	if (to_surface_geometry(&destination_rect, &source_rect)) {
 		surface_->blit(destination_rect, *image, source_rect, opacity, blend_mode);
 	}
+}
+
+void RenderTarget::blit_fit(const Image* image,
+                            const bool crop,
+                            const float opacity,
+                            const BlendMode blend_mode) {
+	const Rectf dest_r = UI::fit_image(image->width(), image->height(), width(), height(), crop);
+	blitrect_scale(dest_r, image, image->rect(), opacity, blend_mode);
 }
 
 void RenderTarget::blitrect_scale_monochrome(Rectf destination_rect,
@@ -374,7 +381,7 @@ bool RenderTarget::clip(Rectf& r) const {
 	r.x += rect_.x;
 	r.y += rect_.y;
 
-	return r.w && r.h;
+	return (r.w != 0.0f) && (r.h != 0.0f);
 }
 
 /**

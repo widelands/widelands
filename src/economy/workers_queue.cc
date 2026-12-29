@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -94,7 +93,7 @@ void WorkersQueue::entered(
 	update();
 }
 
-void WorkersQueue::remove_from_economy(Economy&) {
+void WorkersQueue::remove_from_economy(Economy& /*e*/) {
 	if (index_ != INVALID_INDEX) {
 		if (request_) {
 			request_.reset();
@@ -164,8 +163,7 @@ void WorkersQueue::set_max_fill(Quantity q) {
 	// If requested, kick out workers
 	upcast(Game, game, &get_owner()->egbase());
 	while (workers_.size() > max_fill_) {
-		workers_.back()->reset_tasks(*game);
-		workers_.back()->start_task_leavebuilding(*game, true);
+		owner_.kickout_worker_from_queue(*game, *workers_.back());
 		workers_.pop_back();
 	}
 }
@@ -181,13 +179,24 @@ Worker* WorkersQueue::extract_worker() {
 	return w;
 }
 
+bool WorkersQueue::remove_if_present(Worker& worker) {
+	for (auto it = workers_.begin(); it != workers_.end(); ++it) {
+		if (*it == &worker) {
+			*it = workers_.back();
+			workers_.pop_back();
+			return true;
+		}
+	}
+	return false;
+}
+
 /**
  * Read and write
  */
 
 constexpr uint16_t kCurrentPacketVersion = 3;
 
-void WorkersQueue::write_child(FileWrite& fw, Game&, MapObjectSaver& mos) {
+void WorkersQueue::write_child(FileWrite& fw, Game& /*g*/, MapObjectSaver& mos) {
 	fw.unsigned_16(kCurrentPacketVersion);
 	// Store references to the workers
 	fw.unsigned_32(workers_.size());
@@ -197,7 +206,7 @@ void WorkersQueue::write_child(FileWrite& fw, Game&, MapObjectSaver& mos) {
 	}
 }
 
-void WorkersQueue::read_child(FileRead& fr, Game&, MapObjectLoader& mol) {
+void WorkersQueue::read_child(FileRead& fr, Game& /*g*/, MapObjectLoader& mol) {
 	uint16_t const packet_version = fr.unsigned_16();
 	try {
 		if (packet_version == kCurrentPacketVersion) {

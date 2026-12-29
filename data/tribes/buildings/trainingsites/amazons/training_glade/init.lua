@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_trainingsite_type {
+wl.Descriptions():new_trainingsite_type {
    name = "amazons_training_glade",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("amazons_building", "Training Glade"),
@@ -12,7 +12,8 @@ descriptions:new_trainingsite_type {
    buildcost = {
       ironwood = 4,
       log = 5,
-      granite = 4,
+      granite = 2,
+      quartz = 2,
       rubber = 4,
       rope = 2,
       gold = 3
@@ -20,7 +21,8 @@ descriptions:new_trainingsite_type {
    return_on_dismantle = {
       ironwood = 2,
       log = 3,
-      granite = 2,
+      granite = 1,
+      quartz = 1,
       rubber = 2,
       rope = 1,
       gold = 1
@@ -65,46 +67,14 @@ descriptions:new_trainingsite_type {
       { name = "protector_padded", amount = 2 },
    },
 
-   ["soldier evade"] = {
-      food = {
-         {"fish", "meat"},
-         {"chocolate"},
-         {"amazons_bread"}
-      },
-      weapons = {
-         "boots_sturdy",
-         "boots_swift",
-         "boots_hero",
-      }
-   },
-   ["soldier health"] = {
-      food = {
-         {"fish", "meat"},
-         {"chocolate"},
-         {"amazons_bread"}
-      },
-      weapons = {
-         "armor_wooden",
-         "helmet_wooden",
-         "warriors_coat",
-      }
-   },
-   ["soldier defense"] = {
-      food = {
-         {"fish", "meat"},
-         {"chocolate"},
-         {"amazons_bread"}
-      },
-      weapons = {
-         "vest_padded",
-         "protector_padded"
-      }
-   },
-
    programs = {
+      -- Calculation of complete training of one soldier:
+      -- each partial training takes additional 6 sec - see TrainingSite::TrainingSite()
+      -- according to measurements, additional 5 sec are spent for sleeping + 6 sec for post_timer
+      -- time total: 5 + 6 + 4 * 28.8 + 4 * 21.6 = 212.6 sec
       sleep = {
          -- TRANSLATORS: Completed/Skipped/Did not start sleeping because ...
-         descname = _"sleeping",
+         descname = _("sleeping"),
          actions = {
             "sleep=duration:5s",
             "return=skipped",
@@ -235,7 +205,7 @@ descriptions:new_trainingsite_type {
       -- TRANSLATORS: Amazon training site tooltip when it has no soldiers assigned
       no_soldier = pgettext("amazons_building", "No soldier to train!"),
       -- TRANSLATORS: Amazon training site tooltip when none of the present soldiers match the current training program
-      no_soldier_for_level = pgettext("amazons_building", "No soldier found for this training level!"),
+      no_soldier_for_level = pgettext("amazons_building", "No soldier found for the possible training levels!"),
    },
 }
 

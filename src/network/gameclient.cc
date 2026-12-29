@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2021 by the Widelands Development Team
+ * Copyright (C) 2008-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,13 +12,14 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "network/gameclient.h"
 
+#include <algorithm>
+#include <cstring>
 #include <memory>
 
 #include <SDL_timer.h>
@@ -28,18 +29,18 @@
 #include "base/warning.h"
 #include "base/wexception.h"
 #include "build_info.h"
+#include "commands/cmd_net_check_sync.h"
 #include "config.h"
 #include "game_io/game_loader.h"
 #include "io/fileread.h"
 #include "io/filesystem/filesystem_exceptions.h"
-#include "io/filewrite.h"
 #include "logic/filesystem_constants.h"
 #include "logic/game.h"
 #include "logic/map_objects/tribes/tribe_basic_info.h"
 #include "logic/player.h"
-#include "logic/playercommand.h"
 #include "logic/playersmanager.h"
 #include "map_io/widelands_map_loader.h"
+#include "network/constants.h"
 #include "network/internet_gaming.h"
 #include "network/netclient.h"
 #include "network/netclientproxy.h"
@@ -48,13 +49,13 @@
 #include "network/participantlist.h"
 #include "scripting/lua_interface.h"
 #include "scripting/lua_table.h"
-#include "ui_basic/progresswindow.h"
-#include "ui_fsmenu/launch_mpg.h"
-#include "ui_fsmenu/main.h"
+#include "ui/basic/progresswindow.h"
+#include "ui/fsmenu/launch_mpg.h"
+#include "ui/fsmenu/main.h"
+#include "ui/wui/interactive_player.h"
+#include "ui/wui/interactive_spectator.h"
 #include "wlapplication.h"
 #include "wlapplication_options.h"
-#include "wui/interactive_player.h"
-#include "wui/interactive_spectator.h"
 
 struct AddOnsMismatchException : WLWarning {
 	explicit AddOnsMismatchException(const std::string& msg) : WLWarning("", "%s", msg.c_str()) {
@@ -98,6 +99,8 @@ struct GameClientImpl {
 	 */
 	uint32_t desiredspeed;
 
+	bool should_write_replay;
+
 	/// Backlog of chat messages
 	std::vector<ChatMessage> chatmessages;
 
@@ -109,15 +112,16 @@ struct GameClientImpl {
 	// Whether disconnect() has been called previously.
 	bool disconnect_called_;
 
-	void send_hello();
-	void send_player_command(Widelands::PlayerCommand*);
+	void send_hello() const;
+	void send_custom_naming_lists() const;
+	void send_player_command(Widelands::PlayerCommand* /*pc*/) const;
 
 	void run_game(InteractiveGameBase* igb);
 
-	InteractiveGameBase* init_game(GameClient* parent, UI::ProgressWindow&);
+	InteractiveGameBase* init_game(GameClient* parent, UI::ProgressWindow& /*loader*/);
 };
 
-void GameClientImpl::send_hello() {
+void GameClientImpl::send_hello() const {
 	SendPacket s;
 	s.unsigned_8(NETCMD_HELLO);
 	s.unsigned_8(NETWORK_PROTOCOL_VERSION);
@@ -126,11 +130,36 @@ void GameClientImpl::send_hello() {
 	net->send(s);
 }
 
-void GameClientImpl::send_player_command(Widelands::PlayerCommand* pc) {
+void GameClientImpl::send_player_command(Widelands::PlayerCommand* pc) const {
 	SendPacket s;
 	s.unsigned_8(NETCMD_PLAYERCOMMAND);
 	s.unsigned_32(game->get_gametime().get());
 	pc->serialize(s);
+	net->send(s);
+}
+
+void GameClientImpl::send_custom_naming_lists() const {
+	SendPacket s;
+	s.unsigned_8(NETCMD_CUSTOM_NAMING_LISTS);
+
+	auto lists = Widelands::read_custom_warehouse_ship_names();
+	s.unsigned_32(lists.first.size());
+	for (const auto& tribe_and_list : lists.first) {
+		s.string(tribe_and_list.first);
+		s.unsigned_32(tribe_and_list.second.size());
+		for (const std::string& name : tribe_and_list.second) {
+			s.string(name);
+		}
+	}
+	s.unsigned_32(lists.second.size());
+	for (const auto& tribe_and_list : lists.second) {
+		s.string(tribe_and_list.first);
+		s.unsigned_32(tribe_and_list.second.size());
+		for (const std::string& name : tribe_and_list.second) {
+			s.string(name);
+		}
+	}
+
 	net->send(s);
 }
 
@@ -145,7 +174,7 @@ InteractiveGameBase* GameClientImpl::init_game(GameClient* parent, UI::ProgressW
 	game->set_game_controller(parent->get_pointer());
 	uint8_t const pn = settings.playernum + 1;
 	game->save_handler().set_autosave_filename(
-	   bformat("%s_netclient%u", kAutosavePrefix, static_cast<unsigned int>(pn)));
+	   format("%s_netclient%u", kAutosavePrefix, static_cast<unsigned int>(pn)));
 	InteractiveGameBase* igb;
 	if (pn > 0) {
 		igb = new InteractivePlayer(*game, get_config_section(), pn, true, parent);
@@ -174,8 +203,8 @@ void GameClientImpl::run_game(InteractiveGameBase* igb) {
 
 	game->run(settings.savegame ? Widelands::Game::StartGameType::kSaveGame :
 	          settings.scenario ? Widelands::Game::StartGameType::kMultiPlayerScenario :
-                                 Widelands::Game::StartGameType::kMap,
-	          "", false, bformat("netclient_%d", static_cast<int>(settings.usernum)));
+	                              Widelands::Game::StartGameType::kMap,
+	          "", format("netclient_%d", static_cast<int>(settings.usernum)));
 
 	// if this is an internet game, tell the metaserver that the game is done.
 	if (internet_) {
@@ -212,8 +241,9 @@ GameClient::GameClient(FsMenu::MenuCapsule& c,
 	if (!d->net || !d->net->is_connected()) {
 		throw WLWarning(_("Could not establish connection to host"),
 		                _("Widelands could not establish a connection to the given address. "
-		                  "Either no Widelands server was running at the supposed port or "
-		                  "the server shut down as you tried to connect."));
+		                  "Either no Widelands server was reachable at the TCP port %u or "
+		                  "the server shut down as you tried to connect."),
+		                kWidelandsLanPort);
 	}
 
 	d->settings.playernum = UserSettings::not_connected();
@@ -221,6 +251,7 @@ GameClient::GameClient(FsMenu::MenuCapsule& c,
 	d->localplayername = playername;
 	d->modal = nullptr;
 	d->panel_whose_mutex_needs_resetting_on_game_start = nullptr;
+	d->should_write_replay = true;
 	d->game = nullptr;
 	d->realspeed = 0;
 	d->desiredspeed = 1000;
@@ -243,19 +274,23 @@ GameClient::~GameClient() {
 	}
 
 	delete d;
+
+	// delete pointers from pending_player_commands_
+	for (Widelands::PlayerCommand* pc : pending_player_commands_) {
+		delete pc;
+	}
+	pending_player_commands_.clear();
 }
 
 void GameClient::run() {
 	d->send_hello();
+	d->send_custom_naming_lists();
 	d->settings.multiplayer = true;
+	d->modal = new FsMenu::LaunchMPG(capsule_, *this, *this, *this, d->internet_);
 
-	// Fill the list of possible system messages
-	NetworkGamingMessages::fill_map();
-
-	d->modal = new FsMenu::LaunchMPG(capsule_, *this, *this, *this, *d->game, d->internet_);
 	// The main menu's think() loop creates a mutex lock that would permanently block the Game
 	// from locking this mutex. So when the game starts we'll need to break the lock by force.
-	for (UI::Panel* p = d->modal; p; p = p->get_parent()) {
+	for (UI::Panel* p = d->modal; p != nullptr; p = p->get_parent()) {
 		if (p->is_modal()) {
 			d->panel_whose_mutex_needs_resetting_on_game_start = p;
 			return;
@@ -264,14 +299,24 @@ void GameClient::run() {
 	NEVER_HERE();
 }
 
+const std::string& GameClient::get_local_playername() const {
+	return d->localplayername;
+}
+
+void GameClient::set_write_replay(bool replay) {
+	d->should_write_replay = replay;
+}
+
 void GameClient::do_run(RecvPacket& packet) {
 	d->server_is_waiting = true;
 
 	Widelands::Game game;
-	game.set_write_syncstream(get_config_bool("write_syncstreams", true));
+	game.set_write_replay(d->should_write_replay);
+	game.set_write_syncstream(g_write_syncstreams);
+	game.logic_rand_seed(packet.unsigned_32());
 
 	game.enabled_addons().clear();
-	for (size_t i = packet.unsigned_32(); i; --i) {
+	for (size_t i = packet.unsigned_32(); i != 0u; --i) {
 		const std::string name = packet.string();
 		bool found = false;
 		for (const auto& pair : AddOns::g_addons) {
@@ -286,29 +331,60 @@ void GameClient::do_run(RecvPacket& packet) {
 		}
 	}
 
+	std::map<Widelands::PlayerNumber,
+	         std::pair<Widelands::Player::CustomNamingList, Widelands::Player::CustomNamingList>>
+	   custom_naming_lists;
+	for (;;) {
+		Widelands::PlayerNumber number = packet.unsigned_8();
+		if (number == 0) {
+			break;
+		}
+
+		for (size_t i = packet.unsigned_32(); i > 0; --i) {
+			auto& set = custom_naming_lists[number].first[packet.string()];
+			for (size_t j = packet.unsigned_32(); j > 0; --j) {
+				set.insert(packet.string());
+			}
+		}
+		for (size_t i = packet.unsigned_32(); i > 0; --i) {
+			auto& set = custom_naming_lists[number].second[packet.string()];
+			for (size_t j = packet.unsigned_32(); j > 0; --j) {
+				set.insert(packet.string());
+			}
+		}
+	}
+
 	capsule_.set_visible(false);
 	try {
 		std::vector<std::string> tipstexts{"general_game", "multiplayer"};
 		if (has_players_tribe()) {
 			tipstexts.push_back(get_players_tribe());
 		}
-		UI::ProgressWindow& loader_ui =
-		   game.create_loader_ui(tipstexts, true, d->settings.map_theme, d->settings.map_background);
+		UI::ProgressWindow& loader_ui = game.create_loader_ui(
+		   tipstexts, true, d->settings.map_theme, d->settings.map_background, true);
 
 		d->game = &game;
 		InteractiveGameBase* igb = d->init_game(this, loader_ui);
-		if (d->panel_whose_mutex_needs_resetting_on_game_start) {
+
+		for (const auto& lists : custom_naming_lists) {
+			Widelands::Player* player = game.get_safe_player(lists.first);
+			player->set_shipnames(lists.second.first);
+			player->set_warehousenames(lists.second.second);
+		}
+
+		if (d->panel_whose_mutex_needs_resetting_on_game_start != nullptr) {
 			d->panel_whose_mutex_needs_resetting_on_game_start->clear_current_think_mutex();
 			d->panel_whose_mutex_needs_resetting_on_game_start = nullptr;
 		}
+
 		d->run_game(igb);
 
 	} catch (const WLWarning& e) {
-		WLApplication::emergency_save(&capsule_.menu(), game, e.what(), 1, true, false);
+		WLApplication::emergency_save(&capsule_.menu(), game, e.what(), 1, false, false);
 		d->game = nullptr;
 	} catch (const std::exception& e) {
 		FsMenu::MainMenu& parent = capsule_.menu();  // make includes script happy
-		WLApplication::emergency_save(&parent, game, e.what());
+		WLApplication::emergency_save(&parent, game, e.what(), 1, false);
 		d->game = nullptr;
 		disconnect("CLIENT_CRASHED");
 		if (d->internet_) {
@@ -330,7 +406,7 @@ void GameClient::think() {
 		pending_player_commands_.pop_front();
 	}
 
-	if (d->game) {
+	if (d->game != nullptr) {
 		// TODO(Klaus Halfmann): what kind of time tricks are done here?
 		if (d->realspeed == 0 || d->server_is_waiting) {
 			d->time.fastforward();
@@ -365,7 +441,7 @@ void GameClient::do_send_player_command(Widelands::PlayerCommand* pc) {
 	// TODO(Klaus Halfmann): should this be an assert?
 	if (pc->sender() == d->settings.playernum + 1)  //  allow command for current player only
 	{
-		verb_log_info("[Client]: enqueue playercommand at time %i\n", d->game->get_gametime().get());
+		verb_log_info("[Client]: enqueue playercommand at time %u\n", d->game->get_gametime().get());
 
 		d->send_player_command(pc);
 
@@ -404,14 +480,14 @@ const GameSettings& GameClient::settings() {
 	return d->settings;
 }
 
-void GameClient::set_scenario(bool) {
+void GameClient::set_scenario(bool /*set*/) {
 }
 
 bool GameClient::can_change_map() {
 	return false;
 }
 
-bool GameClient::can_change_player_state(uint8_t const) {
+bool GameClient::can_change_player_state(uint8_t const /*number*/) {
 	return false;
 }
 
@@ -423,7 +499,7 @@ bool GameClient::can_change_player_team(uint8_t number) {
 	return (number == d->settings.playernum) && !d->settings.scenario && !d->settings.savegame;
 }
 
-bool GameClient::can_change_player_init(uint8_t) {
+bool GameClient::can_change_player_init(uint8_t /*number*/) {
 	return false;
 }
 
@@ -431,29 +507,35 @@ bool GameClient::can_launch() {
 	return false;
 }
 
-void GameClient::set_player_state(uint8_t, PlayerSettings::State) {
+void GameClient::set_player_state(uint8_t /*number*/, PlayerSettings::State /* state */) {
 	// client is not allowed to do this
 }
 
-void GameClient::set_player_ai(uint8_t, const std::string&, bool const /* random_ai */) {
+void GameClient::set_player_ai(uint8_t /*number*/,
+                               const std::string& /* ai */,
+                               bool const /* random_ai */) {
 	// client is not allowed to do this
 }
 
-void GameClient::next_player_state(uint8_t) {
+void GameClient::next_player_state(uint8_t /* state */) {
 	// client is not allowed to do this
 }
 
-void GameClient::set_map(
-   const std::string&, const std::string&, const std::string&, const std::string&, uint32_t, bool) {
+void GameClient::set_map(const std::string& /*mapname*/,
+                         const std::string& /*mapfilename*/,
+                         const std::string& /*map_theme*/,
+                         const std::string& /*map_bg*/,
+                         uint32_t /*maxplayers*/,
+                         bool /*savegame*/) {
 	// client is not allowed to do this
 }
 
-void GameClient::send_cheating_info() {
+void GameClient::send_cheating_info(const std::string& code, const std::string& arg2) {
 	SendPacket packet;
 	packet.unsigned_8(NETCMD_SYSTEM_MESSAGE_CODE);
-	packet.string("CHEAT");
+	packet.string(code);
 	packet.string(d->localplayername);
-	packet.string("");
+	packet.string(arg2);
 	packet.string("");
 	d->net->send(packet);
 }
@@ -499,7 +581,7 @@ void GameClient::set_player_team(uint8_t number, Widelands::TeamNumber team) {
 	d->net->send(s);
 }
 
-void GameClient::set_player_closeable(uint8_t, bool) {
+void GameClient::set_player_closeable(uint8_t /*number*/, bool /*closeable*/) {
 	//  client is not allowed to do this
 }
 
@@ -527,37 +609,42 @@ void GameClient::set_player_init(uint8_t number, uint8_t initialization_index) {
 	d->net->send(s);
 }
 
-void GameClient::set_player_name(uint8_t, const std::string&) {
+void GameClient::set_player_name(uint8_t /*number*/, const std::string& /* name */) {
 	// until now the name is set before joining - if you allow a change in
 	// launchgame-menu, here properly should be a set_name function
 }
 
-void GameClient::set_player(uint8_t, const PlayerSettings&) {
+void GameClient::set_player(uint8_t /*number*/, const PlayerSettings& /* settings */) {
 	// do nothing here - the request for a positionchange is send in
 	// set_player_number(uint8_t) to the host.
 }
 
-void GameClient::set_peaceful_mode(bool peace) {
-	d->settings.peaceful = peace;
+void GameClient::set_flag(GameSettings::Flags flag, bool state) {
+	if (state) {
+		d->settings.flags |= flag;
+	} else {
+		d->settings.flags &= ~flag;
+	}
 }
 
-bool GameClient::is_peaceful_mode() {
-	return d->settings.peaceful;
-}
-
-void GameClient::set_custom_starting_positions(bool c) {
-	d->settings.custom_starting_positions = c;
-}
-
-bool GameClient::get_custom_starting_positions() {
-	return d->settings.custom_starting_positions;
+bool GameClient::get_flag(GameSettings::Flags flag) {
+	return (d->settings.flags & flag) != 0;
 }
 
 std::string GameClient::get_win_condition_script() {
 	return d->settings.win_condition_script;
 }
 
-void GameClient::set_win_condition_script(const std::string&) {
+int32_t GameClient::get_win_condition_duration() {
+	return d->settings.win_condition_duration;
+}
+
+void GameClient::set_win_condition_script(const std::string& /* wc */) {
+	// Clients are not allowed to change this
+	NEVER_HERE();
+}
+
+void GameClient::set_win_condition_duration(const int32_t /* duration */) {
 	// Clients are not allowed to change this
 	NEVER_HERE();
 }
@@ -622,10 +709,10 @@ void GameClient::receive_one_player(uint8_t const number, StreamRead& packet) {
 	player.state = static_cast<PlayerSettings::State>(packet.unsigned_8());
 	player.name = packet.string();
 	player.tribe = packet.string();
-	player.random_tribe = packet.unsigned_8();
+	player.random_tribe = (packet.unsigned_8() != 0u);
 	player.initialization_index = packet.unsigned_8();
 	player.ai = packet.string();
-	player.random_ai = packet.unsigned_8();
+	player.random_ai = (packet.unsigned_8() != 0u);
 	player.team = packet.unsigned_8();
 	player.shared_in = packet.unsigned_8();
 	player.color.r = packet.unsigned_8();
@@ -641,12 +728,12 @@ void GameClient::receive_one_user(uint32_t const number, StreamRead& packet) {
 
 	// This might happen, if a users connects after the game starts.
 	if (number == d->settings.users.size()) {
-		d->settings.users.push_back(UserSettings());
+		d->settings.users.emplace_back();
 	}
 
 	d->settings.users.at(number).name = packet.string();
 	d->settings.users.at(number).position = packet.signed_32();
-	d->settings.users.at(number).ready = packet.unsigned_8();
+	d->settings.users.at(number).ready = (packet.unsigned_8() != 0u);
 
 	if (static_cast<int32_t>(number) == d->settings.usernum) {
 		d->localplayername = d->settings.users.at(number).name;
@@ -670,7 +757,7 @@ const std::vector<ChatMessage>& GameClient::get_messages() const {
 void GameClient::send_time() {
 	assert(d->game);
 
-	verb_log_info("[Client]: sending timestamp: %i", d->game->get_gametime().get());
+	verb_log_info("[Client]: sending timestamp: %u", d->game->get_gametime().get());
 
 	SendPacket s;
 	s.unsigned_8(NETCMD_TIME);
@@ -684,10 +771,11 @@ void GameClient::send_time() {
 void GameClient::sync_report_callback() {
 	assert(d->net != nullptr);
 	if (d->net->is_connected()) {
+		crypto::MD5Checksum md5sum = d->game->get_sync_hash();
 		SendPacket s;
 		s.unsigned_8(NETCMD_SYNCREPORT);
 		s.unsigned_32(d->game->get_gametime().get());
-		s.data(d->game->get_sync_hash().data, 16);
+		s.data(md5sum.value.data(), md5sum.value.size());
 		d->net->send(s);
 	}
 }
@@ -721,12 +809,16 @@ void GameClient::handle_hello(RecvPacket& packet) {
 	std::vector<AddOns::AddOnState> new_g_addons;
 	std::map<std::string, std::shared_ptr<AddOns::AddOnInfo>> disabled_installed_addons;
 	for (const auto& pair : AddOns::g_addons) {
-		disabled_installed_addons[pair.first->internal_name] = pair.first;
+		if (pair.second && !AddOns::kAddOnCategories.at(pair.first->category).network_relevant) {
+			new_g_addons.emplace_back(pair);  // Always keep network-irrelevant add-ons active
+		} else {
+			disabled_installed_addons[pair.first->internal_name] = pair.first;
+		}
 	}
 	std::set<std::string> missing_addons;
 	std::map<std::string, std::pair<std::string /* installed */, std::string /* host */>>
 	   wrong_version_addons;
-	for (size_t i = packet.unsigned_32(); i; --i) {
+	for (size_t i = packet.unsigned_32(); i != 0u; --i) {
 		const std::string name = packet.string();
 		disabled_installed_addons.erase(name);
 		const AddOns::AddOnVersion v = AddOns::string_to_version(packet.string());
@@ -734,7 +826,7 @@ void GameClient::handle_hello(RecvPacket& packet) {
 		for (const auto& pair : AddOns::g_addons) {
 			if (pair.first->internal_name == name) {
 				found = pair.first->version;
-				new_g_addons.push_back(std::make_pair(pair.first, true));
+				new_g_addons.emplace_back(pair.first, true);
 				break;
 			}
 		}
@@ -747,19 +839,19 @@ void GameClient::handle_hello(RecvPacket& packet) {
 	}
 	if (!missing_addons.empty() || !wrong_version_addons.empty()) {
 		const size_t nr = missing_addons.size() + wrong_version_addons.size();
-		std::string message = bformat(
+		std::string message = format(
 		   ngettext("%u add-on mismatch detected:\n", "%u add-on mismatches detected:\n", nr), nr);
 		for (const std::string& name : missing_addons) {
-			message = bformat(_("%1$s\n· ‘%2$s’ required by host not found"), message, name);
+			message = format(_("%1$s\n• ‘%2$s’ required by host not found"), message, name);
 		}
 		for (const auto& pair : wrong_version_addons) {
-			message = bformat(_("%1$s\n· ‘%2$s’ installed at version %3$s but host uses version %4$s"),
-			                  message, pair.first, pair.second.first, pair.second.second);
+			message = format(_("%1$s\n• ‘%2$s’ installed at version %3$s but host uses version %4$s"),
+			                 message, pair.first, pair.second.first, pair.second.second);
 		}
 		throw AddOnsMismatchException(message);
 	}
 	for (const auto& pair : disabled_installed_addons) {
-		new_g_addons.push_back(std::make_pair(pair.second, false));
+		new_g_addons.emplace_back(pair.second, false);
 	}
 	AddOns::g_addons = new_g_addons;
 }
@@ -767,7 +859,7 @@ void GameClient::handle_hello(RecvPacket& packet) {
 /**
  * Give a pong for a ping
  */
-void GameClient::handle_ping(RecvPacket&) {
+void GameClient::handle_ping(RecvPacket& /* packet */) {
 	SendPacket s;
 	s.unsigned_8(NETCMD_PONG);
 	d->net->send(s);
@@ -783,13 +875,15 @@ void GameClient::handle_setting_map(RecvPacket& packet) {
 	d->settings.mapfilename = g_fs->FileSystem::fix_cross_file(packet.string());
 	d->settings.map_theme = packet.string();
 	d->settings.map_background = packet.string();
-	d->settings.savegame = packet.unsigned_8();
-	d->settings.scenario = packet.unsigned_8();
+	d->settings.savegame = (packet.unsigned_8() != 0u);
+	d->settings.scenario = (packet.unsigned_8() != 0u);
 	verb_log_info("[Client] SETTING_MAP '%s' '%s'", d->settings.mapname.c_str(),
 	              d->settings.mapfilename.c_str());
 
 	// New map was set, so we clean up the buffer of a previously requested file
 	d->file_.reset(nullptr);
+
+	Notifications::publish(NoteGameSettings(NoteGameSettings::Action::kMap));
 }
 
 /**
@@ -799,34 +893,35 @@ void GameClient::handle_setting_map(RecvPacket& packet) {
 void GameClient::handle_new_file(RecvPacket& packet) {
 	std::string path = g_fs->FileSystem::fix_cross_file(packet.string());
 	uint32_t bytes = packet.unsigned_32();
-	std::string md5 = packet.string();
+	std::string expected_md5 = packet.string();
 
-	// Check whether the file or a file with that name already exists
-	if (g_fs->file_exists(path)) {
-		// If the file is a directory, we have to rename the file and replace it with the version
-		// of the host. If it is a zipped file, we can check, whether the host and the client have
-		// got the same file.
-		if (!g_fs->is_directory(path)) {
-			FileRead fr;
-			fr.open(*g_fs, path);
-			if (bytes == fr.get_size()) {
-				std::unique_ptr<char[]> complete(new char[bytes]);
-				if (!complete) {
-					throw wexception("Out of memory");
-				}
-				fr.data_complete(complete.get(), bytes);
-				// TODO(Klaus Halfmann): compute MD5 on the fly in FileRead...
-				SimpleMD5Checksum md5sum;
-				md5sum.data(complete.get(), bytes);
-				md5sum.finish_checksum();
-				std::string localmd5 = md5sum.get_checksum().str();
-				if (localmd5 == md5) {
-					// everything is alright we now have the file.
-					return;
-				}
+	// If a file with that name already exists, check whether the host and the client have got the
+	// same file.
+	if (g_fs->file_exists(path) && !g_fs->is_directory(path)) {
+		FileRead fr;
+		fr.open(*g_fs, path);
+		if (bytes == fr.get_size()) {
+			std::unique_ptr<char[]> complete(new char[bytes]);
+			if (!complete) {
+				throw wexception("Out of memory");
+			}
+			fr.data_complete(complete.get(), bytes);
+			// TODO(Klaus Halfmann): compute MD5 on the fly in FileRead...
+			std::string localmd5 = crypto::md5_str(complete.get(), bytes);
+			if (localmd5 == expected_md5) {
+				// everything is alright we now have the file.
+				return;
 			}
 		}
-		// Don't overwrite the file, better rename the original one
+	}
+
+	if (!NetTransferFile::is_valid_filename(path)) {
+		log_err("[Client] Host offers a file with invalid name '%s'", path.c_str());
+		throw DisconnectException("INVALID_FILE_TRANSFER");
+	}
+
+	if (g_fs->file_exists(path)) {
+		// Don't overwrite the file or directory, better rename the original one
 		try {
 			g_fs->fs_rename(path, backup_file_name(path));
 		} catch (const FileError& e) {
@@ -846,7 +941,7 @@ void GameClient::handle_new_file(RecvPacket& packet) {
 	d->file_.reset(new NetTransferFile());
 	d->file_->bytes = bytes;
 	d->file_->filename = path;
-	d->file_->md5sum = md5;
+	d->file_->md5sum = expected_md5;
 	size_t position = path.rfind(FileSystem::file_separator(), path.size() - 2);
 	if (position != std::string::npos) {
 		path.resize(position);
@@ -866,58 +961,29 @@ void GameClient::handle_file_part(RecvPacket& packet) {
 		return;  // silently ignore
 	}
 
-	uint32_t part = packet.unsigned_32();
-	uint32_t size = packet.unsigned_32();
-
-	FilePart fp;
-
-	char buf[NETFILEPARTSIZE];
-	assert(size <= NETFILEPARTSIZE);
-
-	// TODO(Klaus Halfmann): read directly into FilePart?
-	if (packet.data(buf, size) != size) {
-		log_warn("Readproblem. Will try to go on anyways\n");
-	}
-	memcpy(fp.part, &buf[0], size);
-	d->file_->parts.push_back(fp);
-
 	// Write file to disk as soon as all parts arrived
-	uint32_t left = (d->file_->bytes - NETFILEPARTSIZE * part);
-	if (left <= NETFILEPARTSIZE) {
-
+	if (d->file_->receive_part(packet)) {
 		// Send an answer. We got everything
 		SendPacket s;
 		s.unsigned_8(NETCMD_FILE_PART);
-		s.unsigned_32(part);
+		s.unsigned_32(d->file_->parts.size() - 1);
 		s.string(d->file_->md5sum);
 		d->net->send(s);
 
-		FileWrite fw;
-		left = d->file_->bytes;
-		uint32_t i = 0;
 		// Put all data together
-		while (left > 0) {
-			uint32_t writeout = (left > NETFILEPARTSIZE) ? NETFILEPARTSIZE : left;
-			fw.data(d->file_->parts[i].part, writeout, FileWrite::Pos::null());
+		const uint32_t bytes = d->file_->bytes;
+		std::unique_ptr<char[]> complete(new char[bytes]);
+		uint32_t left = bytes;
+		for (const FilePart& fp : d->file_->parts) {
+			const uint32_t writeout = std::min<uint32_t>(left, NETFILEPARTSIZE);
+			memcpy(complete.get() + (bytes - left), fp.part, writeout);
 			left -= writeout;
-			++i;
 		}
-		// Now really write the file
-		fw.write(*g_fs, d->file_->filename);
 
 		// Check for consistence
-		FileRead fr;
-		fr.open(*g_fs, d->file_->filename);
-
-		std::unique_ptr<char[]> complete(new char[d->file_->bytes]);
-
-		fr.data_complete(complete.get(), d->file_->bytes);
-		SimpleMD5Checksum md5sum;
-		md5sum.data(complete.get(), d->file_->bytes);
-		md5sum.finish_checksum();
-		std::string localmd5 = md5sum.get_checksum().str();
-		if (localmd5 != d->file_->md5sum) {
+		if (crypto::md5_str(complete.get(), bytes) != d->file_->md5sum) {
 			// Something went wrong! We have to rerequest the file.
+			d->file_->parts.clear();
 			s.reset();
 			s.unsigned_8(NETCMD_NEW_FILE_AVAILABLE);
 			d->net->send(s);
@@ -926,14 +992,12 @@ void GameClient::handle_file_part(RecvPacket& packet) {
 			s.unsigned_8(NETCMD_CHAT);
 			s.string(_("/me ’s file failed md5 checksumming."));
 			d->net->send(s);
-			try {
-				g_fs->fs_unlink(d->file_->filename);
-			} catch (const FileError& e) {
-				log_err("file error in GameClient::handle_packet: case NETCMD_FILE_PART: "
-				        "%s\n",
-				        e.what());
-			}
+			return;
 		}
+
+		// Now really write the file
+		g_fs->write(d->file_->filename, complete.get(), bytes);
+
 		// Check file for validity
 		bool invalid = false;
 		if (d->settings.savegame) {
@@ -970,6 +1034,7 @@ void GameClient::handle_file_part(RecvPacket& packet) {
 			           "I can not handle the file."));
 			d->net->send(s);
 		}
+		d->file_.reset(nullptr);
 		// Notify UI to refresh the map data
 		Notifications::publish(NoteGameSettings(NoteGameSettings::Action::kMap));
 	}
@@ -981,7 +1046,7 @@ void GameClient::handle_file_part(RecvPacket& packet) {
 void GameClient::handle_setting_tribes(RecvPacket& packet) {
 	d->settings.tribes.clear();
 	Widelands::AllTribes all_tribes = Widelands::get_all_tribeinfos(nullptr);
-	for (uint8_t i = packet.unsigned_8(); i; --i) {
+	for (uint8_t i = packet.unsigned_8(); i != 0u; --i) {
 		Widelands::TribeBasicInfo info = Widelands::get_tribeinfo(packet.string(), all_tribes);
 
 		// Get initializations (we have to do this locally, for translations)
@@ -1006,11 +1071,10 @@ void GameClient::handle_setting_tribes(RecvPacket& packet) {
 					incompatible_wc.insert(w->get_string(key));
 				}
 			}
-			info.initializations.push_back(Widelands::TribeBasicInfo::Initialization(
+			info.initializations.emplace_back(
 			   initialization_script, t->get_string("descname"), t->get_string("tooltip"), tags,
 			   incompatible_wc,
-			   !t->has_key("uses_map_starting_position") ||
-			      t->get_bool("uses_map_starting_position")));
+			   !t->has_key("uses_map_starting_position") || t->get_bool("uses_map_starting_position"));
 		}
 		d->settings.tribes.push_back(info);
 	}
@@ -1026,7 +1090,7 @@ void GameClient::handle_setting_allplayers(RecvPacket& packet) {
 	}
 	// Map changes are finished here
 	Notifications::publish(NoteGameSettings(NoteGameSettings::Action::kMap));
-	if (participants_) {
+	if (participants_ != nullptr) {
 		participants_->participants_updated();
 	}
 }
@@ -1035,7 +1099,7 @@ void GameClient::handle_setting_allplayers(RecvPacket& packet) {
  *
  */
 void GameClient::handle_playercommand(RecvPacket& packet) {
-	if (!d->game) {
+	if (d->game == nullptr) {
 		throw DisconnectException("PLAYERCMD_WO_GAME");
 	}
 
@@ -1050,12 +1114,13 @@ void GameClient::handle_playercommand(RecvPacket& packet) {
  *
  */
 void GameClient::handle_syncrequest(RecvPacket& packet) {
-	if (!d->game) {
+	if (d->game == nullptr) {
 		throw DisconnectException("SYNCREQUEST_WO_GAME");
 	}
 	const Time time(packet.unsigned_32());
 	d->time.receive(time);
-	d->game->enqueue_command(new CmdNetCheckSync(time, [this] { sync_report_callback(); }));
+	d->game->enqueue_command(
+	   new Widelands::CmdNetCheckSync(time, [this] { sync_report_callback(); }));
 	d->game->report_sync_request();
 }
 
@@ -1087,15 +1152,51 @@ void GameClient::handle_system_message(RecvPacket& packet) {
 	                                   // c.sender remains empty to indicate a system message
 	d->chatmessages.push_back(c);
 	Notifications::publish(c);
+
+	if (code == "CLIENT_HAS_JOINED_GAME") {
+		std::string enabled_non_network_relevant_addons;
+		for (const auto& pair : AddOns::g_addons) {
+			if (pair.second && !AddOns::kAddOnCategories.at(pair.first->category).network_relevant) {
+				if (!enabled_non_network_relevant_addons.empty()) {
+					// Unlocalized list
+					// TODO(Nordfriese): If we make this its own NETCMD code,
+					// we could have each recipient build a localised string
+					enabled_non_network_relevant_addons += ", ";
+				}
+				enabled_non_network_relevant_addons += pair.first->internal_name;
+				enabled_non_network_relevant_addons += " ";
+				enabled_non_network_relevant_addons +=
+				   AddOns::version_to_string(pair.first->version, false);
+				enabled_non_network_relevant_addons += " (";
+				enabled_non_network_relevant_addons +=
+				   AddOns::kAddOnCategories.at(pair.first->category).internal_name;
+				enabled_non_network_relevant_addons += ")";
+			}
+		}
+		if (!enabled_non_network_relevant_addons.empty()) {
+			send_cheating_info("EXTRA_ADDONS", enabled_non_network_relevant_addons);
+		}
+
+		if (g_allow_script_console) {
+			// Warn others
+			// TODO(tothxa): It would be better to only broadcast if we are the new user, otherwise
+			// send
+			//               it to the new user only, but
+			//                 1. We can only send commands to the host
+			//                 2. System messages are assembled and translated on each client, so
+			//                    individual players can't be @-addressed
+			send_cheating_info("CAN_CHEAT");
+		}
+	}
 }
 
 /**
  *
  */
-void GameClient::handle_desync(RecvPacket&) {
+void GameClient::handle_desync(RecvPacket& /* packet */) {
 	log_err("[Client] received NETCMD_INFO_DESYNC. Trying to salvage some "
 	        "information for debugging.\n");
-	if (d->game) {
+	if (d->game != nullptr) {
 		d->game->save_syncstream(true);
 		// We don't know our playernumber, so report as -1
 		d->game->report_desync(-1);
@@ -1130,7 +1231,7 @@ void GameClient::handle_packet(RecvPacket& packet) {
 	case NETCMD_SETTING_PLAYER: {
 		uint8_t player = packet.unsigned_8();
 		receive_one_player(player, packet);
-		if (participants_) {
+		if (participants_ != nullptr) {
 			participants_->participants_updated();
 		}
 	} break;
@@ -1139,14 +1240,14 @@ void GameClient::handle_packet(RecvPacket& packet) {
 		for (uint32_t i = 0; i < d->settings.users.size(); ++i) {
 			receive_one_user(i, packet);
 		}
-		if (participants_) {
+		if (participants_ != nullptr) {
 			participants_->participants_updated();
 		}
 	} break;
 	case NETCMD_SETTING_USER: {
 		uint32_t user = packet.unsigned_32();
 		receive_one_user(user, packet);
-		if (participants_) {
+		if (participants_ != nullptr) {
 			participants_->participants_updated();
 		}
 	} break;
@@ -1154,21 +1255,21 @@ void GameClient::handle_packet(RecvPacket& packet) {
 		int32_t number = packet.signed_32();
 		d->settings.playernum = number;
 		d->settings.users.at(d->settings.usernum).position = number;
-		if (participants_) {
+		if (participants_ != nullptr) {
 			participants_->participants_updated();
 		}
 	} break;
 	case NETCMD_WIN_CONDITION:
 		d->settings.win_condition_script = g_fs->FileSystem::fix_cross_file(packet.string());
 		break;
-	case NETCMD_PEACEFUL_MODE:
-		d->settings.peaceful = packet.unsigned_8();
+	case NETCMD_WIN_CONDITION_DURATION:
+		d->settings.win_condition_duration = packet.signed_32();
 		break;
-	case NETCMD_CUSTOM_STARTING_POSITIONS:
-		d->settings.custom_starting_positions = packet.unsigned_8();
+	case NETCMD_GAMEFLAGS:
+		d->settings.flags = packet.unsigned_16();
 		break;
 	case NETCMD_LAUNCH:
-		if (d->game || (d->modal && d->modal->is_modal())) {
+		if ((d->game != nullptr) || ((d->modal != nullptr) && d->modal->is_modal())) {
 			throw DisconnectException("UNEXPECTED_LAUNCH");
 		}
 		do_run(packet);
@@ -1223,15 +1324,19 @@ void GameClient::handle_network() {
 	} catch (const AddOnsMismatchException& e) {
 		disconnect("SOMETHING_WRONG", e.what());
 	} catch (const WLWarning& e) {
-		// disconnect() should have been called already, but just in case:
+		if (d->disconnect_called_) {
+			// the Warning is intended for the caller
+			throw;
+		}
 		disconnect("SOMETHING_WRONG", e.what());
-		// the Warning is intended for the caller
-		throw;
 	} catch (const DisconnectException& e) {
 		disconnect(e.what());
 	} catch (const ProtocolException& e) {
 		disconnect("PROTOCOL_EXCEPTION", e.what());
 	} catch (const std::exception& e) {
+		if (d->disconnect_called_) {
+			throw;
+		}
 		disconnect("SOMETHING_WRONG", e.what());
 	}
 }
@@ -1263,27 +1368,26 @@ void GameClient::disconnect(const std::string& reason,
 	}
 
 	if (showmsg) {
-		if (d->game) {
+		if (d->game != nullptr) {
 			if (reason == "KICKED" || reason == "SERVER_LEFT" || reason == "SERVER_CRASHED") {
 				throw WLWarning("", "%s",
 				                arg.empty() ? NetworkGamingMessages::get_message(reason).c_str() :
-                                          NetworkGamingMessages::get_message(reason, arg).c_str());
+				                              NetworkGamingMessages::get_message(reason, arg).c_str());
 			}
 			throw wexception("%s", arg.empty() ?
-                                   NetworkGamingMessages::get_message(reason).c_str() :
-                                   NetworkGamingMessages::get_message(reason, arg).c_str());
-		} else {
-			capsule_.menu().show_messagebox(
-			   _("Disconnected"),
-			   bformat(_("The connection with the host was lost for the following reason:\n%s"),
-			           (arg.empty() ? NetworkGamingMessages::get_message(reason) :
-                                   NetworkGamingMessages::get_message(reason, arg))));
+			                          NetworkGamingMessages::get_message(reason).c_str() :
+			                          NetworkGamingMessages::get_message(reason, arg).c_str());
 		}
+		capsule_.menu().show_messagebox(
+		   _("Disconnected"),
+		   format(_("The connection with the host was lost for the following reason:\n%s"),
+		          (arg.empty() ? NetworkGamingMessages::get_message(reason) :
+		                         NetworkGamingMessages::get_message(reason, arg))));
 	}
 
 	// TODO(Klaus Halfmann): Some of the modal windows are now handled by unique_ptr resulting in a
 	// double free.
-	if (d->modal) {
+	if (d->modal != nullptr) {
 		d->modal->die();
 	}
 	d->modal = nullptr;

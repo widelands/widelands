@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2021 by the Widelands Development Team
+ * Copyright (C) 2019-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -25,7 +24,7 @@
 #include <memory>
 
 #include "base/macros.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 
 class FileRead;
 class FileWrite;
@@ -53,8 +52,7 @@ template <typename DockT, typename CargosT> struct SchedulingStateT {
 	}
 	SchedulingStateT(const SchedulingStateT&) = default;
 	SchedulingStateT& operator=(const SchedulingStateT&) = default;
-	~SchedulingStateT() {
-	}
+	~SchedulingStateT() = default;
 };
 
 using SchedulingState = SchedulingStateT<OPtr<PortDock>, CargoList>;
@@ -63,8 +61,7 @@ using ShipPlan = std::list<SchedulingState>;
 struct ShippingSchedule {
 public:
 	explicit ShippingSchedule(ShipFleet&);
-	~ShippingSchedule() {
-	}
+	~ShippingSchedule() = default;
 
 	// called by ShipFleet::act()
 	// returns the time until the next update
@@ -93,9 +90,9 @@ public:
 	 * We may have ships and/or ports but no plans to carry anything.
 	 * @return true when no plans for any ship exist
 	 */
-	bool empty() const;
+	[[nodiscard]] bool empty() const;
 
-	bool is_busy(const Ship&) const;
+	[[nodiscard]] bool is_busy(const Ship&) const;
 
 	void log_general_info(const EditorGameBase&) const;
 

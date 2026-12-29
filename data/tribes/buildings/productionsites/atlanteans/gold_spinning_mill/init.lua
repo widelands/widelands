@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_gold_spinning_mill",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Gold Spinning Mill"),
@@ -22,11 +22,11 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 33, 64 },
+         hotspot = { 34, 74 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 33, 64 },
+         hotspot = { 34, 74 },
       }
    },
 
@@ -45,11 +45,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start spinning gold because ...
-         descname = _"spinning gold",
+         descname = _("spinning gold"),
          actions = {
+            -- time total: 15.4 + 25 + 3.6 = 44 sec
             "return=skipped unless economy needs gold_thread",
             "consume=gold",
-            "sleep=duration:15s",
+            "sleep=duration:15s400ms",
             "playsound=sound/atlanteans/goldspin priority:50% allow_multiple",
             "animate=working duration:25s",
             "produce=gold_thread"

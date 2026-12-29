@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_gamekeepers_hut",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Gamekeeper’s Hut"),
@@ -52,10 +52,14 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start working because ...
-         descname = _"working",
+         descname = _("working"),
          actions = {
+            -- time of worker: 11.2-25.6 sec, min+max average 18.4 sec
+            -- min. time total: 11.2 + 53 = 64.2 sec
+            -- max. time total: 25.6 + 53 = 78.6 sec
+            -- avg. time total: 18.4 + 53 = 71.4 sec
             "callworker=release",
-            "sleep=duration:52s500ms"
+            "sleep=duration:53s"
          }
       },
    },

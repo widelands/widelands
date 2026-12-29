@@ -1,9 +1,12 @@
 name: Translations Update
+concurrency:
+  group: i18n-${{ github.ref }}
+  cancel-in-progress: true
 on:
   workflow_dispatch:
   schedule:
-    # Daily at 2:00 a.m.
-    - cron: '0 2 */3 * *'
+    # Monday, Thursday, Saturday at 2:00 a.m.
+    - cron: '0 2 * * 1,4,6'
 jobs:
   update:
     if: github.repository == 'widelands/widelands'
@@ -11,14 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v6
       with:
         fetch-depth: 0
         persist-credentials: false
     - name: Installing dependencies
-      run: sudo apt-get install gettext transifex-client translate-toolkit appstream desktop-file-utils
+      run: |
+        sudo apt-get update
+        sudo apt-get install gettext translate-toolkit appstream desktop-file-utils
+        mkdir $HOME/txcli
+        pushd $HOME/txcli
+        curl -o- https://raw.githubusercontent.com/transifex/cli/master/install.sh | bash
+        popd
     - name: Synchronizing translations
       run: |
+        export PATH="$HOME/txcli:$PATH"
         echo "${{ secrets.TXAUTH }}" > ~/.transifexrc
         git config --global user.name "The Widelands Translations Bot"
         git config --global user.email "bunnybot@widelands.org"

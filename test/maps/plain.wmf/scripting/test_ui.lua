@@ -19,6 +19,7 @@ local function open_and_close_sound_options(dropdown)
    sleep(5000)
 
    window = wl.ui.MapView().windows.sound_options_menu
+   sleep(5000)
    assert_not_nil(window, "Failed to open sound options window")
    window:close()
 
@@ -30,6 +31,8 @@ run(function()
    game.desired_speed = 1000
 
    sleep(100)
+
+   assert_equal(wl.ui.is_rtl(), false)
 
    -- Validate listing dropdowns
    local dropdowns = wl.ui.MapView().dropdowns

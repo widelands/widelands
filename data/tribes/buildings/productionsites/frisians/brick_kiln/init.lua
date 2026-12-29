@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_brick_kiln",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Brick Kiln"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
 
@@ -23,17 +24,19 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {50, 72},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
       },
+      build = {
+         hotspot = {50, 58},
+         frames = 4,
+         columns = 2,
+         rows = 2,
+      },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {50, 75},
          frames = 10,
          columns = 5,
@@ -43,8 +46,6 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 58}
       }
    },
@@ -68,11 +69,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start burning bricks because ...
-         descname = _"burning bricks",
+         descname = _("burning bricks"),
          actions = {
+            -- time total: 29.2 + 50 + 3 * 3.6 = 90 sec
             "return=skipped unless economy needs brick",
             "consume=granite clay:3 coal",
-            "sleep=duration:30s",
+            "sleep=duration:29s200ms",
             "animate=working duration:50s",
             "produce=brick:3"
          },

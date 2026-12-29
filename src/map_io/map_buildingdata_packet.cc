@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,21 +12,24 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "map_io/map_buildingdata_packet.h"
 
+#include <memory>
+
 #include "base/log.h"
 #include "base/macros.h"
 #include "base/wexception.h"
 #include "economy/expedition_bootstrap.h"
+#include "economy/ferry_fleet.h"
 #include "economy/flag.h"
 #include "economy/input_queue.h"
 #include "economy/portdock.h"
 #include "economy/request.h"
+#include "economy/ship_fleet.h"
 #include "economy/warehousesupply.h"
 #include "economy/wares_queue.h"
 #include "economy/workers_queue.h"
@@ -36,8 +39,10 @@
 #include "logic/game.h"
 #include "logic/game_data_error.h"
 #include "logic/map.h"
+#include "logic/map_objects/tribes/bill_of_materials.h"
 #include "logic/map_objects/tribes/constructionsite.h"
 #include "logic/map_objects/tribes/dismantlesite.h"
+#include "logic/map_objects/tribes/market.h"
 #include "logic/map_objects/tribes/militarysite.h"
 #include "logic/map_objects/tribes/production_program.h"
 #include "logic/map_objects/tribes/productionsite.h"
@@ -56,15 +61,33 @@
 namespace Widelands {
 
 // Overall package version
-constexpr uint16_t kCurrentPacketVersion = 8;
+constexpr uint16_t kCurrentPacketVersion = 10;
 
 // Building type package versions
 constexpr uint16_t kCurrentPacketVersionDismantlesite = 1;
 constexpr uint16_t kCurrentPacketVersionConstructionsite = 5;
-constexpr uint16_t kCurrentPacketPFBuilding = 2;
-constexpr uint16_t kCurrentPacketVersionMilitarysite = 7;
-constexpr uint16_t kCurrentPacketVersionProductionsite = 9;
-constexpr uint16_t kCurrentPacketVersionTrainingsite = 7;
+constexpr uint16_t kCurrentPacketPFBuilding = 3;
+constexpr uint16_t kCurrentPacketVersionMarket = 1;
+constexpr uint16_t kCurrentPacketVersionMilitarysite = 8;
+constexpr uint16_t kCurrentPacketVersionProductionsite = 11;
+constexpr uint16_t kCurrentPacketVersionTrainingsite = 8;
+
+/* Packet versions changelog:
+ * Overall: v1.1 = 9
+ * - 10 (v1.3): Added priority disambiguator id
+ * Dismantlesite: v1.1 = 1
+ * Constructionsite: v1.1 = 5
+ * PFBuilding: v1.1 = 2
+ * - 2 -> 3: added evict worker
+ * Market: v1.3 = 1
+ * Militarysite: v1.1 = 7
+ * - 7 -> 8: Refactored soldier request handling
+ * Productionsite: v1.1 = 9
+ * - 9 -> 10: Added infinite production
+ * - 10 -> 11: Added ship/ferry fleet/yard interfaces
+ * Trainingsite: v1.1 = 7
+ * - 7 -> 8 (v1.4): Complete redesign
+ */
 
 void MapBuildingdataPacket::read(FileSystem& fs,
                                  EditorGameBase& egbase,
@@ -83,14 +106,15 @@ void MapBuildingdataPacket::read(FileSystem& fs,
 
 	try {
 		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version <= kCurrentPacketVersion && packet_version >= 4) {
+		// TODO(Nordfriese): Savegame compatibility v1.2
+		if (packet_version <= kCurrentPacketVersion && packet_version >= 9) {
 			while (!fr.end_of_file()) {
 				Serial const serial = fr.unsigned_32();
 				try {
 					Building& building = mol.get<Building>(serial);
 
 					// Animation. If the animation is no longer known, pick the main animation instead.
-					if (fr.unsigned_8()) {
+					if (fr.unsigned_8() != 0u) {
 						char const* const animname = fr.c_string();
 						if (building.descr().is_animation_known(animname)) {
 							building.anim_ = building.descr().get_animation(animname, &building);
@@ -133,14 +157,15 @@ void MapBuildingdataPacket::read(FileSystem& fs,
 					}
 
 					building.leave_time_ = Time(fr);
-					building.worker_evicted_ = packet_version >= 8 ? Time(fr) : Time();
+					building.worker_evicted_ = Time(fr);
 
-					building.mute_messages_ = packet_version >= 6 && fr.unsigned_8();
+					building.mute_messages_ = (fr.unsigned_8() != 0u);
 
-					for (size_t i = (packet_version >= 7 ? fr.unsigned_32() : 0); i; --i) {
+					for (size_t i = fr.unsigned_32(); i != 0u; --i) {
 						const std::string warename(fr.string());
-						building.set_priority(
-						   wwWARE, egbase.descriptions().ware_index(warename), WarePriority(fr));
+						const uint32_t disambiguator_id = packet_version >= 10 ? fr.unsigned_32() : 0;
+						building.set_priority(wwWARE, egbase.descriptions().ware_index(warename),
+						                      WarePriority(fr), disambiguator_id);
 					}
 
 					if (uint32_t const leaver_serial = fr.unsigned_32()) {
@@ -153,33 +178,22 @@ void MapBuildingdataPacket::read(FileSystem& fs,
 						building.leave_allow_ = nullptr;
 					}
 
-					if (packet_version >= 5) {
-						while (fr.unsigned_8()) {
-							const std::string map_object_name(fr.c_string());
-							const std::string type(fr.c_string());
-							DescriptionIndex oldidx = INVALID_INDEX;
-							// TODO(Nordfriese): `type.empty()` is only allowed for
-							// savegame compatibility, disallow after v1.0
-							if (type.empty() || type == "building") {
-								oldidx = building.owner().tribe().safe_building_index(map_object_name);
-							} else if (type == "immovable") {
-								oldidx = building.owner().tribe().immovable_index(map_object_name);
-								building.was_immovable_ =
-								   building.owner().tribe().get_immovable_descr(oldidx);
-							} else {
-								throw GameDataError(
-								   "Invalid FormerBuildings type %s, expected 'building' or 'immovable'",
-								   type.c_str());
-							}
-							assert(oldidx != INVALID_INDEX);
-							building.old_buildings_.push_back(std::make_pair(oldidx, type != "immovable"));
+					while (fr.unsigned_8() != 0u) {
+						const std::string map_object_name(fr.c_string());
+						const std::string type(fr.c_string());
+						DescriptionIndex oldidx = INVALID_INDEX;
+						if (type == "building") {
+							oldidx = building.owner().tribe().safe_building_index(map_object_name);
+						} else if (type == "immovable") {
+							oldidx = building.owner().tribe().immovable_index(map_object_name);
+							building.was_immovable_ = building.owner().tribe().get_immovable_descr(oldidx);
+						} else {
+							throw GameDataError(
+							   "Invalid FormerBuildings type %s, expected 'building' or 'immovable'",
+							   type.c_str());
 						}
-					} else {
-						while (fr.unsigned_8()) {
-							DescriptionIndex oldidx =
-							   building.owner().tribe().safe_building_index(fr.c_string());
-							building.old_buildings_.push_back(std::make_pair(oldidx, true));
-						}
+						assert(oldidx != INVALID_INDEX);
+						building.old_buildings_.emplace_back(oldidx, type != "immovable");
 					}
 					// Only construction sites may have an empty list
 					if (building.old_buildings_.empty() &&
@@ -189,7 +203,7 @@ void MapBuildingdataPacket::read(FileSystem& fs,
 						                    building.descr().name().c_str(), building.serial());
 					}
 
-					if (fr.unsigned_8()) {
+					if (fr.unsigned_8() != 0u) {
 						if (upcast(ProductionSite, productionsite, &building)) {
 							if (building.descr().type() == MapObjectType::MILITARYSITE) {
 								log_warn("Found a stopped %s at (%i, %i) in the "
@@ -209,6 +223,8 @@ void MapBuildingdataPacket::read(FileSystem& fs,
 						}
 					}
 
+					building.is_destruction_blocked_ = (fr.unsigned_8() != 0);
+
 					//  Set economy now, some stuff below will count on this.
 					building.set_economy(building.flag_->get_economy(wwWARE), wwWARE);
 					building.set_economy(building.flag_->get_economy(wwWORKER), wwWORKER);
@@ -223,6 +239,8 @@ void MapBuildingdataPacket::read(FileSystem& fs,
 						read_militarysite(*militarysite, fr, game, mol);
 					} else if (upcast(Warehouse, warehouse, &building)) {
 						read_warehouse(*warehouse, fr, game, mol);
+					} else if (upcast(Market, market, &building)) {
+						read_market(*market, fr, game, mol);
 					} else if (upcast(ProductionSite, productionsite, &building)) {
 						if (upcast(TrainingSite, trainingsite, productionsite)) {
 							read_trainingsite(*trainingsite, fr, game, mol);
@@ -230,8 +248,6 @@ void MapBuildingdataPacket::read(FileSystem& fs,
 							read_productionsite(*productionsite, fr, game, mol);
 						}
 					} else {
-						//  type of building is not one of (or derived from)
-						//  {ConstructionSite, Warehouse, ProductionSite}
 						NEVER_HERE();
 					}
 					mol.mark_object_as_loaded(building);
@@ -254,12 +270,12 @@ void MapBuildingdataPacket::read_partially_finished_building(PartiallyFinishedBu
                                                              MapObjectLoader& mol) {
 	try {
 		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version == kCurrentPacketPFBuilding) {
+		if (packet_version >= 2 && packet_version <= kCurrentPacketPFBuilding) {
 			const TribeDescr& tribe = pfb.owner().tribe();
 			pfb.building_ = tribe.get_building_descr(tribe.safe_building_index(fr.c_string()));
 
 			delete pfb.builder_request_;
-			if (fr.unsigned_8()) {
+			if (fr.unsigned_8() != 0u) {
 				pfb.builder_request_ =
 				   new Request(pfb, 0, PartiallyFinishedBuilding::request_builder_callback, wwWORKER);
 				pfb.builder_request_->read(fr, game, mol);
@@ -295,10 +311,13 @@ void MapBuildingdataPacket::read_partially_finished_building(PartiallyFinishedBu
 				throw GameDataError("wares: %s", e.what());
 			}
 
-			pfb.working_ = fr.unsigned_8();
-			pfb.work_steptime_ = Time(fr);
+			pfb.working_ = (fr.unsigned_8() != 0u);
+			pfb.workstep_completiontime_ = Time(fr);
 			pfb.work_completed_ = fr.unsigned_32();
 			pfb.work_steps_ = fr.unsigned_32();
+			if (packet_version >= 3) {
+				pfb.last_remaining_time_ = Duration(fr);
+			}
 		} else {
 			throw UnhandledVersionError("MapBuildingdataPacket - Partially Finished Building",
 			                            packet_version, kCurrentPacketPFBuilding);
@@ -314,7 +333,7 @@ void MapBuildingdataPacket::read_constructionsite(ConstructionSite& construction
                                                   MapObjectLoader& mol) {
 	try {
 		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version >= 3 && packet_version <= kCurrentPacketVersionConstructionsite) {
+		if (packet_version >= 5 && packet_version <= kCurrentPacketVersionConstructionsite) {
 			read_partially_finished_building(constructionsite, fr, game, mol);
 
 			for (ConstructionSite::Wares::iterator wares_iter =
@@ -326,29 +345,22 @@ void MapBuildingdataPacket::read_constructionsite(ConstructionSite& construction
 
 			constructionsite.fetchfromflag_ = fr.signed_32();
 
-			if (packet_version >= 4) {
-				const uint32_t intermediates = fr.unsigned_32();
-				for (uint32_t i = 0; i < intermediates; ++i) {
-					constructionsite.info_.intermediates.push_back(
-					   game.descriptions().get_building_descr(
-					      game.descriptions().safe_building_index(fr.c_string())));
-				}
-				constructionsite.settings_.reset(
-				   BuildingSettings::load(game, constructionsite.owner().tribe(), fr));
-			} else {
-				constructionsite.init_settings();
+			const uint32_t intermediates = fr.unsigned_32();
+			for (uint32_t i = 0; i < intermediates; ++i) {
+				constructionsite.info_.intermediates.push_back(game.descriptions().get_building_descr(
+				   game.descriptions().safe_building_index(fr.c_string())));
 			}
+			constructionsite.settings_.reset(
+			   BuildingSettings::load(game, constructionsite.owner().tribe(), fr));
 
-			if (packet_version >= 5) {
-				for (uint32_t i = fr.unsigned_32(); i; --i) {
-					const std::string item = fr.string();
-					const uint32_t amount = fr.unsigned_32();
-					constructionsite.additional_wares_[game.mutable_descriptions()->load_ware(item)] =
-					   amount;
-				}
-				for (uint32_t i = fr.unsigned_32(); i; --i) {
-					constructionsite.additional_workers_.push_back(&mol.get<Worker>(fr.unsigned_32()));
-				}
+			for (uint32_t i = fr.unsigned_32(); i != 0u; --i) {
+				const std::string item = fr.string();
+				const uint32_t amount = fr.unsigned_32();
+				constructionsite.additional_wares_[game.mutable_descriptions()->load_ware(item)] =
+				   amount;
+			}
+			for (uint32_t i = fr.unsigned_32(); i != 0u; --i) {
+				constructionsite.additional_workers_.push_back(&mol.get<Worker>(fr.unsigned_32()));
 			}
 		} else {
 			throw UnhandledVersionError("MapBuildingdataPacket - Constructionsite", packet_version,
@@ -384,12 +396,21 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
                                            MapObjectLoader& mol) {
 	try {
 		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version >= 6) {
+		if (packet_version >= 8 && packet_version <= kCurrentPacketVersionWarehouseAndExpedition) {
 			Player* player = warehouse.get_owner();
 			warehouse.init_containers(*player);
 			const TribeDescr& tribe = player->tribe();
 
-			while (fr.unsigned_8()) {
+			assert(warehouse.get_warehouse_name().empty());
+			// TODO(tothxa): Savegame compatibility v1.1
+			warehouse.set_warehouse_name(
+			   packet_version >= 9 ?
+			      fr.string() :
+			      player->pick_warehousename(warehouse.descr().get_isport() ?
+			                                    Player::WarehouseNameType::kPort :
+			                                    Player::WarehouseNameType::kWarehouse));
+
+			while (fr.unsigned_8() != 0u) {
 				const DescriptionIndex& id = game.mutable_descriptions()->load_ware(fr.c_string());
 				Quantity amount = fr.unsigned_32();
 				StockPolicy policy = static_cast<StockPolicy>(fr.unsigned_8());
@@ -401,7 +422,7 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 					warehouse.set_ware_policy(id, policy);
 				}
 			}
-			while (fr.unsigned_8()) {
+			while (fr.unsigned_8() != 0u) {
 				const DescriptionIndex& id = game.mutable_descriptions()->load_worker(fr.c_string());
 				uint32_t amount = fr.unsigned_32();
 				StockPolicy policy = static_cast<StockPolicy>(fr.unsigned_8());
@@ -414,8 +435,8 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 				}
 			}
 
-			// TODO(sirver,trading): Pull out and reuse this for market workers.
 			assert(warehouse.incorporated_workers_.empty());
+			assert(warehouse.incorporated_soldiers_.empty());
 			{
 				uint16_t const nrworkers = fr.unsigned_16();
 				for (uint16_t i = 0; i < nrworkers; ++i) {
@@ -424,10 +445,18 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 					try {
 						Worker& worker = mol.get<Worker>(worker_serial);
 						const DescriptionIndex& worker_index = tribe.worker_index(worker.descr().name());
-						if (!warehouse.incorporated_workers_.count(worker_index)) {
-							warehouse.incorporated_workers_[worker_index] = Warehouse::WorkerList();
+						if (worker_index == warehouse.owner().tribe().soldier()) {
+							// Even though the Soldier object exists, we can't get it back from the
+							// stored ObjectPointer until the game is fully loaded, so we can't use
+							// Warehouse::incorporate_soldier_inner() to sort the soldiers on loading.
+							warehouse.incorporated_soldiers_.emplace_back(dynamic_cast<Soldier*>(&worker));
+							warehouse.soldiers_are_sorted_ = false;
+						} else {
+							if (warehouse.incorporated_workers_.count(worker_index) == 0u) {
+								warehouse.incorporated_workers_[worker_index] = Warehouse::WorkerList();
+							}
+							warehouse.incorporated_workers_[worker_index].emplace_back(&worker);
 						}
-						warehouse.incorporated_workers_[worker_index].push_back(&worker);
 					} catch (const WException& e) {
 						throw GameDataError(
 						   "incorporated worker #%u (%u): %s", i, worker_serial, e.what());
@@ -483,14 +512,14 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 			// Read planned worker data
 			// Consistency checks are in Warehouse::load_finish
 			uint32_t nr_planned_workers = fr.unsigned_32();
-			while (nr_planned_workers--) {
-				warehouse.planned_workers_.push_back(Warehouse::PlannedWorkers());
+			while ((nr_planned_workers--) != 0u) {
+				warehouse.planned_workers_.emplace_back();
 				Warehouse::PlannedWorkers& pw = warehouse.planned_workers_.back();
 				pw.index = tribe.safe_worker_index(fr.c_string());
 				pw.amount = fr.unsigned_32();
 
 				uint32_t nr_requests = fr.unsigned_32();
-				while (nr_requests--) {
+				while ((nr_requests--) != 0u) {
 					// We have no information regarding the index or WareWorker type yet.
 					// Initialize with default values which will be overridden by read().
 					// read() will also take care of adding the request to the correct economy.
@@ -502,7 +531,7 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 			warehouse.next_stock_remove_act_ = Time(fr);
 
 			if (warehouse.descr().get_isport()) {
-				if (Serial portdock = fr.unsigned_32()) {
+				if (Serial portdock = fr.unsigned_32(); portdock != 0) {
 					warehouse.portdock_ = &mol.get<PortDock>(portdock);
 					warehouse.portdock_->set_economy(warehouse.get_economy(wwWARE), wwWARE);
 					warehouse.portdock_->set_economy(warehouse.get_economy(wwWORKER), wwWORKER);
@@ -513,6 +542,36 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 						warehouse.portdock_->expedition_bootstrap()->load(
 						   warehouse, fr, game, mol, packet_version);
 					}
+
+					// TODO(tothxa): Savegame compatibility v1.1
+					for (uint32_t i = packet_version >= 10 ? fr.unsigned_32() : 0; i > 0; --i) {
+						Serial ship_serial = fr.unsigned_32();
+						// TODO(Nordfriese): The ship can only fail to exist in a pre-v1.2
+						// development version. Require its existence after v1.2.
+						if (!mol.is_object_known(ship_serial)) {
+							log_warn(
+							   "Reading soldier request manager for nonexistent ship %u", ship_serial);
+							SoldierRequestManager srm(
+							   warehouse, SoldierPreference::kHeroes, Ship::warship_soldier_callback,
+							   []() { return 0U; }, []() { return std::vector<Widelands::Soldier*>(); });
+							srm.read(fr, game, mol);
+							continue;
+						}
+
+						Ship* ship = &mol.get<Ship>(ship_serial);
+						assert(warehouse.portdock_->warship_soldier_request_managers_.count(
+						          ship->serial()) == 0);
+						SoldierRequestManager* srm = new SoldierRequestManager(
+						   warehouse, SoldierPreference::kHeroes, Ship::warship_soldier_callback,
+						   [ship]() { return ship->get_warship_soldier_capacity(); },
+						   [ship]() { return ship->onboard_soldiers(); });
+						srm->read(fr, game, mol);
+						warehouse.portdock_->warship_soldier_request_managers_.emplace(
+						   ship->serial(), srm);
+					}
+				} else {
+					log_err(
+					   "Loading port %s without a portdock.", warehouse.get_warehouse_name().c_str());
 				}
 			}
 
@@ -530,6 +589,13 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 				} while (mr.advance(map));
 			}
 			warehouse.next_military_act_ = game.get_gametime();
+
+			// TODO(tothxa): Savegame compatibility v1.1
+			if (packet_version >= 10) {
+				warehouse.next_swap_soldiers_time_ = Time(fr);
+				warehouse.soldier_request_manager_.read(fr, game, mol);
+				warehouse.desired_soldier_count_ = packet_version >= 11 ? fr.unsigned_32() : 0;
+			}
 		} else {
 			throw UnhandledVersionError("MapBuildingdataPacket - Warehouse", packet_version,
 			                            kCurrentPacketVersionWarehouseAndExpedition);
@@ -539,34 +605,98 @@ void MapBuildingdataPacket::read_warehouse(Warehouse& warehouse,
 	}
 }
 
+void MapBuildingdataPacket::read_market(Market& market,
+                                        FileRead& fr,
+                                        Game& game,
+                                        MapObjectLoader& mol) {
+	try {
+		uint16_t const packet_version = fr.unsigned_16();
+		if (packet_version >= 1 && packet_version <= kCurrentPacketVersionMarket) {
+
+			market.set_market_name(fr.string());
+			market.fetchfromflag_ = fr.unsigned_32();
+
+			assert(market.pending_dropout_wares_.empty());
+			for (size_t i = fr.unsigned_32(); i > 0; --i) {
+				market.pending_dropout_wares_.push_back(fr.unsigned_32());
+			}
+
+			assert(market.carrier_request_ == nullptr);
+			Serial carrier = fr.unsigned_32();
+			if (carrier != 0) {
+				market.carrier_ = &mol.get<Worker>(carrier);
+			} else {
+				market.carrier_request_.reset(
+				   new Request(market, 0, Market::carrier_callback, wwWORKER));
+				market.carrier_request_->read(fr, game, mol);
+			}
+
+			assert(market.trade_orders_.empty());
+			for (size_t i = fr.unsigned_32(); i > 0; --i) {
+				const TradeID trade_id = fr.unsigned_32();
+				std::unique_ptr<Market::TradeOrder>& trade = market.trade_orders_[trade_id];
+				trade.reset(new Market::TradeOrder());
+				trade->market = &market;
+
+				Serial s = fr.unsigned_32();
+				trade->other_side = s == 0 ? nullptr : &mol.get<Market>(s);
+
+				trade->initial_num_batches = fr.signed_32();
+				trade->num_shipped_batches = fr.signed_32();
+				trade->received_traded_wares_in_this_batch = fr.unsigned_32();
+				trade->paused = fr.unsigned_8() != 0;
+
+				for (size_t j = fr.unsigned_32(); j > 0; --j) {
+					const std::string warename(fr.string());
+					const DescriptionIndex ware_index = game.descriptions().ware_index(warename);
+					trade->items.emplace_back(ware_index, fr.unsigned_32());
+				}
+
+				for (size_t j = fr.unsigned_32(); j > 0; --j) {
+					const std::string warename(fr.string());
+					const DescriptionIndex ware_index = game.descriptions().ware_index(warename);
+					std::unique_ptr<WaresQueue> queue(new WaresQueue(market, ware_index, 1));
+					queue->read(fr, game, mol);
+					queue->set_callback(Market::ware_arrived_callback, &market);
+					trade->wares_queues_[ware_index] = std::move(queue);
+				}
+
+				trade->carriers_queue_.reset(new WorkersQueue(market, 0, 1));
+				trade->carriers_queue_->read(fr, game, mol);
+				trade->carriers_queue_->set_callback(Market::ware_arrived_callback, &market);
+			}
+
+		} else {
+			throw UnhandledVersionError(
+			   "MapBuildingdataPacket - Market", packet_version, kCurrentPacketVersionMarket);
+		}
+	} catch (const WException& e) {
+		throw GameDataError("market: %s", e.what());
+	}
+}
+
 void MapBuildingdataPacket::read_militarysite(MilitarySite& militarysite,
                                               FileRead& fr,
                                               Game& game,
                                               MapObjectLoader& mol) {
 	try {
 		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version >= 5 && packet_version <= kCurrentPacketVersionMilitarysite) {
-			militarysite.normal_soldier_request_.reset();
+		if (packet_version >= 7 && packet_version <= kCurrentPacketVersionMilitarysite) {
+			// TODO(Nordfriese): Savegame compatibility v1.1
+			if (packet_version < 8) {
+				if (fr.unsigned_8() != 0u) {
+					Request r(militarysite, 0, MilitarySite::request_soldier_callback, wwWORKER);
+					r.read(fr, game, mol);
+				}
 
-			if (fr.unsigned_8()) {
-				militarysite.normal_soldier_request_.reset(
-				   new Request(militarysite, 0, MilitarySite::request_soldier_callback, wwWORKER));
-				militarysite.normal_soldier_request_->read(fr, game, mol);
-			} else {
-				militarysite.normal_soldier_request_.reset();
+				if (fr.unsigned_8() != 0u) {
+					Request r(militarysite, 0, MilitarySite::request_soldier_callback, wwWORKER);
+					r.read(fr, game, mol);
+				}
 			}
 
-			if (fr.unsigned_8()) {
-				militarysite.upgrade_soldier_request_.reset(new Request(
-				   militarysite,
-				   (!militarysite.normal_soldier_request_) ? 0 : militarysite.owner().tribe().soldier(),
-				   MilitarySite::request_soldier_callback, wwWORKER));
-				militarysite.upgrade_soldier_request_->read(fr, game, mol);
-			} else {
-				militarysite.upgrade_soldier_request_.reset();
-			}
-
-			if ((militarysite.didconquer_ = fr.unsigned_8())) {
+			militarysite.didconquer_ = (fr.unsigned_8() != 0u);
+			if (militarysite.didconquer_) {
 				//  Add to map of military influence.
 				const Map& map = game.map();
 				Area<FCoords> a(
@@ -584,22 +714,30 @@ void MapBuildingdataPacket::read_militarysite(MilitarySite& militarysite,
 			militarysite.capacity_ = fr.unsigned_8();
 			militarysite.nexthealtime_ = Time(fr);
 
-			uint16_t reqmin = fr.unsigned_16();
-			uint16_t reqmax = fr.unsigned_16();
-			militarysite.soldier_upgrade_requirements_ =
-			   RequireAttribute(TrainingAttribute::kTotal, reqmin, reqmax);
-			militarysite.soldier_preference_ = static_cast<SoldierPreference>(fr.unsigned_8());
-			militarysite.next_swap_soldiers_time_ = Time(fr);
-			militarysite.soldier_upgrade_try_ = 0 != fr.unsigned_8();
-			militarysite.doing_upgrade_request_ = 0 != fr.unsigned_8();
+			// TODO(tothxa): Savegame compatibility v1.1
+			if (packet_version < 8) {
+				fr.unsigned_16();
+				fr.unsigned_16();
+				fr.unsigned_8();
+			}
 
-			// TODO(Nordfriese): Savegame compatibility
-			if (packet_version >= 7) {
-				for (uint8_t i = fr.unsigned_8(); i; --i) {
-					const PlayerNumber p = fr.unsigned_8();
-					const bool b = fr.unsigned_8();
-					militarysite.attack_target_.allow_conquer_[p] = b;
-				}
+			militarysite.next_swap_soldiers_time_ = Time(fr);
+
+			// TODO(tothxa): Savegame compatibility v1.1
+			if (packet_version < 8) {
+				fr.unsigned_8();
+				fr.unsigned_8();
+			}
+
+			for (uint8_t i = fr.unsigned_8(); i != 0u; --i) {
+				const PlayerNumber p = fr.unsigned_8();
+				const bool b = fr.unsigned_8() != 0u;
+				militarysite.attack_target_.allow_conquer_[p] = b;
+			}
+
+			// TODO(tothxa): Savegame compatibility v1.1
+			if (packet_version >= 8) {
+				militarysite.soldier_request_manager_.read(fr, game, mol);
 			}
 
 		} else {
@@ -642,13 +780,13 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
                                                 MapObjectLoader& mol) {
 	try {
 		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version == kCurrentPacketVersionProductionsite) {
+		if (packet_version >= 9 && packet_version <= kCurrentPacketVersionProductionsite) {
 			const auto& wp_begin = productionsite.working_positions_.begin();
 			const ProductionSiteDescr& pr_descr = productionsite.descr();
 			const BillOfMaterials& working_positions = pr_descr.working_positions();
 
 			uint16_t nr_worker_requests = fr.unsigned_16();
-			for (uint16_t i = nr_worker_requests; i; --i) {
+			for (uint16_t i = nr_worker_requests; i != 0u; --i) {
 				Request& req =
 				   *new Request(productionsite, 0, ProductionSite::request_worker_callback, wwWORKER);
 				req.read(fr, game, mol);
@@ -661,8 +799,8 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 					uint32_t count = working_position.second;
 					assert(count);
 					if (worker_index == working_position.first) {
-						while (wp->worker_request) {
-							if (--count) {
+						while (wp->worker_request != nullptr) {
+							if (--count != 0u) {
 								++wp;
 							} else {
 								throw GameDataError("request for %s does not match any free working "
@@ -676,9 +814,8 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 						}
 						found_working_position = true;
 						break;
-					} else {
-						wp += count;
 					}
+					wp += count;
 				}
 
 				if (!found_working_position) {
@@ -692,7 +829,7 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 			}
 
 			uint16_t nr_workers = fr.unsigned_16();
-			for (uint16_t i = nr_workers; i; --i) {
+			for (uint16_t i = nr_workers; i != 0u; --i) {
 				Worker* worker = &mol.get<Worker>(fr.unsigned_32());
 
 				//  Find a working position that matches this worker.
@@ -704,17 +841,17 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 					assert(count);
 
 					if (worker_descr.can_act_as(working_position.first)) {
-						while (wp->worker.get(game) || wp->worker_request) {
+						while ((wp->worker.get(game) != nullptr) || (wp->worker_request != nullptr)) {
 							++wp;
-							if (!--count) {
+							if (--count == 0u) {
 								goto end_working_position;
 							}
 						}
 						found_working_position = true;
 						break;
-					} else {
-						wp += count;
 					}
+					wp += count;
+
 				end_working_position:;
 				}
 
@@ -736,9 +873,9 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 
 			//  skipped programs
 			const Time& gametime = game.get_gametime();
-			for (uint8_t i = fr.unsigned_8(); i; --i) {
+			for (uint8_t i = fr.unsigned_8(); i != 0u; --i) {
 				char const* const program_name = fr.c_string();
-				if (pr_descr.programs().count(program_name)) {
+				if (pr_descr.programs().count(program_name) != 0u) {
 					const Time skip_time(fr);
 					if (gametime < skip_time) {
 						throw GameDataError("program %s failed/was skipped at time %u, but time is only "
@@ -760,7 +897,7 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 			for (uint16_t i = 0; i < nr_progs; ++i) {
 				std::string program_name = fr.c_string();
 				program_name = to_lower(program_name);
-				if (!pr_descr.programs().count(program_name)) {
+				if (pr_descr.programs().count(program_name) == 0u) {
 					log_warn("productionsite has unknown program \"%s\", replacing it with "
 					         "\"main\"\n",
 					         program_name.c_str());
@@ -773,25 +910,121 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 				productionsite.stack_[i].flags = fr.unsigned_32();
 
 				uint32_t serial = fr.unsigned_32();
-				if (serial) {
+				if (serial != 0u) {
 					productionsite.stack_[i].objvar = &mol.get<MapObject>(serial);
 				}
 				productionsite.stack_[i].coord = read_coords_32_allow_null(&fr, game.map().extent());
 			}
-			productionsite.program_timer_ = fr.unsigned_8();
+			productionsite.program_timer_ = (fr.unsigned_8() != 0u);
 			productionsite.program_time_ = Time(fr);
 
 			uint16_t nr_queues = fr.unsigned_16();
 			assert(productionsite.input_queues_.empty());
+
+			const BillOfMaterials& curr_wares = pr_descr.input_wares();
+			bool inputs_changed = false;
+			BillOfMaterials deleted_wares;
+			unsigned deleted_unknown = 0;
+
 			for (uint16_t i = 0; i < nr_queues; ++i) {
 				WaresQueue* wq = new WaresQueue(productionsite, INVALID_INDEX, 0);
 				wq->read(fr, game, mol);
 
-				if (!game.descriptions().ware_exists(wq->get_index())) {
+				DescriptionIndex widx = wq->get_index();
+				if (!game.descriptions().ware_exists(widx)) {
+					deleted_unknown += wq->get_filled();
 					delete wq;
+					inputs_changed = true;
 				} else {
-					productionsite.input_queues_.push_back(wq);
+					// Savegame compatibility: check whether queue had size changed,
+					// or was removed altogether
+					auto it = std::find_if(
+					   curr_wares.begin(), curr_wares.end(), [widx](auto e) { return e.first == widx; });
+					if (it == curr_wares.end()) {
+						if (wq->get_filled() > 0) {
+							deleted_wares.emplace_back(std::make_pair(widx, wq->get_filled()));
+						}
+						wq->set_filled(0u);
+						wq->cleanup();
+						delete wq;
+						inputs_changed = true;
+					} else {
+						const Quantity new_size = it->second;
+						const Quantity old_size = wq->get_max_size();
+						inputs_changed = inputs_changed || (new_size != old_size);
+						if (new_size > old_size) {
+							wq->set_max_size(new_size);
+							if (wq->get_max_fill() == old_size) {
+								wq->set_max_fill(new_size);
+							}
+						} else if (new_size < old_size) {
+							const Quantity old_filled = wq->get_filled();
+							if (old_filled > new_size) {
+								deleted_wares.emplace_back(std::make_pair(widx, old_filled - new_size));
+								wq->set_filled(new_size);
+							}
+							wq->set_max_size(new_size);
+						}
+						productionsite.input_queues_.push_back(wq);
+					}
 				}
+			}
+			// Savegame compatibility: check for new queues that did not exist in older save file
+			for (WareAmount wa : curr_wares) {
+				DescriptionIndex widx = wa.first;
+				auto it = std::find_if(productionsite.input_queues_.begin(),
+				                       productionsite.input_queues_.end(),
+				                       [widx](auto e) { return e->get_index() == widx; });
+				if (it == productionsite.input_queues_.end()) {
+					WaresQueue* wq = new WaresQueue(productionsite, widx, wa.second);
+					productionsite.input_queues_.push_back(wq);
+					inputs_changed = true;
+				}
+			}
+
+			// Report changes to the player
+			if (inputs_changed) {
+				const std::string title(_("Building’s inputs changed!"));
+
+				// Probably not worth adding graphic/text_layout as a dependency. It would
+				// require specifying the font styles too, but we already get that through
+				// Building::send_message().
+				// TODO(tothxa): The main problem are the hard-coded spacing gaps.
+				static const std::string paragraph_separator("</p><vspace gap=8><p>");
+
+				std::string body("<p>");
+				body += format(
+				   /** TRANSLATORS: The argument is the buiding name */
+				   _("%s: the building’s inputs have changed."), productionsite.descr().descname());
+				if (!deleted_wares.empty() || deleted_unknown > 0) {
+					body += paragraph_separator;
+					body += _("The following wares have been deleted:");
+					body += "</p><p>";
+
+					static const std::string list_entry("<space gap=8>• %s</p><p>");  // ugly, but simple
+					for (const WareAmount& deleted : deleted_wares) {
+						body += format(
+						   list_entry,
+						   format(ngettext("%1$u piece of %2$s", "%1$u pieces of %2$s", deleted.second),
+						          deleted.second,
+						          game.descriptions().get_ware_descr(deleted.first)->descname()));
+					}
+					if (deleted_unknown > 0) {
+						body += format(
+						   list_entry, format(ngettext("%1$u piece of an unknown ware",
+						                               "%1$u pieces of unknown wares", deleted_unknown),
+						                      deleted_unknown));
+					}
+				}
+				body += paragraph_separator;
+				body += _("The game was probably saved with a different Widelands version or with "
+				          "different enabled add-ons.");
+				body += paragraph_separator;
+				body += _("Please review the current production programs and input settings.");
+				body += "</p>";
+
+				productionsite.send_message(game, Message::Type::kEconomyLoadGame, title,
+				                            productionsite.descr().icon_filename(), title, body, true);
 			}
 
 			nr_queues = fr.unsigned_16();
@@ -806,12 +1039,27 @@ void MapBuildingdataPacket::read_productionsite(ProductionSite& productionsite,
 				}
 			}
 
+			// TODO(Nordfriese): Savegame compatibility v1.1
+			if (packet_version >= 11) {
+				for (size_t i = fr.unsigned_32(); i > 0; --i) {
+					productionsite.ship_fleet_interfaces_.push_back(
+					   &mol.get<ShipFleetYardInterface>(fr.unsigned_32()));
+				}
+				for (size_t i = fr.unsigned_32(); i > 0; --i) {
+					productionsite.ferry_fleet_interfaces_.push_back(
+					   &mol.get<FerryFleetYardInterface>(fr.unsigned_32()));
+				}
+			}
+
+			// TODO(tothxa): Savegame compatibility v1.1
+			productionsite.infinite_production_ = packet_version >= 10 && fr.unsigned_8() > 0;
+
 			productionsite.actual_percent_ = fr.unsigned_32();
 			productionsite.statistics_string_on_changed_statistics_ = fr.c_string();
 			productionsite.production_result_ = fr.c_string();
 			productionsite.main_worker_ = -1;
 
-			if (fr.unsigned_8()) {
+			if (fr.unsigned_8() != 0u) {
 				const Worker& worker = mol.get<Worker>(fr.unsigned_32());
 				int32_t i = 0;
 				// Determine main worker's index as this may change during saveloading (#3891)
@@ -839,85 +1087,74 @@ void MapBuildingdataPacket::read_trainingsite(TrainingSite& trainingsite,
                                               MapObjectLoader& mol) {
 	try {
 		uint16_t const packet_version = fr.unsigned_16();
-		if (packet_version >= 6 && packet_version <= kCurrentPacketVersionTrainingsite) {
+		if (packet_version >= 7 && packet_version <= kCurrentPacketVersionTrainingsite) {
 
 			read_productionsite(trainingsite, fr, game, mol);
 
 			delete trainingsite.soldier_request_;
 			trainingsite.soldier_request_ = nullptr;
-			if (fr.unsigned_8()) {
+			if (fr.unsigned_8() != 0u) {
+				// Preference is set below
 				trainingsite.soldier_request_ =
-				   new Request(trainingsite, 0, TrainingSite::request_soldier_callback, wwWORKER);
+				   new SoldierRequest(trainingsite, 0, TrainingSite::request_soldier_callback, wwWORKER,
+				                      SoldierPreference::kAny);
 				trainingsite.soldier_request_->read(fr, game, mol);
 			}
 
 			trainingsite.capacity_ = fr.unsigned_8();
-			trainingsite.build_heroes_ = fr.unsigned_8();
+			trainingsite.soldier_preference_ =
+			   static_cast<Widelands::SoldierPreference>(fr.unsigned_8());
+			if (trainingsite.soldier_request_ != nullptr) {
+				trainingsite.soldier_request_->set_preference(trainingsite.soldier_preference_);
+			}
 
-			uint8_t const nr_upgrades = fr.unsigned_8();
-			for (uint8_t i = 0; i < nr_upgrades; ++i) {
-				TrainingAttribute attribute = static_cast<TrainingAttribute>(fr.unsigned_8());
-				if (TrainingSite::Upgrade* const upgrade = trainingsite.get_upgrade(attribute)) {
-					upgrade->prio = fr.unsigned_8();
-					upgrade->credit = fr.unsigned_8();
-					upgrade->lastattempt = fr.signed_32();
-					upgrade->lastsuccess = fr.unsigned_8();
+			if (packet_version > 7) {
+				uint32_t soldier_serial = fr.unsigned_32();
+				if (soldier_serial != 0) {
+					Soldier& soldier = mol.get<Soldier>(soldier_serial);
+					trainingsite.selected_soldier_ = &soldier;
 				} else {
-					fr.unsigned_8();
-					fr.unsigned_8();
-					fr.signed_32();
-					fr.signed_32();
+					trainingsite.selected_soldier_ = nullptr;
 				}
-			}
 
-			uint16_t mapsize = fr.unsigned_16();  // map of training levels (not _the_ map)
-			while (mapsize) {
-				// Get the training attribute and check if it is a valid enum member
-				// We use a temp value, because the static_cast to the enum might be undefined.
-				uint8_t temp_traintype = fr.unsigned_8();
-				switch (temp_traintype) {
-				case static_cast<uint8_t>(TrainingAttribute::kHealth):
-				case static_cast<uint8_t>(TrainingAttribute::kAttack):
-				case static_cast<uint8_t>(TrainingAttribute::kDefense):
-				case static_cast<uint8_t>(TrainingAttribute::kEvade):
-				case static_cast<uint8_t>(TrainingAttribute::kTotal):
-					break;
-				default:
-					throw GameDataError("expected kHealth (%u), kAttack (%u), kDefense (%u), kEvade "
-					                    "(%u) or kTotal (%u) but found unknown attribute value (%u)",
-					                    static_cast<unsigned int>(TrainingAttribute::kHealth),
-					                    static_cast<unsigned int>(TrainingAttribute::kAttack),
-					                    static_cast<unsigned int>(TrainingAttribute::kDefense),
-					                    static_cast<unsigned int>(TrainingAttribute::kEvade),
-					                    static_cast<unsigned int>(TrainingAttribute::kTotal),
-					                    temp_traintype);
+				uint8_t attr = fr.unsigned_8();
+				uint16_t level = fr.unsigned_16();
+				trainingsite.set_current_training_step(attr, level);
+
+				trainingsite.failures_count_ = fr.unsigned_32();
+
+			} else {
+				// TODO(tothxa): saveloading compatibility with v1.3
+				uint8_t const nr_upgrades = fr.unsigned_8();
+				for (uint8_t i = 0; i < nr_upgrades; ++i) {
+					fr.unsigned_8();  // training attribute
+					fr.unsigned_8();  // priority
+					fr.unsigned_8();  // credit
+					fr.signed_32();   // lastattempt
+					fr.unsigned_8();  // lastsuccess
 				}
-				TrainingAttribute traintype = static_cast<TrainingAttribute>(temp_traintype);
-				uint16_t trainlevel = fr.unsigned_16();
-				uint16_t trainstall = fr.unsigned_16();
-				uint16_t spresence = fr.unsigned_8();
-				mapsize--;
-				trainingsite.training_failure_count_[std::make_pair(traintype, trainlevel)] =
-				   std::make_pair(trainstall, spresence);
-			}
 
-			trainingsite.highest_trainee_level_seen_ = fr.unsigned_8();
-			trainingsite.latest_trainee_kickout_level_ = fr.unsigned_8();
-			trainingsite.trainee_general_lower_bound_ = fr.unsigned_8();
-			uint8_t somebits = fr.unsigned_8();
-			trainingsite.latest_trainee_was_kickout_ = 0 < (somebits & 1);
-			trainingsite.requesting_weak_trainees_ = 0 < (somebits & 2);
-			trainingsite.repeated_layoff_inc_ = 0 < (somebits & 4);
-			trainingsite.recent_capacity_increase_ = 0 < (somebits & 8);
-			assert(16 > somebits);
-			trainingsite.repeated_layoff_ctr_ = fr.unsigned_8();
-			trainingsite.request_open_since_ = Time(fr);
+				uint16_t mapsize = fr.unsigned_16();  // map of training levels
+				while (mapsize != 0u) {
+					fr.unsigned_8();   // training attribute
+					fr.unsigned_16();  // trainlevel
+					fr.unsigned_16();  // trainstall
+					fr.unsigned_8();   // spresence
+					mapsize--;
+				}
 
-			// TODO(Niektory): Savegame compatibility
-			if (packet_version >= 7) {
-				trainingsite.checked_soldier_training_.attribute =
-				   static_cast<TrainingAttribute>(fr.unsigned_8());
-				trainingsite.checked_soldier_training_.level = fr.unsigned_8();
+				fr.unsigned_8();  // highest_trainee_level_seen_
+				fr.unsigned_8();  // latest_trainee_kickout_level_
+				fr.unsigned_8();  // trainee_general_lower_bound_
+				fr.unsigned_8();  // bitfield of latest_trainee_was_kickout_, requesting_weak_trainees_,
+				                  // repeated_layoff_inc_ and recent_capacity_increase_
+				fr.unsigned_8();  // repeated_layoff_ctr_
+
+				fr.unsigned_32();  // request_open_since_
+
+				uint8_t attr = fr.unsigned_8();
+				uint8_t level = fr.unsigned_8();
+				trainingsite.set_current_training_step(attr, level);
 			}
 		} else {
 			throw UnhandledVersionError("MapBuildingdataPacket - Trainingsite", packet_version,
@@ -976,7 +1213,7 @@ void MapBuildingdataPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObj
 			//  player immovable owner is already in existence packet
 
 			//  write the general stuff
-			if (building->anim_) {
+			if (building->anim_ != 0u) {
 				fw.unsigned_8(1);
 				fw.string(building->descr().get_animation_name(building->anim_));
 			} else {
@@ -999,7 +1236,8 @@ void MapBuildingdataPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObj
 
 			fw.unsigned_32(building->ware_priorities_.size());
 			for (const auto& pair : building->ware_priorities_) {
-				fw.string(egbase.descriptions().get_ware_descr(pair.first)->name());
+				fw.string(egbase.descriptions().get_ware_descr(pair.first.first)->name());
+				fw.unsigned_32(pair.first.second);
 				pair.second.write(fw);
 			}
 
@@ -1030,8 +1268,9 @@ void MapBuildingdataPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObj
 				if (upcast(ProductionSite const, productionsite, building)) {
 					is_stopped = productionsite->is_stopped();
 				}
-				fw.unsigned_8(is_stopped);
+				fw.unsigned_8(static_cast<uint8_t>(is_stopped));
 			}
+			fw.unsigned_8(static_cast<uint8_t>(building->is_destruction_blocked_));
 
 			Game& game = dynamic_cast<Game&>(egbase);
 
@@ -1043,6 +1282,8 @@ void MapBuildingdataPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObj
 				write_militarysite(*militarysite, fw, game, mos);
 			} else if (upcast(Warehouse const, warehouse, building)) {
 				write_warehouse(*warehouse, fw, game, mos);
+			} else if (upcast(Market const, market, building)) {
+				write_market(*market, fw, game, mos);
 			} else if (upcast(ProductionSite const, productionsite, building)) {
 				if (upcast(TrainingSite const, trainingsite, productionsite)) {
 					write_trainingsite(*trainingsite, fw, game, mos);
@@ -1051,8 +1292,6 @@ void MapBuildingdataPacket::write(FileSystem& fs, EditorGameBase& egbase, MapObj
 				}
 			} else {
 				NEVER_HERE();
-				//  type of building is not one of (or derived from)
-				//  {ConstructionSite, Warehouse, ProductionSite}
 			}
 			mos.mark_object_as_saved(*building);
 		}
@@ -1070,7 +1309,7 @@ void MapBuildingdataPacket::write_partially_finished_building(const PartiallyFin
 	fw.string(pfb.building_->name());
 
 	// builder request
-	if (pfb.builder_request_) {
+	if (pfb.builder_request_ != nullptr) {
 		fw.unsigned_8(1);
 		pfb.builder_request_->write(fw, game, mos);
 	} else {
@@ -1096,10 +1335,11 @@ void MapBuildingdataPacket::write_partially_finished_building(const PartiallyFin
 		pfb.dropout_wares_[i]->write(fw, game, mos);
 	}
 
-	fw.unsigned_8(pfb.working_);
-	pfb.work_steptime_.save(fw);
+	fw.unsigned_8(static_cast<uint8_t>(pfb.working_));
+	pfb.workstep_completiontime_.save(fw);
 	fw.unsigned_32(pfb.work_completed_);
 	fw.unsigned_32(pfb.work_steps_);
+	pfb.last_remaining_time_.save(fw);
 }
 
 void MapBuildingdataPacket::write_constructionsite(const ConstructionSite& constructionsite,
@@ -1150,6 +1390,8 @@ void MapBuildingdataPacket::write_warehouse(const Warehouse& warehouse,
                                             MapObjectSaver& mos) {
 	fw.unsigned_16(kCurrentPacketVersionWarehouseAndExpedition);
 
+	fw.string(warehouse.get_warehouse_name());
+
 	//  supply
 	const TribeDescr& tribe = warehouse.owner().tribe();
 	const WareList& wares = warehouse.supply_->get_wares();
@@ -1174,6 +1416,8 @@ void MapBuildingdataPacket::write_warehouse(const Warehouse& warehouse,
 	for (const auto& cwt : warehouse.incorporated_workers_) {
 		nworkers += cwt.second.size();
 	}
+	// Soldiers were moved to incorporated_soldiers_ in v1.3
+	nworkers += warehouse.incorporated_soldiers_.size();
 
 	fw.unsigned_16(nworkers);
 	using TWorkerMap = std::map<uint32_t, const Worker*>;
@@ -1184,6 +1428,11 @@ void MapBuildingdataPacket::write_warehouse(const Warehouse& warehouse,
 			assert(mos.is_object_known(w));
 			workermap.insert(std::make_pair(mos.get_object_file_index(w), &w));
 		}
+	}
+	for (const OPtr<Soldier>& temp_soldier : warehouse.incorporated_soldiers_) {
+		const Soldier& s = *temp_soldier.get(game);
+		assert(mos.is_object_known(s));
+		workermap.insert(std::make_pair(mos.get_object_file_index(s), &s));
 	}
 
 	for (const auto& temp_worker : workermap) {
@@ -1196,7 +1445,7 @@ void MapBuildingdataPacket::write_warehouse(const Warehouse& warehouse,
 		const std::vector<DescriptionIndex>& worker_types_without_cost =
 		   tribe.worker_types_without_cost();
 		assert(worker_types_without_cost.size() == warehouse.next_worker_without_cost_spawn_.size());
-		for (uint8_t i = worker_types_without_cost.size(); i;) {
+		for (uint8_t i = worker_types_without_cost.size(); i != 0u;) {
 			const Time& next_spawn = warehouse.next_worker_without_cost_spawn_[--i];
 			if (next_spawn.is_valid()) {
 				fw.string(tribe.get_worker_descr(tribe.worker_types_without_cost().at(i))->name());
@@ -1223,10 +1472,72 @@ void MapBuildingdataPacket::write_warehouse(const Warehouse& warehouse,
 	if (warehouse.descr().get_isport()) {
 		fw.unsigned_32(mos.get_object_file_index_or_zero(warehouse.portdock_));
 
-		// Expedition specific stuff. See comment in loader.
-		if (warehouse.portdock_->expedition_started()) {
-			warehouse.portdock_->expedition_bootstrap()->save(fw, game, mos);
+		if (warehouse.portdock_ != nullptr) {
+			// Expedition specific stuff. See comment in loader.
+			if (warehouse.portdock_->expedition_started()) {
+				warehouse.portdock_->expedition_bootstrap()->save(fw, game, mos);
+			}
+
+			fw.unsigned_32(warehouse.portdock_->warship_soldier_request_managers_.size());
+			for (const auto& pair : warehouse.portdock_->warship_soldier_request_managers_) {
+				fw.unsigned_32(mos.get_object_file_index(*game.objects().get_object(pair.first)));
+				pair.second->write(fw, game, mos);
+			}
+		} else {
+			log_err_time(game.get_gametime(),
+			             "Saving port %s without a portdock. Expect problems on loading.",
+			             warehouse.get_warehouse_name().c_str());
 		}
+	}
+
+	warehouse.next_swap_soldiers_time_.save(fw);
+	warehouse.soldier_request_manager_.write(fw, game, mos);
+	fw.unsigned_32(warehouse.desired_soldier_count_);
+}
+
+void MapBuildingdataPacket::write_market(const Market& market,
+                                         FileWrite& fw,
+                                         Game& game,
+                                         MapObjectSaver& mos) {
+	fw.unsigned_16(kCurrentPacketVersionMarket);
+
+	fw.string(market.market_name_);
+
+	fw.unsigned_32(market.fetchfromflag_);
+	fw.unsigned_32(market.pending_dropout_wares_.size());
+	for (DescriptionIndex di : market.pending_dropout_wares_) {
+		fw.unsigned_32(di);
+	}
+
+	MapObject* carrier = market.carrier_.get(game);
+	assert((market.carrier_request_ == nullptr) ^ (carrier == nullptr));
+	fw.unsigned_32(mos.get_object_file_index_or_zero(carrier));
+	if (carrier == nullptr) {
+		market.carrier_request_->write(fw, game, mos);
+	}
+
+	fw.unsigned_32(market.trade_orders_.size());
+	for (const auto& order : market.trade_orders_) {
+		fw.unsigned_32(order.first);
+		fw.unsigned_32(mos.get_object_file_index(*order.second->other_side.get(game)));
+		fw.signed_32(order.second->initial_num_batches);
+		fw.signed_32(order.second->num_shipped_batches);
+		fw.unsigned_32(order.second->received_traded_wares_in_this_batch);
+		fw.unsigned_8(order.second->paused ? 1 : 0);
+
+		fw.unsigned_32(order.second->items.size());
+		for (const auto& ware_amount : order.second->items) {
+			fw.string(game.descriptions().get_ware_descr(ware_amount.first)->name());
+			fw.unsigned_32(ware_amount.second);
+		}
+
+		fw.unsigned_32(order.second->wares_queues_.size());
+		for (const auto& queue : order.second->wares_queues_) {
+			fw.string(game.descriptions().get_ware_descr(queue.first)->name());
+			queue.second->write(fw, game, mos);
+		}
+
+		order.second->carriers_queue_->write(fw, game, mos);
 	}
 }
 
@@ -1236,42 +1547,19 @@ void MapBuildingdataPacket::write_militarysite(const MilitarySite& militarysite,
                                                MapObjectSaver& mos) {
 	fw.unsigned_16(kCurrentPacketVersionMilitarysite);
 
-	if (militarysite.normal_soldier_request_) {
-		fw.unsigned_8(1);
-		militarysite.normal_soldier_request_->write(fw, game, mos);
-	} else {
-		fw.unsigned_8(0);
-	}
-
-	if (militarysite.upgrade_soldier_request_) {
-		fw.unsigned_8(1);
-		militarysite.upgrade_soldier_request_->write(fw, game, mos);
-	} else {
-		fw.unsigned_8(0);
-	}
-
-	fw.unsigned_8(militarysite.didconquer_);
+	fw.unsigned_8(static_cast<uint8_t>(militarysite.didconquer_));
 	fw.unsigned_8(militarysite.capacity_);
 	militarysite.nexthealtime_.save(fw);
 
-	if (militarysite.normal_soldier_request_) {
-		if (militarysite.upgrade_soldier_request_) {
-			throw GameDataError(
-			   "Internal error in a MilitarySite -- cannot continue. Use previous autosave.");
-		}
-	}
-	fw.unsigned_16(militarysite.soldier_upgrade_requirements_.get_min());
-	fw.unsigned_16(militarysite.soldier_upgrade_requirements_.get_max());
-	fw.unsigned_8(static_cast<uint8_t>(militarysite.soldier_preference_));
 	militarysite.next_swap_soldiers_time_.save(fw);
-	fw.unsigned_8(militarysite.soldier_upgrade_try_ ? 1 : 0);
-	fw.unsigned_8(militarysite.doing_upgrade_request_ ? 1 : 0);
 
 	fw.unsigned_8(militarysite.attack_target_.allow_conquer_.size());
 	for (const auto& pair : militarysite.attack_target_.allow_conquer_) {
 		fw.unsigned_8(pair.first);
 		fw.unsigned_8(pair.second ? 1 : 0);
 	}
+
+	militarysite.soldier_request_manager_.write(fw, game, mos);
 }
 
 void MapBuildingdataPacket::write_productionsite(const ProductionSite& productionsite,
@@ -1285,7 +1573,7 @@ void MapBuildingdataPacket::write_productionsite(const ProductionSite& productio
 	const auto& end = std::next(begin, nr_working_positions);
 	uint32_t nr_workers = 0;
 	for (auto i = begin; i != end; ++i) {
-		nr_workers += i->worker.get(game) ? 1 : 0;
+		nr_workers += i->worker.get(game) != nullptr ? 1 : 0;
 	}
 
 	//  worker requests
@@ -1329,7 +1617,7 @@ void MapBuildingdataPacket::write_productionsite(const ProductionSite& productio
 		fw.unsigned_32(mos.get_object_file_index_or_zero(productionsite.stack_[i].objvar.get(game)));
 		write_coords_32(&fw, productionsite.stack_[i].coord);
 	}
-	fw.unsigned_8(productionsite.program_timer_);
+	fw.unsigned_8(static_cast<uint8_t>(productionsite.program_timer_));
 	productionsite.program_time_.save(fw);
 
 	// Get number of ware queues. Not very pretty but avoids changing the save file format
@@ -1355,6 +1643,17 @@ void MapBuildingdataPacket::write_productionsite(const ProductionSite& productio
 		}
 	}
 
+	fw.unsigned_32(productionsite.ship_fleet_interfaces_.size());
+	for (ShipFleetYardInterface* interface : productionsite.ship_fleet_interfaces_) {
+		fw.unsigned_32(mos.get_object_file_index(*interface));
+	}
+
+	fw.unsigned_32(productionsite.ferry_fleet_interfaces_.size());
+	for (FerryFleetYardInterface* interface : productionsite.ferry_fleet_interfaces_) {
+		fw.unsigned_32(mos.get_object_file_index(*interface));
+	}
+
+	fw.unsigned_8(productionsite.infinite_production_ ? 1 : 0);
 	fw.unsigned_32(productionsite.actual_percent_);
 	fw.string(productionsite.statistics_string_on_changed_statistics_);
 	fw.string(productionsite.production_result());
@@ -1381,7 +1680,7 @@ void MapBuildingdataPacket::write_trainingsite(const TrainingSite& trainingsite,
 
 	//  requests
 
-	if (trainingsite.soldier_request_) {
+	if (trainingsite.soldier_request_ != nullptr) {
 		fw.unsigned_8(1);
 		trainingsite.soldier_request_->write(fw, game, mos);
 	} else {
@@ -1389,51 +1688,20 @@ void MapBuildingdataPacket::write_trainingsite(const TrainingSite& trainingsite,
 	}
 
 	fw.unsigned_8(trainingsite.capacity_);
-	fw.unsigned_8(trainingsite.build_heroes_);
+	fw.unsigned_8(static_cast<uint8_t>(trainingsite.soldier_preference_));
 
-	// upgrades
-	fw.unsigned_8(trainingsite.upgrades_.size());
-	for (const TrainingSite::Upgrade& upgrade : trainingsite.upgrades_) {
-		fw.unsigned_8(static_cast<uint8_t>(upgrade.attribute));
-		fw.unsigned_8(upgrade.prio);
-		fw.unsigned_8(upgrade.credit);
-		fw.signed_32(upgrade.lastattempt);
-		fw.signed_8(upgrade.lastsuccess);
+	const Soldier* soldier = trainingsite.selected_soldier_.get(game);
+	if (soldier != nullptr) {
+		assert(mos.is_object_known(*soldier));
+		fw.unsigned_32(mos.get_object_file_index(*soldier));
+	} else {
+		fw.unsigned_32(0);
 	}
-	if (255 < trainingsite.training_failure_count_.size()) {
-		log_warn_time(game.get_gametime(),
-		              "Save TrainingSite: Failure counter has ridiculously many entries! (%u)\n",
-		              static_cast<uint16_t>(trainingsite.training_failure_count_.size()));
-	}
-	fw.unsigned_16(static_cast<uint16_t>(trainingsite.training_failure_count_.size()));
-	for (const auto& fail_and_presence : trainingsite.training_failure_count_) {
-		fw.unsigned_8(static_cast<uint8_t>(fail_and_presence.first.first));
-		fw.unsigned_16(fail_and_presence.first.second);
-		fw.unsigned_16(fail_and_presence.second.first);
-		fw.unsigned_8(fail_and_presence.second.second);
-	}
-	fw.unsigned_8(trainingsite.highest_trainee_level_seen_);
-	fw.unsigned_8(trainingsite.latest_trainee_kickout_level_);
-	fw.unsigned_8(trainingsite.trainee_general_lower_bound_);
-	uint8_t somebits = 0;
-	if (trainingsite.latest_trainee_was_kickout_) {
-		somebits++;
-	}
-	if (trainingsite.requesting_weak_trainees_) {
-		somebits += 2;
-	}
-	if (trainingsite.repeated_layoff_inc_) {
-		somebits += 4;
-	}
-	if (trainingsite.recent_capacity_increase_) {
-		somebits += 8;
-	}
-	fw.unsigned_8(somebits);
-	fw.unsigned_8(trainingsite.repeated_layoff_ctr_);
-	trainingsite.request_open_since_.save(fw);
 
-	fw.unsigned_8(static_cast<uint8_t>(trainingsite.checked_soldier_training_.attribute));
-	fw.unsigned_8(trainingsite.checked_soldier_training_.level);
+	fw.unsigned_8(static_cast<uint8_t>(trainingsite.current_training_attribute()));
+	fw.unsigned_16(trainingsite.current_training_level());
+
+	fw.unsigned_32(trainingsite.failures_count_);
 
 	// DONE
 }

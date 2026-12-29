@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,24 +12,45 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "scripting/lua_ui.h"
 
+#include <memory>
+
 #include <SDL_mouse.h>
 
-#include "base/log.h"
 #include "base/macros.h"
-#include "logic/game_controller.h"
+#include "graphic/font_handler.h"
 #include "logic/player.h"
 #include "scripting/globals.h"
-#include "scripting/lua_map.h"
 #include "scripting/luna.h"
+#include "scripting/ui/lua_box.h"
+#include "scripting/ui/lua_button.h"
+#include "scripting/ui/lua_checkbox.h"
+#include "scripting/ui/lua_dropdown.h"
+#include "scripting/ui/lua_listselect.h"
+#include "scripting/ui/lua_main_menu.h"
+#include "scripting/ui/lua_map_view.h"
+#include "scripting/ui/lua_multiline_textarea.h"
+#include "scripting/ui/lua_pagination.h"
+#include "scripting/ui/lua_panel.h"
+#include "scripting/ui/lua_progress_bar.h"
+#include "scripting/ui/lua_radio_button.h"
+#include "scripting/ui/lua_slider.h"
+#include "scripting/ui/lua_spin_box.h"
+#include "scripting/ui/lua_tab.h"
+#include "scripting/ui/lua_tab_panel.h"
+#include "scripting/ui/lua_table.h"
+#include "scripting/ui/lua_text_input_panel.h"
+#include "scripting/ui/lua_textarea.h"
+#include "scripting/ui/lua_timer.h"
+#include "scripting/ui/lua_window.h"
+#include "ui/basic/messagebox.h"
+#include "ui/wui/interactive_player.h"
 #include "wlapplication_options.h"
-#include "wui/interactive_player.h"
 
 namespace LuaUi {
 
@@ -55,972 +76,73 @@ namespace LuaUi {
 
 */
 
-/*
- * ========================================================================
- *                         MODULE CLASSES
- * ========================================================================
- */
-
-/* RST
-Module Classes
-^^^^^^^^^^^^^^^^
-
-*/
-
-/* RST
-Panel
------
-
-.. class:: Panel
-
-   The Panel is the most basic ui class. Each ui element is a panel.
-*/
-const char LuaPanel::className[] = "Panel";
-const PropertyType<LuaPanel> LuaPanel::Properties[] = {
-   PROP_RO(LuaPanel, buttons), PROP_RO(LuaPanel, dropdowns),  PROP_RO(LuaPanel, tabs),
-   PROP_RO(LuaPanel, windows), PROP_RW(LuaPanel, position_x), PROP_RW(LuaPanel, position_y),
-   PROP_RW(LuaPanel, width),   PROP_RW(LuaPanel, height),     {nullptr, nullptr, nullptr},
-};
-const MethodType<LuaPanel> LuaPanel::Methods[] = {
-   METHOD(LuaPanel, get_descendant_position),
-#if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
-   METHOD(LuaPanel, indicate),
-#endif
-   {nullptr, nullptr},
-};
-
-// Look for all descendant panels of class P and add the corresponding Lua version to the currently
-// active Lua table. Class P needs to be a NamedPanel.
-template <class P, class LuaP>
-static void put_all_visible_panels_into_table(lua_State* L, UI::Panel* g) {
-	if (g == nullptr) {
-		return;
-	}
-
-	for (UI::Panel* child = g->get_first_child(); child; child = child->get_next_sibling()) {
-		put_all_visible_panels_into_table<P, LuaP>(L, child);
-
-		if (upcast(P, specific_panel, child)) {
-			if (specific_panel->is_visible()) {
-				lua_pushstring(L, specific_panel->get_name());
-				to_lua<LuaP>(L, new LuaP(specific_panel));
-				lua_rawset(L, -3);
-			}
-		}
-	}
-}
-
-/*
- * Properties
- */
-
-/* RST
-   .. attribute:: name
-
-      (RO) The name of this panel
-*/
-
-/* RST
-   .. attribute:: buttons
-
-      (RO) An :class:`array` of all visible buttons inside this Panel.
-*/
-int LuaPanel::get_buttons(lua_State* L) {
-	assert(panel_);
-
-	lua_newtable(L);
-	put_all_visible_panels_into_table<UI::Button, LuaButton>(L, panel_);
-
-	return 1;
-}
-
-/* RST
-   .. attribute:: dropdowns
-
-      (RO) An :class:`array` of all visible dropdowns inside this Panel.
-*/
-int LuaPanel::get_dropdowns(lua_State* L) {
-	assert(panel_);
-
-	lua_newtable(L);
-	put_all_visible_panels_into_table<UI::BaseDropdown, LuaDropdown>(L, panel_);
-
-	return 1;
-}
-
-/* RST
-   .. attribute:: tabs
-
-      (RO) An :class:`array` of all visible tabs inside this Panel.
-*/
-static void put_all_tabs_into_table(lua_State* L, UI::Panel* g) {
-	if (!g) {
-		return;
-	}
-
-	for (UI::Panel* f = g->get_first_child(); f; f = f->get_next_sibling()) {
-		put_all_tabs_into_table(L, f);
-
-		if (upcast(UI::TabPanel, t, f)) {
-			for (UI::Tab* tab : t->tabs()) {
-				lua_pushstring(L, tab->get_name());
-				to_lua<LuaTab>(L, new LuaTab(tab));
-				lua_rawset(L, -3);
-			}
-		}
-	}
-}
-int LuaPanel::get_tabs(lua_State* L) {
-	assert(panel_);
-
-	lua_newtable(L);
-	put_all_tabs_into_table(L, panel_);
-
-	return 1;
-}
-
-/* RST
-   .. attribute:: windows
-
-      (RO) A :class:`array` of all currently open windows that are
-         children of this Panel.
-*/
-int LuaPanel::get_windows(lua_State* L) {
-	assert(panel_);
-
-	lua_newtable(L);
-	put_all_visible_panels_into_table<UI::Window, LuaWindow>(L, panel_);
-
-	return 1;
-}
-
-/* RST
-   .. attribute:: width, height
-
-      (RW) The dimensions of this panel in pixels
-*/
-int LuaPanel::get_width(lua_State* L) {
-	assert(panel_);
-	lua_pushint32(L, panel_->get_w());
-	return 1;
-}
-int LuaPanel::set_width(lua_State* L) {
-	assert(panel_);
-	panel_->set_size(luaL_checkint32(L, -1), panel_->get_h());
-	return 1;
-}
-int LuaPanel::get_height(lua_State* L) {
-	assert(panel_);
-	lua_pushint32(L, panel_->get_h());
-	return 1;
-}
-int LuaPanel::set_height(lua_State* L) {
-	assert(panel_);
-	panel_->set_size(panel_->get_w(), luaL_checkint32(L, -1));
-	return 1;
-}
-
-/* RST
-   .. attribute:: position_x, position_y
-
-      (RO) The top left pixel of the our inner canvas relative to the
-      parent's element inner canvas.
-*/
-int LuaPanel::get_position_x(lua_State* L) {
-	assert(panel_);
-	Vector2i p = panel_->to_parent(Vector2i::zero());
-
-	lua_pushint32(L, p.x);
-	return 1;
-}
-int LuaPanel::set_position_x(lua_State* L) {
-	assert(panel_);
-	Vector2i p(luaL_checkint32(L, -1) - panel_->get_lborder(), panel_->get_y());
-	panel_->set_pos(p);
-	return 1;
-}
-int LuaPanel::get_position_y(lua_State* L) {
-	assert(panel_);
-	Vector2i p = panel_->to_parent(Vector2i::zero());
-
-	lua_pushint32(L, p.y);
-	return 1;
-}
-int LuaPanel::set_position_y(lua_State* L) {
-	assert(panel_);
-	Vector2i p(panel_->get_x(), luaL_checkint32(L, -1) - panel_->get_tborder());
-	panel_->set_pos(p);
-	return 1;
-}
-
-/*
- * Lua Functions
- */
-/* RST
-   .. method:: get_descendant_position(child)
-
-      Get the child position relative to the inner canvas of this Panel in
-      pixels. Throws an error if child is not really a child.
-
-      :arg child: children to get position for
-      :type child: :class:`Panel`
-
-      :returns: x, y
-      :rtype: both are :class:`integers`
-*/
-int LuaPanel::get_descendant_position(lua_State* L) {
-	assert(panel_);
-
-	UI::Panel* cur = (*get_base_user_class<LuaPanel>(L, 2))->panel_;
-
-	Vector2i cp = Vector2i::zero();
-	while (cur && cur != panel_) {
-		cp += cur->to_parent(Vector2i::zero());
-		cur = cur->get_parent();
-	}
-
-	if (!cur) {
-		report_error(L, "Widget is not a descendant!");
-	}
-
-	lua_pushint32(L, cp.x);
-	lua_pushint32(L, cp.y);
-	return 2;
-}
-
-#if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
-/* R#S#T
-   .. method:: indicate(on)
-
-      Show/Hide an arrow that points to this panel. You can only point to 1 panel at the same time.
-
-      :arg on: Whether to show or hide the arrow
-      :type on: :class:`boolean`
-*/
-// UNTESTED
-int LuaPanel::indicate(lua_State* L) {
-	assert(panel_);
-	if (lua_gettop(L) != 2) {
-		report_error(L, "Expected 1 boolean");
-	}
-
-	InteractivePlayer* ipl = get_game(L).get_ipl();
-	if (ipl == nullptr) {
-		report_error(L, "This can only be called when there's an interactive player");
-	}
-
-	const bool on = luaL_checkboolean(L, -1);
-	if (on) {
-		int x = panel_->get_x() + panel_->get_w();
-		int y = panel_->get_y();
-		UI::Panel* parent = panel_->get_parent();
-		while (parent != nullptr) {
-			x += parent->get_x() + parent->get_lborder();
-			y += parent->get_y() + parent->get_tborder();
-			parent = parent->get_parent();
-		}
-		ipl->set_training_wheel_indicator_pos(Vector2i(x, y));
-	} else {
-		ipl->set_training_wheel_indicator_pos(Vector2i::invalid());
-	}
-	return 2;
-}
-#endif
-
-/*
- * C Functions
- */
-
-/* RST
-Button
-------
-
-.. class:: Button
-
-   Child of: :class:`Panel`
-
-   This represents a simple push button.
-*/
-const char LuaButton::className[] = "Button";
-const MethodType<LuaButton> LuaButton::Methods[] = {
-   METHOD(LuaButton, press),
-   METHOD(LuaButton, click),
-   {nullptr, nullptr},
-};
-const PropertyType<LuaButton> LuaButton::Properties[] = {
-   PROP_RO(LuaButton, name),
-   {nullptr, nullptr, nullptr},
-};
-
-/*
- * Properties
- */
-
-// Documented in parent Class
-int LuaButton::get_name(lua_State* L) {
-	lua_pushstring(L, get()->get_name());
-	return 1;
-}
-
-/*
- * Lua Functions
- */
-/* RST
-   .. method:: press
-
-      Press and hold this button. This is mainly to visualize a pressing
-      event in tutorials
-*/
-int LuaButton::press(lua_State* /* L */) {
-	log_info("Pressing button '%s'\n", get()->get_name().c_str());
-	get()->handle_mousein(true);
-	get()->handle_mousepress(SDL_BUTTON_LEFT, 1, 1);
-	return 0;
-}
-/* RST
-   .. method:: click
-
-      Click this button just as if the user would have moused over and clicked
-      it.
-*/
-int LuaButton::click(lua_State* /* L */) {
-	log_info("Clicking button '%s'\n", get()->get_name().c_str());
-	get()->handle_mousein(true);
-	get()->handle_mousepress(SDL_BUTTON_LEFT, 1, 1);
-	get()->handle_mouserelease(SDL_BUTTON_LEFT, 1, 1);
-	return 0;
-}
-
-/*
- * C Functions
- */
-
-/* RST
-Dropdown
---------
-
-.. class:: Dropdown
-
-   Child of: :class:`Panel`
-
-   This represents a dropdown menu.
-*/
-const char LuaDropdown::className[] = "Dropdown";
-const MethodType<LuaDropdown> LuaDropdown::Methods[] = {
-   METHOD(LuaDropdown, open),
-   METHOD(LuaDropdown, highlight_item),
-#if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
-   METHOD(LuaDropdown, indicate_item),
-#endif
-   METHOD(LuaDropdown, select),
-   {nullptr, nullptr},
-};
-const PropertyType<LuaDropdown> LuaDropdown::Properties[] = {
-   PROP_RO(LuaDropdown, name),
-   PROP_RO(LuaDropdown, expanded),
-   PROP_RO(LuaDropdown, no_of_items),
-   {nullptr, nullptr, nullptr},
-};
-
-/*
- * Properties
- */
-
-// Documented in parent Class
-int LuaDropdown::get_name(lua_State* L) {
-	lua_pushstring(L, get()->get_name());
-	return 1;
-}
-
-/* RST
-   .. attribute:: expanded
-
-      (RO) True if the dropdown's list is currently expanded.
-*/
-int LuaDropdown::get_expanded(lua_State* L) {
-	lua_pushboolean(L, get()->is_expanded());
-	return 1;
-}
-
-/* RST
-   .. attribute:: no_of_items
-
-      (RO) The number of items his dropdown has.
-*/
-int LuaDropdown::get_no_of_items(lua_State* L) {
-	lua_pushinteger(L, get()->size());
-	return 1;
-}
-
-/*
- * Lua Functions
- */
-/* RST
-   .. method:: open
-
-      Open this dropdown menu.
-*/
-int LuaDropdown::open(lua_State* /* L */) {
-	log_info("Opening dropdown '%s'\n", get()->get_name().c_str());
-	get()->set_list_visibility(true);
-	return 0;
-}
-
-/* RST
-   .. method:: highlight_item(index)
-
-      :arg index: the index of the item to highlight, starting from ``1``
-      :type index: :class:`integer`
-
-      Highlights an item in this dropdown without triggering a selection.
-*/
-int LuaDropdown::highlight_item(lua_State* L) {
-	unsigned int desired_item = luaL_checkuint32(L, -1);
-	if (desired_item < 1 || desired_item > get()->size()) {
-		report_error(L,
-		             "Attempted to highlight item %d on dropdown '%s'. Available range for this "
-		             "dropdown is 1-%d.",
-		             desired_item, get()->get_name().c_str(), get()->size());
-	}
-	log_info("Highlighting item %d in dropdown '%s'\n", desired_item, get()->get_name().c_str());
-	// Open the dropdown
-	get()->set_list_visibility(true);
-
-	SDL_Keysym code;
-	// Ensure that we're at the top
-	code.sym = SDLK_UP;
-	code.scancode = SDL_SCANCODE_UP;
-	code.mod = KMOD_NONE;
-	code.unused = 0;
-	for (size_t i = 1; i < get()->size(); ++i) {
-		get()->handle_key(true, code);
-	}
-	// Press arrow down until the desired item is highlighted
-	code.sym = SDLK_DOWN;
-	code.scancode = SDL_SCANCODE_DOWN;
-	for (size_t i = 1; i < desired_item; ++i) {
-		get()->handle_key(true, code);
-	}
-	return 0;
-}
-
-#if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
-/* R#S#T
-   .. method:: indicate_item(index)
-
-      :arg index: the index of the item to indicate, starting from ``1``
-      :type index: :class:`integer`
-
-      Show an arrow that points to an item in this dropdown. You can only point to 1 panel at the
-      same time.
-*/
-int LuaDropdown::indicate_item(lua_State* L) {
-	assert(panel_);
-	if (lua_gettop(L) != 2) {
-		report_error(L, "Expected 1 int");
-	}
-
-	InteractivePlayer* ipl = get_game(L).get_ipl();
-	if (ipl == nullptr) {
-		report_error(L, "This can only be called when there's an interactive player");
-	}
-
-	size_t desired_item = luaL_checkuint32(L, -1);
-	if (desired_item < 1 || desired_item > get()->size()) {
-		report_error(L,
-		             "Attempted to indicate item %" PRIuS
-		             " on dropdown '%s'. Available range for this "
-		             "dropdown is 1-%d.",
-		             desired_item, get()->get_name().c_str(), get()->size());
-	}
-	log_info(
-	   "Indicating item %" PRIuS " in dropdown '%s'\n", desired_item, get()->get_name().c_str());
-
-	int x = panel_->get_x() + panel_->get_w();
-	int y = panel_->get_y();
-	UI::Panel* parent = panel_->get_parent();
-	while (parent != nullptr) {
-		x += parent->get_x() + parent->get_lborder();
-		y += parent->get_y() + parent->get_tborder();
-		parent = parent->get_parent();
-	}
-
-	// Open the dropdown
-	get()->set_list_visibility(true);
-
-	for (; desired_item <= get()->size(); ++desired_item) {
-		y -= get()->lineheight();
-	}
-
-	ipl->set_training_wheel_indicator_pos(Vector2i(x, y));
-
-	return 0;
-}
-#endif
-
-/* RST
-   .. method:: select()
-
-      Selects the currently highlighted item in this dropdown.
-*/
-int LuaDropdown::select(lua_State* /* L */) {
-	log_info("Selecting current item in dropdown '%s'\n", get()->get_name().c_str());
-	SDL_Keysym code;
-	code.sym = SDLK_RETURN;
-	code.scancode = SDL_SCANCODE_RETURN;
-	code.mod = KMOD_NONE;
-	code.unused = 0;
-	get()->handle_key(true, code);
-	return 0;
-}
-
-/*
- * C Functions
- */
-
-/* RST
-Tab
-------
-
-.. class:: Tab
-
-   Child of: :class:`Panel`
-
-   A tab button.
-*/
-const char LuaTab::className[] = "Tab";
-const MethodType<LuaTab> LuaTab::Methods[] = {
-   METHOD(LuaTab, click),
-   {nullptr, nullptr},
-};
-const PropertyType<LuaTab> LuaTab::Properties[] = {
-   PROP_RO(LuaTab, name),
-   PROP_RO(LuaTab, active),
-   {nullptr, nullptr, nullptr},
-};
-
-/*
- * Properties
- */
-
-// Documented in parent Class
-int LuaTab::get_name(lua_State* L) {
-	lua_pushstring(L, get()->get_name());
-	return 1;
-}
-
-/* RST
-   .. attribute:: active
-
-      (RO) Is this the currently active tab in this window?
-*/
-int LuaTab::get_active(lua_State* L) {
-	lua_pushboolean(L, get()->active());
-	return 1;
-}
-
-/*
- * Lua Functions
- */
-/* RST
-   .. method:: click
-
-      Click this tab making it the active one.
-*/
-int LuaTab::click(lua_State* /* L */) {
-	log_info("Clicking tab '%s'\n", get()->get_name().c_str());
-	get()->activate();
-	return 0;
-}
-
-/*
- * C Functions
- */
-
-/* RST
-Window
-------
-
-.. class:: Window
-
-   Child of: :class:`Panel`
-
-   This represents a Window.
-*/
-const char LuaWindow::className[] = "Window";
-const MethodType<LuaWindow> LuaWindow::Methods[] = {
-   METHOD(LuaWindow, close),
-   {nullptr, nullptr},
-};
-const PropertyType<LuaWindow> LuaWindow::Properties[] = {
-   PROP_RO(LuaWindow, name),
-   {nullptr, nullptr, nullptr},
-};
-
-/*
- * Properties
- */
-
-// Documented in parent Class
-int LuaWindow::get_name(lua_State* L) {
-	lua_pushstring(L, get()->get_name());
-	return 1;
-}
-
-/*
- * Lua Functions
- */
-
-/* RST
-   .. method:: close
-
-      Closes this window. This invalidates this Object, do
-      not use it any longer.
-*/
-int LuaWindow::close(lua_State* /* L */) {
-	log_info("Closing window '%s'\n", get()->get_name().c_str());
-	panel_->die();
-	panel_ = nullptr;
-	return 0;
-}
-
-/*
- * C Functions
- */
-
-/* RST
-MapView
--------
-
-.. class:: MapView
-
-   Child of :class:`Panel`
-
-   The map view is the main widget and the root of all panels. It is the big
-   view of the map that is visible at all times while playing.
-*/
-const char LuaMapView::className[] = "MapView";
-const MethodType<LuaMapView> LuaMapView::Methods[] = {
-   METHOD(LuaMapView, click),
-   METHOD(LuaMapView, start_road_building),
-   METHOD(LuaMapView, abort_road_building),
-   METHOD(LuaMapView, close),
-   METHOD(LuaMapView, scroll_to_field),
-   METHOD(LuaMapView, scroll_to_map_pixel),
-   METHOD(LuaMapView, is_visible),
-   METHOD(LuaMapView, mouse_to_field),
-   METHOD(LuaMapView, mouse_to_pixel),
-   {nullptr, nullptr},
-};
-const PropertyType<LuaMapView> LuaMapView::Properties[] = {
-   PROP_RO(LuaMapView, average_fps),
-   PROP_RO(LuaMapView, center_map_pixel),
-   PROP_RW(LuaMapView, buildhelp),
-   PROP_RW(LuaMapView, census),
-   PROP_RW(LuaMapView, statistics),
-   PROP_RO(LuaMapView, is_building_road),
-   PROP_RO(LuaMapView, auto_roadbuilding_mode),
-   PROP_RO(LuaMapView, is_animating),
-   {nullptr, nullptr, nullptr},
-};
-
-LuaMapView::LuaMapView(lua_State* L) : LuaPanel(get_egbase(L).get_ibase()) {
-}
-
-void LuaMapView::__unpersist(lua_State* L) {
-	const Widelands::Game& game = get_game(L);
-	panel_ = game.get_ibase();
-}
-
-/*
- * Properties
- */
-/* RST
-   .. attribute:: average_fps
-
-      (RO) The average frames per second that the user interface is being drawn at.
-*/
-int LuaMapView::get_average_fps(lua_State* L) {
-	lua_pushdouble(L, get()->average_fps());
-	return 1;
-}
-/* RST
-   .. attribute:: center_map_pixel
-
-      (RO) The map position (in pixels) that the center pixel of this map view
-      currently sees. This is a table containing 'x', 'y'.
-*/
-int LuaMapView::get_center_map_pixel(lua_State* L) {
-	const Vector2f center = get()->map_view()->view_area().rect().center();
-	lua_newtable(L);
-
-	lua_pushstring(L, "x");
-	lua_pushdouble(L, center.x);
-	lua_rawset(L, -3);
-
-	lua_pushstring(L, "y");
-	lua_pushdouble(L, center.y);
-	lua_rawset(L, -3);
-	return 1;
-}
-
-/* RST
-   .. attribute:: buildhelp
-
-      (RW) True if the buildhelp is show, false otherwise.
-*/
-int LuaMapView::get_buildhelp(lua_State* L) {
-	lua_pushboolean(L, get()->buildhelp());
-	return 1;
-}
-int LuaMapView::set_buildhelp(lua_State* L) {
-	get()->show_buildhelp(luaL_checkboolean(L, -1));
-	return 0;
-}
-
-/* RST
-   .. attribute:: census
-
-      (RW) True if the census strings are shown on buildings, false otherwise
-*/
-int LuaMapView::get_census(lua_State* L) {
-	lua_pushboolean(L, get()->get_display_flag(InteractiveBase::dfShowCensus));
-	return 1;
-}
-int LuaMapView::set_census(lua_State* L) {
-	get()->set_display_flag(InteractiveBase::dfShowCensus, luaL_checkboolean(L, -1));
-	return 0;
-}
-
-/* RST
-   .. attribute:: statistics
-
-      (RW) True if the statistics strings are shown on buildings, false
-      otherwise
-*/
-int LuaMapView::get_statistics(lua_State* L) {
-	lua_pushboolean(L, get()->get_display_flag(InteractiveBase::dfShowStatistics));
-	return 1;
-}
-int LuaMapView::set_statistics(lua_State* L) {
-	get()->set_display_flag(InteractiveBase::dfShowStatistics, luaL_checkboolean(L, -1));
-	return 0;
-}
-
-/* RST
-   .. attribute:: is_building_road
-
-      (RO) Is the player currently in road/waterway building mode?
-*/
-int LuaMapView::get_is_building_road(lua_State* L) {
-	lua_pushboolean(L, get()->in_road_building_mode());
-	return 1;
-}
-
-/* RST
-   .. attribute:: auto_roadbuild_mode
-
-      (RO) Is the player using automatic road building mode?
-*/
-int LuaMapView::get_auto_roadbuilding_mode(lua_State* L) {
-	InteractivePlayer* ipl = get_game(L).get_ipl();
-	if (ipl == nullptr) {
-		lua_pushboolean(L, false);
-	} else {
-		lua_pushboolean(L, ipl->auto_roadbuild_mode());
-	}
-	return 1;
-}
-
-/* RST
-   .. attribute:: is_animating
-
-      (RO) True if this MapView is currently panning or zooming.
-*/
-int LuaMapView::get_is_animating(lua_State* L) {
-	lua_pushboolean(L, get()->map_view()->is_animating());
-	return 1;
-}
-
-/*
- * Lua Functions
- */
-
-/* RST
-   .. method:: click(field)
-
-      Jumps the mouse onto a field and clicks it just like the user would
-      have.
-
-      :arg field: the field to click on
-      :type field: :class:`wl.map.Field`
-*/
-int LuaMapView::click(lua_State* L) {
-	auto* const field = *get_user_class<LuaMaps::LuaField>(L, 2);
-	get()->map_view()->mouse_to_field(field->coords(), MapView::Transition::Jump);
-
-	// We fake the triangle here, since we only support clicking on Nodes from
-	// Lua.
-	Widelands::NodeAndTriangle<> node_and_triangle{
-	   field->coords(), Widelands::TCoords<>(field->coords(), Widelands::TriangleIndex::D)};
-	get()->map_view()->field_clicked(node_and_triangle);
-	return 0;
-}
-
-/* RST
-   .. method:: start_road_building(flag[, waterway = false])
-
-      Enters the road building mode as if the player has clicked
-      the flag and chosen build road. It will also warp the mouse
-      to the given starting node. Throws an error if we are already in road
-      building mode.
-
-      :arg flag: :class:`wl.map.Flag` object to start building from.
-      :arg waterway: if `true`, start building a waterway rather than a road
-*/
-// UNTESTED
-int LuaMapView::start_road_building(lua_State* L) {
-	InteractiveBase* me = get();
-	if (me->in_road_building_mode()) {
-		report_error(L, "Already building road!");
-	}
-
-	Widelands::Coords starting_field =
-	   (*get_user_class<LuaMaps::LuaFlag>(L, 2))->get(L, get_egbase(L))->get_position();
-
-	me->map_view()->mouse_to_field(starting_field, MapView::Transition::Jump);
-	me->start_build_road(starting_field, me->get_player()->player_number(),
-	                     lua_gettop(L) > 2 && luaL_checkboolean(L, 3) ? RoadBuildingType::kWaterway :
-                                                                       RoadBuildingType::kRoad);
-
-	return 0;
-}
-
-/* RST
-   .. method:: abort_road_building
-
-      If the player is currently in road building mode, this will cancel it.
-      If he wasn't, this will do nothing.
-*/
-// UNTESTED
-int LuaMapView::abort_road_building(lua_State* /* L */) {
-	InteractiveBase* me = get();
-	if (me->in_road_building_mode()) {
-		me->abort_build_road();
-	}
-	return 0;
-}
-
-/* RST
-   .. method:: close
-
-      Closes the MapView. Note that this is the equivalent as clicking on
-      the exit button in the game; that is the game will be exited.
-
-      This is especially useful for automated testing of features and is for
-      example used in the widelands Lua test suite.
-*/
-int LuaMapView::close(lua_State* /* l */) {
-	get()->end_modal<UI::Panel::Returncodes>(UI::Panel::Returncodes::kBack);
-	return 0;
-}
-
-/* RST
-   .. method:: scroll_to_map_pixel(x, y)
-
-      Starts an animation to center the view on top of the pixel (x, y) in map
-      pixel space. Use `is_animating` to check if the animation is still going
-      on.
-
-      :arg x: x coordinate of the pixel
-      :type x: number
-      :arg y: y coordinate of the pixel
-      :type y: number
-*/
-int LuaMapView::scroll_to_map_pixel(lua_State* L) {
-	Widelands::Game& game = get_game(L);
-	// don't move view in replays
-	if (game.game_controller()->get_game_type() == GameController::GameType::kReplay) {
+int upcasted_panel_to_lua(lua_State* L, UI::Panel* panel) {
+	if (panel == nullptr) {
 		return 0;
 	}
 
-	const Vector2f center(luaL_checkdouble(L, 2), luaL_checkdouble(L, 3));
-	get()->map_view()->scroll_to_map_pixel(center, MapView::Transition::Smooth);
-	return 0;
-}
+	// TODO(Nordfriese): This trial-and-error approach is inefficient and extremely ugly,
+	// use a virtual function call similar to Widelands::MapObjectDescr::type.
+#define TRY_TO_LUA(PanelType, LuaType)                                                             \
+	if (upcast(UI::PanelType, temp_##PanelType, panel); temp_##PanelType != nullptr) {              \
+		to_lua<LuaType>(L, new LuaType(temp_##PanelType));                                           \
+	}
 
-/* RST
-   .. method:: scroll_to_field(field)
+	// clang-format off
+	TRY_TO_LUA(Window, LuaWindow)
+	else TRY_TO_LUA(Pagination, LuaPagination)
+	else TRY_TO_LUA(Button, LuaButton)
+	else TRY_TO_LUA(Checkbox, LuaCheckbox)
+	else TRY_TO_LUA(Radiobutton, LuaRadioButton)
+	else TRY_TO_LUA(ProgressBar, LuaProgressBar)
+	else TRY_TO_LUA(SpinBox, LuaSpinBox)
+	else TRY_TO_LUA(Slider, LuaSlider)
+	else if (upcast(UI::DiscreteSlider, temp_DiscreteSlider, panel); temp_DiscreteSlider != nullptr) {
+		// Discrete sliders are wrapped, so we pass the actual slider through.
+		to_lua<LuaSlider>(L, new LuaSlider(&temp_DiscreteSlider->get_slider()));
+	}
+	else TRY_TO_LUA(MultilineTextarea, LuaMultilineTextarea)
+	else TRY_TO_LUA(Textarea, LuaTextarea)
+	else TRY_TO_LUA(AbstractTextInputPanel, LuaTextInputPanel)
+	else TRY_TO_LUA(TabPanel, LuaTabPanel)
+	else TRY_TO_LUA(Tab, LuaTab)
+	else TRY_TO_LUA(BaseDropdown, LuaDropdown)
+	else TRY_TO_LUA(BaseListselect, LuaListselect)
+	else TRY_TO_LUA(BaseTable, LuaTable)
+	else TRY_TO_LUA(Box, LuaBox)
+	else if (!is_main_menu(L) && panel == get_egbase(L).get_ibase()) {
+		to_lua<LuaMapView>(L, new LuaMapView(L));
+	} else if (upcast(MapView, temp_MapView, panel); temp_MapView != nullptr) {
+		to_lua<LuaMapView>(L, new LuaMapView(temp_MapView));
+	} else if (upcast(FsMenu::MainMenu, temp_MainMenu, panel); temp_MainMenu != nullptr) {
+		to_lua<LuaMainMenu>(L, new LuaMainMenu(temp_MainMenu));
+	} else {
+		to_lua<LuaPanel>(L, new LuaPanel(panel));
+	}
+	// clang-format on
+#undef TRY_TO_LUA
 
-      Starts an animation to center the view on top of the 'field'. Use
-      `is_animating` to check if the animation is still going on.
-
-      :arg field: the field to center on
-      :type field: :class:`wl.map.Field`
-*/
-int LuaMapView::scroll_to_field(lua_State* L) {
-	get()->map_view()->scroll_to_field(
-	   (*get_user_class<LuaMaps::LuaField>(L, 2))->coords(), MapView::Transition::Smooth);
-	return 0;
-}
-
-/* RST
-   .. method:: is_visible(field)
-
-      Returns `true` if `field` is currently visible in the map view.
-
-      :arg field: the field
-      :type field: :class:`wl.map.Field`
-*/
-int LuaMapView::is_visible(lua_State* L) {
-	lua_pushboolean(L, get()->map_view()->view_area().contains(
-	                      (*get_user_class<LuaMaps::LuaField>(L, 2))->coords()));
 	return 1;
 }
 
-/* RST
-   .. method:: mouse_to_pixel(x, y)
-
-      Starts an animation to move the mouse onto the pixel (x, y) of this panel.
-      Use `is_animating` to check if the animation is still going on.
-
-      :arg x: x coordinate of the pixel
-      :type x: number
-      :arg y: y coordinate of the pixel
-      :type y: number
-*/
-int LuaMapView::mouse_to_pixel(lua_State* L) {
-	int x = luaL_checkint32(L, 2);
-	int y = luaL_checkint32(L, 3);
-	get()->map_view()->mouse_to_pixel(Vector2i(x, y), MapView::Transition::Smooth);
-	return 0;
+std::string shortcut_string_if_set(const std::string& name, bool rt_escape) {
+	if (name.empty()) {
+		return std::string();
+	}
+	return shortcut_string_for(shortcut_from_string(name), rt_escape);
 }
-
-/* RST
-   .. method:: mouse_to_field(field)
-
-      Starts an animation to move the mouse onto the 'field'. If 'field' is not
-      visible on the screen currently, does nothing. Use `is_animating` to
-      check if the animation is still going on.
-
-      :arg field: the field
-      :type field: :class:`wl.map.Field`
-*/
-int LuaMapView::mouse_to_field(lua_State* L) {
-	get()->map_view()->mouse_to_field(
-	   (*get_user_class<LuaMaps::LuaField>(L, 2))->coords(), MapView::Transition::Smooth);
-	return 0;
-}
-
-/*
- * C Functions
- */
 
 /*
  * ========================================================================
  *                            MODULE FUNCTIONS
  * ========================================================================
  */
+
+/* RST
+Module Functions
+^^^^^^^^^^^^^^^^
+
+*/
 
 /* RST
 .. function:: set_user_input_allowed(b)
@@ -1045,7 +167,7 @@ static int L_set_user_input_allowed(lua_State* L) {
    :rtype: :class:`boolean`
 */
 static int L_get_user_input_allowed(lua_State* L) {
-	lua_pushboolean(L, UI::Panel::allow_user_input());
+	lua_pushboolean(L, static_cast<int>(UI::Panel::allow_user_input()));
 	return 1;
 }
 
@@ -1060,19 +182,223 @@ static int L_get_user_input_allowed(lua_State* L) {
 static int L_get_shortcut(lua_State* L) {
 	const std::string name = luaL_checkstring(L, -1);
 	try {
-		lua_pushstring(L, shortcut_string_for(shortcut_from_string(name), false).c_str());
+		lua_pushstring(L, shortcut_string_for(shortcut_from_string(name), true).c_str());
 	} catch (const WException& e) {
 		report_error(L, "Unable to query shortcut for '%s': %s", name.c_str(), e.what());
 	}
 	return 1;
 }
 
-const static struct luaL_Reg wlui[] = {{"set_user_input_allowed", &L_set_user_input_allowed},
-                                       {"get_user_input_allowed", &L_get_user_input_allowed},
-                                       {"get_shortcut", &L_get_shortcut},
-                                       {nullptr, nullptr}};
+/* RST
+.. method:: shortcut_exists(internal_name)
 
-void luaopen_wlui(lua_State* L) {
+   .. versionadded:: 1.3
+
+   Check whether the given name belongs to a known keyboard shortcut.
+
+   :arg internal_name: The internal name of the keyboard shortcut.
+   :type internal_name: :class:`string`
+   :returns: Whether the named shortcut exists.
+   :rtype: :class:`boolean`
+*/
+static int L_shortcut_exists(lua_State* L) {
+	lua_pushboolean(L, static_cast<int>(shortcut_exists(luaL_checkstring(L, -1))));
+	return 1;
+}
+
+/* RST
+.. method:: get_all_keyboard_shortcut_names()
+
+   .. versionadded:: 1.3
+
+   List the internal names of all known keyboard shortcuts.
+
+   :returns: The names.
+   :rtype: :class:`array` of :class:`string`
+*/
+static int L_get_all_keyboard_shortcut_names(lua_State* L) {
+	lua_newtable(L);
+	int i = 1;
+	for (const std::string& name : get_all_keyboard_shortcut_names()) {
+		lua_pushint32(L, i++);
+		lua_pushstring(L, name.c_str());
+		lua_rawset(L, -3);
+	}
+	return 1;
+}
+
+/* RST
+.. method:: get_ingame_shortcut_help()
+
+   .. versionadded:: 1.2
+
+   Returns the list of current in-game keyboard shortcuts formatted as richtext.
+
+   :returns: The richtext formatted list of shortcuts
+   :rtype: :class:`string`
+*/
+static int L_get_ingame_shortcut_help(lua_State* L) {
+	lua_pushstring(L, get_ingame_shortcut_help().c_str());
+	return 1;
+}
+
+/* RST
+.. method:: get_fastplace_help()
+
+   .. versionadded:: 1.2
+
+   Returns the list of current fastplace shortcuts for the current player formatted as richtext.
+
+   :returns: The richtext formatted list of shortcuts
+   :rtype: :class:`string`
+*/
+static int L_get_fastplace_help(lua_State* L) {
+	InteractivePlayer* ipl = get_game(L).get_ipl();
+	if (ipl == nullptr) {
+		report_error(L, "This can only be called when there's an interactive player");
+	}
+	lua_pushstring(L, ipl->get_fastplace_help().c_str());
+	return 1;
+}
+
+/* RST
+.. method:: get_editor_shortcut_help()
+
+   .. versionadded:: 1.2
+
+   Returns the list of current map editor keyboard shortcuts formatted as richtext.
+
+   :returns: The richtext formatted list of shortcuts
+   :rtype: :class:`string`
+*/
+static int L_get_editor_shortcut_help(lua_State* L) {
+	lua_pushstring(L, get_editor_shortcut_help().c_str());
+	return 1;
+}
+
+/* RST
+.. method:: show_messagebox(title, text[, cancel_button = true])
+
+   .. versionadded:: 1.2
+
+   Show the user a modal message box with an OK button and optionally a cancel button.
+
+   You can use :ref:`richtext <wlrichtext>` to style the text.
+   Don't forget to wrap it in an :ref:`rt tag <rt_tags_rt>` in this case.
+
+   :arg title: The caption of the window
+   :type title: :class:`string`
+   :arg text: The message to show
+   :type text: :class:`string`
+   :arg cancel_button: Whether to include a Cancel button
+   :type cancel_button: :class:`boolean`
+   :returns: Whether the user clicked OK.
+   :rtype: :class:`boolean`
+*/
+static int L_show_messagebox(lua_State* L) {
+	const int nargs = lua_gettop(L);
+	if (nargs < 2 || nargs > 3) {
+		report_error(L, "Wrong number of arguments");
+	}
+
+	std::string title = luaL_checkstring(L, 1);
+	std::string text = luaL_checkstring(L, 2);
+	bool allow_cancel = nargs < 3 || luaL_checkboolean(L, 3);
+
+	const bool mainmenu = is_main_menu(L);
+	UI::WLMessageBox m(
+	   mainmenu ? static_cast<UI::Panel*>(&get_main_menu(L)) :
+	              static_cast<UI::Panel*>(get_egbase(L).get_ibase()),
+	   mainmenu ? UI::WindowStyle::kFsMenu : UI::WindowStyle::kWui, title, text,
+	   allow_cancel ? UI::WLMessageBox::MBoxType::kOkCancel : UI::WLMessageBox::MBoxType::kOk);
+	UI::Panel::Returncodes result;
+	NoteThreadSafeFunction::instantiate(
+	   [&result, &m]() { result = m.run<UI::Panel::Returncodes>(); }, true);
+
+	lua_pushboolean(L, static_cast<int>(result == UI::Panel::Returncodes::kOk));
+	return 1;
+}
+
+/* RST
+.. method:: is_rtl()
+
+   .. versionadded:: 1.3
+
+   Returns whether the current locale uses right-to-left text.
+
+   :returns: Whether the text flow is right-to-left.
+   :rtype: :class:`boolean`
+*/
+static int L_is_rtl(lua_State* L) {
+	lua_pushboolean(L, static_cast<int>(UI::g_fh->fontset()->is_rtl()));
+	return 1;
+}
+
+/* RST
+.. method:: get_clipboard()
+
+   .. versionadded:: 1.3
+
+   Returns the current content of the system-wide clipboard.
+
+   This may be empty if the clipboard is currently empty or does not contain text data.
+
+   :returns: The clipboard content.
+   :rtype: :class:`string`
+*/
+static int L_get_clipboard(lua_State* L) {
+	lua_pushstring(L, SDL_HasClipboardText() != 0 ? SDL_GetClipboardText() : "");
+	return 1;
+}
+
+/* RST
+.. method:: set_clipboard(text)
+
+   .. versionadded:: 1.3
+
+   Set the content of the system-wide clipboard.
+
+   :arg text: Text to set.
+   :type text: :class:`string`
+*/
+static int L_set_clipboard(lua_State* L) {
+	SDL_SetClipboardText(luaL_checkstring(L, 1));
+	return 0;
+}
+
+// TODO(Nordfriese): We do not currently expose the primary selection buffer because it is
+// only available if we compile with a sufficiently recent SDL version. Once this becomes the
+// standard for all deployments, add the primary buffer bindings
+// (HAS_PRIMARY_SELECTION_BUFFER, SDL_SetPrimarySelectionText, SDL_GetPrimarySelectionText) here.
+
+/*
+ * ========================================================================
+ *                         MODULE CLASSES
+ * ========================================================================
+ */
+
+/* RST
+Module Classes
+^^^^^^^^^^^^^^^^
+
+*/
+
+const static struct luaL_Reg wlui[] = {
+   {"set_user_input_allowed", &L_set_user_input_allowed},
+   {"get_user_input_allowed", &L_get_user_input_allowed},
+   {"get_shortcut", &L_get_shortcut},
+   {"get_ingame_shortcut_help", &L_get_ingame_shortcut_help},
+   {"get_fastplace_help", &L_get_fastplace_help},
+   {"get_editor_shortcut_help", &L_get_editor_shortcut_help},
+   {"show_messagebox", &L_show_messagebox},
+   {"shortcut_exists", &L_shortcut_exists},
+   {"get_all_keyboard_shortcut_names", &L_get_all_keyboard_shortcut_names},
+   {"is_rtl", &L_is_rtl},
+   {"get_clipboard", &L_get_clipboard},
+   {"set_clipboard", &L_set_clipboard},
+   {nullptr, nullptr}};
+
+void luaopen_wlui(lua_State* L, const bool game_or_editor) {
 	lua_getglobal(L, "wl");   // S: wl_table
 	lua_pushstring(L, "ui");  // S: wl_table "ui"
 	luaL_newlib(L, wlui);     // S: wl_table "ui" wl.ui_table
@@ -1081,12 +407,64 @@ void luaopen_wlui(lua_State* L) {
 
 	register_class<LuaPanel>(L, "ui");
 
+	register_class<LuaBox>(L, "ui", true);
+	add_parent<LuaBox, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
 	register_class<LuaButton>(L, "ui", true);
 	add_parent<LuaButton, LuaPanel>(L);
 	lua_pop(L, 1);  // Pop the meta table
 
+	register_class<LuaMultilineTextarea>(L, "ui", true);
+	add_parent<LuaMultilineTextarea, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaTextarea>(L, "ui", true);
+	add_parent<LuaTextarea, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaCheckbox>(L, "ui", true);
+	add_parent<LuaCheckbox, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaRadioButton>(L, "ui", true);
+	add_parent<LuaRadioButton, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaProgressBar>(L, "ui", true);
+	add_parent<LuaProgressBar, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaSpinBox>(L, "ui", true);
+	add_parent<LuaSpinBox, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaSlider>(L, "ui", true);
+	add_parent<LuaSlider, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaTextInputPanel>(L, "ui", true);
+	add_parent<LuaTextInputPanel, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
 	register_class<LuaDropdown>(L, "ui", true);
 	add_parent<LuaDropdown, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaListselect>(L, "ui", true);
+	add_parent<LuaListselect, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaPagination>(L, "ui", true);
+	add_parent<LuaPagination, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaTable>(L, "ui", true);
+	add_parent<LuaTable, LuaPanel>(L);
+	lua_pop(L, 1);  // Pop the meta table
+
+	register_class<LuaTabPanel>(L, "ui", true);
+	add_parent<LuaTabPanel, LuaPanel>(L);
 	lua_pop(L, 1);  // Pop the meta table
 
 	register_class<LuaTab>(L, "ui", true);
@@ -1097,8 +475,19 @@ void luaopen_wlui(lua_State* L) {
 	add_parent<LuaWindow, LuaPanel>(L);
 	lua_pop(L, 1);  // Pop the meta table
 
-	register_class<LuaMapView>(L, "ui", true);
-	add_parent<LuaMapView, LuaPanel>(L);
+	register_class<LuaTimer>(L, "ui", true);
 	lua_pop(L, 1);  // Pop the meta table
+
+	if (game_or_editor) {
+		// Only in game and editor
+		register_class<LuaMapView>(L, "ui", true);
+		add_parent<LuaMapView, LuaPanel>(L);
+		lua_pop(L, 1);  // Pop the meta table
+	} else {
+		// Only in main menu
+		register_class<LuaMainMenu>(L, "ui", true);
+		add_parent<LuaMainMenu, LuaPanel>(L);
+		lua_pop(L, 1);  // Pop the meta table
+	}
 }
 }  // namespace LuaUi

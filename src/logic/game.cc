@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -37,9 +36,55 @@
 #include "base/time_string.h"
 #include "base/warning.h"
 #include "build_info.h"
+#include "commands/cmd_attack.h"
+#include "commands/cmd_build_building.h"
+#include "commands/cmd_build_flag.h"
+#include "commands/cmd_build_road.h"
+#include "commands/cmd_build_waterway.h"
+#include "commands/cmd_building_name.h"
+#include "commands/cmd_bulldoze.h"
+#include "commands/cmd_calculate_statistics.h"
+#include "commands/cmd_call_economy_balance.h"
+#include "commands/cmd_change_soldier_capacity.h"
+#include "commands/cmd_delete_message.h"
+#include "commands/cmd_diplomacy.h"
+#include "commands/cmd_dismantle_building.h"
+#include "commands/cmd_drop_soldier.h"
+#include "commands/cmd_enhance_building.h"
+#include "commands/cmd_evict_worker.h"
+#include "commands/cmd_expedition_config.h"
+#include "commands/cmd_extend_trade.h"
+#include "commands/cmd_flag_action.h"
+#include "commands/cmd_fleet_targets.h"
+#include "commands/cmd_incorporate.h"
+#include "commands/cmd_luacoroutine.h"
+#include "commands/cmd_luascript.h"
+#include "commands/cmd_mark_map_object_for_removal.h"
+#include "commands/cmd_pick_custom_starting_position.h"
+#include "commands/cmd_pinned_note.h"
+#include "commands/cmd_propose_trade.h"
+#include "commands/cmd_queue.h"
+#include "commands/cmd_set_input_max_fill.h"
+#include "commands/cmd_set_soldier_preference.h"
+#include "commands/cmd_set_stock_policy.h"
+#include "commands/cmd_set_ware_priority.h"
+#include "commands/cmd_set_ware_target_quantity.h"
+#include "commands/cmd_set_worker_target_quantity.h"
+#include "commands/cmd_ship_cancel_expedition.h"
+#include "commands/cmd_ship_construct_port.h"
+#include "commands/cmd_ship_explore_island.h"
+#include "commands/cmd_ship_refit.h"
+#include "commands/cmd_ship_scout_direction.h"
+#include "commands/cmd_ship_set_destination.h"
+#include "commands/cmd_ship_sink.h"
+#include "commands/cmd_start_or_cancel_expedition.h"
+#include "commands/cmd_start_stop_building.h"
+#include "commands/cmd_toggle_infinite_production.h"
+#include "commands/cmd_toggle_mute_messages.h"
+#include "commands/cmd_trade_action.h"
+#include "commands/cmd_warship_command.h"
 #include "economy/economy.h"
 #include "economy/portdock.h"
-#include "editor/editorinteractive.h"
 #include "game_io/game_loader.h"
 #include "game_io/game_preload_packet.h"
 #include "io/fileread.h"
@@ -47,22 +92,20 @@
 #include "io/filesystem/layered_filesystem.h"
 #include "io/filewrite.h"
 #include "logic/addons.h"
-#include "logic/cmd_calculate_statistics.h"
-#include "logic/cmd_luacoroutine.h"
-#include "logic/cmd_luascript.h"
 #include "logic/filesystem_constants.h"
 #include "logic/game_settings.h"
+#include "logic/map_objects/checkstep.h"
 #include "logic/map_objects/tribes/carrier.h"
 #include "logic/map_objects/tribes/market.h"
 #include "logic/map_objects/tribes/militarysite.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/soldier.h"
 #include "logic/map_objects/tribes/trainingsite.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
 #include "logic/map_objects/tribes/warehouse.h"
 #include "logic/player.h"
-#include "logic/playercommand.h"
 #include "logic/replay.h"
+#include "logic/replay_game_controller.h"
 #include "logic/single_player_game_controller.h"
 #if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
 #include "logic/training_wheels.h"
@@ -70,9 +113,10 @@
 #include "map_io/widelands_map_loader.h"
 #include "scripting/lua_table.h"
 #include "sound/sound_handler.h"
-#include "ui_basic/progresswindow.h"
+#include "ui/basic/progresswindow.h"
+#include "ui/wui/interactive_player.h"
+#include "ui/wui/interactive_spectator.h"
 #include "wlapplication_options.h"
-#include "wui/interactive_player.h"
 
 namespace Widelands {
 
@@ -103,11 +147,11 @@ void Game::SyncWrapper::start_dump(const std::string& fname) {
 void Game::SyncWrapper::data(void const* const sync_data, size_t const size) {
 #ifdef SYNC_DEBUG
 	const Time& time = game_.get_gametime();
-	log_dbg_time(game_.get_gametime(), "[sync:%08u t=%6u]", counter_, time.get());
-	for (size_t i = 0; i < size; ++i) {
-		log_dbg_time(game_.get_gametime(), " %02x", (static_cast<uint8_t const*>(sync_data))[i]);
+	std::string logtext = format("[sync:%08u t=%6u]", counter_, time.get());
+	for (size_t i = size; i > 0; --i) {
+		logtext += format(" %02x", (static_cast<uint8_t const*>(sync_data))[i - 1]);
 	}
-	log_dbg_time(game_.get_gametime(), "\n");
+	log_dbg_time(game_.get_gametime(), "%s", logtext.c_str());
 #endif
 
 	if (dump_ != nullptr && static_cast<int32_t>(counter_ - next_diskspacecheck_) >= 0) {
@@ -139,27 +183,16 @@ void Game::SyncWrapper::data(void const* const sync_data, size_t const size) {
 
 Game::Game()
    : EditorGameBase(new LuaGameInterface(this)),
-     did_check_addons_desync_magic_(false),
      syncwrapper_(*this, synchash_),
-     ctrl_(nullptr),
-     writereplay_(true),
-     writesyncstream_(false),
-     ai_training_mode_(false),
-     auto_speed_(false),
-     state_(gs_notrunning),
      cmdqueue_(*this),
-     scenario_difficulty_(kScenarioDifficultyNotSet),
      /** TRANSLATORS: Win condition for this game has not been set. */
-     win_condition_displayname_(_("Not set")),
-#if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
-     training_wheels_wanted_(false),
-#endif
-     replay_(false) {
-	Economy::initialize_serial();
+     win_condition_displayname_(_("Not set")) {
+	last_economy_serial_ = 0;
+	last_detectedportspace_serial_ = 0;
 }
 
-Game::~Game() {  // NOLINT
-	              // ReplayWriter needs this
+Game::~Game() {
+	delete_pending_player_commands();
 }
 
 void Game::sync_reset() {
@@ -176,6 +209,9 @@ void Game::sync_reset() {
  */
 InteractivePlayer* Game::get_ipl() {
 	return dynamic_cast<InteractivePlayer*>(get_ibase());
+}
+const InteractivePlayer* Game::get_ipl() const {
+	return dynamic_cast<const InteractivePlayer*>(get_ibase());
 }
 
 void Game::set_game_controller(std::shared_ptr<GameController> c) {
@@ -218,43 +254,13 @@ void Game::save_syncstream(bool const save) {
 	syncwrapper_.syncstreamsave_ = save;
 }
 
-void Game::check_addons_desync_magic() {
-	if (did_check_addons_desync_magic_) {
-		postload_addons();
+void Game::postload_addons_before_loading() {
+	if (did_postload_addons_before_loading_) {
 		return;
 	}
-	did_check_addons_desync_magic_ = true;
-
-	// TODO(Nordfriese): Minimal-invasive fix for a very evil desync. The problem is:
-	// - We load only the tribes actually being played when starting a game.
-	// - With some add-ons, it is necessary to load *all* tribes during loading the replay.
-	// - This results in different load orders, so the same item may have a different
-	//   DescriptionIndex in the replay than in the original game. In particular, it
-	//   may happen that the index of A is smaller than B's in the original game but
-	//   greater than B's in the replay.
-	// The simple (and ugly) solution is to load all tribes in the original game if
-	// we know that we'll need to do this in the replay as well. We thus get the
-	// same load order – at the cost of a much longer loading time, so this is not
-	// suited as a long-term solution. In the long run, it would probably be best
-	// to get rid of `DescriptionIndex` entirely in favour of `std::string`.
-
-	bool needed = false;
-	for (const auto& a : enabled_addons()) {
-		if (a->category == AddOns::AddOnCategory::kWorld ||
-		    a->category == AddOns::AddOnCategory::kTribes) {
-			needed = true;
-			break;
-		}
-	}
-	if (!needed) {
-		return;
-	}
-
+	did_postload_addons_before_loading_ = true;
 	delete_world_and_tribes();
-	descriptions();
-	// Cyclic dependency. Can and must be gotten rid of when fixing the above TO-DO.
-	EditorInteractive::load_world_units(nullptr, *this);
-	load_all_tribes();
+	mutable_descriptions()->ensure_tribes_are_registered();
 	postload_addons();
 }
 
@@ -279,7 +285,7 @@ bool Game::run_splayer_scenario_direct(const std::list<std::string>& list_of_sce
 	maploader->preload_map(true, &enabled_addons());
 
 	create_loader_ui({"general_game"}, false /* no game tips in scenarios */,
-	                 map().get_background_theme(), map().get_background());
+	                 map().get_background_theme(), map().get_background(), true);
 
 	Notifications::publish(UI::NoteLoadingMessage(_("Preloading map…")));
 
@@ -293,7 +299,7 @@ bool Game::run_splayer_scenario_direct(const std::list<std::string>& list_of_sce
 		std::string tribe = map().get_scenario_player_tribe(p);
 		if (tribe.empty()) {
 			verb_log_info_time(
-			   get_gametime(), "Setting random tribe for Player %d\n", static_cast<unsigned int>(p));
+			   get_gametime(), "Setting random tribe for Player %u\n", static_cast<unsigned int>(p));
 			const DescriptionIndex random = RNG::static_rand(descriptions().nr_tribes());
 			tribe = descriptions().get_tribe_descr(random)->name();
 		}
@@ -309,8 +315,7 @@ bool Game::run_splayer_scenario_direct(const std::list<std::string>& list_of_sce
 
 	set_game_controller(std::make_shared<SinglePlayerGameController>(*this, true, 1));
 	try {
-		bool const result =
-		   run(StartGameType::kSinglePlayerScenario, script_to_run, false, "single_player");
+		bool const result = run(StartGameType::kSinglePlayerScenario, script_to_run, "single_player");
 		ctrl_.reset();
 		return result;
 	} catch (...) {
@@ -324,7 +329,6 @@ bool Game::run_splayer_scenario_direct(const std::list<std::string>& list_of_sce
  */
 void Game::init_newgame(const GameSettings& settings) {
 	assert(has_loader_ui());
-	check_addons_desync_magic();
 
 	Notifications::publish(UI::NoteLoadingMessage(_("Preloading map…")));
 
@@ -333,6 +337,12 @@ void Game::init_newgame(const GameSettings& settings) {
 		maploader = mutable_map()->get_correct_loader(settings.mapfilename);
 		assert(maploader);
 		maploader->preload_map(settings.scenario, &enabled_addons());
+		postload_addons_before_loading();
+	} else {
+		// TODO(matthiakl): Once random games support world Add-Ons, call
+		// postload_addons_before_loading() here as well
+		postload_addons();
+		did_postload_addons_before_loading_ = true;
 	}
 
 	std::vector<PlayerSettings> shared;
@@ -366,8 +376,8 @@ void Game::init_newgame(const GameSettings& settings) {
 	if (!settings.mapfilename.empty()) {
 		assert(maploader);
 		maploader->load_map_complete(*this, settings.scenario ?
-                                             Widelands::MapLoader::LoadType::kScenario :
-                                             Widelands::MapLoader::LoadType::kGame);
+		                                       Widelands::MapLoader::LoadType::kScenario :
+		                                       Widelands::MapLoader::LoadType::kGame);
 	} else {
 		// Normally the map loader takes care of this, but if the map was
 		// previously created for us we need to call this manually
@@ -377,19 +387,19 @@ void Game::init_newgame(const GameSettings& settings) {
 	// Check for win_conditions
 	if (!settings.scenario) {
 		Notifications::publish(UI::NoteLoadingMessage(_("Initializing game…")));
-		if (settings.peaceful) {
+		if ((settings.flags & GameSettings::Flags::kPeaceful) != 0) {
 			for (uint32_t i = 1; i < settings.players.size(); ++i) {
-				if (Player* p1 = get_player(i)) {
+				if (Player* first = get_player(i); first != nullptr) {
 					for (uint32_t j = i + 1; j <= settings.players.size(); ++j) {
-						if (Player* p2 = get_player(j)) {
-							p1->set_attack_forbidden(j, true);
-							p2->set_attack_forbidden(i, true);
+						if (Player* second = get_player(j); second != nullptr) {
+							first->set_attack_forbidden(j, true);
+							second->set_attack_forbidden(i, true);
 						}
 					}
 				}
 			}
 		}
-		if (settings.custom_starting_positions) {
+		if ((settings.flags & GameSettings::Flags::kCustomStartingPositions) != 0) {
 			iterate_players_existing(p, map().get_nrplayers(), *this, pl) {
 				if (settings.get_tribeinfo(pl->tribe().name())
 				       .initializations[pl->initialization_index()]
@@ -399,6 +409,22 @@ void Game::init_newgame(const GameSettings& settings) {
 			}
 		}
 
+		if ((settings.flags & GameSettings::Flags::kFogless) != 0) {
+			Coords c;
+			iterate_players_existing(p, map().get_nrplayers(), *this, pl) {
+				c.x = 0;
+				for (; c.x < map().get_width(); ++c.x) {
+					c.y = 0;
+					for (; c.y < map().get_height(); ++c.y) {
+						pl->hide_or_reveal_field(c, HideOrRevealFieldMode::kReveal);
+					}
+				}
+			}
+		}
+
+		diplomacy_allowed_ = ((settings.flags & GameSettings::Flags::kForbidDiplomacy) == 0);
+		naval_warfare_allowed_ = ((settings.flags & GameSettings::Flags::kAllowNavalWarfare) != 0);
+		win_condition_duration_ = settings.win_condition_duration;
 		std::unique_ptr<LuaTable> table(lua().run_script(settings.win_condition_script));
 		table->do_not_warn_about_unaccessed_keys();
 		win_condition_displayname_ = table->get_string("name");
@@ -430,6 +456,7 @@ void Game::init_savegame(const GameSettings& settings) {
 		gl.preload_game(gpdp);
 
 		win_condition_displayname_ = gpdp.get_win_condition();
+		win_condition_duration_ = gpdp.get_win_condition_duration();
 
 #if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
 		training_wheels_wanted_ =
@@ -475,10 +502,11 @@ bool Game::run_load_game(const std::string& filename, const std::string& script_
 		gl.preload_game(gpdp);
 
 		create_loader_ui({"general_game", "singleplayer"}, true, gpdp.get_background_theme(),
-		                 gpdp.get_background());
+		                 gpdp.get_background(), true);
 		Notifications::publish(UI::NoteLoadingMessage(_("Preloading map…")));
 
 		win_condition_displayname_ = gpdp.get_win_condition();
+		win_condition_duration_ = gpdp.get_win_condition_duration();
 #if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
 		training_wheels_wanted_ =
 		   gpdp.get_training_wheels_wanted() && get_config_bool("training_wheels", true);
@@ -508,7 +536,7 @@ bool Game::run_load_game(const std::string& filename, const std::string& script_
 
 	set_game_controller(std::make_shared<SinglePlayerGameController>(*this, true, player_nr));
 	try {
-		bool const result = run(StartGameType::kSaveGame, script_to_run, false, "single_player");
+		bool const result = run(StartGameType::kSaveGame, script_to_run, "single_player");
 		ctrl_.reset();
 		return result;
 	} catch (...) {
@@ -585,19 +613,12 @@ void Game::postload() {
  */
 bool Game::run(StartGameType const start_game_type,
                const std::string& script_to_run,
-               bool replay,
                const std::string& prefix_for_replays) {
 	assert(has_loader_ui());
-	check_addons_desync_magic();
 
-	replay_ = replay;
 	postload();
 
 	InteractivePlayer* ipl = get_ipl();
-
-	if (start_game_type != StartGameType::kSaveGame) {
-		postload_addons();
-	}
 
 	if (start_game_type != StartGameType::kSaveGame) {
 		// Check whether we need to disable replays because of add-ons.
@@ -640,7 +661,7 @@ bool Game::run(StartGameType const start_game_type,
 			training_wheels_wanted_ = false;
 #endif
 			iterate_players_existing_novar(p, nr_players, *this) {
-				if (!map().get_starting_pos(p)) {
+				if (!map().get_starting_pos(p).valid()) {
 					throw WLWarning(_("Missing starting position"),
 					                _("Widelands could not start the game, because player %u has "
 					                  "no starting position.\n"
@@ -651,7 +672,7 @@ bool Game::run(StartGameType const start_game_type,
 			}
 		}
 
-		if (ipl) {
+		if (ipl != nullptr) {
 			// Scroll map to starting position for new games.
 			// Loaded games are handled in GameInteractivePlayerPacket for single player, and in
 			// InteractiveGameBase::start() for multiplayer.
@@ -667,9 +688,9 @@ bool Game::run(StartGameType const start_game_type,
 		iterate_player_numbers(p, nr_players) {
 			const Player* const plr = get_player(p);
 			const std::string no_name;
-			const std::string& player_tribe = plr ? plr->tribe().name() : no_name;
-			const std::string& player_name = plr ? plr->get_name() : no_name;
-			const std::string& player_ai = plr ? plr->get_ai() : no_name;
+			const std::string& player_tribe = plr != nullptr ? plr->tribe().name() : no_name;
+			const std::string& player_name = plr != nullptr ? plr->get_name() : no_name;
+			const std::string& player_ai = plr != nullptr ? plr->get_ai() : no_name;
 			mutable_map()->set_scenario_player_tribe(p, player_tribe);
 			mutable_map()->set_scenario_player_name(p, player_name);
 			mutable_map()->set_scenario_player_ai(p, player_ai);
@@ -699,8 +720,7 @@ bool Game::run(StartGameType const start_game_type,
 
 	dynamic_cast<InteractiveGameBase&>(*get_ibase()).rebuild_main_menu();
 
-	if (!script_to_run.empty() && (start_game_type == StartGameType::kSinglePlayerScenario ||
-	                               start_game_type == StartGameType::kSaveGame)) {
+	if (!script_to_run.empty()) {
 		enqueue_command(new CmdLuaScript(get_gametime() + Duration(1), script_to_run));
 	}
 
@@ -740,7 +760,10 @@ bool Game::run(StartGameType const start_game_type,
 		}
 	}
 
+	postload_addons();
+
 	sync_reset();
+	Notifications::publish(UI::NoteLoadingMessage(_("Initializing…")));
 
 #ifdef _WIN32
 	//  Clear the event queue before starting game because we don't want
@@ -750,10 +773,14 @@ bool Game::run(StartGameType const start_game_type,
 		;
 #endif
 
-	g_sh->change_music(Songset::kIngame, 1000);
+	g_sh->change_music(Songset::kIngame);
 
 	state_ = gs_running;
 
+	// Immediately progress the game by 1 tick before removing the loader UI
+	// to ensure that there is no black screen in the brief interval between
+	// the initialization and the loading of the initial scripts.
+	think();
 	remove_loader_ui();
 
 #if 0  // TODO(Nordfriese): Re-add training wheels code after v1.0
@@ -769,9 +796,8 @@ bool Game::run(StartGameType const start_game_type,
 
 	state_ = gs_ending;
 
-	g_sh->change_music(Songset::kMenu, 1000);
-
 	cleanup_objects();
+	delete_pending_player_commands();
 	set_ibase(nullptr);
 
 	state_ = gs_notrunning;
@@ -780,9 +806,14 @@ bool Game::run(StartGameType const start_game_type,
 		return true;
 	}
 
-	create_loader_ui({"general_game"}, false, map().get_background_theme(), map().get_background());
 	const std::string load = next_game_to_load_;  // Pass-by-reference does have its disadvantages…
+
+	if (FileSystem::filename_ext(load) == kReplayExtension) {
+		return run_replay(load, script_to_run);
+	}
 	if (FileSystem::filename_ext(load) == kSavegameExtension) {
+		create_loader_ui(
+		   {"general_game"}, false, map().get_background_theme(), map().get_background(), true);
 		return run_load_game(load, script_to_run);
 	}
 
@@ -795,6 +826,21 @@ bool Game::run(StartGameType const start_game_type,
 		assert(list.front() == load);
 	}
 	return run_splayer_scenario_direct(list, script_to_run);
+}
+
+bool Game::run_replay(const std::string& filename, const std::string& script_to_run) {
+	full_cleanup();
+	replay_filename_ = filename;
+
+	create_loader_ui(
+	   {"general_game"}, false, map().get_background_theme(), map().get_background(), true);
+	set_ibase(new InteractiveSpectator(*this, get_config_section()));
+
+	set_write_replay(false);
+	set_game_controller(std::make_shared<ReplayGameController>(*this));
+	save_handler().set_allow_saving(false);
+
+	return run(Widelands::Game::StartGameType::kSaveGame, script_to_run, "replay");
 }
 
 void Game::set_next_game_to_load(const std::string& file) {
@@ -856,7 +902,16 @@ void Game::cleanup_for_load() {
 
 	EditorGameBase::cleanup_for_load();
 
+	delete_pending_player_commands();
 	cmdqueue().flush();
+
+	trade_agreements_.clear();
+	trade_extension_proposals_.clear();
+	next_trade_agreement_id_ = 1;
+
+	pending_diplomacy_actions_.clear();
+	diplomacy_allowed_ = true;
+	naval_warfare_allowed_ = false;
 
 	// Statistics
 	general_stats_.clear();
@@ -865,17 +920,29 @@ void Game::cleanup_for_load() {
 void Game::full_cleanup() {
 	EditorGameBase::full_cleanup();
 
-	did_check_addons_desync_magic_ = false;
+	delete_pending_player_commands();
+	did_postload_addons_before_loading_ = false;
 	ctrl_.reset();
 	replaywriter_.reset();
 	writereplay_ = true;  // Not using `set_write_replay()` on purpose.
 	next_game_to_load_.clear();
 	list_of_scenarios_.clear();
-	Economy::initialize_serial();
+	replay_filename_.clear();
+	forester_cache_.clear();
+	last_economy_serial_ = 0;
+	last_detectedportspace_serial_ = 0;
 
 	if (has_loader_ui()) {
 		remove_loader_ui();
 	}
+}
+
+void Game::delete_pending_player_commands() {
+	MutexLock m(MutexLock::ID::kCommands);
+	for (PlayerCommand* pc : pending_player_commands_) {
+		delete pc;
+	}
+	pending_player_commands_.clear();
 }
 
 /**
@@ -946,11 +1013,9 @@ void Game::report_desync(int32_t playernumber) {
  *
  * \return the checksum
  */
-Md5Checksum Game::get_sync_hash() const {
-	MD5Checksum<StreamWrite> copy(synchash_);
-
-	copy.finish_checksum();
-	return copy.get_checksum();
+crypto::MD5Checksum Game::get_sync_hash() const {
+	crypto::MD5Checksummer copy(synchash_);
+	return copy.finish_checksum_raw();
 }
 
 /**
@@ -1002,14 +1067,16 @@ void Game::send_player_bulldoze(PlayerImmovable& pi, bool const recurse) {
 	send_player_command(new CmdBulldoze(get_gametime(), pi.owner().player_number(), pi, recurse));
 }
 
-void Game::send_player_dismantle(PlayerImmovable& pi, bool kw) {
+void Game::send_player_dismantle(PlayerImmovable& pi, bool keep_wares) {
 	send_player_command(
-	   new CmdDismantleBuilding(get_gametime(), pi.owner().player_number(), pi, kw));
+	   new CmdDismantleBuilding(get_gametime(), pi.owner().player_number(), pi, keep_wares));
 }
 
-void Game::send_player_build(int32_t const pid, const Coords& coords, DescriptionIndex const id) {
+void Game::send_player_build_building(int32_t const pid,
+                                      const Coords& coords,
+                                      DescriptionIndex const id) {
 	assert(descriptions().building_exists(id));
-	send_player_command(new CmdBuild(get_gametime(), pid, coords, id));
+	send_player_command(new CmdBuildBuilding(get_gametime(), pid, coords, id));
 }
 
 void Game::send_player_build_flag(int32_t const pid, const Coords& coords) {
@@ -1033,10 +1100,14 @@ void Game::send_player_start_stop_building(Building& building) {
 	   new CmdStartStopBuilding(get_gametime(), building.owner().player_number(), building));
 }
 
-void Game::send_player_militarysite_set_soldier_preference(Building& building,
-                                                           SoldierPreference my_preference) {
-	send_player_command(new CmdMilitarySiteSetSoldierPreference(
-	   get_gametime(), building.owner().player_number(), building, my_preference));
+void Game::send_player_toggle_infinite_production(Building& building) {
+	send_player_command(
+	   new CmdToggleInfiniteProduction(get_gametime(), building.owner().player_number(), building));
+}
+
+void Game::send_player_set_soldier_preference(MapObject& mo, SoldierPreference my_preference) {
+	send_player_command(
+	   new CmdSetSoldierPreference(get_gametime(), mo.owner().player_number(), mo, my_preference));
 }
 
 void Game::send_player_start_or_cancel_expedition(Building& building) {
@@ -1044,11 +1115,13 @@ void Game::send_player_start_or_cancel_expedition(Building& building) {
 	   new CmdStartOrCancelExpedition(get_gametime(), building.owner().player_number(), building));
 }
 
-void Game::send_player_enhance_building(Building& building, DescriptionIndex const id, bool kw) {
+void Game::send_player_enhance_building(Building& building,
+                                        DescriptionIndex const id,
+                                        bool keep_wares) {
 	assert(building.descr().type() == MapObjectType::CONSTRUCTIONSITE ||
 	       building.owner().tribe().has_building(id));
-	send_player_command(
-	   new CmdEnhanceBuilding(get_gametime(), building.owner().player_number(), building, id, kw));
+	send_player_command(new CmdEnhanceBuilding(
+	   get_gametime(), building.owner().player_number(), building, id, keep_wares));
 }
 
 void Game::send_player_evict_worker(Worker& worker) {
@@ -1059,28 +1132,23 @@ void Game::send_player_set_ware_priority(PlayerImmovable& imm,
                                          const WareWorker type,
                                          const DescriptionIndex index,
                                          const WarePriority& prio,
-                                         bool cs) {
+                                         bool cs,
+                                         uint32_t disambiguator_id) {
 	send_player_command(new CmdSetWarePriority(
-	   get_gametime(), imm.owner().player_number(), imm, type, index, prio, cs));
+	   get_gametime(), imm.owner().player_number(), imm, type, index, prio, cs, disambiguator_id));
 }
 
 void Game::send_player_set_input_max_fill(PlayerImmovable& imm,
                                           DescriptionIndex const index,
                                           WareWorker type,
                                           uint32_t const max_fill,
-                                          bool cs) {
-	send_player_command(new CmdSetInputMaxFill(
-	   get_gametime(), imm.owner().player_number(), imm, index, type, max_fill, cs));
+                                          bool cs,
+                                          uint32_t disambiguator_id) {
+	send_player_command(new CmdSetInputMaxFill(get_gametime(), imm.owner().player_number(), imm,
+	                                           index, type, max_fill, cs, disambiguator_id));
 }
 
-void Game::send_player_change_training_options(TrainingSite& ts,
-                                               TrainingAttribute attr,
-                                               int32_t const val) {
-	send_player_command(
-	   new CmdChangeTrainingOptions(get_gametime(), ts.owner().player_number(), ts, attr, val));
-}
-
-void Game::send_player_drop_soldier(Building& b, int32_t const ser) {
+void Game::send_player_drop_soldier(MapObject& b, int32_t const ser) {
 	assert(ser != -1);
 	send_player_command(new CmdDropSoldier(get_gametime(), b.owner().player_number(), b, ser));
 }
@@ -1090,14 +1158,14 @@ void Game::send_player_change_soldier_capacity(Building& b, int32_t const val) {
 	   new CmdChangeSoldierCapacity(get_gametime(), b.owner().player_number(), b, val));
 }
 
-void Game::send_player_enemyflagaction(const Flag& flag,
-                                       PlayerNumber const who_attacks,
-                                       const std::vector<Serial>& soldiers,
-                                       const bool allow_conquer) {
+void Game::send_player_attack(const Flag& flag,
+                              PlayerNumber const who_attacks,
+                              const std::vector<Serial>& soldiers,
+                              const bool allow_conquer) {
 	for (Widelands::Coords& coords : flag.get_building()->get_positions(*this)) {
 		if (player(who_attacks).is_seeing(Map::get_index(coords, map().get_width()))) {
 			send_player_command(
-			   new CmdEnemyFlagAction(get_gametime(), who_attacks, flag, soldiers, allow_conquer));
+			   new CmdAttack(get_gametime(), who_attacks, flag, soldiers, allow_conquer));
 			break;
 		}
 	}
@@ -1118,9 +1186,31 @@ void Game::send_player_ship_explore_island(const Ship& ship, IslandExploreDirect
 	   get_gametime(), ship.get_owner()->player_number(), ship.serial(), direction));
 }
 
+void Game::send_player_ship_set_destination(const Ship& ship, const MapObject* dest) {
+	send_player_command(new CmdShipSetDestination(get_gametime(), ship.get_owner()->player_number(),
+	                                              ship.serial(),
+	                                              dest == nullptr ? 0 : dest->serial()));
+}
+void Game::send_player_ship_set_destination(const Ship& ship, const DetectedPortSpace& dest) {
+	send_player_command(new CmdShipSetDestination(
+	   get_gametime(), ship.get_owner()->player_number(), ship.serial(), dest));
+}
+
 void Game::send_player_sink_ship(const Ship& ship) {
 	send_player_command(
 	   new CmdShipSink(get_gametime(), ship.get_owner()->player_number(), ship.serial()));
+}
+
+void Game::send_player_refit_ship(const Ship& ship, const ShipType t) {
+	send_player_command(
+	   new CmdShipRefit(get_gametime(), ship.get_owner()->player_number(), ship.serial(), t));
+}
+
+void Game::send_player_warship_command(const Ship& ship,
+                                       const WarshipCommand cmd,
+                                       const std::vector<uint32_t>& parameters) {
+	send_player_command(new CmdWarshipCommand(
+	   get_gametime(), ship.get_owner()->player_number(), ship.serial(), cmd, parameters));
 }
 
 void Game::send_player_cancel_expedition_ship(const Ship& ship) {
@@ -1136,11 +1226,28 @@ void Game::send_player_expedition_config(PortDock& pd,
 	   new CmdExpeditionConfig(get_gametime(), pd.get_owner()->player_number(), pd, ww, di, add));
 }
 
-void Game::send_player_propose_trade(const Trade& trade) {
-	auto* object = objects().get_object(trade.initiator);
+void Game::send_player_diplomacy(PlayerNumber p1, DiplomacyAction a, PlayerNumber p2) {
+	send_player_command(new CmdDiplomacy(get_gametime(), p1, a, p2));
+}
+
+void Game::send_player_propose_trade(const TradeInstance& trade) {
+	Market* object = trade.initiator.get(*this);
 	assert(object != nullptr);
 	send_player_command(
 	   new CmdProposeTrade(get_gametime(), object->get_owner()->player_number(), trade));
+}
+
+void Game::send_player_extend_trade(PlayerNumber sender,
+                                    TradeID trade_id,
+                                    TradeAction action,
+                                    int32_t batches) {
+	send_player_command(new CmdExtendTrade(get_gametime(), sender, trade_id, action, batches));
+}
+
+void Game::send_player_trade_action(
+   PlayerNumber sender, TradeID trade_id, TradeAction action, Serial accepter, Serial source) {
+	send_player_command(
+	   new CmdTradeAction(get_gametime(), sender, trade_id, action, accepter, source));
 }
 
 void Game::send_player_set_stock_policy(Building& imm,
@@ -1160,56 +1267,153 @@ void Game::send_player_mark_object_for_removal(PlayerNumber p, Immovable& mo, bo
 	send_player_command(new CmdMarkMapObjectForRemoval(get_gametime(), p, mo, mark));
 }
 
-int Game::propose_trade(const Trade& trade) {
-	// TODO(sirver,trading): Check if a trade is possible (i.e. if there is a
-	// path between the two markets);
-	const int id = next_trade_agreement_id_;
-	++next_trade_agreement_id_;
+void Game::send_player_pinned_note(
+   PlayerNumber p, Coords pos, const std::string& text, const RGBColor& rgb, bool del) {
+	send_player_command(new CmdPinnedNote(get_gametime(), p, text, pos, rgb, del));
+}
 
-	auto* initiator = dynamic_cast<Market*>(objects().get_object(trade.initiator));
-	auto* receiver = dynamic_cast<Market*>(objects().get_object(trade.receiver));
-	// This is only ever called through a PlayerCommand and that already made
-	// sure that the objects still exist. Since no time has passed, they should
-	// not have vanished under us.
+void Game::send_player_building_name(PlayerNumber p, Serial s, const std::string& name) {
+	send_player_command(new CmdBuildingName(get_gametime(), p, s, name));
+}
+
+void Game::send_player_fleet_targets(PlayerNumber p, Serial i, Quantity q) {
+	send_player_command(new CmdFleetTargets(get_gametime(), p, i, q));
+}
+
+bool Game::check_trade_player_matches(const TradeInstance& trade,
+                                      const PlayerNumber sender,
+                                      const PlayerNumber proposer,
+                                      const bool check_recipient,
+                                      Player** p1,
+                                      Player** p2,
+                                      const Market** market) {
+	if (check_recipient) {
+		// Check if this is the correct recipient player
+		if (proposer == trade.sending_player) {
+			if (sender != trade.receiving_player) {
+				return false;
+			}
+		} else if (proposer == trade.receiving_player) {
+			if (sender != trade.sending_player) {
+				return false;
+			}
+		} else {
+			return false;
+		}
+	}
+
+	const bool proposer_is_initiator = proposer == trade.sending_player;
+	*p1 = get_safe_player(proposer_is_initiator ? trade.sending_player : trade.receiving_player);
+	*p2 = get_safe_player(proposer_is_initiator ? trade.receiving_player : trade.sending_player);
+	*market = (proposer_is_initiator ? trade.initiator : trade.receiver).get(*this);
+
+	return true;
+}
+
+TradeID Game::propose_trade(TradeInstance trade) {
+	assert(trade.check_illegal().empty());
+
+	MutexLock m(MutexLock::ID::kObjects);
+	const TradeID id = next_trade_agreement_id_++;
+
+	Market* initiator = trade.initiator.get(*this);
 	assert(initiator != nullptr);
-	assert(receiver != nullptr);
 
-	receiver->removed.connect([this, id](const uint32_t /* serial */) { cancel_trade(id); });
-	initiator->removed.connect([this, id](const uint32_t /* serial */) { cancel_trade(id); });
+	trade.state = TradeInstance::State::kProposed;
+	trade_agreements_[id] = trade;
 
-	receiver->send_message(*this, Message::Type::kTradeOfferReceived, _("Trade Offer"),
-	                       receiver->descr().icon_filename(), receiver->descr().descname(),
-	                       _("This market has received a new trade offer."), true);
-	trade_agreements_[id] = TradeAgreement{TradeAgreement::State::kProposed, trade};
+	get_safe_player(trade.receiving_player)
+	   ->add_message(*this, std::unique_ptr<Message>(new Message(
+	                           Message::Type::kTrading, get_gametime(), _("Trade Offer"),
+	                           // TODO(Nordfriese): Use receiver's own tribe's market here
+	                           initiator->descr().icon_filename(), _("New trade offer received"),
+	                           format_l(_("You have received a new trade offer from %s."),
+	                                    initiator->owner().get_name()))));
+	Notifications::publish(NoteTradeChanged(id, NoteTradeChanged::Action::kProposed));
 
-	// TODO(sirver,trading): this should be done through another player_command, but I
-	// want to get to the trade logic implementation now.
-	accept_trade(id);
 	return id;
 }
 
-void Game::accept_trade(const int trade_id) {
+void Game::accept_trade(const TradeID trade_id, Market& receiver) {
+	MutexLock m(MutexLock::ID::kObjects);
+
 	auto it = trade_agreements_.find(trade_id);
-	if (it == trade_agreements_.end()) {
-		log_warn_time(
-		   get_gametime(), "Game::accept_trade: Trade %d has vanished. Ignoring.\n", trade_id);
-		return;
-	}
-	const Trade& trade = it->second.trade;
-	auto* initiator = dynamic_cast<Market*>(objects().get_object(trade.initiator));
-	auto* receiver = dynamic_cast<Market*>(objects().get_object(trade.receiver));
-	if (initiator == nullptr || receiver == nullptr) {
-		cancel_trade(trade_id);
+	if (it == trade_agreements_.end() || it->second.state != TradeInstance::State::kProposed) {
 		return;
 	}
 
-	initiator->new_trade(trade_id, trade.items_to_send, trade.num_batches, trade.receiver);
-	receiver->new_trade(trade_id, trade.items_to_receive, trade.num_batches, trade.initiator);
+	const TradeInstance& trade = it->second;
+	Market* initiator = trade.initiator.get(*this);
+	if (initiator == nullptr) {
+		trade_agreements_.erase(it);
+		return;
+	}
 
-	// TODO(sirver,trading): Message the users that the trade has been accepted.
+	// TODO(sirver,trading): Check connectivity between the markets.
+
+	it->second.receiver = &receiver;
+	it->second.state = TradeInstance::State::kRunning;
+
+	initiator->new_trade(trade_id, trade.items_to_send, trade.num_batches, &receiver);
+	receiver.new_trade(trade_id, trade.items_to_receive, trade.num_batches, trade.initiator);
+
+	initiator->send_message(*this, Message::Type::kTrading, _("Trade Accepted"),
+	                        initiator->descr().icon_filename(), _("Trade offer accepted"),
+	                        format_l(_("%1$s has accepted your trade offer at %2$s."),
+	                                 receiver.owner().get_name(), initiator->get_market_name()),
+	                        false);
+	Notifications::publish(NoteTradeChanged(trade_id, NoteTradeChanged::Action::kAccepted));
 }
 
-void Game::cancel_trade(int trade_id) {
+void Game::reject_trade(const TradeID trade_id) {
+	MutexLock m(MutexLock::ID::kObjects);
+
+	auto it = trade_agreements_.find(trade_id);
+	if (it == trade_agreements_.end() || it->second.state != TradeInstance::State::kProposed) {
+		return;
+	}
+
+	const TradeInstance& trade = it->second;
+	Market* initiator = trade.initiator.get(*this);
+	if (initiator != nullptr) {
+		initiator->send_message(
+		   *this, Message::Type::kTrading, _("Trade Rejected"), initiator->descr().icon_filename(),
+		   _("Trade offer rejected"),
+		   format_l(_("%1$s has rejected your trade offer at %2$s."),
+		            player(trade.receiving_player).get_name(), initiator->get_market_name()),
+		   false);
+	}
+
+	trade_agreements_.erase(it);
+	Notifications::publish(NoteTradeChanged(trade_id, NoteTradeChanged::Action::kRejected));
+}
+
+void Game::retract_trade(const TradeID trade_id) {
+	MutexLock m(MutexLock::ID::kObjects);
+
+	auto it = trade_agreements_.find(trade_id);
+	if (it == trade_agreements_.end() || it->second.state != TradeInstance::State::kProposed) {
+		return;
+	}
+
+	const TradeInstance& trade = it->second;
+	Market* initiator = trade.initiator.get(*this);
+
+	get_safe_player(trade.receiving_player)
+	   ->add_message(*this, std::unique_ptr<Message>(new Message(
+	                           Message::Type::kTrading, get_gametime(), _("Trade Retracted"),
+	                           // TODO(Nordfriese): Use receiver's own tribe's market here
+	                           initiator->descr().icon_filename(), _("Trade offer retracted"),
+	                           format_l(_("The trade offer by %s has been retracted."),
+	                                    initiator->owner().get_name()))));
+
+	trade_agreements_.erase(it);
+	Notifications::publish(NoteTradeChanged(trade_id, NoteTradeChanged::Action::kRetracted));
+}
+
+void Game::cancel_trade(TradeID trade_id, bool reached_regular_end, const Player* canceller) {
+	MutexLock m(MutexLock::ID::kObjects);
+
 	// The trade id might be long gone - since we never disconnect from the
 	// 'removed' signal of the two buildings, we might be invoked long after the
 	// trade was deleted for other reasons.
@@ -1217,20 +1421,317 @@ void Game::cancel_trade(int trade_id) {
 	if (it == trade_agreements_.end()) {
 		return;
 	}
-	const auto& trade = it->second.trade;
+	const TradeInstance& trade = it->second;
 
-	auto* initiator = dynamic_cast<Market*>(objects().get_object(trade.initiator));
+	Market* initiator = trade.initiator.get(*this);
 	if (initiator != nullptr) {
-		initiator->cancel_trade(trade_id);
-		// TODO(sirver,trading): Send message to owner that the trade has been canceled.
+		initiator->cancel_trade(*this, trade_id, reached_regular_end,
+		                        reached_regular_end || canceller != initiator->get_owner());
 	}
 
-	auto* receiver = dynamic_cast<Market*>(objects().get_object(trade.receiver));
+	Market* receiver = it->second.receiver.get(*this);
 	if (receiver != nullptr) {
-		receiver->cancel_trade(trade_id);
-		// TODO(sirver,trading): Send message to owner that the trade has been canceled.
+		receiver->cancel_trade(*this, trade_id, reached_regular_end,
+		                       reached_regular_end || canceller != receiver->get_owner());
 	}
+
 	trade_agreements_.erase(trade_id);
+
+	// TODO(Nordfriese): Turn pending extension proposals into new trade proposals
+	// automatically if the trade reached its regular end?
+	trade_extension_proposals_.erase(
+	   std::remove_if(trade_extension_proposals_.begin(), trade_extension_proposals_.end(),
+	                  [trade_id](const TradeExtension& te) { return te.trade_id == trade_id; }),
+	   trade_extension_proposals_.end());
+
+	Notifications::publish(NoteTradeChanged(trade_id, reached_regular_end ?
+	                                                     NoteTradeChanged::Action::kCompleted :
+	                                                     NoteTradeChanged::Action::kCancelled));
+}
+
+void Game::move_trade(const TradeID trade_id, Market& old_market, Market& new_market) {
+	MutexLock m(MutexLock::ID::kObjects);
+
+	if (old_market.get_owner() != new_market.get_owner() || &old_market == &new_market) {
+		return;  // Doesn't make sense
+	}
+
+	auto instance = trade_agreements_.find(trade_id);
+	if (instance == trade_agreements_.end()) {
+		return;
+	}
+
+	if (instance->second.initiator.serial() == new_market.serial() ||
+	    instance->second.receiver.serial() == new_market.serial()) {
+		return;  // Trade is already there
+	}
+
+	const bool is_sender = (instance->second.initiator.serial() == old_market.serial());
+	if (!is_sender && instance->second.receiver.serial() != old_market.serial()) {
+		return;  // Old market is neither sender nor receiver
+	}
+
+	if (is_sender) {
+		instance->second.initiator = &new_market;
+	} else {
+		instance->second.receiver = &new_market;
+	}
+
+	if (instance->second.state == TradeInstance::State::kRunning) {
+		old_market.move_trade_to(*this, trade_id, new_market);
+	}
+
+	Notifications::publish(NoteBuilding(old_market.serial(), NoteBuilding::Action::kChanged));
+	Notifications::publish(NoteBuilding(new_market.serial(), NoteBuilding::Action::kChanged));
+	Notifications::publish(NoteTradeChanged(trade_id, NoteTradeChanged::Action::kMoved));
+}
+
+void Game::propose_trade_extension(const PlayerNumber sender,
+                                   const TradeID trade_id,
+                                   const int32_t batches) {
+	if ((batches <= 0 && batches != kInfiniteTrade) || batches > kMaxWaresPerBatch) {
+		return;
+	}
+
+	MutexLock m(MutexLock::ID::kObjects);
+
+	const auto trade = trade_agreements_.find(trade_id);
+	if (trade == trade_agreements_.end() ||
+	    (trade->second.sending_player != sender && trade->second.receiving_player != sender) ||
+	    trade->second.num_batches == kInfiniteTrade) {
+		return;
+	}
+
+	trade_extension_proposals_.emplace_back(trade_id, sender, batches);
+
+	{
+		Player* p1;
+		Player* p2;
+		const Market* market;
+		if (!check_trade_player_matches(trade->second, sender, sender, false, &p1, &p2, &market)) {
+			NEVER_HERE();
+		}
+
+		p2->add_message(
+		   *this,
+		   std::unique_ptr<Message>(new Message(
+		      Message::Type::kTrading, get_gametime(), _("Trade Extension Proposal"),
+		      market != nullptr ? market->descr().icon_filename() : "images/wui/menus/diplomacy.png",
+		      _("New trade extension proposal received"),
+		      format_l(_("%s has proposed to extend a trade."), p1->get_name()))));
+	}
+
+	Notifications::publish(NoteTradeChanged(trade_id, NoteTradeChanged::Action::kExtensionProposal));
+}
+
+void Game::retract_trade_extension(const PlayerNumber sender,
+                                   const TradeID trade_id,
+                                   const int32_t batches) {
+	for (auto it = trade_extension_proposals_.begin(); it != trade_extension_proposals_.end();
+	     ++it) {
+		if (it->trade_id == trade_id && it->proposer == sender && it->batches == batches) {
+			MutexLock m(MutexLock::ID::kObjects);
+
+			if (const auto trade = trade_agreements_.find(trade_id);
+			    trade != trade_agreements_.end()) {
+
+				Player* p1;
+				Player* p2;
+				const Market* market;
+				if (!check_trade_player_matches(
+				       trade->second, sender, it->proposer, false, &p1, &p2, &market)) {
+					NEVER_HERE();
+				}
+
+				p2->add_message(
+				   *this, std::unique_ptr<Message>(new Message(
+				             Message::Type::kTrading, get_gametime(), _("Trade Extension Retracted"),
+				             market != nullptr ? market->descr().icon_filename() :
+				                                 "images/wui/menus/diplomacy.png",
+				             _("Trade extension proposal retracted"),
+				             format_l(_("The proposal by %s to extend a trade has been retracted."),
+				                      p1->get_name()))));
+			}
+
+			trade_extension_proposals_.erase(it);
+			Notifications::publish(
+			   NoteTradeChanged(trade_id, NoteTradeChanged::Action::kExtensionProposal));
+			return;
+		}
+	}
+
+	verb_log_warn("retract_trade_extension(%u): not found, ignoring", trade_id);
+}
+
+void Game::reject_trade_extension(const PlayerNumber sender,
+                                  const TradeID trade_id,
+                                  const int32_t batches) {
+	for (auto it = trade_extension_proposals_.begin(); it != trade_extension_proposals_.end();
+	     ++it) {
+		if (it->trade_id == trade_id && it->batches == batches) {
+			MutexLock m(MutexLock::ID::kObjects);
+
+			const auto trade = trade_agreements_.find(trade_id);
+			if (trade == trade_agreements_.end()) {
+				continue;
+			}
+
+			Player* p1;
+			Player* p2;
+			const Market* market;
+			if (!check_trade_player_matches(
+			       trade->second, sender, it->proposer, true, &p1, &p2, &market)) {
+				continue;
+			}
+
+			p1->add_message(
+			   *this,
+			   std::unique_ptr<Message>(new Message(
+			      Message::Type::kTrading, get_gametime(), _("Trade Extension Rejected"),
+			      market != nullptr ? market->descr().icon_filename() :
+			                          "images/wui/menus/diplomacy.png",
+			      _("Trade extension proposal rejected"),
+			      format_l(_("%s has rejected your proposal to extend a trade."), p2->get_name()))));
+
+			trade_extension_proposals_.erase(it);
+			Notifications::publish(
+			   NoteTradeChanged(trade_id, NoteTradeChanged::Action::kExtensionProposal));
+			return;
+		}
+	}
+
+	verb_log_warn("reject_trade_extension(%u): not found, ignoring", trade_id);
+}
+
+void Game::accept_trade_extension(const PlayerNumber sender,
+                                  const TradeID trade_id,
+                                  const int32_t batches) {
+	for (auto it = trade_extension_proposals_.begin(); it != trade_extension_proposals_.end();
+	     ++it) {
+		if (it->trade_id == trade_id && it->batches == batches) {
+			MutexLock m(MutexLock::ID::kObjects);
+
+			auto trade = trade_agreements_.find(trade_id);
+			if (trade == trade_agreements_.end()) {
+				continue;
+			}
+
+			Player* p1;
+			Player* p2;
+			const Market* proposing_market;
+			if (!check_trade_player_matches(
+			       trade->second, sender, it->proposer, true, &p1, &p2, &proposing_market)) {
+				continue;
+			}
+
+			if (trade->second.num_batches != kInfiniteTrade) {
+				if (batches == kInfiniteTrade) {
+					trade->second.num_batches = kInfiniteTrade;
+				} else {
+					trade->second.num_batches += batches;
+				}
+
+				if (Market* market = trade->second.initiator.get(*this); market != nullptr) {
+					market->notify_trade_extended(trade_id, trade->second.num_batches);
+				}
+				if (Market* market = trade->second.receiver.get(*this); market != nullptr) {
+					market->notify_trade_extended(trade_id, trade->second.num_batches);
+				}
+			}
+
+			p1->add_message(
+			   *this,
+			   std::unique_ptr<Message>(new Message(
+			      Message::Type::kTrading, get_gametime(), _("Trade Extension Accepted"),
+			      proposing_market != nullptr ? proposing_market->descr().icon_filename() :
+			                                    "images/wui/menus/diplomacy.png",
+			      _("Trade extension proposal accepted"),
+			      format_l(_("%s has accepted your proposal to extend a trade."), p2->get_name()))));
+
+			trade_extension_proposals_.erase(it);
+
+			if (trade->second.num_batches == kInfiniteTrade) {
+				// If the trade is infinite now, further extension don't make sense.
+				trade_extension_proposals_.erase(
+				   std::remove_if(
+				      trade_extension_proposals_.begin(), trade_extension_proposals_.end(),
+				      [trade_id](const TradeExtension& te) { return te.trade_id == trade_id; }),
+				   trade_extension_proposals_.end());
+			}
+
+			Notifications::publish(
+			   NoteTradeChanged(trade_id, NoteTradeChanged::Action::kExtensionProposal));
+			return;
+		}
+	}
+
+	verb_log_warn("accept_trade_extension(%u): not found, ignoring", trade_id);
+}
+
+std::vector<TradeExtension> Game::find_trade_extensions(const TradeID trade_id,
+                                                        const PlayerNumber player,
+                                                        const bool as_proposer) const {
+	std::vector<TradeExtension> result;
+	MutexLock m(MutexLock::ID::kObjects);
+	for (const TradeExtension& te : trade_extension_proposals_) {
+		if (te.trade_id == trade_id) {
+			if ((te.proposer == player) == as_proposer) {
+				result.push_back(te);
+			}
+		}
+	}
+	return result;
+}
+
+std::vector<TradeID> Game::find_trade_offers(PlayerNumber receiver, Coords accept_at) const {
+	std::vector<TradeID> result;
+	Path unused;
+	for (const auto& pair : trade_agreements_) {
+		if (pair.second.state == TradeInstance::State::kProposed &&
+		    pair.second.receiving_player == receiver) {
+
+			if (!accept_at.valid()) {
+				result.push_back(pair.first);
+			} else {
+				MutexLock m(MutexLock::ID::kObjects);
+				Market* initiator = pair.second.initiator.get(*this);
+				if (initiator != nullptr &&
+				    map().findpath(map().br_n(accept_at), map().br_n(initiator->get_position()), 0,
+				                   unused, CheckStepDefault(MOVECAPS_WALK), 0, 0, wwWORKER) >= 0) {
+					result.push_back(pair.first);
+				}
+			}
+		}
+	}
+	return result;
+}
+
+std::vector<TradeID> Game::find_trade_proposals(PlayerNumber initiator,
+                                                Serial market_filter) const {
+	std::vector<TradeID> result;
+	for (const auto& pair : trade_agreements_) {
+		if (pair.second.state == TradeInstance::State::kProposed) {
+			if (market_filter == 0 || pair.second.initiator.serial() == market_filter) {
+				if (Market* market = pair.second.initiator.get(*this);
+				    market != nullptr && market->owner().player_number() == initiator) {
+					result.push_back(pair.first);
+				}
+			}
+		}
+	}
+	return result;
+}
+
+std::vector<TradeID> Game::find_active_trades(PlayerNumber player) const {
+	std::vector<TradeID> result;
+	for (const auto& pair : trade_agreements_) {
+		if (pair.second.state == TradeInstance::State::kRunning) {
+			if (pair.second.receiving_player == player || pair.second.sending_player == player) {
+				result.push_back(pair.first);
+			}
+		}
+	}
+	return result;
 }
 
 LuaGameInterface& Game::lua() {
@@ -1243,6 +1744,25 @@ const std::string& Game::get_win_condition_displayname() const {
 void Game::set_win_condition_displayname(const std::string& name) {
 	win_condition_displayname_ = name;
 }
+int32_t Game::get_win_condition_duration() const {
+	return win_condition_duration_;
+}
+void Game::set_win_condition_duration(int32_t d) {
+	win_condition_duration_ = d;
+}
+
+Serial Game::generate_economy_serial() {
+	return last_economy_serial_++;
+}
+Serial Game::generate_detectedportspace_serial() {
+	return ++last_detectedportspace_serial_;
+}
+void Game::notify_economy_serial(Serial serial) {
+	last_economy_serial_ = std::max(last_economy_serial_, serial + 1);
+}
+void Game::notify_detectedportspace_serial(Serial serial) {
+	last_detectedportspace_serial_ = std::max(last_detectedportspace_serial_, serial + 1);
+}
 
 /**
  * Sample global statistics for the game.
@@ -1252,13 +1772,16 @@ void Game::sample_statistics() {
 	PlayerNumber const nr_plrs = map().get_nrplayers();
 	std::vector<uint32_t> land_size;
 	std::vector<uint32_t> nr_buildings;
+	std::vector<uint32_t> nr_ships;
+	std::vector<uint32_t> nr_naval_victories;
+	std::vector<uint32_t> nr_naval_losses;
 	std::vector<uint32_t> nr_casualties;
 	std::vector<uint32_t> nr_kills;
 	std::vector<uint32_t> nr_msites_lost;
 	std::vector<uint32_t> nr_msites_defeated;
 	std::vector<uint32_t> nr_civil_blds_lost;
 	std::vector<uint32_t> nr_civil_blds_defeated;
-	std::vector<uint32_t> miltary_strength;
+	std::vector<float> miltary_strength;
 	std::vector<uint32_t> nr_workers;
 	std::vector<uint32_t> nr_wares;
 	std::vector<uint32_t> productivity;
@@ -1266,6 +1789,9 @@ void Game::sample_statistics() {
 	std::vector<uint32_t> custom_statistic;
 	land_size.resize(nr_plrs);
 	nr_buildings.resize(nr_plrs);
+	nr_ships.resize(nr_plrs);
+	nr_naval_victories.resize(nr_plrs);
+	nr_naval_losses.resize(nr_plrs);
 	nr_casualties.resize(nr_plrs);
 	nr_kills.resize(nr_plrs);
 	nr_msites_lost.resize(nr_plrs);
@@ -1288,36 +1814,46 @@ void Game::sample_statistics() {
 		}
 
 		// Get the immovable
-		if (upcast(Building, building, fc.field->get_immovable())) {
+		if (fc.field->get_immovable() != nullptr &&
+		    fc.field->get_immovable()->descr().type() >= MapObjectType::BUILDING) {
+			upcast(Building, building, fc.field->get_immovable());
 			if (building->get_position() == fc) {  // only count main location
 				uint8_t const player_index = building->owner().player_number() - 1;
 				++nr_buildings[player_index];
 
 				//  If it is a productionsite, add its productivity.
-				if (upcast(ProductionSite, productionsite, building)) {
+				if (building->descr().type() == MapObjectType::PRODUCTIONSITE ||
+				    building->descr().type() == MapObjectType::TRAININGSITE) {
 					++nr_production_sites[player_index];
-					productivity[player_index] += productionsite->get_statistics_percent();
+					productivity[player_index] +=
+					   dynamic_cast<const ProductionSite&>(*building).get_statistics_percent();
 				}
 			}
 		}
 
 		// Now, walk the bobs
-		for (Bob const* b = fc.field->get_first_bob(); b; b = b->get_next_bob()) {
-			if (upcast(Soldier const, s, b)) {
-				miltary_strength[s->owner().player_number() - 1] +=
-				   s->get_level(TrainingAttribute::kTotal) + 1;  //  So that level 0 also counts.
+		for (Bob const* b = fc.field->get_first_bob(); b != nullptr; b = b->get_next_bob()) {
+			if (b->descr().type() != MapObjectType::SOLDIER) {
+				continue;
 			}
+
+			constexpr int kHeroValue = 19;
+			upcast(Soldier const, soldier, b);
+			assert(soldier != nullptr);
+			const float total_level = soldier->get_level(TrainingAttribute::kTotal);
+			const float max_level = std::max<float>(soldier->descr().get_max_total_level(), 1);
+			miltary_strength[soldier->owner().player_number() - 1] +=
+			   (total_level * total_level * kHeroValue) / (max_level * max_level) + 1.f;
 		}
 	}
 
 	//  Number of workers / wares / casualties / kills.
 	iterate_players_existing(p, nr_plrs, *this, plr) {
+		const TribeDescr& tribe = plr->tribe();
 		uint32_t wostock = 0;
 		uint32_t wastock = 0;
 
 		for (const auto& economy : plr->economies()) {
-			const TribeDescr& tribe = plr->tribe();
-
 			switch (economy.second->type()) {
 			case wwWARE:
 				for (const DescriptionIndex& ware_index : tribe.wares()) {
@@ -1326,15 +1862,25 @@ void Game::sample_statistics() {
 				break;
 			case wwWORKER:
 				for (const DescriptionIndex& worker_index : tribe.workers()) {
-					if (tribe.get_worker_descr(worker_index)->type() != MapObjectType::CARRIER) {
-						wostock += economy.second->stock_ware_or_worker(worker_index);
+					if (worker_index == tribe.soldier()) {
+						continue;  // Ignore soldiers.
 					}
+					const WorkerDescr& d = *tribe.get_worker_descr(worker_index);
+					if (d.is_buildable() && d.buildcost().empty()) {
+						continue;  // Don't count free workers.
+					}
+					wostock += economy.second->stock_ware_or_worker(worker_index);
 				}
 				break;
+			default:
+				NEVER_HERE();
 			}
 		}
 		nr_wares[p - 1] = wastock;
 		nr_workers[p - 1] = wostock;
+		nr_ships[p - 1] = plr->ships().size();
+		nr_naval_victories[p - 1] = plr->naval_victories();
+		nr_naval_losses[p - 1] = plr->naval_losses();
 		nr_casualties[p - 1] = plr->casualties();
 		nr_kills[p - 1] = plr->kills();
 		nr_msites_lost[p - 1] = plr->msites_lost();
@@ -1345,7 +1891,7 @@ void Game::sample_statistics() {
 
 	// Now, divide the statistics
 	for (uint32_t i = 0; i < map().get_nrplayers(); ++i) {
-		if (productivity[i]) {
+		if (productivity[i] != 0u) {
 			productivity[i] /= nr_production_sites[i];
 		}
 	}
@@ -1368,13 +1914,16 @@ void Game::sample_statistics() {
 	for (uint32_t i = 0; i < map().get_nrplayers(); ++i) {
 		general_stats_[i].land_size.push_back(land_size[i]);
 		general_stats_[i].nr_buildings.push_back(nr_buildings[i]);
+		general_stats_[i].nr_ships.push_back(nr_ships[i]);
+		general_stats_[i].nr_naval_victories.push_back(nr_naval_victories[i]);
+		general_stats_[i].nr_naval_losses.push_back(nr_naval_losses[i]);
 		general_stats_[i].nr_casualties.push_back(nr_casualties[i]);
 		general_stats_[i].nr_kills.push_back(nr_kills[i]);
 		general_stats_[i].nr_msites_lost.push_back(nr_msites_lost[i]);
 		general_stats_[i].nr_msites_defeated.push_back(nr_msites_defeated[i]);
 		general_stats_[i].nr_civil_blds_lost.push_back(nr_civil_blds_lost[i]);
 		general_stats_[i].nr_civil_blds_defeated.push_back(nr_civil_blds_defeated[i]);
-		general_stats_[i].miltary_strength.push_back(miltary_strength[i]);
+		general_stats_[i].miltary_strength.push_back(lroundf(miltary_strength[i]));
 		general_stats_[i].nr_workers.push_back(nr_workers[i]);
 		general_stats_[i].nr_wares.push_back(nr_wares[i]);
 		general_stats_[i].productivity.push_back(productivity[i]);
@@ -1390,8 +1939,9 @@ void Game::sample_statistics() {
  * Read statistics data from a file.
  *
  * \param fr file to read from
+ * \param packet_version from GamePlayerInfoPacket in game_io/game_player_info_packet.cc
  */
-void Game::read_statistics(FileRead& fr) {
+void Game::read_statistics(FileRead& fr, uint16_t packet_version) {
 	fr.unsigned_32();  // used to be last stats update time
 
 	// Read general statistics
@@ -1405,6 +1955,9 @@ void Game::read_statistics(FileRead& fr) {
 		general_stats_[p - 1].nr_buildings.resize(entries);
 		general_stats_[p - 1].nr_wares.resize(entries);
 		general_stats_[p - 1].productivity.resize(entries);
+		general_stats_[p - 1].nr_ships.resize(entries);
+		general_stats_[p - 1].nr_naval_victories.resize(entries);
+		general_stats_[p - 1].nr_naval_losses.resize(entries);
 		general_stats_[p - 1].nr_casualties.resize(entries);
 		general_stats_[p - 1].nr_kills.resize(entries);
 		general_stats_[p - 1].nr_msites_lost.resize(entries);
@@ -1430,6 +1983,10 @@ void Game::read_statistics(FileRead& fr) {
 		general_stats_[p - 1].nr_civil_blds_defeated[j] = fr.unsigned_32();
 		general_stats_[p - 1].miltary_strength[j] = fr.unsigned_32();
 		general_stats_[p - 1].custom_statistic[j] = fr.unsigned_32();
+		// TODO(Nordfriese): Savegame compatibility v1.1
+		general_stats_[p - 1].nr_ships[j] = packet_version >= 32 ? fr.unsigned_32() : 0;
+		general_stats_[p - 1].nr_naval_victories[j] = packet_version >= 32 ? fr.unsigned_32() : 0;
+		general_stats_[p - 1].nr_naval_losses[j] = packet_version >= 32 ? fr.unsigned_32() : 0;
 	}
 }
 
@@ -1465,6 +2022,9 @@ void Game::write_statistics(FileWrite& fw) {
 		fw.unsigned_32(general_stats_[p - 1].nr_civil_blds_defeated[j]);
 		fw.unsigned_32(general_stats_[p - 1].miltary_strength[j]);
 		fw.unsigned_32(general_stats_[p - 1].custom_statistic[j]);
+		fw.unsigned_32(general_stats_[p - 1].nr_ships[j]);
+		fw.unsigned_32(general_stats_[p - 1].nr_naval_victories[j]);
+		fw.unsigned_32(general_stats_[p - 1].nr_naval_losses[j]);
 	}
 }
 }  // namespace Widelands

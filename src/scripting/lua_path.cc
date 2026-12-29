@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -39,7 +38,7 @@ private:
 	std::string template_;
 	std::string format_;
 	std::string to_replace_;
-	uint32_t current_;
+	uint32_t current_{0U};
 	uint32_t max_;
 
 	DISALLOW_COPY_AND_ASSIGN(NumberGlob);
@@ -48,7 +47,7 @@ private:
 /**
  * Implementation for NumberGlob.
  */
-NumberGlob::NumberGlob(const std::string& file_template) : template_(file_template), current_(0) {
+NumberGlob::NumberGlob(const std::string& file_template) : template_(file_template) {
 	int nchars = count(file_template.begin(), file_template.end(), '?');
 	format_ = "%0" + as_string(nchars) + "i";
 
@@ -66,8 +65,8 @@ bool NumberGlob::next(std::string* s) {
 	}
 
 	*s = template_;
-	if (max_) {
-		replace_last(*s, to_replace_, bformat(format_, current_));
+	if (max_ != 0u) {
+		replace_last(*s, to_replace_, format(format_, current_));
 	}
 	++current_;
 	return true;
@@ -192,7 +191,7 @@ static int L_list_directory(lua_State* L) {
    :returns: ``true`` if the given path is a directory.
 */
 static int L_is_directory(lua_State* L) {
-	lua_pushboolean(L, g_fs->is_directory(luaL_checkstring(L, -1)));
+	lua_pushboolean(L, static_cast<int>(g_fs->is_directory(luaL_checkstring(L, -1))));
 	return 1;
 }
 
@@ -207,7 +206,7 @@ static int L_is_directory(lua_State* L) {
    :returns: ``true`` if the given path is a file or directory.
 */
 static int L_file_exists(lua_State* L) {
-	lua_pushboolean(L, g_fs->file_exists(luaL_checkstring(L, -1)));
+	lua_pushboolean(L, static_cast<int>(g_fs->file_exists(luaL_checkstring(L, -1))));
 	return 1;
 }
 

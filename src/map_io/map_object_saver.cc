@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -29,21 +28,6 @@
 #include "logic/map_objects/tribes/battle.h"
 
 namespace Widelands {
-
-MapObjectSaver::MapObjectSaver()
-   : nr_roads_(0),
-     nr_waterways_(0),
-     nr_flags_(0),
-     nr_buildings_(0),
-     nr_bobs_(0),
-     nr_wares_(0),
-     nr_immovables_(0),
-     nr_battles_(0),
-     nr_ship_fleets_(0),
-     nr_ferry_fleets_(0),
-     nr_portdocks_(0),
-     lastserial_(0) {
-}
 
 /**
  * Return a pointer to the record for the given object.
@@ -150,7 +134,7 @@ uint32_t MapObjectSaver::get_object_file_index(const MapObject& obj) {
  * Returns the file index of the given object, or zero for null pointers.
  */
 uint32_t MapObjectSaver::get_object_file_index_or_zero(const MapObject* obj) {
-	if (obj) {
+	if (obj != nullptr) {
 		return get_object_file_index(*obj);
 	}
 	return 0;

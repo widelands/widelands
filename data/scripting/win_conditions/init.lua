@@ -1,5 +1,5 @@
 -- This config file sets the order of the starting conditions
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
 return {
    dirname .. "collectors.lua",
@@ -10,5 +10,4 @@ return {
    dirname .. "hq_hunter.lua",
    dirname .. "defeat_all.lua",
    dirname .. "endless_game.lua",
-   dirname .. "endless_game_fogless.lua",
 }

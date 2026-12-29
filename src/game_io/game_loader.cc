@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -30,13 +29,14 @@
 #include "game_io/game_player_ai_persistent_packet.h"
 #include "game_io/game_player_economies_packet.h"
 #include "game_io/game_player_info_packet.h"
+#include "game_io/game_player_trades_packet.h"
 #include "game_io/game_preload_packet.h"
 #include "io/filesystem/layered_filesystem.h"
 #include "logic/addons.h"
 #include "logic/game.h"
 #include "logic/player.h"
 #include "map_io/map_object_loader.h"
-#include "ui_basic/progresswindow.h"
+#include "ui/basic/progresswindow.h"
 
 namespace Widelands {
 
@@ -67,7 +67,7 @@ int32_t GameLoader::load_game(bool const multiplayer) {
 	assert(game_.has_loader_ui());
 	auto set_progress_message = [](const std::string& text, unsigned step) {
 		Notifications::publish(
-		   UI::NoteLoadingMessage(bformat(_("Loading game: %1$s (%2$u/%3$d)"), text, step, 6)));
+		   UI::NoteLoadingMessage(format(_("Loading game: %1$s (%2$u/%3$d)"), text, step, 7)));
 	};
 	set_progress_message(_("Elemental data"), 1);
 	verb_log_info("Game: Reading Preload Data ... ");
@@ -105,36 +105,20 @@ int32_t GameLoader::load_game(bool const multiplayer) {
 				                    AddOns::version_to_string(requirement.second).c_str());
 			}
 		}
-
-		// Actually apply changes – but only if anything did change, otherwise this may crash
-		// TODO(Nordfriese): This needs to be done here already to prevent the
-		// GamePlayerInfoPacket from crashing in the case that we are loading
-		// a savegame and any player's tribe is receiving a new ware from an
-		// add-on's postload.lua. It would be much better to load only the
-		// tribes that are being played, but this would require rewriting
-		// the GamePlayerInfoPacket so that we know *all* tribes in the game
-		// *before* loading any ware statistics. Do this when we next break
-		// savegame compatibility completely.
-		game_.check_addons_desync_magic();
 	}
 
-	verb_log_info("Game: Reading Game Class Data ... ");
-	{
-		GameClassPacket p;
-		p.read(fs_, game_);
-	}
-
+	// This creates the map filesystem, giving us access to scenario-specific registries.
 	verb_log_info("Game: Reading Map Data ... ");
 	GameMapPacket map_packet;
 	map_packet.read(fs_, game_);
 
-	// This has to be loaded after the map packet so that the map's filesystem will exist.
-	// The custom tribe scripts are saved when the map scripting packet is saved, but we need
-	// to load them as early as possible here.
-	FileSystem* map_fs = game_.map().filesystem();
-	if (map_fs->file_exists("scripting/tribes")) {
-		verb_log_info("Game: Reading Scenario Tribes ... ");
-		game_.mutable_descriptions()->register_scenario_tribes(map_fs);
+	// This will load the descriptions in the correct order.
+	// By now, all units must have been registered.
+	// Do not request a description to be loaded before this call.
+	verb_log_info("Game: Reading Game Class Data ... ");
+	{
+		GameClassPacket p;
+		p.read(fs_, game_);
 	}
 
 	verb_log_info("Game: Reading Player Info ...\n");
@@ -155,15 +139,22 @@ int32_t GameLoader::load_game(bool const multiplayer) {
 		p.read(fs_, game_, mol);
 	}
 
-	verb_log_info("Game: Reading ai persistent data ... ");
-	set_progress_message(_("AI"), 3);
+	verb_log_info("Game: Reading Player Trades Data ... ");
+	set_progress_message(_("Trades"), 3);
+	{
+		GamePlayerTradesPacket p;
+		p.read(fs_, game_, mol);
+	}
+
+	verb_log_info("Game: Reading AI persistent data ... ");
+	set_progress_message(_("AI"), 4);
 	{
 		GamePlayerAiPersistentPacket p;
 		p.read(fs_, game_, mol);
 	}
 
 	verb_log_info("Game: Reading Command Queue Data ... ");
-	set_progress_message(_("Command queue"), 4);
+	set_progress_message(_("Command queue"), 5);
 	{
 		GameCmdQueuePacket p;
 		p.read(fs_, game_, mol);
@@ -171,7 +162,7 @@ int32_t GameLoader::load_game(bool const multiplayer) {
 
 	//  This must be after the command queue has been read.
 	verb_log_info("Game: Parsing messages ... ");
-	set_progress_message(_("Messages"), 5);
+	set_progress_message(_("Messages"), 6);
 	PlayerNumber const nr_players = game_.map().get_nrplayers();
 	iterate_players_existing_const(p, nr_players, game_, player) {
 		const MessageQueue& messages = player->messages();
@@ -182,13 +173,14 @@ int32_t GameLoader::load_game(bool const multiplayer) {
 			// Renew MapObject connections
 			if (message->serial() > 0) {
 				MapObject* mo = game_.objects().get_object(message->serial());
-				mo->removed.connect(
-				   [player, message_id](unsigned) { player->message_object_removed(message_id); });
+				mo->removed.connect([player, message_id](unsigned /* serial */) {
+					player->message_object_removed(message_id);
+				});
 			}
 		}
 	}
 
-	set_progress_message(_("Finishing"), 6);
+	set_progress_message(_("Finishing"), 7);
 	// For compatibility hacks only
 	mol->load_finish_game(game_);
 

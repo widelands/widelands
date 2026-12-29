@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -27,8 +26,11 @@
 #include "base/times.h"
 #include "sound/constants.h"
 
+class LuaInterface;
+
 namespace Widelands {
 
+class MapObject;
 class MapObjectDescr;
 
 /// Superclass for Worker, Immovable and Productionsite programs. Includes a program name and
@@ -37,7 +39,7 @@ class MapObjectDescr;
 struct MapObjectProgram {
 	static constexpr const char* const kMainProgram = "main";
 
-	const std::string& name() const;
+	[[nodiscard]] const std::string& name() const;
 
 	explicit MapObjectProgram(const std::string& init_name);
 	virtual ~MapObjectProgram() = default;
@@ -69,7 +71,7 @@ protected:
 	 */
 	static const std::pair<std::string, std::string>
 	read_key_value_pair(const std::string& input,
-	                    const char separator,
+	                    char separator,
 	                    const std::string& default_value = "",
 	                    const std::string& expected_key = "");
 
@@ -77,10 +79,9 @@ protected:
 	 * @brief Reads time duration with units from a string
 	 * @param input: A positive integer, followed by 'ms' (milliseconds), 's' (seconds) or 'm'
 	 * (minutes). This can be repeated to form units like '1m20s500ms'.
-	 * @param descr: For error messages
 	 * @return The duration in SDL ticks (milliseconds)
 	 */
-	static Duration read_duration(const std::string& input, const MapObjectDescr& descr);
+	static Duration read_duration(const std::string& input);
 
 	/// Left-hand and right-hand elements of a line in a program, e.g. parsed from "return=skipped
 	/// unless economy needs meal"
@@ -115,9 +116,18 @@ protected:
 		/// Whether the sound can be played by different map objects at the same time
 		bool allow_multiple;
 	};
-	/// Parses the arguments for a play_sound action, e.g. { "sound/smiths/sharpening", "120" }
-	static PlaySoundParameters parse_act_play_sound(const std::vector<std::string>& arguments,
-	                                                const MapObjectDescr& descr);
+	/// Parses the arguments for a playsound action
+	static PlaySoundParameters parse_act_play_sound(const std::vector<std::string>& arguments);
+
+	/// Run script information
+	struct RunScriptParameters {
+		std::string function;  ///< The name of the Lua function to run.
+	};
+	/// Parses the arguments for a script action
+	static RunScriptParameters parse_act_script(const std::vector<std::string>& arguments);
+
+public:
+	static void do_run_script(LuaInterface& lua, MapObject* mo, const std::string& function);
 
 private:
 	const std::string name_;

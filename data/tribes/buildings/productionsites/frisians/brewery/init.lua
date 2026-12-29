@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_brewery",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Brewery"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
 
@@ -36,17 +37,19 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {50, 80},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
       },
+      build = {
+         hotspot = {50, 61},
+         frames = 3,
+         columns = 3,
+         rows = 1,
+      },
       working = {
-         directory = dirname,
-         basename = "working",
          hotspot = {50, 80},
          frames = 10,
          columns = 5,
@@ -56,15 +59,13 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
-         hotspot = {50, 60}
+         hotspot = {50, 61}
       }
    },
 
    aihints = {
       prohibited_till = 530,
-      forced_after = 720,
+      forced_after = 720  -- outdated AI hint that should no longer be used in the future.
    },
 
    working_positions = {
@@ -79,11 +80,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start brewing beer because ...
-         descname = _"brewing beer",
+         descname = _("brewing beer"),
          actions = {
+            -- time total: 30.4 + 30 + 3.6 = 64 sec
             "return=skipped unless economy needs beer or workers need experience",
             "consume=water barley",
-            "sleep=duration:30s",
+            "sleep=duration:30s400ms",
             "animate=working duration:30s",
             "produce=beer"
          },

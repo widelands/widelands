@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,18 +12,14 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #ifndef WL_AI_COMPUTER_PLAYER_H
 #define WL_AI_COMPUTER_PLAYER_H
 
-#include <atomic>
 #include <cassert>
-#include <memory>
-#include <thread>
 
 #include "base/macros.h"
 #include "base/string.h"
@@ -50,17 +46,15 @@ namespace AI {
  * \ref Implementation interface.
  */
 struct ComputerPlayer {
-	ComputerPlayer(Widelands::Game&, const Widelands::PlayerNumber);
-	virtual ~ComputerPlayer();
+	ComputerPlayer(Widelands::Game&, Widelands::PlayerNumber);
+	virtual ~ComputerPlayer() = default;
 
 	virtual void think() = 0;
-	/** Start this AI's thinking thread. */
-	void start_thread();
 
-	Widelands::Game& game() const {
+	[[nodiscard]] Widelands::Game& game() const {
 		return game_;
 	}
-	Widelands::PlayerNumber player_number() {
+	[[nodiscard]] Widelands::PlayerNumber player_number() const {
 		return player_number_;
 	}
 
@@ -87,8 +81,7 @@ struct ComputerPlayer {
 			assert(!contains(name, as_string(kAiNameSeparator)));
 		}
 
-		virtual ~Implementation() {
-		}
+		virtual ~Implementation() = default;
 		virtual ComputerPlayer* instantiate(Widelands::Game&, Widelands::PlayerNumber) const = 0;
 	};
 	using ImplementationVector = std::vector<ComputerPlayer::Implementation const*>;
@@ -106,10 +99,6 @@ struct ComputerPlayer {
 private:
 	Widelands::Game& game_;
 	Widelands::PlayerNumber const player_number_;
-
-	std::atomic_bool thread_running_;
-	std::unique_ptr<std::thread> thread_;
-	void thread_function();
 
 	DISALLOW_COPY_AND_ASSIGN(ComputerPlayer);
 };

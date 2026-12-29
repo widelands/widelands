@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "empire_winery",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("empire_building", "Winery"),
@@ -22,13 +22,19 @@ descriptions:new_productionsite_type {
    },
 
    animation_directory = dirname,
-   animations = {
+   spritesheets = {
       idle = {
-         hotspot = { 39, 62 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 42, 66 },
       },
       working = {
          basename = "idle", -- TODO(GunChleoc): No animation yet.
-         hotspot = { 39, 62 },
+         frames = 1,
+         columns = 1,
+         rows = 1,
+         hotspot = { 42, 66 },
       },
    },
 
@@ -50,11 +56,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start making wine because ...
-         descname = _"making wine",
+         descname = _("making wine"),
          actions = {
+            -- time total: 30.4 + 30 + 3.6 = 64 sec
             -- Grapes are only needed for wine, so no need to check if wine is needed
             "consume=grape:2",
-            "sleep=duration:30s",
+            "sleep=duration:30s400ms",
             "playsound=sound/empire/winebubble priority:40% allow_multiple",
             "animate=working duration:30s",
             "produce=wine"

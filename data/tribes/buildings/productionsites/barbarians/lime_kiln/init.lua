@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_lime_kiln",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Lime Kiln"),
@@ -49,11 +49,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mixing grout because ...
-         descname = _"mixing grout",
+         descname = _("mixing grout"),
          actions = {
+            -- time total: 50.8 + 29 + 3 + 2 * 3.6 = 90 sec
             "return=skipped unless economy needs grout",
             "consume=coal granite:2 water:2",
-            "sleep=duration:50s",
+            "sleep=duration:50s800ms",
             "playsound=sound/barbarians/stonegrind priority:80%",
             "animate=working duration:29s",
             "playsound=sound/barbarians/mortar priority:60%",

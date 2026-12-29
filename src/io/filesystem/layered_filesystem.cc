@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -240,7 +239,7 @@ FileSystem* LayeredFileSystem::make_sub_file_system(const std::string& dirname) 
 		return &FileSystem::create(canonicalize_name(dirname));
 	} catch (const FileError&) {
 		throw FileNotFoundError(
-		   "LayeredFileSystem: unable to create sub filesystem for existing directory: %s",
+		   "LayeredFileSystem: unable to create sub filesystem for existing directory:",
 		   paths_error_message(dirname));
 	}
 }

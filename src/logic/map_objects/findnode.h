@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2021 by the Widelands Development Team
+ * Copyright (C) 2008-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,26 +33,25 @@ struct FCoords;
 struct FindNode {
 private:
 	struct BaseCapsule {
-		BaseCapsule() : refcount(1) {
-		}
-		virtual ~BaseCapsule() {
-		}
+		BaseCapsule() = default;
+		virtual ~BaseCapsule() = default;
 
 		void addref() {
 			++refcount;
 		}
 		void deref() {
-			if (--refcount == 0)
+			if (--refcount == 0) {
 				delete this;
+			}
 		}
-		virtual bool accept(const EditorGameBase&, const FCoords& coord) const = 0;
+		[[nodiscard]] virtual bool accept(const EditorGameBase&, const FCoords& coord) const = 0;
 
-		int refcount;
+		int refcount{1};
 	};
 	template <typename T> struct Capsule : public BaseCapsule {
-		explicit Capsule(const T& init_op) : op(init_op) {
+		Capsule(const T& init_op) : op(init_op) {  // NOLINT allow implicit conversion
 		}
-		bool accept(const EditorGameBase& map, const FCoords& coord) const override {
+		[[nodiscard]] bool accept(const EditorGameBase& map, const FCoords& coord) const override {
 			return op.accept(map, coord);
 		}
 
@@ -63,7 +61,7 @@ private:
 	BaseCapsule* capsule;
 
 public:
-	explicit FindNode(const FindNode& o) {
+	FindNode(const FindNode& o) {
 		capsule = o.capsule;
 		capsule->addref();
 	}
@@ -72,19 +70,28 @@ public:
 		capsule = nullptr;
 	}
 	FindNode& operator=(const FindNode& o) {
+		if (&o == this) {
+			return *this;
+		}
 		capsule->deref();
 		capsule = o.capsule;
 		capsule->addref();
 		return *this;
 	}
 
-	template <typename T> FindNode(const T& op) {
+	template <typename T> FindNode(const T& op) {  // NOLINT allow implicit conversion
 		capsule = new Capsule<T>(op);
 	}
 
 	// Return true if this node should be returned by find_fields()
-	bool accept(const EditorGameBase& map, const FCoords& coord) const {
+	[[nodiscard]] bool accept(const EditorGameBase& map, const FCoords& coord) const {
 		return capsule->accept(map, coord);
+	}
+};
+
+struct FindNodeAlwaysTrue {
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const {
+		return true;
 	}
 };
 
@@ -92,7 +99,7 @@ struct FindNodeCaps {
 	explicit FindNodeCaps(uint8_t init_mincaps) : mincaps(init_mincaps) {
 	}
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	uint8_t mincaps;
@@ -100,12 +107,11 @@ private:
 
 /// Accepts a node if it is accepted by all subfunctors.
 struct FindNodeAnd {
-	FindNodeAnd() {
-	}
+	FindNodeAnd() = default;
 
 	void add(const FindNode&, bool negate = false);
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	struct Subfunctor {
@@ -134,10 +140,33 @@ struct FindNodeSize {
 	explicit FindNodeSize(Size init_size) : size(init_size) {
 	}
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	Size size;
+};
+
+/// Accepts a node based on its ownership.
+struct FindNodeOwned {
+	explicit FindNodeOwned(PlayerNumber owner) : owner_(owner) {
+	}
+	[[nodiscard]] bool accept(const EditorGameBase& egbase, const FCoords& coords) const;
+
+private:
+	PlayerNumber owner_;
+};
+
+/// Accepts a free node with free space all around it.
+/// If landbased_ is false, the behaviour is modified to instead accept the node
+/// only if *at least one* adjacent triangle has MOVECAPS_SWIM.
+struct FindNodeSpace {
+	explicit FindNodeSpace(bool land) : landbased_(land) {
+	}
+
+	[[nodiscard]] bool accept(const EditorGameBase& egbase, const FCoords& coords) const;
+
+private:
+	bool landbased_;
 };
 
 /// Accepts a node based on the size of the immovable there (if any).
@@ -147,7 +176,7 @@ struct FindNodeImmovableSize {
 	explicit FindNodeImmovableSize(uint32_t init_sizes) : sizes(init_sizes) {
 	}
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	uint32_t sizes;
@@ -158,7 +187,7 @@ struct FindNodeImmovableAttribute {
 	explicit FindNodeImmovableAttribute(uint32_t attrib) : attribute(attrib) {
 	}
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	uint32_t attribute;
@@ -169,7 +198,7 @@ struct FindNodeResource {
 	explicit FindNodeResource(DescriptionIndex res) : resource(res) {
 	}
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	DescriptionIndex resource;
@@ -183,7 +212,7 @@ struct FindNodeResourceBreedable {
 	   : resource(res), strictness(br) {
 	}
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	DescriptionIndex resource;
@@ -192,9 +221,9 @@ private:
 
 /// Accepts a node where at least 1 adjacent triangle has enhancable terrain
 struct FindNodeTerraform {
-	FindNodeTerraform(const std::string& c) : category_(c) {
+	explicit FindNodeTerraform(const std::string& c) : category_(c) {
 	}
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 	const std::string category_;
 };
@@ -205,11 +234,28 @@ struct FindNodeShore {
 	explicit FindNodeShore(uint16_t f = 1) : min_fields(f) {
 	}
 
-	bool accept(const EditorGameBase&, const FCoords&) const;
+	[[nodiscard]] bool accept(const EditorGameBase&, const FCoords&) const;
 
 private:
 	// Minimal number of reachable swimmable fields. 1 is minimum for this to be considered "shore"
 	uint16_t min_fields;
 };
+
+/** Accepts a node if and only if a ferry can reach it or depart from there. */
+struct FindNodeFerry {
+	explicit FindNodeFerry(PlayerNumber p) : player_who_needs_ferry_(p) {
+	}
+
+	[[nodiscard]] bool accept(const EditorGameBase& egbase, const FCoords& coords) const;
+
+private:
+	const PlayerNumber player_who_needs_ferry_;
+};
+
+/// Accepts nodes suitable as drop points for invasion soldiers
+struct FindNodeInvasion {
+	[[nodiscard]] bool accept(const EditorGameBase& egbase, const FCoords& coords) const;
+};
+
 }  // namespace Widelands
 #endif  // end of include guard: WL_LOGIC_FINDNODE_H

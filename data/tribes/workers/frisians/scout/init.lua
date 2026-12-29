@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    name = "frisians_scout",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext ("frisians_worker", "Scout"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    vision_range = 2,
 
@@ -15,6 +16,9 @@ descriptions:new_worker_type {
 
    programs = {
       scout = {
+         -- steps from building to beginning of scouting: 2-18
+         -- min. worker time: 2 * 1.8 + 75 + 2 * 1.8 = 82.2 sec
+         -- max. worker time: 2 * (18 * 1.8 + 75) = 214.8 sec
          "scout=radius:15 duration:1m15s",
          "return"
       },
@@ -29,8 +33,6 @@ descriptions:new_worker_type {
 
    spritesheets = {
       walk = {
-         directory = dirname,
-         basename = "walk",
          fps = 15,
          frames = 10,
          columns = 5,
@@ -39,8 +41,6 @@ descriptions:new_worker_type {
          hotspot = {11, 23}
       },
       walkload = {
-         directory = dirname,
-         basename = "walkload",
          fps = 15,
          frames = 10,
          columns = 5,
@@ -51,8 +51,6 @@ descriptions:new_worker_type {
    },
    animations = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {8, 23}
       },
    },

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -54,40 +53,45 @@ public:
 	// 'Gl::initialize'.
 	enum class TraceGl { kNo, kYes };
 	void initialize(const TraceGl& trace_gl,
+	                int display,
 	                int window_mode_w,
 	                int window_mode_height,
 	                bool fullscreen,
 	                bool maximized);
-	void rebuild_texture_atlas();
+	void rebuild_texture_atlas() const;
 
 	// Gets and sets the resolution.
 	// Use 'resize_window = true' to resize the window to the new resolution.
 	// Use 'resize_window = false' if the window has already been resized.
 	void change_resolution(int w, int h, bool resize_window);
-	int get_xres() const;
-	int get_yres() const;
-	int get_window_mode_xres() const;
-	int get_window_mode_yres() const;
+	[[nodiscard]] int get_xres() const;
+	[[nodiscard]] int get_yres() const;
+	[[nodiscard]] int get_window_mode_xres() const;
+	[[nodiscard]] int get_window_mode_yres() const;
 
-	bool maximized() const;
-	void set_maximized(bool);
+	[[nodiscard]] int get_display() const;
+	[[nodiscard]] bool maximized() const;
+	void set_maximized(bool, int to_display = -1);
 
 	// Changes the window to be fullscreen or not.
-	bool fullscreen() const;
-	void set_fullscreen(bool);
+	[[nodiscard]] bool fullscreen() const;
+	void set_fullscreen(bool, int to_display = -1);
 
 	RenderTarget* get_render_target();
 	void refresh();
-	SDL_Window* get_sdlwindow() const {
+	[[nodiscard]] SDL_Window* get_sdlwindow() const {
 		return sdl_window_;
 	}
 
-	int max_texture_size_for_font_rendering() const;
+	[[nodiscard]] int max_texture_size_for_font_rendering() const;
 
 	// Requests a screenshot being taken on the next frame.
 	void screenshot(const std::string& fname);
 
 private:
+	[[nodiscard]] int get_display_at(int x, int y) const;
+	void move_to_display(int display);
+
 	// Set the window size. Use this instead of calling SDL_SetWindowSize directly.
 	void set_window_size(int w, int h);
 

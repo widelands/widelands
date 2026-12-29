@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_hunters_house",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Hunter’s House"),
@@ -21,7 +21,7 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 36, 44 },
+         hotspot = { 40, 49 },
       },
    },
 
@@ -36,8 +36,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start hunting because ...
-         descname = _"hunting",
+         descname = _("hunting"),
          actions = {
+            -- time of worker: 8.7-59.1 sec, mean 38.13 sec
+            -- min. time total: 8.7 + 35 = 43.7 sec
+            -- max. time total: 59.1 + 35 = 94.1 sec
+            -- mean time total: 38.13 + 35 = 73.13 sec
             "callworker=hunt",
             "sleep=duration:35s"
          }
@@ -45,9 +49,9 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of Game" for a resource
-      title = _"No Game",
+      title = _("No Game"),
       -- TRANSLATORS: "Game" means animals that you can hunt
-      heading = _"Out of Game",
+      heading = _("Out of Game"),
       -- TRANSLATORS: "game" means animals that you can hunt
       message = pgettext("atlanteans_building", "The hunter working out of this hunter’s house can’t find any game in his work area."),
       productivity_threshold = 0

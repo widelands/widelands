@@ -6,7 +6,8 @@
 			"entries":[
 				{
 					"members":[
-						"GunChleoc (Since 2016)",
+						"Benedikt Straub (Nordfriese) (Since 2022)",
+						"GunChleoc (2016 – 2022)",
 						"Holger Rapp (SirVer) (2001 – 2016)"
 					]
 				}
@@ -18,8 +19,8 @@
 			"entries":[
 				{
 					"subheading": "Graphics",
-					"translate":[
-						"vacant"
+					"members":[
+						"Tóth András (tothxa)"
 					]
 				},
 				{
@@ -29,9 +30,15 @@
 					]
 				},
 				{
-					"subheading": "Sound",
+					"subheading": "Scripting",
 					"members":[
-						"Jan Bruns (solatis)"
+						"Stephan Lutz (hessenfarmer)"
+					]
+				},
+				{
+					"subheading": "Sound",
+					"translate":[
+						"vacant"
 					]
 				},
 				{
@@ -118,7 +125,7 @@
 						"Benedikt Straub (Nordfriese)",
 						"Lucki from Holarse.de",
 						"Tomasz Turowski (Niektóry)",
-						"Antonino Siena (nifker)",
+						"Luna Siena",
 						"Jonas Mörschbach (jmoerschbach)",
 						"Libor Pospíchal",
 						"Rikard Falkeborn",
@@ -126,7 +133,17 @@
 						"Ryan Schmidt (ryandesign)",
 						"Stephan Lutz (hessenfarmer)",
 						"Arne Schauf (NativeException)",
-						"Tóth András"
+						"Tóth András",
+						"Akupar",
+						"Andy Alt (andy5995/arch_stanton)",
+						"Veracion",
+						"Pavol Gono",
+						"Javier G. Sogo (jgsogo)",
+						"aDiscoverer",
+						"cake>pie",
+						"Christoph Elsenhans (frosch)",
+						"andersand",
+						"qoole"
 					]
 				}
 			]
@@ -163,7 +180,9 @@
 						"Gerrit Familiegrosskopf (kingcreole)",
 						"Florian Angermeier (fraang)",
 						"DragonAtma",
-						"Benedikt Straub (Nordfriese)"
+						"Benedikt Straub (Nordfriese)",
+						"Tóth András",
+						"Eugenia Loli"
 					]
 				}
 			]
@@ -232,7 +251,11 @@
 						"Holloweye",
 						"Marwin",
 						"Asatarean",
-						"Philipp Klaus Krause (PkK)"
+						"Philipp Klaus Krause (PkK)",
+						"Nytren",
+						"tvj",
+						"Solstice",
+						"Tóth András (tothxa)"
 					]
 				}
 			]
@@ -260,7 +283,8 @@
 					"subheading": "Atlanteans",
 					"members":[
 						"Holger Rapp (SirVer)",
-						"Peter Schwanemann (Nasenbaer)"
+						"Peter Schwanemann (Nasenbaer)",
+						"Stephan Lutz (hessenfarmer)"
 					]
 				},
 				{
@@ -331,7 +355,9 @@
 						"Tino Miegel (TinoM)",
 						"Alexander Kahl (Wolfpac)",
 						"Geodomus",
-						"Jari Hautio"
+						"Jari Hautio",
+						"Stephan Lutz (hessenfarmer)",
+						"Matthias Klimmek"
 					]
 				},
 				{
@@ -416,7 +442,8 @@
 				{
 					"subheading": "Sound",
 					"members":[
-						"Yannick Warnier"
+						"Yannick Warnier",
+						"Jan Bruns (solatis)"
 					]
 				},
 				{

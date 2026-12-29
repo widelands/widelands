@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_warehouse_type {
+wl.Descriptions():new_warehouse_type {
    name = "barbarians_headquarters",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Headquarters"),
@@ -10,7 +10,7 @@ descriptions:new_warehouse_type {
    size = "big",
    destructible = false,
 
-   -- The Headquarters of the barbarians is from the apperance a stable military
+   -- The Headquarters of the Barbarians is from the apperance a stable military
    -- Building, fortified base and some towers made of blackwood. Some flags
    -- in the player colors may be present
    animation_directory = dirname,
@@ -28,6 +28,7 @@ descriptions:new_warehouse_type {
 
    heal_per_second = 220,
    conquers = 9,
+   max_garrison = 20,
 }
 
 pop_textdomain()

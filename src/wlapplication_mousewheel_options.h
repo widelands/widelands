@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 by the Widelands Development Team
+ * Copyright (C) 2021-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -49,12 +48,25 @@ enum class MousewheelOptionID : uint16_t {
 	kEditorToolsizeMod,
 	kEditorToolsizeX,
 	kEditorToolsizeY,
+	kEditorToolgapMod,
+	kEditorToolgapX,
+	kEditorToolgapY,
 
-	k_End = kEditorToolsizeY,
+	k_End = kEditorToolgapY,
+
+	// This is used in update_mousewheel_settings() during the initialisation
+	// of WLApplication before SDL_Init() and the actual detection afterwards,
+	// so it cannot be stored in WLApplication
+	kInvertedXDetected,
+
+	// And this is the user override if we get the detection wrong
+	// After k_End, so this will not be reset with the rest in the options dialog
+	kOverrideInvertedX,
 
 	kAlwaysOn,
 	kDisabled,
-	kNoMod
+	kNoMod,
+	kModBigStep
 };
 
 void set_mousewheel_option_bool(MousewheelOptionID, bool);
@@ -68,11 +80,13 @@ enum class MousewheelHandlerConfigID : uint16_t {
 	k_Begin = 0,
 
 	kChangeValue = k_Begin,
+	kChangeValueBig,
 	kTabBar,
 	kZoom,
 	kMapScroll,
 	kGameSpeed,
 	kEditorToolsize,
+	kEditorToolgap,
 	kScrollbarVertical,  // Only vertical is used right now.
 	                     // Horizontal will have to be configurable, because we can't determine
 	                     // whether the hardware has 2D scrolling capability.

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -46,21 +45,32 @@ public:
 	WorkerDescr(const std::string& init_descname,
 	            MapObjectType type,
 	            const LuaTable& table,
+	            const std::vector<std::string>& attribs,
 	            Descriptions& descriptions);
-	WorkerDescr(const std::string& init_descname, const LuaTable& t, Descriptions& descriptions);
+	WorkerDescr(const std::string& init_descname,
+	            const LuaTable& t,
+	            const std::vector<std::string>& attribs,
+	            Descriptions& descriptions);
 	~WorkerDescr() override;
 
-	Bob& create_object() const override;
+	[[nodiscard]] Bob& create_object() const override;
 
-	bool is_buildable() const {
+	[[nodiscard]] bool is_buildable() const {
 		return buildable_;
 	}
-	const Buildcost& buildcost() const {
+	[[nodiscard]] bool is_promoted() const {
+		return promoted_from_ != INVALID_INDEX;
+	}
+
+	[[nodiscard]] const Buildcost& buildcost() const {
 		assert(is_buildable());
 		return buildcost_;
 	}
+	[[nodiscard]] Buildcost& mutable_buildcost() {
+		return buildcost_;
+	}
 
-	const Vector2i& ware_hotspot() const {
+	[[nodiscard]] const Vector2i& ware_hotspot() const {
 		return ware_hotspot_;
 	}
 
@@ -68,16 +78,17 @@ public:
 	/// The special value std::numeric_limits<uint32_t>::max() means that the
 	/// the target quantity of this ware type will never be checked and should
 	/// not be configurable.
-	Quantity default_target_quantity() const {
+	[[nodiscard]] Quantity default_target_quantity() const {
 		return default_target_quantity_;
 	}
 	/// Sets the default target quantity. Overwrites if it already exists.
 	void set_default_target_quantity(int quantity);
 
 	/// This is an AI hint
+	[[nodiscard]] int preciousness(const std::string& tribename) const;
 	void set_preciousness(const std::string& tribename, int preciousness);
 
-	bool has_demand_check() const {
+	[[nodiscard]] bool has_demand_check() const {
 		return default_target_quantity() != kInvalidWare;
 	}
 
@@ -93,31 +104,40 @@ public:
 	virtual const DirAnimations& get_right_walk_anims(bool const carries_ware, Worker*) const {
 		return carries_ware ? walkload_anims_ : walk_anims_;
 	}
-	WorkerProgram const* get_program(const std::string&) const;
+	[[nodiscard]] WorkerProgram const* get_program(const std::string&) const;
 
 	// For leveling
-	int32_t get_needed_experience() const {
+	[[nodiscard]] int32_t get_needed_experience() const {
 		return needed_experience_;
 	}
-	DescriptionIndex becomes() const {
+	[[nodiscard]] DescriptionIndex becomes() const {
 		return becomes_;
 	}
 	void set_becomes(Descriptions&, const std::string&);
-	DescriptionIndex worker_index() const;
-	bool can_act_as(DescriptionIndex) const;
+
+	// Returns the worker that this worker was promoted from by experience or
+	// INVALID_INDEX if it cannot be promoted by experience.
+	[[nodiscard]] const DescriptionIndex& promoted_from() const {
+		return promoted_from_;
+	}
+	void set_promoted_from(const DescriptionIndex& index) {
+		promoted_from_ = index;
+	}
+	[[nodiscard]] DescriptionIndex worker_index() const;
+	[[nodiscard]] bool can_act_as(DescriptionIndex) const;
 
 	// Add a building to the list of employers
 	void add_employer(const DescriptionIndex& building_index);
 
 	// The buildings where this worker can work
-	const std::set<DescriptionIndex>& employers() const;
+	[[nodiscard]] const std::set<DescriptionIndex>& employers() const;
 
 	Worker& create(EditorGameBase&, Player*, PlayerImmovable*, Coords) const;
 
-	uint32_t movecaps() const override;
+	[[nodiscard]] uint32_t movecaps() const override;
 
 	using Programs = std::map<std::string, std::unique_ptr<WorkerProgram>>;
-	const Programs& programs() const {
+	[[nodiscard]] const Programs& programs() const {
 		return programs_;
 	}
 	Programs& mutable_programs() {
@@ -125,7 +145,7 @@ public:
 	}
 
 	/// AI hints for this worker type. Can be nullptr.
-	const AI::WareWorkerHints* ai_hints() const {
+	[[nodiscard]] const AI::WareWorkerHints* ai_hints() const {
 		return ai_hints_.get();
 	}
 
@@ -157,6 +177,9 @@ private:
 	 * or INVALID_INDEX if the worker cannot level up.
 	 */
 	int32_t needed_experience_;
+
+	DescriptionIndex promoted_from_{
+	   INVALID_INDEX};  // The worker this worker was promoted from, or INVALID_INDEX
 
 	/// Buildings where this worker can work
 	std::set<DescriptionIndex> employers_;

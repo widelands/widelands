@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -55,8 +54,8 @@ public:
 	void set_window(const Recti& rc, const Vector2i& ofs);
 	bool enter_window(const Recti& rc, Recti* previous, Vector2i* prevofs);
 
-	int32_t width() const;
-	int32_t height() const;
+	[[nodiscard]] int32_t width() const;
+	[[nodiscard]] int32_t height() const;
 
 	void draw_line_strip(const std::vector<Vector2f>& points, const RGBColor& color, float width);
 	void draw_rect(const Recti&, const RGBColor&);
@@ -76,7 +75,7 @@ public:
 
 	void blitrect(const Vector2i& dst,
 	              const Image* image,
-	              const Recti& src,
+	              const Recti& rectangle,
 	              BlendMode blend_mode = BlendMode::UseAlpha);
 
 	// Blits the 'source_rect' from 'image' into the
@@ -90,6 +89,14 @@ public:
 	                    Recti source_rect,
 	                    float opacity,
 	                    BlendMode blend_mode);
+
+	// Draws 'image' centered in this rendertarget, as large as possible without upscaling,
+	// with or without cropping the image. Shorthand for using blitrect_scale() with
+	// 'destination_rect' calculated automatically using UI::fit_image().
+	void blit_fit(const Image* image,
+	              bool crop,
+	              float opacity = 1.0f,
+	              BlendMode blend_mode = BlendMode::UseAlpha);
 
 	// Like blitrect_scale. See MonochromeBlitProgram for details. Takes by
 	// value on purpose.
@@ -111,22 +118,22 @@ public:
 	// The `opacity` parameter is ignored unless `player_color` is nullptr.
 	void blit_animation(const Vector2f& dst,
 	                    const Widelands::Coords& coords,
-	                    const float scale,
+	                    float scale,
 	                    uint32_t animation_id,
 	                    const Time& time,
 	                    const RGBColor* player_color = nullptr,
 	                    float opacity = 1.0f,
-	                    const int percent_from_bottom = 100);
+	                    int percent_from_bottom = 100);
 
 	void reset();
 
-	const Surface& get_surface() const {
+	[[nodiscard]] const Surface& get_surface() const {
 		return *surface_;
 	}
-	const Recti& get_rect() const {
+	[[nodiscard]] const Recti& get_rect() const {
 		return rect_;
 	}
-	const Vector2i& get_offset() const {
+	[[nodiscard]] const Vector2i& get_offset() const {
 		return offset_;
 	}
 

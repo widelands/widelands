@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -25,7 +24,6 @@
 #include "base/log.h"
 #include "base/macros.h"
 #include "base/scoped_timer.h"
-#include "base/time_string.h"
 #include "base/wexception.h"
 #include "economy/flag.h"
 #include "economy/road.h"
@@ -42,7 +40,7 @@
 #include "logic/map_objects/tribes/building.h"
 #include "logic/map_objects/tribes/constructionsite.h"
 #include "logic/map_objects/tribes/dismantlesite.h"
-#include "logic/map_objects/tribes/ship.h"
+#include "logic/map_objects/tribes/ship/ship.h"
 #include "logic/map_objects/tribes/tribe_descr.h"
 #include "logic/map_objects/tribes/worker.h"
 #include "logic/map_objects/world/critter.h"
@@ -55,9 +53,9 @@
 #include "scripting/logic.h"
 #include "scripting/lua_table.h"
 #include "sound/sound_handler.h"
-#include "ui_basic/progresswindow.h"
-#include "wui/interactive_base.h"
-#include "wui/interactive_gamebase.h"
+#include "ui/basic/progresswindow.h"
+#include "ui/wui/interactive_base.h"
+#include "ui/wui/interactive_gamebase.h"
 
 namespace Widelands {
 
@@ -69,17 +67,11 @@ initialization
 ============
 */
 EditorGameBase::EditorGameBase(LuaInterface* lua_interface)
-   : did_postload_addons_(false),
-     gametime_(0),
-     // TODO(SirVer): this is sooo ugly, I can't say
-     lua_(lua_interface ? lua_interface : new LuaEditorInterface(this)),
+   :  // TODO(SirVer): this is sooo ugly, I can't say
+     lua_(lua_interface != nullptr ? lua_interface : new LuaEditorInterface(this)),
      player_manager_(new PlayersManager(*this)),
-     ibase_(nullptr),
-     loader_ui_(nullptr),
-     game_tips_(nullptr),
      loading_message_subscriber_(Notifications::subscribe<UI::NoteLoadingMessage>(
-        [this](const UI::NoteLoadingMessage& note) { step_loader_ui(note.message); })),
-     tmp_fs_(nullptr) {
+        [this](const UI::NoteLoadingMessage& note) { step_loader_ui(note.message); })) {
 
 	init_addons(false);
 
@@ -99,7 +91,7 @@ void EditorGameBase::init_addons(bool world_only) {
 	enabled_addons_.clear();
 	for (const auto& pair : AddOns::g_addons) {
 		if (pair.second && (world_only ? pair.first->category == AddOns::AddOnCategory::kWorld :
-                                       addon_initially_enabled(pair.first->category))) {
+		                                 addon_initially_enabled(pair.first->category))) {
 			enabled_addons_.push_back(pair.first);
 		}
 	}
@@ -137,7 +129,7 @@ void EditorGameBase::delete_tempfile() {
  * throws an exception if something goes wrong
  */
 void EditorGameBase::create_tempfile_and_save_mapdata(FileSystem::Type const type) {
-	if (!map_.filesystem()) {
+	if (map_.filesystem() == nullptr) {
 		return;
 	}
 
@@ -145,26 +137,8 @@ void EditorGameBase::create_tempfile_and_save_mapdata(FileSystem::Type const typ
 	try {
 		g_fs->ensure_directory_exists(kTempFileDir);
 
-		std::string filename =
-		   kTempFileDir + FileSystem::file_separator() + timestring() + "_mapdata";
-		std::string complete_filename = filename + kTempFileExtension;
-
-		// if a file with that name already exists, then try a few name modifications
-		if (g_fs->file_exists(complete_filename)) {
-			int suffix;
-			for (suffix = 0; suffix <= 9; suffix++) {
-				complete_filename =
-				   filename.append("-").append(std::to_string(suffix)).append(kTempFileExtension);
-				if (!g_fs->file_exists(complete_filename)) {
-					break;
-				}
-			}
-			if (suffix > 9) {
-				throw wexception(
-				   "EditorGameBase::create_tempfile_and_save_mapdata(): for all considered "
-				   "filenames a file already existed");
-			}
-		}
+		std::string complete_filename = g_fs->create_unique_temp_file_path(
+		   kTempFileDir, std::string("_mapdata") + kTempFileExtension);
 
 		// create tmp_fs_
 		tmp_fs_.reset(g_fs->create_sub_file_system(complete_filename, type));
@@ -230,9 +204,19 @@ Descriptions* EditorGameBase::mutable_descriptions() {
 
 void EditorGameBase::set_ibase(InteractiveBase* const b) {
 	ibase_.reset(b);
+
+	// Now that the IBase and the EGBase are linked into each other, load the UI plugins.
+	if (b != nullptr) {
+		for (const auto& pair : AddOns::g_addons) {
+			if (pair.second && pair.first->category == AddOns::AddOnCategory::kUIPlugin) {
+				lua().run_script(kAddOnDir + FileSystem::file_separator() + pair.first->internal_name +
+				                 FileSystem::file_separator() + "init.lua");
+			}
+		}
+	}
 }
 
-InteractiveGameBase* EditorGameBase::get_igbase() {
+InteractiveGameBase* EditorGameBase::get_igbase() const {
 	return dynamic_cast<InteractiveGameBase*>(get_ibase());
 }
 
@@ -249,7 +233,7 @@ Player* EditorGameBase::add_player(PlayerNumber const player_number,
                                    const std::string& name,
                                    TeamNumber team) {
 	Notifications::publish(UI::NoteLoadingMessage(
-	   bformat(_("Creating player %d…"), static_cast<unsigned int>(player_number))));
+	   format(_("Creating player %d…"), static_cast<unsigned int>(player_number))));
 	return player_manager_->add_player(player_number, initialization_index, pc, tribe, name, team);
 }
 
@@ -262,20 +246,20 @@ const Player& EditorGameBase::player(const int32_t n) const {
 }
 
 void EditorGameBase::inform_players_about_ownership(MapIndex const i,
-                                                    PlayerNumber const new_owner) {
+                                                    PlayerNumber const new_owner) const {
 	iterate_players_existing_const(plnum, kMaxPlayers, *this, p) {
 		Player::Field& player_field = p->fields_[i];
-		if (VisibleState::kVisible == player_field.vision) {
+		if (VisibleState::kVisible == player_field.vision.state()) {
 			player_field.owner = new_owner;
 		}
 	}
 }
 void EditorGameBase::inform_players_about_immovable(MapIndex const i,
-                                                    MapObjectDescr const* const descr) {
+                                                    MapObjectDescr const* const descr) const {
 	if (!Road::is_road_descr(descr) && !Waterway::is_waterway_descr(descr)) {
 		iterate_players_existing_const(plnum, kMaxPlayers, *this, p) {
 			Player::Field& player_field = p->fields_[i];
-			if (VisibleState::kVisible == player_field.vision) {
+			if (VisibleState::kVisible == player_field.vision.state()) {
 				player_field.map_object_descr = descr;
 			}
 		}
@@ -294,7 +278,7 @@ void EditorGameBase::load_all_tribes() {
 	}
 }
 
-void EditorGameBase::allocate_player_maps() {
+void EditorGameBase::allocate_player_maps() const {
 	iterate_players_existing(plnum, kMaxPlayers, *this, p) {
 		p->allocate_map();
 	}
@@ -308,6 +292,9 @@ void EditorGameBase::allocate_player_maps() {
 void EditorGameBase::postload() {
 	create_tempfile_and_save_mapdata(FileSystem::ZIP);
 	assert(descriptions_);
+
+	postload_addons();
+	postload_tribes();
 }
 
 void EditorGameBase::postload_addons() {
@@ -319,7 +306,16 @@ void EditorGameBase::postload_addons() {
 	Notifications::publish(UI::NoteLoadingMessage(_("Postloading world and tribes…")));
 
 	assert(lua_);
-	assert(descriptions_);
+
+	mutable_descriptions()->ensure_tribes_are_registered();
+	if (is_game()) {
+		FileSystem* map_fs = map().filesystem();
+		// In new random matches, map_fs may be nullptr
+		if (map_fs != nullptr && map_fs->file_exists("scripting/tribes")) {
+			verb_log_info("Game: Reading Scenario Tribes ... ");
+			mutable_descriptions()->register_scenario_tribes(map_fs);
+		}
+	}
 
 	for (const auto& info : enabled_addons_) {
 		if (info->category == AddOns::AddOnCategory::kWorld ||
@@ -332,26 +328,34 @@ void EditorGameBase::postload_addons() {
 			}
 		}
 	}
+}
 
-	// Postload all tribes. We can do this only now to ensure that any changes
-	// made by add-ons are taken into account when computing dependency chains.
+void EditorGameBase::postload_tribes() {
+	if (did_postload_tribes_) {
+		return;
+	}
+	did_postload_tribes_ = true;
+
+	verb_log_info("Postloading tribes...");
 	for (DescriptionIndex i = 0; i < descriptions_->nr_tribes(); ++i) {
 		descriptions_->get_mutable_tribe_descr(i)->finalize_loading(*descriptions_);
 	}
+	descriptions_->finalize_loading();
 }
 
 UI::ProgressWindow& EditorGameBase::create_loader_ui(const std::vector<std::string>& tipstexts,
                                                      bool show_game_tips,
                                                      const std::string& theme,
                                                      const std::string& background,
+                                                     bool crop,
                                                      UI::Panel* parent) {
 	assert(!has_loader_ui());
-	loader_ui_.reset(new UI::ProgressWindow(parent, theme, background));
+	loader_ui_.reset(new UI::ProgressWindow(parent, theme, background, crop));
 	registered_game_tips_ = tipstexts;
 	if (show_game_tips) {
 		game_tips_.reset(registered_game_tips_.empty() ?
-                          nullptr :
-                          new GameTips(*loader_ui_, registered_game_tips_, all_tribes()));
+		                    nullptr :
+		                    new GameTips(*loader_ui_, registered_game_tips_, all_tribes()));
 	}
 	return *loader_ui_;
 }
@@ -408,7 +412,7 @@ EditorGameBase::warp_constructionsite(const Coords& c,
 	const TribeDescr& tribe = plr->tribe();
 	ConstructionSite& b = dynamic_cast<ConstructionSite&>(
 	   tribe.get_building_descr(idx)->create(*this, plr, c, true, loading, former_buildings));
-	if (settings) {
+	if (settings != nullptr) {
 		b.apply_settings(*settings);
 	}
 	b.add_dropout_wares(preserved_wares);
@@ -577,6 +581,7 @@ void EditorGameBase::full_cleanup() {
 	cleanup_for_load();
 	enabled_addons().clear();
 	did_postload_addons_ = false;
+	did_postload_tribes_ = false;
 	descriptions_.reset(nullptr);
 	gametime_ = Time(0);
 	// See the comment about `lua_` in the ctor
@@ -589,7 +594,7 @@ void EditorGameBase::full_cleanup() {
 
 void EditorGameBase::set_road(const FCoords& f,
                               uint8_t const direction,
-                              RoadSegment const roadtype) {
+                              RoadSegment const roadtype) const {
 	const Map& m = map();
 	const Field& first_field = m[0];
 	assert(0 <= f.x);
@@ -623,8 +628,8 @@ void EditorGameBase::set_road(const FCoords& f,
 	MapIndex const neighbour_i = neighbour.field - &first_field;
 	iterate_players_existing_const(plnum, kMaxPlayers, *this, p) {
 		Player::Field& player_field = p->fields_[i];
-		if (VisibleState::kVisible == player_field.vision ||
-		    VisibleState::kVisible == p->fields_[neighbour_i].vision) {
+		if (VisibleState::kVisible == player_field.vision.state() ||
+		    VisibleState::kVisible == p->fields_[neighbour_i].vision.state()) {
 			switch (direction) {
 			case WALK_SE:
 				player_field.r_se = roadtype;
@@ -642,8 +647,7 @@ void EditorGameBase::set_road(const FCoords& f,
 	}
 }
 
-/// This unconquers an area. This is only possible, when there is a building
-/// placed on this node.
+/// This unconquers an area.
 void EditorGameBase::unconquer_area(PlayerArea<Area<FCoords>> player_area,
                                     PlayerNumber const destroying_player) {
 	assert(0 <= player_area.x);
@@ -654,11 +658,6 @@ void EditorGameBase::unconquer_area(PlayerArea<Area<FCoords>> player_area,
 	assert(player_area.field < &map()[map().max_index()]);
 	assert(0 < player_area.player_number);
 	assert(player_area.player_number <= map().get_nrplayers());
-
-	//  Here must be a building.
-	assert(
-	   dynamic_cast<const Building&>(*map().get_immovable(player_area)).owner().player_number() ==
-	   player_area.player_number);
 
 	//  step 1: unconquer area of this building
 	do_conquer_area(player_area, false, destroying_player);
@@ -680,7 +679,7 @@ void EditorGameBase::conquer_area(PlayerArea<Area<FCoords>> player_area,
 	do_conquer_area(player_area, true, 0, conquer_guarded_location);
 }
 
-void EditorGameBase::change_field_owner(const FCoords& fc, PlayerNumber const new_owner) {
+void EditorGameBase::change_field_owner(const FCoords& fc, PlayerNumber const new_owner) const {
 	const Field& first_field = map()[0];
 
 	PlayerNumber const old_owner = fc.field->get_owned_by();
@@ -688,7 +687,7 @@ void EditorGameBase::change_field_owner(const FCoords& fc, PlayerNumber const ne
 		return;
 	}
 
-	if (old_owner) {
+	if (old_owner != 0u) {
 		Notifications::publish(
 		   NoteFieldPossession(fc, NoteFieldPossession::Ownership::LOST, get_player(old_owner)));
 	}
@@ -700,7 +699,7 @@ void EditorGameBase::change_field_owner(const FCoords& fc, PlayerNumber const ne
 	// longer owned.
 	inform_players_about_ownership(fc.field - &first_field, new_owner);
 
-	if (new_owner) {
+	if (new_owner != 0u) {
 		Notifications::publish(
 		   NoteFieldPossession(fc, NoteFieldPossession::Ownership::GAINED, get_player(new_owner)));
 	}
@@ -761,37 +760,43 @@ void EditorGameBase::do_conquer_area(PlayerArea<Area<FCoords>> player_area,
 			//  adds the influence
 			MilitaryInfluence new_influence_modified = conquering_player->military_influence(index) +=
 			   influence;
-			if (owner && !conquer_guarded_location_by_superior_influence) {
+			if ((owner != 0u) && !conquer_guarded_location_by_superior_influence) {
 				new_influence_modified = 1;
 			}
-			if (!owner || player(owner).military_influence(index) < new_influence_modified) {
+			if ((owner == 0u) || player(owner).military_influence(index) < new_influence_modified) {
 				change_field_owner(mr.location(), player_area.player_number);
 			}
-		} else if (!(conquering_player->military_influence(index) -= influence) &&
-		           owner == player_area.player_number) {
-			//  The player completely lost influence over the location, which he
-			//  owned. Now we must see if some other player has influence and if
-			//  so, transfer the ownership to that player.
-			PlayerNumber best_player;
-			if (preferred_player && player(preferred_player).military_influence(index)) {
-				best_player = preferred_player;
-			} else {
-				best_player = neutral_when_no_influence ? 0 : player_area.player_number;
-				MilitaryInfluence highest_military_influence = 0;
-				PlayerNumber const nr_players = map().get_nrplayers();
-				iterate_players_existing_const(p, nr_players, *this, plr) {
-					if (MilitaryInfluence const value = plr->military_influence(index)) {
-						if (value > highest_military_influence) {
-							highest_military_influence = value;
-							best_player = p;
-						} else if (value == highest_military_influence) {
-							best_player = neutral_when_competing_influence ? 0 : player_area.player_number;
+		} else {
+			MilitaryInfluence& player_infl = conquering_player->military_influence(index);
+			assert(player_infl >= influence);
+			player_infl -= influence;
+			if (player_infl == 0u && owner == player_area.player_number) {
+				//  The player completely lost influence over the location, which he
+				//  owned. Now we must see if some other player has influence and if
+				//  so, transfer the ownership to that player.
+				PlayerNumber best_player;
+				if ((preferred_player != 0u) &&
+				    (player(preferred_player).military_influence(index) != 0u)) {
+					best_player = preferred_player;
+				} else {
+					best_player = neutral_when_no_influence ? 0 : player_area.player_number;
+					MilitaryInfluence highest_military_influence = 0;
+					PlayerNumber const nr_players = map().get_nrplayers();
+					iterate_players_existing_const(p, nr_players, *this, plr) {
+						if (const MilitaryInfluence value = plr->military_influence(index); value != 0) {
+							if (value > highest_military_influence) {
+								highest_military_influence = value;
+								best_player = p;
+							} else if (value == highest_military_influence) {
+								best_player =
+								   neutral_when_competing_influence ? 0 : player_area.player_number;
+							}
 						}
 					}
 				}
-			}
-			if (best_player != player_area.player_number) {
-				change_field_owner(mr.location(), best_player);
+				if (best_player != player_area.player_number) {
+					change_field_owner(mr.location(), best_player);
+				}
 			}
 		}
 	} while (mr.advance(map()));
@@ -840,7 +845,7 @@ void EditorGameBase::cleanup_playerimmovables_area(PlayerArea<Area<FCoords>> con
 				flag_building->set_defeating_player(area.player_number);
 			}
 		}
-		if (game) {
+		if (game != nullptr) {
 			temp_imm->schedule_destroy(*game);
 		} else {
 			temp_imm->remove(*this);

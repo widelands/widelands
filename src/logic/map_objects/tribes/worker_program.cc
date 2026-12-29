@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,14 +12,12 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "logic/map_objects/tribes/worker_program.h"
 
-#include "base/log.h"
 #include "logic/game_data_error.h"
 #include "logic/map_objects/findnode.h"
 #include "sound/sound_handler.h"
@@ -68,14 +66,14 @@ Available actions are:
 - `callobject`_
 - `plant`_
 - `createbob`_
-- `buildferry`_
+- `terraform`_
 - `removeobject`_
 - `repeatsearch`_
 - `findresources`_
 - `scout`_
 - `playsound`_
 - `construct`_
-- `terraform`_
+- `script`_
 */
 
 const WorkerProgram::ParseMap WorkerProgram::parsemap_[] = {
@@ -90,7 +88,6 @@ const WorkerProgram::ParseMap WorkerProgram::parsemap_[] = {
    {"callobject", &WorkerProgram::parse_callobject},
    {"plant", &WorkerProgram::parse_plant},
    {"createbob", &WorkerProgram::parse_createbob},
-   {"buildferry", &WorkerProgram::parse_buildferry},
    {"removeobject", &WorkerProgram::parse_removeobject},
    {"repeatsearch", &WorkerProgram::parse_repeatsearch},
    {"findresources", &WorkerProgram::parse_findresources},
@@ -98,6 +95,7 @@ const WorkerProgram::ParseMap WorkerProgram::parsemap_[] = {
    {"playsound", &WorkerProgram::parse_playsound},
    {"construct", &WorkerProgram::parse_construct},
    {"terraform", &WorkerProgram::parse_terraform},
+   {"script", &WorkerProgram::parse_script},
 
    {nullptr, nullptr}};
 
@@ -122,13 +120,13 @@ WorkerProgram::WorkerProgram(const std::string& init_name,
 			Worker::Action act;
 			uint32_t mapidx;
 
-			for (mapidx = 0; parsemap_[mapidx].name; ++mapidx) {
+			for (mapidx = 0; parsemap_[mapidx].name != nullptr; ++mapidx) {
 				if (parseinput.name == parsemap_[mapidx].name) {
 					break;
 				}
 			}
 
-			if (!parsemap_[mapidx].name) {
+			if (parsemap_[mapidx].name == nullptr) {
 				throw GameDataError(
 				   "Unknown command '%s' in line '%s'", parseinput.name.c_str(), line.c_str());
 			}
@@ -170,7 +168,7 @@ createware
  */
 void WorkerProgram::parse_createware(Worker::Action* act, const std::vector<std::string>& cmd) {
 	if (cmd.size() != 1) {
-		throw wexception("Usage: createware=<ware type>");
+		throw GameDataError("Usage: createware=<ware type>");
 	}
 
 	const DescriptionIndex ware_index = descriptions_.load_ware(cmd[0]);
@@ -215,27 +213,18 @@ void WorkerProgram::parse_mine(Worker::Action* act, const std::vector<std::strin
 
 	act->function = &Worker::run_mine;
 
-	if (read_key_value_pair(cmd[1], ':').second.empty()) {
-		// TODO(GunChleoc): Compatibility, remove this option after v1.0
-		log_warn("'mine' program without parameter names is deprecated, please use "
-		         "'mine=<resource_name> radius:<number>' in %s\n",
-		         worker_.name().c_str());
-		act->sparam1 = cmd[0];
-		act->iparam1 = read_positive(cmd[1]);
-	} else {
-		for (const std::string& argument : cmd) {
-			const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
-			if (item.first == "radius") {
-				act->iparam1 = read_positive(item.second);
-			} else if (item.second.empty()) {
-				act->sparam1 = item.first;
-			} else {
-				throw GameDataError(
-				   "Unknown parameter '%s'. Usage: mine=<resource_name> radius:<number>",
-				   item.first.c_str());
-			}
+	for (const std::string& argument : cmd) {
+		const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
+		if (item.first == "radius") {
+			act->iparam1 = read_positive(item.second);
+		} else if (item.second.empty()) {
+			act->sparam1 = item.first;
+		} else {
+			throw GameDataError("Unknown parameter '%s'. Usage: mine=<resource_name> radius:<number>",
+			                    item.first.c_str());
 		}
 	}
+
 	Notifications::publish(
 	   NoteMapObjectDescription(act->sparam1, NoteMapObjectDescription::LoadType::kObject));
 }
@@ -272,27 +261,18 @@ void WorkerProgram::parse_breed(Worker::Action* act, const std::vector<std::stri
 
 	act->function = &Worker::run_breed;
 
-	if (read_key_value_pair(cmd[1], ':').second.empty()) {
-		// TODO(GunChleoc): Compatibility, remove this option after v1.0
-		log_warn("'breed' program without parameter names is deprecated, please use "
-		         "'breed=<resource_name> radius:<number>' in %s\n",
-		         worker_.name().c_str());
-		act->sparam1 = cmd[0];
-		act->iparam1 = read_positive(cmd[1]);
-	} else {
-		for (const std::string& argument : cmd) {
-			const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
-			if (item.first == "radius") {
-				act->iparam1 = read_positive(item.second);
-			} else if (item.second.empty()) {
-				act->sparam1 = item.first;
-			} else {
-				throw GameDataError(
-				   "Unknown parameter '%s'. Usage: breed=<resource_name> radius:<number>",
-				   item.first.c_str());
-			}
+	for (const std::string& argument : cmd) {
+		const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
+		if (item.first == "radius") {
+			act->iparam1 = read_positive(item.second);
+		} else if (item.second.empty()) {
+			act->sparam1 = item.first;
+		} else {
+			throw GameDataError("Unknown parameter '%s'. Usage: breed=<resource_name> radius:<number>",
+			                    item.first.c_str());
 		}
 	}
+
 	Notifications::publish(
 	   NoteMapObjectDescription(act->sparam1, NoteMapObjectDescription::LoadType::kObject));
 }
@@ -301,16 +281,26 @@ void WorkerProgram::parse_breed(Worker::Action* act, const std::vector<std::stri
 findobject
 ^^^^^^^^^^
 .. function:: findobject=radius:\<distance\> [type:\<map_object_type\>] [attrib:\<attribute\>]
-   [no_notify]
+   [name:\<name\>] [no_notify]
 
    :arg int radius: Search for an object within the given radius around the worker.
-   :arg string type: The type of map object to search for. Defaults to ``immovable``.
+   :arg string type: The type of map object to search for.
+      The possible values are:
+
+      * ``immovable``: Only immovables with the given name or attribute are considered.
+      * ``bob``: Only critters and workers with the given name or attribute are considered.
+      * ``special``: Special objects like pinned notes might be considered.
+        (no consistency checks are implemented for this case)
+
+      Defaults to ``immovable``.
+
    :arg string attrib: The attribute that the map object should possess.
+   :arg string name: The internal name of the map object (since version 1.3)
    :arg empty no_notify: Do not send a message to the player if this step fails.
 
    Find and select an object based on a number of predicates, which can be specified
-   in arbitrary order. The object can then be used in other commands like ``walk``
-   or ``callobject``. Examples::
+   in arbitrary order. Note that the predicates ``attrib`` and ``name`` are mutually exclusive. The
+   object can then be used in other commands like ``walk`` or ``callobject``. Examples::
 
       cut_granite = {
          "findobject=attrib:rocks radius:6", -- Find rocks on the map within a radius of 6 from your
@@ -338,6 +328,7 @@ findobject
  * iparam2 = attribute predicate (if >= 0)
  * iparam3 = send message on failure (if != 0)
  * sparam1 = type
+ * sparam2 = name
  */
 void WorkerProgram::parse_findobject(Worker::Action* act, const std::vector<std::string>& cmd) {
 	act->function = &Worker::run_findobject;
@@ -345,6 +336,7 @@ void WorkerProgram::parse_findobject(Worker::Action* act, const std::vector<std:
 	act->iparam2 = -1;
 	act->iparam3 = 1;
 	act->sparam1 = "immovable";
+	act->sparam2.clear();
 
 	// Parse predicates
 	for (const std::string& argument : cmd) {
@@ -362,9 +354,30 @@ void WorkerProgram::parse_findobject(Worker::Action* act, const std::vector<std:
 			   NoteMapObjectDescription(item.second, NoteMapObjectDescription::LoadType::kAttribute));
 			act->iparam2 = MapObjectDescr::get_attribute_id(item.second);
 		} else if (item.first == "type") {
-			act->sparam1 = item.second;
+			if (item.second == "immovable" || item.second == "bob" || item.second == "special") {
+				act->sparam1 = item.second;
+			} else {
+				throw GameDataError("Invalid usage of 'type' predicate: Possible values are "
+				                    "'immovable', 'bob' and 'special'.");
+			}
+		} else if (item.first == "name") {
+			act->sparam2 = item.second;
 		} else {
 			throw GameDataError("Unknown findobject predicate %s", argument.c_str());
+		}
+	}
+
+	if (!act->sparam2.empty()) {
+		if (act->iparam2 >= 0) {
+			throw GameDataError("Invalid usage of findobject predicates: 'attrib' and 'name' are not "
+			                    "to be used together.");
+		}
+		if (act->sparam1 == "immovable" || act->sparam1 == "bob") {
+			Notifications::publish(NoteMapObjectDescription(
+			   act->sparam2, NoteMapObjectDescription::LoadType::kObject, false));
+			needed_named_map_objects_.insert(std::make_pair(
+			   act->sparam1 == "immovable" ? MapObjectType::IMMOVABLE : MapObjectType::BOB,
+			   act->sparam2));
 		}
 	}
 
@@ -381,8 +394,8 @@ void WorkerProgram::parse_findobject(Worker::Action* act, const std::vector<std:
 findspace
 ^^^^^^^^^
 .. function:: findspace=size:\<plot\> radius:\<distance\> [breed] [resource:\<name\>]
-   [avoid:\<immovable_attribute\>] [saplingsearches:\<number\>] [space] [terraform:\<category\>]
-   [no_notify]
+   [avoid:\<immovable_attribute\>] [saplingsearches:\<number\>] [space] [ferry]
+   [terraform:\<category\>] [no_notify]
 
    :arg string size: The size or building plot type of the free space.
       The possible values are:
@@ -413,6 +426,8 @@ findspace
    :arg empty space: Find only fields that are walkable in such a way that all
       neighbors are also walkable (an exception is made if one of the neighboring
       fields is owned by this worker's location).
+
+   :arg empty ferry: Find only fields reachable by a ferry.
 
    :arg string terraform: Find only nodes where at least one adjacent triangle has
       terrain that can be enhanced.
@@ -455,7 +470,7 @@ findspace
 /**
  * iparam1 = radius
  * iparam2 = FindNodeSize::sizeXXX
- * iparam3 = 1st bit: whether the "space" flag is set; 2nd bit: whether the no_notify flag is set.
+ * iparam3 = Bitset of "space" (1st bit), "no_notify" (2nd bit), and "ferry" (3rd bit).
  * iparam4 = whether the "breed" flag is set
  * iparam5 = Immovable attribute id
  * iparam6 = Forester retries
@@ -502,9 +517,11 @@ void WorkerProgram::parse_findspace(Worker::Action* act, const std::vector<std::
 			} else if (item.first == "resource") {
 				act->sparam1 = item.second;
 			} else if (item.first == "space") {
-				act->iparam3 |= 1;
+				act->iparam3 |= 1 << 0;
 			} else if (item.first == "no_notify") {
-				act->iparam3 |= 2;
+				act->iparam3 |= 1 << 1;
+			} else if (item.first == "ferry") {
+				act->iparam3 |= 1 << 2;
 			} else if (item.first == "avoid") {
 				act->iparam5 = MapObjectDescr::get_attribute_id(item.second);
 			} else if (item.first == "saplingsearches") {
@@ -548,6 +565,8 @@ walk
       * ``coords``: Walk to a previously found and selected field/coordinate.
       * ``object-or-coords``: Walk to a previously found and selected object if present;
         otherwise to previously found and selected field/coordinate.
+      * ``ne|e|se|sw|w|nw``: New in version 1.2. Orders the worker to move one field in the
+        specified direction. The worker program exits with "fail" if the movement is not possible.
 
    Walk to a previously selected destination. Examples::
 
@@ -586,7 +605,7 @@ walk
  */
 void WorkerProgram::parse_walk(Worker::Action* act, const std::vector<std::string>& cmd) {
 	if (cmd.size() != 1) {
-		throw GameDataError("Usage: walk=object|coords|object-or-coords");
+		throw GameDataError("Usage: walk=object|coords|object-or-coords|<direction>");
 	}
 
 	act->function = &Worker::run_walk;
@@ -597,6 +616,24 @@ void WorkerProgram::parse_walk(Worker::Action* act, const std::vector<std::strin
 		act->iparam1 = Worker::Action::walkCoords;
 	} else if (cmd[0] == "object-or-coords") {
 		act->iparam1 = Worker::Action::walkObject | Worker::Action::walkCoords;
+	} else if (cmd[0] == "ne") {
+		act->iparam1 = Worker::Action::walkDir;
+		act->iparam2 = WALK_NE;
+	} else if (cmd[0] == "e") {
+		act->iparam1 = Worker::Action::walkDir;
+		act->iparam2 = WALK_E;
+	} else if (cmd[0] == "se") {
+		act->iparam1 = Worker::Action::walkDir;
+		act->iparam2 = WALK_SE;
+	} else if (cmd[0] == "sw") {
+		act->iparam1 = Worker::Action::walkDir;
+		act->iparam2 = WALK_SW;
+	} else if (cmd[0] == "w") {
+		act->iparam1 = Worker::Action::walkDir;
+		act->iparam2 = WALK_W;
+	} else if (cmd[0] == "nw") {
+		act->iparam1 = Worker::Action::walkDir;
+		act->iparam2 = WALK_NW;
 	} else {
 		throw GameDataError("Bad walk destination '%s'", cmd[0].c_str());
 	}
@@ -683,6 +720,11 @@ void WorkerProgram::parse_callobject(Worker::Action* act, const std::vector<std:
 	// enough for now.
 	if (!needed_attributes_.empty()) {
 		collected_attributes_.insert(needed_attributes_.begin(), needed_attributes_.end());
+	}
+	// same for the mapobjects found by name
+	if (!needed_named_map_objects_.empty()) {
+		collected_named_map_objects_.insert(
+		   needed_named_map_objects_.begin(), needed_named_map_objects_.end());
 	}
 }
 
@@ -813,23 +855,6 @@ void WorkerProgram::parse_createbob(Worker::Action* act, const std::vector<std::
 }
 
 /* RST
-buildferry
-^^^^^^^^^^
-.. function:: buildferry
-
-   **DEPRECATED** use ``createbob=TRIBENAME_ferry`` instead.
-*/
-void WorkerProgram::parse_buildferry(Worker::Action* act, const std::vector<std::string>& cmd) {
-	if (cmd.size() > 1) {
-		throw wexception("buildferry takes no arguments");
-	}
-	// TODO(GunChleoc): API compatibility - remove after v1.0
-	log_warn("%s: Worker program 'buildferry' is deprecated. Use createbob=TRIBENAME_ferry instead.",
-	         worker_.name().c_str());
-	act->function = &Worker::run_buildferry;
-}
-
-/* RST
 terraform
 ^^^^^^^^^
 .. function:: terraform=\<category\>
@@ -870,10 +895,16 @@ removeobject
          "return"
       }
 */
-void WorkerProgram::parse_removeobject(Worker::Action* act, const std::vector<std::string>&) {
+void WorkerProgram::parse_removeobject(Worker::Action* act,
+                                       const std::vector<std::string>& /* cmd */) {
 	act->function = &Worker::run_removeobject;
 	if (!needed_attributes_.empty()) {
 		collected_attributes_.insert(needed_attributes_.begin(), needed_attributes_.end());
+	}
+	// same for the mapobjects found by name
+	if (!needed_named_map_objects_.empty()) {
+		collected_named_map_objects_.insert(
+		   needed_named_map_objects_.begin(), needed_named_map_objects_.end());
 	}
 }
 
@@ -908,28 +939,18 @@ void WorkerProgram::parse_repeatsearch(Worker::Action* act, const std::vector<st
 
 	act->function = &Worker::run_repeatsearch;
 
-	if (read_key_value_pair(cmd[1], ':').second.empty()) {
-		// TODO(GunChleoc): Compatibility, remove this option after v1.0
-		log_warn("'repeatsearch' program without parameter names is deprecated, please use "
-		         "'repeatsearch=<program_name> repetitions:<number> radius:<number>' in %s\n",
-		         worker_.name().c_str());
-		act->iparam1 = read_positive(cmd[0]);
-		act->iparam2 = read_positive(cmd[1]);
-		act->sparam1 = cmd[2];
-	} else {
-		for (const std::string& argument : cmd) {
-			const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
-			if (item.first == "repetitions") {
-				act->iparam1 = read_positive(item.second);
-			} else if (item.first == "radius") {
-				act->iparam2 = read_positive(item.second);
-			} else if (item.second.empty()) {
-				act->sparam1 = item.first;
-			} else {
-				throw GameDataError("Unknown parameter '%s'. Usage: repeatsearch=<program_name> "
-				                    "repetitions:<number> radius:<number>",
-				                    item.first.c_str());
-			}
+	for (const std::string& argument : cmd) {
+		const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
+		if (item.first == "repetitions") {
+			act->iparam1 = read_positive(item.second);
+		} else if (item.first == "radius") {
+			act->iparam2 = read_positive(item.second);
+		} else if (item.second.empty()) {
+			act->sparam1 = item.first;
+		} else {
+			throw GameDataError("Unknown parameter '%s'. Usage: repeatsearch=<program_name> "
+			                    "repetitions:<number> radius:<number>",
+			                    item.first.c_str());
 		}
 	}
 }
@@ -986,25 +1007,16 @@ void WorkerProgram::parse_scout(Worker::Action* act, const std::vector<std::stri
 	}
 	act->function = &Worker::run_scout;
 
-	if (read_key_value_pair(cmd[0], ':').second.empty()) {
-		// TODO(GunChleoc): Compatibility, remove this option after v1.0
-		log_warn("'scout' program without parameter names is deprecated, please use "
-		         "'scout=radius:<number> duration:<duration>' in %s\n",
-		         worker_.name().c_str());
-		act->iparam1 = read_positive(cmd[0]);
-		act->iparam2 = read_positive(cmd[1]);
-	} else {
-		for (const std::string& argument : cmd) {
-			const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
-			if (item.first == "radius") {
-				act->iparam1 = read_positive(item.second);
-			} else if (item.first == "duration") {
-				act->iparam2 = read_duration(item.second, worker_).get();
-			} else {
-				throw GameDataError(
-				   "Unknown parameter '%s'. Usage: scout=radius:<number> duration:<duration>",
-				   item.first.c_str());
-			}
+	for (const std::string& argument : cmd) {
+		const std::pair<std::string, std::string> item = read_key_value_pair(argument, ':');
+		if (item.first == "radius") {
+			act->iparam1 = read_positive(item.second);
+		} else if (item.first == "duration") {
+			act->iparam2 = read_duration(item.second).get();
+		} else {
+			throw GameDataError(
+			   "Unknown parameter '%s'. Usage: scout=radius:<number> duration:<duration>",
+			   item.first.c_str());
 		}
 	}
 }
@@ -1016,7 +1028,7 @@ Plays a sound effect. See :ref:`map_object_programs_playsound`.
 */
 void WorkerProgram::parse_playsound(Worker::Action* act, const std::vector<std::string>& cmd) {
 	//  50% chance to play, only one instance at a time
-	PlaySoundParameters parameters = MapObjectProgram::parse_act_play_sound(cmd, worker_);
+	PlaySoundParameters parameters = MapObjectProgram::parse_act_play_sound(cmd);
 
 	act->iparam1 = parameters.priority;
 	act->iparam2 = parameters.fx;
@@ -1057,5 +1069,17 @@ void WorkerProgram::parse_construct(Worker::Action* act, const std::vector<std::
 	}
 
 	act->function = &Worker::run_construct;
+}
+
+/* RST
+script
+^^^^^^
+Runs a Lua function. See :ref:`map_object_programs_script`.
+*/
+void WorkerProgram::parse_script(Worker::Action* act, const std::vector<std::string>& cmd) {
+	RunScriptParameters parameters = MapObjectProgram::parse_act_script(cmd);
+
+	act->sparam1 = parameters.function;
+	act->function = &Worker::run_script;
 }
 }  // namespace Widelands

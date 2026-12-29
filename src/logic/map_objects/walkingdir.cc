@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2013-2021 by the Widelands Development Team
+ * Copyright (C) 2013-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -40,8 +39,9 @@ WalkingDir get_cw_neighbour(WalkingDir dir) {
 		return WalkingDir::WALK_NE;
 	case WalkingDir::IDLE:
 		return WalkingDir::IDLE;
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 /// \returns the neighbour direction in counterclockwise
@@ -61,8 +61,9 @@ WalkingDir get_ccw_neighbour(WalkingDir dir) {
 		return WalkingDir::WALK_E;
 	case WalkingDir::IDLE:
 		return WalkingDir::IDLE;
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 WalkingDir get_backward_dir(WalkingDir dir) {
@@ -81,7 +82,8 @@ WalkingDir get_backward_dir(WalkingDir dir) {
 		return WalkingDir::WALK_NW;
 	case WalkingDir::IDLE:
 		return WalkingDir::IDLE;
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 }  // namespace Widelands

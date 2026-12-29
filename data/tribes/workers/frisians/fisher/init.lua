@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_worker_type {
+wl.Descriptions():new_worker_type {
    name = "frisians_fisher",
    -- TRANSLATORS: This is a worker name used in lists of workers
    descname = pgettext ("frisians_worker", "Fisher"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    vision_range = 2,
 
@@ -16,6 +17,10 @@ descriptions:new_worker_type {
 
    programs = {
       fish = {
+         -- steps from building to water: 2-11, min+max average 6.5
+         -- min. worker time: 2 * 2 * 1.8 + 3 = 10.2 sec
+         -- max. worker time: 2 * 11 * 1.8 + 3 = 42.6 sec
+         -- avg. worker time: 2 * 6.5 * 1.8 + 3 = 26.4 sec
          "findspace=size:any radius:8 resource:resource_fish",
          "walk=coords",
          "mine=resource_fish radius:1",
@@ -24,6 +29,9 @@ descriptions:new_worker_type {
          "return"
       },
       fish_in_pond = {
+         -- steps from building to pond: 2-11
+         -- min. worker time: 2 * 2 * 1.8 + 3 = 10.2 sec
+         -- max. worker time: 2 * 11 * 1.8 + 3 = 42.6 sec
          "findobject=attrib:pond_mature radius:8",
          "walk=object",
          "animate=fishing duration:3s",
@@ -32,6 +40,9 @@ descriptions:new_worker_type {
          "return"
       },
       breed_in_pond = {
+         -- steps from building to pond: 2-11
+         -- min. worker time: 2 * 2 * 1.8 + 2 = 9.2 sec
+         -- max. worker time: 2 * 11 * 1.8 + 2 = 41.6 sec
          "findobject=attrib:pond_dry radius:8",
          "walk=object",
          "animate=release duration:2s",
@@ -44,8 +55,6 @@ descriptions:new_worker_type {
 
    spritesheets = {
       walk = {
-         directory = dirname,
-         basename = "walk",
          fps = 15,
          frames = 10,
          columns = 5,
@@ -54,8 +63,6 @@ descriptions:new_worker_type {
          hotspot = {13, 25}
       },
       walkload = {
-         directory = dirname,
-         basename = "walkload",
          fps = 15,
          frames = 10,
          columns = 5,
@@ -64,8 +71,6 @@ descriptions:new_worker_type {
          hotspot = {13, 26}
       },
       fishing = {
-         directory = dirname,
-         basename = "fishing",
          fps = 10,
          frames = 30,
          columns = 5,
@@ -73,8 +78,6 @@ descriptions:new_worker_type {
          hotspot = {9, 23}
       },
       release = {
-         directory = dirname,
-         basename = "release",
          fps = 10,
          frames = 20,
          columns = 5,
@@ -84,8 +87,6 @@ descriptions:new_worker_type {
    },
    animations = {
       idle = {
-         directory = dirname,
-         basename = "idle",
          hotspot = {8, 25}
       },
    },

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -21,6 +20,7 @@
 #define WL_BASE_RANDOM_H
 
 #include <cassert>
+#include <cstdint>
 #include <string>
 
 extern const uint32_t rng_sbox[256];
@@ -29,7 +29,7 @@ class StreamRead;
 class StreamWrite;
 
 struct RNG {
-	RNG();
+	RNG() = default;
 	explicit RNG(const uint32_t s) : RNG() {
 		seed(s);
 	}
@@ -39,7 +39,7 @@ struct RNG {
 	uint32_t rand();
 
 	void read_state(StreamRead&);
-	void write_state(StreamWrite&);
+	void write_state(StreamWrite&) const;
 
 	static uint32_t static_rand();
 	static inline uint32_t static_rand(const uint32_t exclusive_upper_bound) {
@@ -48,11 +48,11 @@ struct RNG {
 	}
 
 private:
-	uint32_t state0;
-	uint32_t state1;
+	uint32_t state0{0U};
+	uint32_t state1{0U};
 };
 
-#define SIMPLE_RAND(x) (((x) >> 8) ^ rng_sbox[(x)&0xff])
+#define SIMPLE_RAND(x) (((x) >> 8) ^ rng_sbox[(x) & 0xff])
 
 /// Generates a random UUID, looking like "550e8400-e29b-11d4-a716-446655440000".
 /// This does not use logic_rand(), but instead a thread local random number

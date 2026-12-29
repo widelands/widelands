@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_immovable_type {
+wl.Descriptions():new_immovable_type {
    name = "blackrootfield_medium",
    -- TRANSLATORS: This is an immovable name used in lists of immovables
    descname = pgettext("immovable", "Blackroot Field (medium)"),
@@ -18,7 +18,7 @@ descriptions:new_immovable_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 26, 30 },
+         hotspot = { 36, 49 },
       },
    }
 }

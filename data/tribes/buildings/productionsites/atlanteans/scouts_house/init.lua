@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_scouts_house",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Scout’s House"),
@@ -20,16 +20,16 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 41, 44 },
+         hotspot = { 44, 49 },
       },
    },
 
    spritesheets = {
       build = {
          frames = 3,
-         rows = 3,
-         columns = 1,
-         hotspot = { 40, 44 }
+         columns = 3,
+         rows = 1,
+         hotspot = { 44, 49 },
       },
    },
 
@@ -47,8 +47,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start scouting because ...
-         descname = _"scouting",
+         descname = _("scouting"),
          actions = {
+            -- time of worker: 82.2-214.8 sec
+            -- min. time of one scouting: 30 + 82.2 = 112.2 sec
+            -- max. time of one scouting: 30 + 214.8 = 244.8 sec
+            -- avg. time of one scouting: (112.2 + 244.8) / 2 = 178.5 sec
             "consume=smoked_fish",
             "sleep=duration:30s",
             "callworker=scout",
@@ -58,7 +62,7 @@ descriptions:new_productionsite_type {
          }
       },
       targeted_scouting = {
-         descname = _"scouting",
+         descname = _("scouting"),
          actions = {
             "consume=smoked_fish,atlanteans_bread",
             "callworker=targeted_scouting"

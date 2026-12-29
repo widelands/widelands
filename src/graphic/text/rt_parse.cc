@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -21,6 +20,7 @@
 
 #include <cstdlib>
 #include <memory>
+#include <regex>
 
 #include "base/string.h"
 #include "graphic/text/rt_errors_impl.h"
@@ -53,7 +53,7 @@ bool Attr::get_bool() const {
 
 RGBColor Attr::get_color() const {
 	if (value_.size() != 6) {
-		throw InvalidColor(bformat("Could not parse '%s' as a color.", value_));
+		throw InvalidColor(format("Could not parse '%s' as a color.", value_));
 	}
 
 	uint32_t clrn = strtol(value_.c_str(), nullptr, 16);
@@ -73,7 +73,7 @@ const Attr& AttrMap::operator[](const std::string& s) const {
 }
 
 bool AttrMap::has(const std::string& s) const {
-	return attrs_.count(s);
+	return attrs_.count(s) != 0u;
 }
 
 const std::string& Tag::name() const {
@@ -116,8 +116,8 @@ void Tag::parse_closing_tag(TextStream& ts) {
 
 void Tag::parse_attribute(TextStream& ts, std::unordered_set<std::string>& allowed_attrs) {
 	std::string aname = ts.till_any("=");
-	if (!allowed_attrs.count(aname)) {
-		const std::string error_info = bformat("an allowed attribute for '%s' tag", name_);
+	if (allowed_attrs.count(aname) == 0u) {
+		const std::string error_info = format("an allowed attribute for '%s' tag", name_);
 		throw SyntaxErrorImpl(ts.line(), ts.col(), error_info, aname, ts.peek(100));
 	}
 
@@ -134,14 +134,45 @@ void Tag::parse_content(TextStream& ts, TagConstraints& tcs, const TagSet& allow
 			ts.skip_ws();
 		}
 
-		size_t line = ts.line(), col = ts.col();
+		size_t line = ts.line();
+		size_t col = ts.col();
 		std::string text = ts.till_any("<");
 		if (!text.empty()) {
 			if (!tc.text_allowed) {
 				throw SyntaxErrorImpl(
 				   line, col, "no text, as only tags are allowed here", text, ts.peek(100));
 			}
-			children_.push_back(new Child(text));
+
+			// Regex taken from https://stackoverflow.com/a/3809435
+			static std::regex kLinkRegex("https?:\\/\\/"
+			                             "(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}"
+			                             "\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)");
+			static thread_local bool autolink_protection(false);
+			while (!text.empty()) {
+				std::smatch match;
+				if (autolink_protection || !std::regex_search(text, match, kLinkRegex)) {
+					children_.push_back(new Child(text));
+					break;
+				}
+				autolink_protection = true;
+
+				size_t match_start = match.position();
+				size_t match_len = match.length();
+				if (match_start > 0) {
+					children_.push_back(new Child(text.substr(0, match_start)));
+				}
+
+				Tag* child = new Tag();
+				std::string url = text.substr(match_start, match_len);
+				TextStream linktext(format(
+				   "<link type=url target=%1$s mouseover=\"%2$s\"><font underline=1>%3$s</font></link>",
+				   url, url, url));
+				child->parse(linktext, tcs, allowed_tags);
+				children_.push_back(new Child(child));
+
+				text = text.substr(match_start + match_len);
+				autolink_protection = false;
+			}
 		}
 
 		if (ts.peek(2 + name_.size()) == ("</" + name_)) {
@@ -153,10 +184,10 @@ void Tag::parse_content(TextStream& ts, TagConstraints& tcs, const TagSet& allow
 		col = ts.col();
 		size_t cpos = ts.pos();
 		child->parse(ts, tcs, allowed_tags);
-		if (!tc.allowed_children.count(child->name())) {
+		if (tc.allowed_children.count(child->name()) == 0u) {
 			throw SyntaxErrorImpl(line, col, "an allowed tag", child->name(), ts.peek(100, cpos));
 		}
-		if (!allowed_tags.empty() && !allowed_tags.count(child->name())) {
+		if (!allowed_tags.empty() && (allowed_tags.count(child->name()) == 0u)) {
 			throw SyntaxErrorImpl(line, col, "an allowed tag", child->name(), ts.peek(100, cpos));
 		}
 
@@ -180,14 +211,15 @@ void Tag::parse(TextStream& ts, TagConstraints& tcs, const TagSet& allowed_tags)
 The Richtext Tags
 =================
 
-- :ref:`rt_tags_rt`
-- :ref:`rt_tags_div`
-- :ref:`rt_tags_br`
-- :ref:`rt_tags_space`
-- :ref:`rt_tags_vspace`
-- :ref:`rt_tags_p`
-- :ref:`rt_tags_font`
-- :ref:`rt_tags_img`
+* :ref:`rt_tags_rt`
+* :ref:`rt_tags_div`
+* :ref:`rt_tags_br`
+* :ref:`rt_tags_space`
+* :ref:`rt_tags_vspace`
+* :ref:`rt_tags_p`
+* :ref:`rt_tags_font`
+* :ref:`rt_tags_img`
+* :ref:`rt_tags_link`
 
 For an introduction to our richtext system including a code example, see :ref:`wlrichtext`.
 
@@ -231,6 +263,7 @@ Sub-tags
 * :ref:`rt_tags_font`
 * :ref:`rt_tags_p`
 * :ref:`rt_tags_vspace`
+* :ref:`rt_tags_link`
 
 :ref:`Return to tag index<rt_tags>`
 		*/
@@ -248,6 +281,7 @@ Sub-tags
 		tc.allowed_children.insert("vspace");
 		tc.allowed_children.insert("font");
 		tc.allowed_children.insert("div");
+		tc.allowed_children.insert("link");
 		tc.text_allowed = false;
 		tc.has_closing_tag = true;
 		tag_constraints_["rt"] = tc;
@@ -282,6 +316,7 @@ Sub-tags
 * :ref:`rt_tags_font`
 * :ref:`rt_tags_p`
 * :ref:`rt_tags_vspace`
+* :ref:`rt_tags_link`
 
 :ref:`Return to tag index<rt_tags>`
 		*/
@@ -301,6 +336,7 @@ Sub-tags
 		tc.allowed_children.insert("vspace");
 		tc.allowed_children.insert("font");
 		tc.allowed_children.insert("div");
+		tc.allowed_children.insert("link");
 
 		tc.text_allowed = false;
 		tc.has_closing_tag = true;
@@ -397,6 +433,7 @@ Sub-tags
 * :ref:`rt_tags_img`
 * :ref:`rt_tags_space`
 * :ref:`rt_tags_vspace`
+* :ref:`rt_tags_link`
 
 :ref:`Return to tag index<rt_tags>`
 		*/
@@ -412,6 +449,7 @@ Sub-tags
 		tc.allowed_children.insert("br");
 		tc.allowed_children.insert("img");
 		tc.allowed_children.insert("div");
+		tc.allowed_children.insert("link");
 		tc.text_allowed = true;
 		tc.has_closing_tag = true;
 		tag_constraints_["p"] = tc;
@@ -447,6 +485,7 @@ Sub-tags
 * :ref:`rt_tags_p`
 * :ref:`rt_tags_space`
 * :ref:`rt_tags_vspace`
+* :ref:`rt_tags_link`
 
 :ref:`Return to tag index<rt_tags>`
 		*/
@@ -466,10 +505,60 @@ Sub-tags
 		tc.allowed_children.insert("p");
 		tc.allowed_children.insert("font");
 		tc.allowed_children.insert("div");
+		tc.allowed_children.insert("link");
 		tc.allowed_children.insert("img");
 		tc.text_allowed = true;
 		tc.has_closing_tag = true;
 		tag_constraints_["font"] = tc;
+	}
+	{
+		/* RST
+.. _rt_tags_link:
+
+Link -- <link>
+--------------
+
+This tag defines a clickable hyperlink.
+
+Attributes
+^^^^^^^^^^
+
+* **type**: Mandatory. What kind of link. Can be "url" or "ui".
+* **target**: Mandatory. The URL to open or the UI widget to reference.
+* **action**: Mandatory for UI links: the action to perform. Not allowed for URLs.
+* **mouseover**: Optional. The mouseover text to show.
+
+Sub-tags
+^^^^^^^^
+
+* :ref:`rt_tags_br`
+* :ref:`rt_tags_div`
+* :ref:`rt_tags_font`
+* :ref:`rt_tags_img`
+* :ref:`rt_tags_p`
+* :ref:`rt_tags_space`
+* :ref:`rt_tags_vspace`
+* :ref:`rt_tags_link`
+
+:ref:`Return to tag index<rt_tags>`
+		*/
+		TagConstraint tc;
+		tc.allowed_attrs.insert("type");
+		tc.allowed_attrs.insert("target");
+		tc.allowed_attrs.insert("action");
+		tc.allowed_attrs.insert("mouseover");
+
+		tc.allowed_children.insert("br");
+		tc.allowed_children.insert("space");
+		tc.allowed_children.insert("vspace");
+		tc.allowed_children.insert("p");
+		tc.allowed_children.insert("font");
+		tc.allowed_children.insert("div");
+		tc.allowed_children.insert("link");
+		tc.allowed_children.insert("img");
+		tc.text_allowed = true;
+		tc.has_closing_tag = true;
+		tag_constraints_["link"] = tc;
 	}
 	{
 		/* RST
@@ -487,8 +576,9 @@ Attributes
 * **object**: Show the representative image of a map object instead of using ``src``.
 * **ref**: To be implemented
 * **color**: Player color for the image as a hex value
-* **width**: Width of the image as a pixel amount.
+* **width**: Maximum width of the image as a pixel amount.
   The corresponding height will be matched automatically.
+  The image may only be scaled down, never up.
   Not supported in conjunction with the ``object`` parameter.
 
 :ref:`Return to tag index<rt_tags>`

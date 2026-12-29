@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -38,9 +37,10 @@ namespace Widelands {
  */
 class WareDescr : public MapObjectDescr {
 public:
-	WareDescr(const std::string& init_descname, const LuaTable& t);
-	~WareDescr() override {
-	}
+	WareDescr(const std::string& init_descname,
+	          const LuaTable& t,
+	          const std::vector<std::string>& attribs);
+	~WareDescr() override = default;
 
 	/// AI hints for this ware type
 	const AI::WareWorkerHints& ai_hints() const {
@@ -56,6 +56,7 @@ public:
 	void set_default_target_quantity(const std::string& tribename, int quantity);
 
 	/// This is an AI hint
+	[[nodiscard]] int preciousness(const std::string& tribename) const;
 	void set_preciousness(const std::string& tribename, int preciousness);
 
 	bool has_demand_check(const std::string& tribename) const;

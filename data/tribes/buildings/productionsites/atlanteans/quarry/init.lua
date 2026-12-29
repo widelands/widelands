@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "atlanteans_quarry",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("atlanteans_building", "Quarry"),
@@ -20,7 +20,7 @@ descriptions:new_productionsite_type {
    animation_directory = dirname,
    animations = {
       idle = {
-         hotspot = { 40, 45 },
+         hotspot = { 40, 49 },
       },
    },
 
@@ -33,8 +33,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start quarrying granite because ...
-         descname = _"quarrying granite",
+         descname = _("quarrying granite"),
          actions = {
+            -- time of worker: 25.7-50.9 sec, min+max average 38.3 sec
+            -- min. time total: 25.7 + 18.5 = 44.2 sec
+            -- max. time total: 50.9 + 18.5 = 69.4 sec
+            -- avg. time total: 38.3 + 18.5 = 56.8 sec
             "callworker=cut_granite",
             "sleep=duration:18s500ms"
          }
@@ -42,8 +46,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Rocks",
-      heading = _"Out of Rocks",
+      title = _("No Rocks"),
+      heading = _("Out of Rocks"),
       message = pgettext("atlanteans_building", "The stonecutter working at this quarry can’t find any rocks in his work area."),
       productivity_threshold = 75
    },

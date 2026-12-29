@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2017-2021 by the Widelands Development Team
+ * Copyright (C) 2017-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -93,7 +92,7 @@ void AiDnaHandler::dump_output(Widelands::Player::AiPersistentState* pd, uint8_t
 	                                  std::string(timestring()) + std::string("_ai_player_") +
 	                                  std::to_string(static_cast<int>(pn)) + kAiExtension;
 
-	verb_log_dbg(" %d: AI to be dumped to %s\n", pn, full_filename.c_str());
+	verb_log_dbg("AIPARSE %d: AI to be dumped to %s\n", pn, full_filename.c_str());
 
 	Profile prof;
 

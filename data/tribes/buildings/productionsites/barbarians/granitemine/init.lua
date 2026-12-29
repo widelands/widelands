@@ -1,8 +1,8 @@
 push_textdomain("tribes")
 
-dirname = path.dirname(__file__)
+local dirname = path.dirname(__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "barbarians_granitemine",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext("barbarians_building", "Granite Mine"),
@@ -58,18 +58,20 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start mining granite because ...
-         descname = _"mining granite",
+         descname = _("mining granite"),
          actions = {
+            -- "return=skipped" causes 10 sec delay
+            -- time total: 10.8 + 2 * (10 + 3.6) + 10 = 48 sec
             "return=skipped unless economy needs granite",
             "consume=ration",
-            "sleep=duration:20s",
+            "sleep=duration:10s800ms",
             "call=mine_produce",
             "call=mine_produce",
             "return=skipped"
          }
       },
       mine_produce = {
-         descname = _"mining granite",
+         descname = _("mining granite"),
          actions = {
             "animate=working duration:10s",
             "mine=resource_stones radius:2 yield:100% when_empty:5% experience_on_fail:2%",
@@ -87,8 +89,8 @@ descriptions:new_productionsite_type {
    },
    out_of_resource_notification = {
       -- Translators: Short for "Out of ..." for a resource
-      title = _"No Granite",
-      heading = _"Main Granite Vein Exhausted",
+      title = _("No Granite"),
+      heading = _("Main Granite Vein Exhausted"),
       message =
          pgettext("barbarians_building", "This granite mine’s main vein is exhausted. Expect strongly diminished returns on investment. This mine can’t be enhanced any further, so you should consider dismantling or destroying it."),
    },

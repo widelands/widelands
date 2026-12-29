@@ -1,11 +1,12 @@
 push_textdomain("tribes")
 
-dirname = path.dirname (__file__)
+local dirname = path.dirname (__file__)
 
-descriptions:new_productionsite_type {
+wl.Descriptions():new_productionsite_type {
    name = "frisians_weaving_mill",
    -- TRANSLATORS: This is a building name used in lists of buildings
    descname = pgettext ("frisians_building", "Weaving Mill"),
+   animation_directory = dirname,
    icon = dirname .. "menu.png",
    size = "medium",
    map_check = {"seafaring", "waterways"},
@@ -25,18 +26,20 @@ descriptions:new_productionsite_type {
 
    spritesheets = {
       idle = {
-         directory = dirname,
-         basename = "idle",
-         hotspot = {50, 78},
+         hotspot = {50, 77},
          frames = 10,
          columns = 5,
          rows = 2,
          fps = 10
       },
+      build = {
+         hotspot = {50, 58},
+         frames = 3,
+         columns = 3,
+         rows = 1,
+      },
       working = {
-         directory = dirname,
-         basename = "working",
-         hotspot = {50, 78},
+         hotspot = {50, 77},
          frames = 10,
          columns = 5,
          rows = 2,
@@ -45,8 +48,6 @@ descriptions:new_productionsite_type {
    },
    animations = {
       unoccupied = {
-         directory = dirname,
-         basename = "unoccupied",
          hotspot = {50, 58}
       }
    },
@@ -67,11 +68,12 @@ descriptions:new_productionsite_type {
    programs = {
       main = {
          -- TRANSLATORS: Completed/Skipped/Did not start weaving cloth because ...
-         descname = _"weaving cloth",
+         descname = _("weaving cloth"),
          actions = {
+            -- time total: 25.4 + 20 + 3.6 = 49 sec
             "return=skipped unless economy needs cloth",
             "consume=fur reed",
-            "sleep=duration:25s",
+            "sleep=duration:25s400ms",
             "animate=working duration:20s",
             "produce=cloth"
          },

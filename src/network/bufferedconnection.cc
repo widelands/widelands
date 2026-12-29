@@ -1,10 +1,28 @@
+/*
+ * Copyright (C) 2002-2026 by the Widelands Development Team
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *
+ */
+
 #include "network/bufferedconnection.h"
 
 #include <memory>
 
 #include "base/log.h"
 
-BufferedConnection::Peeker::Peeker(BufferedConnection* conn) : conn_(conn), peek_pointer_(0) {
+BufferedConnection::Peeker::Peeker(BufferedConnection* conn) : conn_(conn) {
 	assert(conn_);
 }
 
@@ -97,7 +115,7 @@ std::unique_ptr<BufferedConnection> BufferedConnection::connect(const NetAddress
 	return ptr;
 }
 
-std::pair<std::unique_ptr<BufferedConnection>, boost::asio::ip::tcp::socket*>
+std::pair<std::unique_ptr<BufferedConnection>, asio::ip::tcp::socket*>
 BufferedConnection::create_unconnected() {
 	std::unique_ptr<BufferedConnection> ptr(new BufferedConnection());
 	assert(!ptr->is_connected());
@@ -114,8 +132,8 @@ bool BufferedConnection::is_connected() const {
 }
 
 void BufferedConnection::close() {
-	boost::system::error_code ec;
-	boost::asio::ip::tcp::endpoint remote = socket_.remote_endpoint(ec);
+	std::error_code ec;
+	asio::ip::tcp::endpoint remote = socket_.remote_endpoint(ec);
 	if (!ec) {
 		verb_log_info("[BufferedConnection] Closing network socket connected to %s:%i.",
 		              remote.address().to_string().c_str(), remote.port());
@@ -123,12 +141,12 @@ void BufferedConnection::close() {
 		verb_log_info("[BufferedConnection] Closing network socket.");
 	}
 	// Stop the thread
-	io_service_.stop();
-	// Not sure if that is required, wait up to one second for the io_service to stop
-	for (int i = 0; i < 1000 && !io_service_.stopped(); i++) {
+	io_context_.stop();
+	// Not sure if that is required, wait up to one second for the io_context to stop
+	for (int i = 0; i < 1000 && !io_context_.stopped(); i++) {
 		std::this_thread::sleep_for(std::chrono::milliseconds(1));
 	}
-	assert(io_service_.stopped());
+	assert(io_context_.stopped());
 	if (asio_thread_.joinable()) {
 		try {
 			asio_thread_.join();
@@ -140,7 +158,7 @@ void BufferedConnection::close() {
 	assert(!asio_thread_.joinable());
 	// Close the socket
 	if (socket_.is_open()) {
-		socket_.shutdown(boost::asio::ip::tcp::socket::shutdown_both, ec);
+		socket_.shutdown(asio::ip::tcp::socket::shutdown_both, ec);
 		socket_.close(ec);
 	}
 }
@@ -228,12 +246,12 @@ void BufferedConnection::start_sending() {
 	// Start writing to the socket. This might block if the network buffer within
 	// the operating system is currently full.
 	// When done with sending, call the lambda method defined below
-	boost::asio::async_write(
-	   socket_, boost::asio::buffer(nonempty_queue->front()),
+	asio::async_write(
+	   socket_, asio::buffer(nonempty_queue->front()),
 #ifndef NDEBUG
-	   [this, nonempty_queue](boost::system::error_code ec, std::size_t length) {
+	   [this, nonempty_queue](std::error_code ec, std::size_t length) {
 #else
-	   [this, nonempty_queue](boost::system::error_code ec, std::size_t /*length*/) {
+	   [this, nonempty_queue](std::error_code ec, std::size_t /*length*/) {
 #endif
 		   std::unique_lock<std::mutex> lock2(mutex_send_);
 		   currently_sending_ = false;
@@ -251,7 +269,7 @@ void BufferedConnection::start_sending() {
 				   log_err("[BufferedConnection] Error when sending packet to host (error %i: %s)\n",
 				           ec.value(), ec.message().c_str());
 				   log_err("[BufferedConnection] Closing socket\n");
-				   socket_.shutdown(boost::asio::ip::tcp::socket::shutdown_both, ec);
+				   socket_.shutdown(asio::ip::tcp::socket::shutdown_both, ec);
 				   socket_.close();
 			   }
 		   }
@@ -266,8 +284,8 @@ void BufferedConnection::start_receiving() {
 	}
 
 	socket_.async_read_some(
-	   boost::asio::buffer(asio_receive_buffer_, kNetworkBufferSize),
-	   [this](boost::system::error_code ec, std::size_t length) {
+	   asio::buffer(asio_receive_buffer_, kNetworkBufferSize),
+	   [this](std::error_code ec, std::size_t length) {
 		   if (!ec) {
 			   assert(length > 0);
 			   assert(length <= kNetworkBufferSize);
@@ -281,25 +299,31 @@ void BufferedConnection::start_receiving() {
 			   start_receiving();
 		   } else {
 			   if (socket_.is_open()) {
-				   log_err("[BufferedConnection] Error when receiving data from host (error %i: %s)\n",
-				           ec.value(), ec.message().c_str());
-				   log_err("[BufferedConnection] Closing socket\n");
-				   socket_.shutdown(boost::asio::ip::tcp::socket::shutdown_both, ec);
+				   if (ec == asio::error::eof) {
+					   log_info("[BufferedConnection] End of file when receiving data from host, "
+					            "closing socket\n");
+				   } else {
+					   log_err(
+					      "[BufferedConnection] Error when receiving data from host (error %i: %s)\n",
+					      ec.value(), ec.message().c_str());
+					   log_info("[BufferedConnection] Closing socket\n");
+				   }
+				   socket_.shutdown(asio::ip::tcp::socket::shutdown_both, ec);
 				   socket_.close();
 			   }
 		   }
 	   });
 }
 
-void BufferedConnection::reduce_send_buffer(boost::asio::ip::tcp::socket& socket) {
+void BufferedConnection::reduce_send_buffer(asio::ip::tcp::socket& socket) {
 	// Reduce the size of the send buffer. This will result in (slightly) slower
 	// file transfers but keeps the program responsive (e.g., chat messages are
 	// displayed) while transmitting files
-	boost::system::error_code ec;
-	boost::asio::socket_base::send_buffer_size send_buffer_size;
+	std::error_code ec;
+	asio::socket_base::send_buffer_size send_buffer_size;
 	socket.get_option(send_buffer_size, ec);
 	if (!ec && send_buffer_size.value() > 20 * static_cast<int>(kNetworkBufferSize)) {
-		const boost::asio::socket_base::send_buffer_size new_buffer_size(20 * kNetworkBufferSize);
+		const asio::socket_base::send_buffer_size new_buffer_size(20 * kNetworkBufferSize);
 		socket.set_option(new_buffer_size, ec);
 		// Ignore error. When it fails, chat messages will lag while transmitting files,
 		// but nothing really bad happens
@@ -310,13 +334,13 @@ void BufferedConnection::reduce_send_buffer(boost::asio::ip::tcp::socket& socket
 }
 
 BufferedConnection::BufferedConnection(const NetAddress& host)
-   : socket_(io_service_), currently_sending_(false) {
+   : socket_(io_context_), currently_sending_(false) {
 
-	const boost::asio::ip::tcp::endpoint destination(host.ip, host.port);
+	const asio::ip::tcp::endpoint destination(host.ip, host.port);
 
 	verb_log_info("[BufferedConnection] Trying to connect to %s:%u ... ",
 	              host.ip.to_string().c_str(), host.port);
-	boost::system::error_code ec;
+	std::error_code ec;
 	socket_.connect(destination, ec);
 	if (!ec && is_connected()) {
 		verb_log_info("success.\n");
@@ -329,7 +353,7 @@ BufferedConnection::BufferedConnection(const NetAddress& host)
 		asio_thread_ = std::thread([this]() {
 			// The output might actually be messed up if it collides with the main thread...
 			verb_log_info("[BufferedConnection] Starting networking thread\n");
-			io_service_.run();
+			io_context_.run();
 			verb_log_info("[BufferedConnection] Stopping networking thread\n");
 		});
 	} else {
@@ -340,7 +364,7 @@ BufferedConnection::BufferedConnection(const NetAddress& host)
 	}
 }
 
-BufferedConnection::BufferedConnection() : socket_(io_service_), currently_sending_(false) {
+BufferedConnection::BufferedConnection() : socket_(io_context_) {
 }
 
 void BufferedConnection::notify_connected() {
@@ -355,7 +379,7 @@ void BufferedConnection::notify_connected() {
 	asio_thread_ = std::thread([this]() {
 		// The output might actually be messed up if it collides with the main thread...
 		verb_log_info("[BufferedConnection] Starting networking thread");
-		io_service_.run();
+		io_context_.run();
 		verb_log_info("[BufferedConnection] Stopping networking thread");
 	});
 }

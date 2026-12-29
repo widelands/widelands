@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 by the Widelands Development Team
+ * Copyright (C) 2021-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -32,11 +31,20 @@ struct MousewheelOption {
 	const MousewheelOptionType type_;
 	const uint16_t default_;
 
+private:
 	MousewheelOption(std::string n, MousewheelOptionType t, uint16_t def)
 	   : internal_name_(n), type_(t), default_(def) {
 	}
 
-	bool get_bool() const {
+public:
+	static inline MousewheelOption create_mod(std::string n, uint16_t def) {
+		return MousewheelOption(n, MousewheelOptionType::kKeymod, def);
+	}
+	static inline MousewheelOption create_bool(std::string n, bool def) {
+		return MousewheelOption(n, MousewheelOptionType::kBool, def ? 1 : 0);
+	}
+
+	[[nodiscard]] bool get_bool() const {
 		assert(type_ == MousewheelOptionType::kBool);
 		const bool def = (default_ != 0);
 		if (internal_name_.empty()) {
@@ -44,7 +52,7 @@ struct MousewheelOption {
 		}
 		return get_config_bool("mousewheel", internal_name_, def);
 	}
-	uint16_t get_keymod() const {
+	[[nodiscard]] uint16_t get_keymod() const {
 		assert(type_ == MousewheelOptionType::kKeymod);
 		if (internal_name_.empty()) {
 			return default_;
@@ -103,7 +111,12 @@ struct MousewheelHandlerOptions {
 	void update_settings() {
 		current_keymod_ = get_mousewheel_keymod(keymod_id_);
 		if (get_mousewheel_option_bool(use_x_)) {
-			current_sign_x_ = default_sign_x_ * (get_mousewheel_option_bool(invert_x_) ? -1 : 1);
+			current_sign_x_ =
+			   default_sign_x_ * (get_mousewheel_option_bool(invert_x_) ? -1 : 1) *
+			   (get_mousewheel_option_bool(MousewheelOptionID::kInvertedXDetected) !=
+			          get_mousewheel_option_bool(MousewheelOptionID::kOverrideInvertedX) ?
+			       -1 :
+			       1);
 		} else {
 			current_sign_x_ = 0;
 		}
@@ -114,17 +127,19 @@ struct MousewheelHandlerOptions {
 		}
 	}
 
-	bool can_handle(const int32_t x, const int32_t y, const uint16_t modstate) {
-		return (((y && current_sign_y_) || (x && current_sign_x_)) &&
+	[[nodiscard]] bool can_handle(const int32_t x, const int32_t y, const uint16_t modstate) const {
+		return ((((y != 0) && (current_sign_y_ != 0)) || ((x != 0) && (current_sign_x_ != 0))) &&
 		        matches_keymod(current_keymod_, modstate));
 	}
-	int32_t get_change(const int32_t x, const int32_t y, const uint16_t modstate) {
+	[[nodiscard]] int32_t
+	get_change(const int32_t x, const int32_t y, const uint16_t modstate) const {
 		if (can_handle(x, y, modstate)) {
 			return (x * current_sign_x_ + y * current_sign_y_);
 		}
 		return 0;
 	}
-	Vector2i get_change_2D(const int32_t x, const int32_t y, const uint16_t modstate) {
+	[[nodiscard]] Vector2i
+	get_change_2D(const int32_t x, const int32_t y, const uint16_t modstate) const {
 		if (can_handle(x, y, modstate)) {
 			return Vector2i(x * current_sign_x_, y * current_sign_y_);
 		}
@@ -134,65 +149,73 @@ struct MousewheelHandlerOptions {
 
 static const std::map<MousewheelOptionID, MousewheelOption> mousewheel_options = {
    {MousewheelOptionID::kUIChangeValueInvertX,
-    MousewheelOption("change_value_x_invert", MousewheelOptionType::kBool, false)},
+    MousewheelOption::create_bool("change_value_x_invert", false)},
    {MousewheelOptionID::kUIChangeValueInvertY,
-    MousewheelOption("change_value_y_invert", MousewheelOptionType::kBool, false)},
+    MousewheelOption::create_bool("change_value_y_invert", false)},
 
-   {MousewheelOptionID::kUITabInvertX,
-    MousewheelOption("tabpanel_x_invert", MousewheelOptionType::kBool, false)},
-   {MousewheelOptionID::kUITabInvertY,
-    MousewheelOption("tabpanel_y_invert", MousewheelOptionType::kBool, false)},
+   {MousewheelOptionID::kUITabInvertX, MousewheelOption::create_bool("tabpanel_x_invert", false)},
+   {MousewheelOptionID::kUITabInvertY, MousewheelOption::create_bool("tabpanel_y_invert", false)},
 
-   {MousewheelOptionID::kMapZoomMod,
-    MousewheelOption("zoom_modifier", MousewheelOptionType::kKeymod, KMOD_NONE)},
+   {MousewheelOptionID::kMapZoomMod, MousewheelOption::create_mod("zoom_modifier", KMOD_NONE)},
    {MousewheelOptionID::kMapZoomX,  //
-    MousewheelOption("zoom_x", MousewheelOptionType::kBool, true)},
+    MousewheelOption::create_bool("zoom_x", true)},
    {MousewheelOptionID::kMapZoomY,  //
-    MousewheelOption("zoom_y", MousewheelOptionType::kBool, true)},
-   {MousewheelOptionID::kMapZoomInvertX,
-    MousewheelOption("zoom_x_invert", MousewheelOptionType::kBool, false)},
-   {MousewheelOptionID::kMapZoomInvertY,
-    MousewheelOption("zoom_y_invert", MousewheelOptionType::kBool, false)},
+    MousewheelOption::create_bool("zoom_y", true)},
+   {MousewheelOptionID::kMapZoomInvertX, MousewheelOption::create_bool("zoom_x_invert", false)},
+   {MousewheelOptionID::kMapZoomInvertY, MousewheelOption::create_bool("zoom_y_invert", false)},
 
    {MousewheelOptionID::kMapScrollMod,
-    MousewheelOption("move_map_modifier", MousewheelOptionType::kKeymod, KMOD_NONE)},
-   {MousewheelOptionID::kMapScroll,
-    MousewheelOption("move_map", MousewheelOptionType::kBool, false)},
+    MousewheelOption::create_mod("move_map_modifier", KMOD_NONE)},
+   {MousewheelOptionID::kMapScroll, MousewheelOption::create_bool("move_map", false)},
 
    {MousewheelOptionID::kGameSpeedMod,
-    MousewheelOption("gamespeed_modifier", MousewheelOptionType::kKeymod, KMOD_ALT)},
-   {MousewheelOptionID::kGameSpeedX,
-    MousewheelOption("gamespeed_x", MousewheelOptionType::kBool, true)},
-   {MousewheelOptionID::kGameSpeedY,
-    MousewheelOption("gamespeed_y", MousewheelOptionType::kBool, true)},
+    MousewheelOption::create_mod("gamespeed_modifier", KMOD_ALT)},
+   {MousewheelOptionID::kGameSpeedX, MousewheelOption::create_bool("gamespeed_x", true)},
+   {MousewheelOptionID::kGameSpeedY, MousewheelOption::create_bool("gamespeed_y", true)},
 
    {MousewheelOptionID::kEditorToolsizeMod,
-    MousewheelOption("editor_toolsize_modifier", MousewheelOptionType::kKeymod, KMOD_ALT)},
-   {MousewheelOptionID::kEditorToolsizeX,
-    MousewheelOption("editor_toolsize_x", MousewheelOptionType::kBool, true)},
-   {MousewheelOptionID::kEditorToolsizeY,
-    MousewheelOption("editor_toolsize_y", MousewheelOptionType::kBool, true)},
+    MousewheelOption::create_mod("editor_toolsize_modifier", KMOD_ALT)},
+   {MousewheelOptionID::kEditorToolsizeX, MousewheelOption::create_bool("editor_toolsize_x", true)},
+   {MousewheelOptionID::kEditorToolsizeY, MousewheelOption::create_bool("editor_toolsize_y", true)},
 
-   {MousewheelOptionID::kAlwaysOn, MousewheelOption("", MousewheelOptionType::kBool, true)},
-   {MousewheelOptionID::kDisabled, MousewheelOption("", MousewheelOptionType::kBool, false)},
-   {MousewheelOptionID::kNoMod, MousewheelOption("", MousewheelOptionType::kKeymod, KMOD_NONE)},
+   {MousewheelOptionID::kEditorToolgapMod,
+    MousewheelOption::create_mod("editor_toolgap_modifier", KMOD_ALT)},
+   {MousewheelOptionID::kEditorToolgapX, MousewheelOption::create_bool("editor_toolgap_x", true)},
+   {MousewheelOptionID::kEditorToolgapY, MousewheelOption::create_bool("editor_toolgap_y", true)},
 
+   {MousewheelOptionID::kAlwaysOn, MousewheelOption::create_bool("", true)},
+   {MousewheelOptionID::kDisabled, MousewheelOption::create_bool("", false)},
+   {MousewheelOptionID::kNoMod, MousewheelOption::create_mod("", KMOD_NONE)},
+   {MousewheelOptionID::kModBigStep, MousewheelOption::create_mod("", KMOD_CTRL)},
+
+   {MousewheelOptionID::kInvertedXDetected,  //
+    MousewheelOption::create_bool("last_autoinvert_x", false)},
+   {MousewheelOptionID::kOverrideInvertedX,  //
+    MousewheelOption::create_bool("override_inverted_x_detection", false)},
 };
 
 // Default signs
-constexpr int32_t kSignIncreaseRight = -1;
+constexpr int32_t kSignIncreaseRight = 1;
 constexpr int32_t kSignIncreaseUp = 1;
-constexpr int32_t kSignNextRight = -1;
+constexpr int32_t kSignNextRight = 1;
 constexpr int32_t kSignNextDown = -1;
-constexpr int32_t kSignScroll = -1;
+constexpr int32_t kSignScrollX = 1;
+constexpr int32_t kSignScrollY = -1;
 
 static const Sign2D kDefaultSignValue(kSignIncreaseRight, kSignIncreaseUp);
 static const Sign2D kDefaultSignMove(kSignNextRight, kSignNextDown);
-static const Sign2D kDefaultSignScroll(kSignScroll, kSignScroll);
+static const Sign2D kDefaultSignScroll(kSignScrollX, kSignScrollY);
 
 static std::map<MousewheelHandlerConfigID, MousewheelHandlerOptions> mousewheel_handlers = {
    {MousewheelHandlerConfigID::kChangeValue,
     MousewheelHandlerOptions(MousewheelOptionID::kNoMod,
+                             MousewheelOptionID::kAlwaysOn,
+                             MousewheelOptionID::kUIChangeValueInvertX,
+                             MousewheelOptionID::kAlwaysOn,
+                             MousewheelOptionID::kUIChangeValueInvertY,
+                             kDefaultSignValue)},
+   {MousewheelHandlerConfigID::kChangeValueBig,
+    MousewheelHandlerOptions(MousewheelOptionID::kModBigStep,
                              MousewheelOptionID::kAlwaysOn,
                              MousewheelOptionID::kUIChangeValueInvertX,
                              MousewheelOptionID::kAlwaysOn,
@@ -231,6 +254,13 @@ static std::map<MousewheelHandlerConfigID, MousewheelHandlerOptions> mousewheel_
                              MousewheelOptionID::kEditorToolsizeX,
                              MousewheelOptionID::kUIChangeValueInvertX,
                              MousewheelOptionID::kEditorToolsizeY,
+                             MousewheelOptionID::kUIChangeValueInvertY,
+                             kDefaultSignValue)},
+   {MousewheelHandlerConfigID::kEditorToolgap,
+    MousewheelHandlerOptions(MousewheelOptionID::kEditorToolgapMod,
+                             MousewheelOptionID::kEditorToolgapX,
+                             MousewheelOptionID::kUIChangeValueInvertX,
+                             MousewheelOptionID::kEditorToolgapY,
                              MousewheelOptionID::kUIChangeValueInvertY,
                              kDefaultSignValue)},
    {MousewheelHandlerConfigID::kScrollbarVertical,  //

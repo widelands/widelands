@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2004-2021 by the Widelands Development Team
+ * Copyright (C) 2004-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,60 +12,63 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
 #include "network/network.h"
 
+#include <algorithm>
+
 #include <SDL_timer.h>
 
 #include "base/log.h"
+#include "io/filesystem/filesystem.h"
+#include "logic/filesystem_constants.h"
 
 namespace {
 
-bool do_resolve(const boost::asio::ip::tcp& protocol,
+bool do_resolve(const asio::ip::tcp& protocol,
                 NetAddress* addr,
                 const std::string& hostname,
                 uint16_t port) {
 	assert(addr != nullptr);
 	try {
-		boost::asio::io_service io_service;
-		boost::asio::ip::tcp::resolver resolver(io_service);
-		boost::asio::ip::tcp::resolver::query query(protocol, hostname, as_string(port));
-		boost::asio::ip::tcp::resolver::iterator iter = resolver.resolve(query);
-		if (iter == boost::asio::ip::tcp::resolver::iterator()) {
+		asio::io_context io_context;
+		asio::ip::tcp::resolver resolver(io_context);
+		asio::ip::tcp::resolver::results_type iter =
+		   resolver.resolve(protocol, hostname, as_string(port));
+		if (iter.empty()) {
 			// Resolution failed
 			log_err("Could not resolve network name '%s:%u' to %s-address\n", hostname.c_str(), port,
-			        ((protocol == boost::asio::ip::tcp::v4()) ? "IPv4" : "IPv6"));
+			        ((protocol == asio::ip::tcp::v4()) ? "IPv4" : "IPv6"));
 			return false;
 		}
-		addr->ip = iter->endpoint().address();
+		addr->ip = iter.begin()->endpoint().address();
 		addr->port = port;
 		verb_log_info("Resolved network name '%s:%u' to %s", hostname.c_str(), port,
 		              addr->ip.to_string().c_str());
 		return true;
-	} catch (const boost::system::system_error& ec) {
+	} catch (const std::system_error& ec) {
 		// Resolution failed
 		log_err("Could not resolve network name '%s:%u' to %s-address: %s\n", hostname.c_str(), port,
-		        ((protocol == boost::asio::ip::tcp::v4()) ? "IPv4" : "IPv6"), ec.what());
+		        ((protocol == asio::ip::tcp::v4()) ? "IPv4" : "IPv6"), ec.what());
 		return false;
 	}
 }
 }  // namespace
 
 bool NetAddress::resolve_to_v4(NetAddress* addr, const std::string& hostname, uint16_t port) {
-	return do_resolve(boost::asio::ip::tcp::v4(), addr, hostname, port);
+	return do_resolve(asio::ip::tcp::v4(), addr, hostname, port);
 }
 
 bool NetAddress::resolve_to_v6(NetAddress* addr, const std::string& hostname, uint16_t port) {
-	return do_resolve(boost::asio::ip::tcp::v6(), addr, hostname, port);
+	return do_resolve(asio::ip::tcp::v6(), addr, hostname, port);
 }
 
 bool NetAddress::parse_ip(NetAddress* addr, const std::string& ip, uint16_t port) {
-	boost::system::error_code ec;
-	boost::asio::ip::address new_addr = boost::asio::ip::address::from_string(ip, ec);
+	std::error_code ec;
+	asio::ip::address new_addr = asio::ip::make_address(ip, ec);
 	if (ec) {
 		return false;
 	}
@@ -80,14 +83,6 @@ bool NetAddress::is_ipv6() const {
 
 bool NetAddress::is_valid() const {
 	return port != 0 && !ip.is_unspecified();
-}
-
-CmdNetCheckSync::CmdNetCheckSync(const Time& dt, SyncReportCallback cb)
-   : Command(dt), callback_(std::move(cb)) {
-}
-
-void CmdNetCheckSync::execute(Widelands::Game&) {
-	callback_();
 }
 
 NetworkTime::NetworkTime() {
@@ -206,7 +201,7 @@ uint8_t* SendPacket::get_data() const {
 	buffer[0] = length >> 8;
 	buffer[1] = length & 0xFF;
 
-	return &(buffer[0]);
+	return buffer.data();
 }
 
 /*** class RecvPacket ***/
@@ -224,6 +219,44 @@ size_t RecvPacket::data(void* const packet_data, size_t const bufsize) {
 
 bool RecvPacket::end_of_file() const {
 	return index_ < buffer.size();
+}
+
+/*** struct NetTransferFile ***/
+
+bool NetTransferFile::is_valid_filename(const std::string& path) {
+	const std::string directory = path.substr(0, path.find(FileSystem::file_separator()));
+	if (directory != kMapsDir && directory != kSaveDir && directory != kAddOnDir &&
+	    directory != kTempFileDir) {
+		return false;
+	}
+	const std::string extension = to_lower(FileSystem::filename_ext(path));
+	return extension == kWidelandsMapExtension || extension == kS2MapExtension1 ||
+	       extension == kS2MapExtension2 || extension == kSavegameExtension;
+}
+
+bool NetTransferFile::receive_part(StreamRead& packet) {
+	const uint32_t part = packet.unsigned_32();
+	const uint32_t size = packet.unsigned_32();
+	if (size > NETFILEPARTSIZE) {
+		log_err("Received a file part with invalid size %u", size);
+		throw DisconnectException("INVALID_FILE_TRANSFER");
+	}
+	FilePart fp;
+	packet.data_complete(fp.part, size);
+
+	// The host sends all parts in order, but with a lower priority than other packets. If the map
+	// was changed during a transfer, the remaining parts of the old file therefore arrive after the
+	// new file was announced. This is no protocol violation, so only skip parts that do not fit.
+	if (part == 0) {
+		parts.clear();
+	}
+	const uint64_t offset = static_cast<uint64_t>(parts.size()) * NETFILEPARTSIZE;
+	if (part != parts.size() || offset >= bytes ||
+	    size != std::min<uint64_t>(bytes - offset, NETFILEPARTSIZE)) {
+		return false;
+	}
+	parts.push_back(fp);
+	return offset + size == bytes;
 }
 
 DisconnectException::DisconnectException(const char* fmt, ...) {

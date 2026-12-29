@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 by the Widelands Development Team
+ * Copyright (C) 2002-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -56,7 +55,7 @@
 #include "map_io/map_waterway_packet.h"
 #include "map_io/map_waterwaydata_packet.h"
 #include "map_io/map_wincondition_packet.h"
-#include "ui_basic/progresswindow.h"
+#include "ui/basic/progresswindow.h"
 
 namespace Widelands {
 
@@ -69,7 +68,7 @@ WidelandsMapLoader::~WidelandsMapLoader() {  // NOLINT
 }
 
 /**
- * Preloads a map so that the map class returns valid data for all it's
+ * Preloads a map so that the map class returns valid data for all its
  * get_info() functions (width, nrplayers..)
  */
 int32_t WidelandsMapLoader::preload_map(bool const scenario, AddOns::AddOnsList* addons) {
@@ -82,10 +81,12 @@ int32_t WidelandsMapLoader::preload_map(bool const scenario, AddOns::AddOnsList*
 		elemental_data_packet.pre_read(*fs_, &map_);
 		old_world_name_ = elemental_data_packet.old_world_name();
 
-		if (addons) {
+		if (addons != nullptr) {
 			// first, clear all world add-ons…
+			std::vector<std::shared_ptr<AddOns::AddOnInfo>> desired_world_addons;
 			for (auto it = addons->begin(); it != addons->end();) {
 				if ((*it)->category == AddOns::AddOnCategory::kWorld) {
+					desired_world_addons.push_back(*it);
 					it = addons->erase(it);
 				} else {
 					++it;
@@ -106,6 +107,9 @@ int32_t WidelandsMapLoader::preload_map(bool const scenario, AddOns::AddOnsList*
 						}
 						assert(pair.first->category == AddOns::AddOnCategory::kWorld);
 						addons->push_back(pair.first);
+						desired_world_addons.erase(std::remove(desired_world_addons.begin(),
+						                                       desired_world_addons.end(), pair.first),
+						                           desired_world_addons.end());
 						break;
 					}
 				}
@@ -115,6 +119,8 @@ int32_t WidelandsMapLoader::preload_map(bool const scenario, AddOns::AddOnsList*
 					                    AddOns::version_to_string(requirement.second).c_str());
 				}
 			}
+			// Reenable additional desired world add-ons
+			addons->insert(addons->end(), desired_world_addons.begin(), desired_world_addons.end());
 		}
 	}
 	{
@@ -168,6 +174,13 @@ int32_t WidelandsMapLoader::load_map_for_render(EditorGameBase& egbase, AddOns::
 		p.read(*fs_, egbase, false, *mol_);
 	}
 
+	{
+		MapHeightsPacket p;
+		p.read(*fs_, egbase, false, *mol_);
+	}
+
+	map_.recalc_whole_map_brightness();
+
 	return 0;
 }
 
@@ -193,7 +206,7 @@ int32_t WidelandsMapLoader::load_map_complete(EditorGameBase& egbase,
 	// PRELOAD DATA BEGIN
 	auto set_progress_message = [is_editor](const std::string& text, unsigned step) {
 		Notifications::publish(UI::NoteLoadingMessage(
-		   bformat(_("Loading map: %1$s (%2$u/%3$d)"), text, step, (is_editor ? 9 : 23))));
+		   format(_("Loading map: %1$s (%2$u/%3$d)"), text, step, (is_editor ? 9 : 24))));
 	};
 
 	set_progress_message(_("Elemental data"), 1);
@@ -360,11 +373,10 @@ int32_t WidelandsMapLoader::load_map_complete(EditorGameBase& egbase,
 		{
 			const Field& fields_end = map()[map().max_index()];
 			for (Field* field = &map()[0]; field < &fields_end; ++field) {
-				if (BaseImmovable* const imm = field->get_immovable()) {
-					if (upcast(Building const, building, imm)) {
-						if (field != &map()[building->get_position()]) {
-							continue;  //  not the building's main position
-						}
+				if (BaseImmovable* const imm = field->get_immovable(); imm != nullptr) {
+					if (imm->descr().type() >= MapObjectType::BUILDING &&
+					    field != &map()[dynamic_cast<Building*>(imm)->get_position()]) {
+						continue;  //  not the building's main position
 					}
 					imm->load_finish(egbase);
 				}
@@ -422,7 +434,7 @@ int32_t WidelandsMapLoader::load_map_complete(EditorGameBase& egbase,
 
 	set_progress_message(_("Checking map"), is_editor ? 9 : 23);
 	if (!is_editor) {
-		if (mol_->get_nr_unloaded_objects()) {
+		if (mol_->get_nr_unloaded_objects() != 0) {
 			log_warn("There are %i unloaded objects. This is a bug, please "
 			         "consider committing!\n",
 			         mol_->get_nr_unloaded_objects());
@@ -432,6 +444,23 @@ int32_t WidelandsMapLoader::load_map_complete(EditorGameBase& egbase,
 	map_.recalc_whole_map(egbase);
 
 	map_.ensure_resource_consistency(egbase.descriptions());
+
+	if (!is_editor) {
+		verb_log_info("Fourth phase loading Map Objects ... ");
+		set_progress_message(_("Postloading map objects"), 24);
+		{
+			const Field& fields_end = map()[map().max_index()];
+			for (Field* field = &map()[0]; field < &fields_end; ++field) {
+				if (BaseImmovable* const imm = field->get_immovable(); imm != nullptr) {
+					if (imm->descr().type() >= MapObjectType::BUILDING &&
+					    field != &map()[dynamic_cast<Building*>(imm)->get_position()]) {
+						continue;  //  not the building's main position
+					}
+					imm->postload(egbase);
+				}
+			}
+		}
+	}
 
 	set_state(State::kLoaded);
 

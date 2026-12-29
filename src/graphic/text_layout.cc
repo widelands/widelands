@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006-2021 by the Widelands Development Team
+ * Copyright (C) 2006-2026 by the Widelands Development Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -12,8 +12,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -48,9 +47,11 @@ std::string as_richtext_paragraph(const std::string& text, UI::Align align) {
 	case UI::Align::kLeft:
 		alignment = "left";
 		break;
+	default:
+		NEVER_HERE();
 	}
 
-	return bformat("<rt><p align=%s>%s</p></rt>", alignment, text);
+	return format("<rt><p align=%s>%s</p></rt>", alignment, text);
 }
 }  // namespace
 
@@ -92,19 +93,27 @@ void newlines_to_richtext(std::string& text) {
 	replace_all(text, "\n", "<br>");
 }
 
+std::string as_font_tag(UI::FontStyle style, const std::string& text) {
+	return g_style_manager->font_style(style).as_font_tag(text);
+}
+
+std::string as_font_tag(const std::string& text, UI::FontStyle style) {
+	return as_font_tag(style, text);
+}
+
 /// Bullet list item
 std::string as_listitem(const std::string& txt, UI::FontStyle style) {
 	const UI::FontStyleInfo& font_style = g_style_manager->font_style(style);
-	return bformat("<div width=100%%><div><p><font size=%d "
-	               "color=%s>•</font></p></div><div><p><space gap=6></p></div><div "
-	               "width=*><p><font size=%d color=%s>%s<vspace "
-	               "gap=6></font></p></div></div>",
-	               font_style.size(), font_style.color().hex_value(), font_style.size(),
-	               font_style.color().hex_value(), txt);
+	return format("<div width=100%%><div><p><font size=%d "
+	              "color=%s>•</font></p></div><div><p><space gap=6></p></div><div "
+	              "width=*><p><font size=%d color=%s>%s<vspace "
+	              "gap=6></font></p></div></div>",
+	              font_style.size(), font_style.color().hex_value(), font_style.size(),
+	              font_style.color().hex_value(), txt);
 }
 
 std::string as_richtext(const std::string& txt) {
-	return bformat("<rt>%s</rt>", txt);
+	return format("<rt>%s</rt>", txt);
 }
 
 std::string as_richtext_paragraph(const std::string& text, UI::FontStyle style, UI::Align align) {
@@ -117,12 +126,12 @@ as_richtext_paragraph(const std::string& text, const UI::FontStyleInfo& style, U
 }
 
 std::string as_editor_richtext_paragraph(const std::string& text, const UI::FontStyleInfo& style) {
-	return bformat("<rt keep_spaces=1><p>%s</p></rt>", style.as_font_tag(text));
+	return format("<rt keep_spaces=1><p>%s</p></rt>", style.as_font_tag(text));
 }
 
 std::string as_game_tip(const std::string& txt) {
-	return bformat("<rt><p align=center>%s</p></rt>",
-	               g_style_manager->font_style(UI::FontStyle::kFsMenuGameTip).as_font_tag(txt));
+	return format(
+	   "<rt><p align=center>%s</p></rt>", as_font_tag(UI::FontStyle::kFsMenuGameTip, txt));
 }
 
 std::string as_mapobject_message(const std::string& image,
@@ -133,35 +142,36 @@ std::string as_mapobject_message(const std::string& image,
 	assert(!txt.empty());
 	const std::string image_type = g_image_cache->has(image) ? "src" : "object";
 	if (player_color != nullptr) {
-		return bformat(
-		   "<div padding_r=10><p><img width=%d %s=%s color=%s></p></div>"
-		   "<div width=*><p>%s</p></div>",
-		   width, image_type, image, player_color->hex_value(),
-		   g_style_manager->font_style(UI::FontStyle::kWuiMessageParagraph).as_font_tag(txt));
-	} else {
-		return bformat(
-		   "<div padding_r=10><p><img width=%d %s=%s></p></div>"
-		   "<div width=*><p>%s</p></div>",
-		   width, image_type, image,
-		   g_style_manager->font_style(UI::FontStyle::kWuiMessageParagraph).as_font_tag(txt));
+		return format("<div padding_r=10><p><img width=%d %s=%s color=%s></p></div>"
+		              "<div width=*><p>%s</p></div>",
+		              width, image_type, image, player_color->hex_value(),
+		              as_font_tag(UI::FontStyle::kWuiMessageParagraph, txt));
 	}
+	return format("<div padding_r=10><p><img width=%d %s=%s></p></div>"
+	              "<div width=*><p>%s</p></div>",
+	              width, image_type, image, as_font_tag(UI::FontStyle::kWuiMessageParagraph, txt));
 }
 
 std::string as_message(const std::string& heading, const std::string& body) {
-	return (bformat(
-	   "<rt><p>%s<br></p><vspace gap=6>%s</rt>",
-	   g_style_manager->font_style(UI::FontStyle::kWuiMessageHeading).as_font_tag(heading),
-	   (is_paragraph(body) || is_div(body) ?
-          body :
-          bformat(
-	          "<p>%s</p>",
-	          g_style_manager->font_style(UI::FontStyle::kWuiMessageParagraph).as_font_tag(body)))));
+	return (
+	   format("<rt><p>%s<br></p><vspace gap=6>%s</rt>",
+	          as_font_tag(UI::FontStyle::kWuiMessageHeading, heading),
+	          (is_paragraph(body) || is_div(body) ?
+	              body :
+	              format("<p>%s</p>", as_font_tag(UI::FontStyle::kWuiMessageParagraph, body)))));
+}
+
+std::string
+as_url_hyperlink(const std::string& url, const std::string& text, const std::string& mouseover) {
+	return format(
+	   "<link type=url target=%1$s mouseover=\"%2$s\"><font underline=1>%3$s</font></link>", url,
+	   mouseover, text);
 }
 
 std::shared_ptr<const UI::RenderedText>
 autofit_text(const std::string& text, const UI::FontStyleInfo& font_info, int width) {
 	std::shared_ptr<const UI::RenderedText> rendered_text =
-	   UI::g_fh->render(as_richtext_paragraph(text, font_info));
+	   UI::g_fh->render(is_richtext(text) ? text : as_richtext_paragraph(text, font_info));
 
 	// Autoshrink if it doesn't fit
 	if (width > 0 && rendered_text->width() > width) {
@@ -184,59 +194,95 @@ std::string as_heading_with_content(const std::string& header,
                                     bool noescape) {
 	switch (style) {
 	case UI::PanelStyle::kFsMenu:
-		return bformat("<p>%s%s %s</p>", (is_first ? "" : "<vspace gap=9>"),
-		               g_style_manager->font_style(UI::FontStyle::kFsMenuInfoPanelHeading)
-		                  .as_font_tag(noescape ? header : richtext_escape(header)),
-		               g_style_manager->font_style(UI::FontStyle::kFsMenuInfoPanelParagraph)
-		                  .as_font_tag(noescape ? content : richtext_escape(content)));
+		return format("<p>%s%s %s</p>", (is_first ? "" : "<vspace gap=9>"),
+		              as_font_tag(UI::FontStyle::kFsMenuInfoPanelHeading,
+		                          noescape ? header : richtext_escape(header)),
+		              as_font_tag(UI::FontStyle::kFsMenuInfoPanelParagraph,
+		                          noescape ? content : richtext_escape(content)));
 	case UI::PanelStyle::kWui:
-		return bformat("<p>%s%s %s</p>", (is_first ? "" : "<vspace gap=6>"),
-		               g_style_manager->font_style(UI::FontStyle::kWuiInfoPanelHeading)
-		                  .as_font_tag(noescape ? header : richtext_escape(header)),
-		               g_style_manager->font_style(UI::FontStyle::kWuiInfoPanelParagraph)
-		                  .as_font_tag(noescape ? content : richtext_escape(content)));
+		return format("<p>%s%s %s</p>", (is_first ? "" : "<vspace gap=6>"),
+		              as_font_tag(UI::FontStyle::kWuiInfoPanelHeading,
+		                          noescape ? header : richtext_escape(header)),
+		              as_font_tag(UI::FontStyle::kWuiInfoPanelParagraph,
+		                          noescape ? content : richtext_escape(content)));
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 std::string as_heading(const std::string& txt, UI::PanelStyle style, bool is_first) {
 	switch (style) {
 	case UI::PanelStyle::kFsMenu:
-		return bformat("<p>%s%s</p>", (is_first ? "" : "<vspace gap=9>"),
-		               g_style_manager->font_style(UI::FontStyle::kFsMenuInfoPanelHeading)
-		                  .as_font_tag(richtext_escape(txt)));
+		return format("<p>%s%s</p>", (is_first ? "" : "<vspace gap=9>"),
+		              as_font_tag(UI::FontStyle::kFsMenuInfoPanelHeading, richtext_escape(txt)));
 	case UI::PanelStyle::kWui:
-		return bformat("<p>%s%s</p>", (is_first ? "" : "<vspace gap=6>"),
-		               g_style_manager->font_style(UI::FontStyle::kWuiInfoPanelHeading)
-		                  .as_font_tag(richtext_escape(txt)));
+		return format("<p>%s%s</p>", (is_first ? "" : "<vspace gap=6>"),
+		              as_font_tag(UI::FontStyle::kWuiInfoPanelHeading, richtext_escape(txt)));
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 std::string as_content(const std::string& txt, UI::PanelStyle style) {
 	switch (style) {
 	case UI::PanelStyle::kFsMenu:
-		return bformat("<p><vspace gap=2>%s</p>",
-		               g_style_manager->font_style(UI::FontStyle::kFsMenuInfoPanelParagraph)
-		                  .as_font_tag(richtext_escape(txt)));
+		return format("<p><vspace gap=2>%s</p>",
+		              as_font_tag(UI::FontStyle::kFsMenuInfoPanelParagraph, richtext_escape(txt)));
 	case UI::PanelStyle::kWui:
-		return bformat("<p><vspace gap=2>%s</p>",
-		               g_style_manager->font_style(UI::FontStyle::kWuiInfoPanelParagraph)
-		                  .as_font_tag(richtext_escape(txt)));
+		return format("<p><vspace gap=2>%s</p>",
+		              as_font_tag(UI::FontStyle::kWuiInfoPanelParagraph, richtext_escape(txt)));
+	default:
+		NEVER_HERE();
 	}
-	NEVER_HERE();
 }
 
 std::string as_tooltip_text_with_hotkey(const std::string& text,
                                         const std::string& hotkey,
-                                        const UI::PanelStyle style) {
-	return bformat("<rt><p>%s %s</p></rt>",
-	               g_style_manager
-	                  ->font_style(style == UI::PanelStyle::kWui ? UI::FontStyle::kWuiTooltip :
-                                                                  UI::FontStyle::kFsTooltip)
-	                  .as_font_tag(text),
-	               g_style_manager
-	                  ->font_style(style == UI::PanelStyle::kWui ? UI::FontStyle::kWuiTooltipHotkey :
-                                                                  UI::FontStyle::kFsTooltipHotkey)
-	                  .as_font_tag("(" + hotkey + ")"));
+                                        const UI::PanelStyle style,
+                                        const bool add_rt_tag) {
+	std::string result;
+	if (add_rt_tag) {
+		result = "<rt>";
+	}
+	result += format("<p>%s %s</p>",
+	                 as_font_tag(style == UI::PanelStyle::kWui ? UI::FontStyle::kWuiTooltip :
+	                                                             UI::FontStyle::kFsTooltip,
+	                             text),
+	                 as_font_tag(style == UI::PanelStyle::kWui ? UI::FontStyle::kWuiTooltipHotkey :
+	                                                             UI::FontStyle::kFsTooltipHotkey,
+	                             "(" + hotkey + ")"));
+	if (add_rt_tag) {
+		result += "</rt>";
+	}
+	return result;
+}
+
+std::string as_vspace(const int gap) {
+	if (gap <= 0) {
+		return "";
+	}
+	return format("<vspace gap=%d>", gap);
+}
+
+std::string as_paragraph_style(UI::ParagraphStyle style, const std::string& text) {
+	return g_style_manager->paragraph_style(style).as_paragraph(text);
+}
+
+std::string
+as_paragraph_style(UI::ParagraphStyle style, const std::string& attrib, const std::string& text) {
+	return g_style_manager->paragraph_style(style).as_paragraph(text, attrib);
+}
+
+std::string open_paragraph_style(UI::ParagraphStyle style, const std::string& attrib) {
+	return g_style_manager->paragraph_style(style).open_paragraph(attrib);
+}
+
+std::string close_paragraph_style(UI::ParagraphStyle style) {
+	return g_style_manager->paragraph_style(style).close_paragraph();
+}
+
+std::string as_definition_line(const std::string& term, const std::string& description) {
+	return as_paragraph_style(UI::ParagraphStyle::kWuiText,
+	                          format("<font bold=1>%s</font> %s",
+	                                 format(pgettext("definitionterm", "%s:"), term), description));
 }
