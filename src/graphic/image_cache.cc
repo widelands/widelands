@@ -31,12 +31,14 @@
 ImageCache* g_image_cache;
 
 bool ImageCache::has(const std::string& hash) const {
+	std::lock_guard<std::mutex> lock(mutex_);
 	return images_.count(hash) != 0u;
 }
 
 const Image* ImageCache::insert(const std::string& hash, std::unique_ptr<const Image> image) {
 	assert(!has(hash));
 	const Image* return_value = image.get();
+	std::lock_guard<std::mutex> lock(mutex_);
 	images_.insert(std::make_pair(hash, std::move(image)));
 	return return_value;
 }
@@ -52,6 +54,7 @@ void ImageCache::fill_with_texture_atlases(
 	// textures to them, or let them store only the string key and call `get()`
 	// every time they need to draw or query the texture.
 
+	std::lock_guard<std::mutex> lock(mutex_);
 	for (auto& t : texture_atlases_) {
 		outdated_texture_atlases_.push_back(std::move(t));
 	}
@@ -68,28 +71,31 @@ void ImageCache::fill_with_texture_atlases(
 }
 
 uint8_t ImageCache::get_mipmap_bitset(const std::string& hash) {
-	auto mipmap_it = mipmap_cache_.find(hash);
-
-	if (mipmap_it == mipmap_cache_.end()) {
-		size_t extpos = hash.rfind('.');
-		assert(extpos != std::string::npos);
-		std::string before_extpos = hash.substr(0, extpos);
-		std::string after_extpos = hash.substr(extpos);
-
-		uint8_t bitset = 0;
-		for (uint8_t i = 0; i < kScalesCount; ++i) {
-			std::string filename = before_extpos;
-			filename += kScales[i].second;
-			filename += after_extpos;
-			if (g_fs->file_exists(filename)) {
-				bitset |= 1 << i;
-			}
+	{
+		std::lock_guard<std::mutex> lock(mutex_);
+		const auto mipmap_it = mipmap_cache_.find(hash);
+		if (mipmap_it != mipmap_cache_.end()) {
+			return mipmap_it->second;
 		}
-
-		mipmap_it = mipmap_cache_.emplace(hash, bitset).first;
 	}
 
-	return mipmap_it->second;
+	size_t extpos = hash.rfind('.');
+	assert(extpos != std::string::npos);
+	std::string before_extpos = hash.substr(0, extpos);
+	std::string after_extpos = hash.substr(extpos);
+
+	uint8_t bitset = 0;
+	for (uint8_t i = 0; i < kScalesCount; ++i) {
+		std::string filename = before_extpos;
+		filename += kScales[i].second;
+		filename += after_extpos;
+		if (g_fs->file_exists(filename)) {
+			bitset |= 1 << i;
+		}
+	}
+
+	std::lock_guard<std::mutex> lock(mutex_);
+	return mipmap_cache_.emplace(hash, bitset).first->second;
 }
 
 /** Lazy access to images_ via hash.
@@ -102,16 +108,24 @@ const Image* ImageCache::get(std::string hash, const bool theme_lookup, const ui
 	}
 
 	if (scale_index == kNoScale) {
-		auto it = images_.find(hash);
-
-		if (it == images_.end()) {
-			NoteThreadSafeFunction::instantiate(
-			   [this, &hash]() { images_.insert(std::make_pair(hash, load_image(hash))); }, true);
-			it = images_.find(hash);
-			assert(it != images_.end());
+		{
+			std::lock_guard<std::mutex> lock(mutex_);
+			const auto it = images_.find(hash);
+			if (it != images_.end()) {
+				return it->second.get();
+			}
 		}
 
-		return it->second.get();
+		const Image* result = nullptr;
+		NoteThreadSafeFunction::instantiate(
+		   [this, &hash, &result]() {
+			   std::unique_ptr<const Image> image = load_image(hash);
+			   std::lock_guard<std::mutex> lock(mutex_);
+			   // Keeps the existing image if there is one by now, it may already be in use.
+			   result = images_.emplace(hash, std::move(image)).first->second.get();
+		   },
+		   true);
+		return result;
 	}
 
 	assert(scale_index < kScalesCount);
