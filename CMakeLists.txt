@@ -154,6 +154,11 @@ if (APPLE)
         SET(CMAKE_C_ARCHIVE_FINISH   "<CMAKE_RANLIB> -no_warning_for_no_symbols -c <TARGET>")
         SET(CMAKE_CXX_ARCHIVE_FINISH "<CMAKE_RANLIB> -no_warning_for_no_symbols -c <TARGET>")
     endif()
+
+    # In release builds, the linker replaces functions with identical code by a single one. At least
+    # in Xcode 16.0 to 26.3 it also does that if they catch different types of exceptions, and then
+    # an exception is not caught.
+    add_link_options("-Wl,-no_deduplicate")
 endif()
 
 # TODO(sirver): One day, this should be enabled. Then we have no more cycles in our dependencies....
