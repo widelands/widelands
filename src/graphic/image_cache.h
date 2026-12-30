@@ -19,6 +19,7 @@
 #ifndef WL_GRAPHIC_IMAGE_CACHE_H
 #define WL_GRAPHIC_IMAGE_CACHE_H
 
+#include <functional>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -56,6 +57,9 @@ public:
 	// at the requested size, or nullptr if the image has no mipmap at this scale.
 	const Image* get(std::string hash, bool theme_lookup = true, uint8_t scale_index = kNoScale);
 
+	// Like get(), but for player color masks, which need less memory than images.
+	const Image* get_playercolor_mask(const std::string& hash);
+
 	// Returns true if the 'hash' is stored in the cache.
 	[[nodiscard]] bool has(const std::string& hash) const;
 
@@ -71,6 +75,10 @@ private:
 	// Guards the maps below, which the logic thread and the drawing thread use.
 	// Must never be held while waiting for another thread.
 	mutable std::mutex mutex_;
+
+	// Returns the image for the 'hash'. If there is none yet, 'load' provides it.
+	const Image* find_or_load(const std::string& hash,
+	                          const std::function<std::unique_ptr<const Image>()>& load);
 
 	std::vector<std::unique_ptr<Texture>> texture_atlases_;
 	std::map<std::string, std::unique_ptr<const Image>> images_;

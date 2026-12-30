@@ -66,7 +66,7 @@ void SpriteSheetAnimation::SpriteSheetMipMapEntry::load_graphics() {
 	sheet = g_image_cache->get(sheet_file);
 
 	if (!playercolor_mask_sheet_file.empty()) {
-		playercolor_mask_sheet = g_image_cache->get(playercolor_mask_sheet_file);
+		playercolor_mask_sheet = g_image_cache->get_playercolor_mask(playercolor_mask_sheet_file);
 
 		if (sheet->width() != playercolor_mask_sheet->width()) {
 			throw Widelands::GameDataError("animation sprite sheet has width %d but playercolor mask "

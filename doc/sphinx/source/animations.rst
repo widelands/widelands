@@ -162,6 +162,51 @@ Here's the example from above as spritesheets:
       ...
    }
 
+.. _animations_baked:
+
+Baked Animations
+----------------
+
+Most pixels of an animation are the same in every frame. Baked animations store them only once,
+so they need far less graphics memory than the other formats.
+All animations of a map object usually share an *atlas*: for each scale a ``.png`` file with the
+pieces of all frames and at most 256 colors, and a ``.lua`` file that says how to put the frames
+together. Player color is part of these files, there are no ``_pc.png`` files.
+
+The script ``graphics/tools/bake/bake_animations.py`` in the
+`widelands-media <https://codeberg.org/wl/widelands-media>`_ repository creates both files and
+prints the code for the ``init.lua``. Do not edit the files by hand.
+
+The table is called ``baked_animations``:
+
+.. code-block:: lua
+
+   baked_animations = {
+      idle = {
+         atlas = "diligentworker",
+         frames = 1,
+         hotspot = { 5, 7 },
+      },
+      walk = {
+         atlas = "diligentworker",
+         fps = 4,
+         frames = 10,
+         directional = true,
+         hotspot = { 5, 7 }
+      },
+      ...
+   }
+
+The parameters are the same as for file animations, plus:
+
+**frames**
+  *Mandatory*. The number of frames that this animation has in the atlas.
+
+**atlas**
+  *Optional*. The file name of the atlas without the scale, here for ``diligentworker_0.5.png``,
+  ``diligentworker_0.5.lua`` and so on. Without it, each animation has an atlas with its own name.
+  For directional animations, that is one for each direction.
+
 .. _animations_converting_formats:
 
 Converting Animation Formats

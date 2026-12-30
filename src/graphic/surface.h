@@ -22,6 +22,8 @@
 #include "base/macros.h"
 #include "base/rect.h"
 #include "graphic/blend_mode.h"
+#include "graphic/blit_mode.h"
+#include "graphic/blit_quad.h"
 #include "graphic/color.h"
 #include "graphic/gl/draw_line_program.h"
 #include "graphic/image.h"
@@ -48,6 +50,20 @@ public:
 	                  const Rectf& src_rect,
 	                  const RGBColor& blend);
 
+	/// Draws the part 'src_rect' of a picture that is composed of 'quads'. Later quads are drawn
+	/// over earlier ones. They are drawn as one object and without seams, no matter how 'dst' scales
+	/// the picture.
+	/// 'image' contains the pixels. 'mask' is the player color mask or, for the paletted modes, the
+	/// palette. It can be nullptr for BlitMode::kDirect.
+	void blit_quads(const Rectf& dst,
+	                const Rectf& src_rect,
+	                const std::vector<BlitQuad>& quads,
+	                const Image& image,
+	                const Image* mask,
+	                const RGBAColor& blend,
+	                BlitMode blit_mode,
+	                BlendMode blend_mode);
+
 	/// This draws a grayed out version.
 	void
 	blit_monochrome(const Rectf& dst, const Image&, const Rectf& src_rect, const RGBAColor& blend);
@@ -71,6 +87,13 @@ private:
 	                             const BlitData& texture,
 	                             const BlitData& mask,
 	                             const RGBColor& blend) = 0;
+
+	virtual void do_blit_quads(std::vector<GlQuad> quads,
+	                           const BlitData& texture,
+	                           const BlitData& mask,
+	                           const RGBAColor& blend,
+	                           BlitMode blit_mode,
+	                           BlendMode blend_mode) = 0;
 
 	virtual void
 	do_blit_monochrome(const Rectf& dst_rect, const BlitData& texture, const RGBAColor& blend) = 0;

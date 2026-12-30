@@ -394,6 +394,10 @@ void TribeDescr::load_frontiers_flags_roads(const LuaTable& table) {
 		load_animations(
 		   *table.get_table("spritesheets"), animation_directory, Animation::Type::kSpritesheet);
 	}
+	if (table.has_key("baked_animations")) {
+		load_animations(
+		   *table.get_table("baked_animations"), animation_directory, Animation::Type::kBaked);
+	}
 
 	if (flag_animation_id_ == 0U) {
 		throw GameDataError("Tribe has no flag animation.");

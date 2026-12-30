@@ -4,12 +4,15 @@ wl_library(graphic_animation
     animation.h
     animation_manager.cc
     animation_manager.h
+    baked_animation.cc
+    baked_animation.h
     diranimations.h
     diranimations.cc
     nonpacked_animation.cc
     nonpacked_animation.h
     spritesheet_animation.cc
     spritesheet_animation.h
+  USES_ATOMIC
   DEPENDS
     base
     base_geometry
@@ -17,13 +20,18 @@ wl_library(graphic_animation
     base_math
     graphic
     graphic_color
+    graphic_draw_programs
+    graphic_image_io
     graphic_playercolor
     graphic_surface
+    io_fileread
     io_filesystem
     logic_constants
     logic_exceptions
     note_sound
+    scripting_base
     scripting_lua_table
     sound
     sound_constants
+    widelands_options
 )
