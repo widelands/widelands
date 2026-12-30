@@ -18,6 +18,8 @@ install:
   - choco install -y chocolatey-core.extension
   - choco install -y InnoSetup
   - cmd: "set PATH=C:\\msys64\\%MSYS2_ENV%\\bin;C:\\msys64\\usr\\bin;C:\\Program Files (x86)\\Inno Setup 5;%PATH%"
+  # The image contains packages of the MINGW64 environment. We do not use it, but they can block the update.
+  - cmd: "bash --login -c \"pacman -Qq | grep ^mingw-w64-x86_64- | xargs -r pacman -Rdd --noconfirm\""
   # Update msys2 system (twice, first run does system packages)
   - cmd: "bash --login -c \"pacman -Suuyy --noconfirm\""
   - cmd: "bash --login -c \"pacman -Suuyy --noconfirm\""
