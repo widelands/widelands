@@ -425,7 +425,7 @@ msgstr "Starta spelet i ett maximerat fönster."
 #. * TRANSLATORS: A placeholder for window width
 #: ../../../../src/wlapplication_messages.cc:236
 msgid "x"
-msgstr "x"
+msgstr "Mått"
 
 #. * TRANSLATORS: `x` references a window width placeholder
 #: ../../../../src/wlapplication_messages.cc:238
