@@ -791,8 +791,8 @@ msgid ""
 "%s, may Satul warm you! We have made some progress in building up our tool "
 "industry."
 msgstr ""
-"%s, må Satul värma dig! Vi har gjort vissa framsteg när det gäller att bygga"
-" upp vår verktygsindustri."
+"%s, må Satul värma dig! Vi har gjort vissa framsteg med att bygga upp vår "
+"verktygsindustri."
 
 #. TRANSLATORS: placeholder is the name of the current leader (either Jundlina
 #. or Sidolus)
@@ -840,7 +840,7 @@ msgid ""
 "But now we need to ensure we can feed them. We need to build up bakeries and"
 " smokeries and all buildings to supply them."
 msgstr ""
-"Bra gjort, Loftomor, bra gjort. Må Satul värma våra starka och modiga "
+"Bra jobbat, Loftomor, bra gjort. Må Satul värma våra starka och modiga "
 "gruvarbetare. Men nu måste vi se till att vi kan ge dem mat. Vi måste bygga "
 "bagerier, rökerier och alla byggnader som behövs för att försörja dem."
 
@@ -1245,7 +1245,7 @@ msgid ""
 "Well done, Loftomor, well done. May Satul warm our princess and our whole "
 "people. Now we need to begin sending goods to this Barbarian."
 msgstr ""
-"Bra gjort, Loftomor, bra gjort. Må Satul värma vår prinsessa och hela vårt "
+"Bra jobbat, Loftomor, bra gjort. Må Satul värma vår prinsessa och hela vårt "
 "folk. Nu måste vi börja skicka varor till denna barbar."
 
 #. TRANSLATORS: Sidolus

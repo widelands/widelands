@@ -2214,7 +2214,7 @@ msgstr "Hoppade över att spara"
 #: ../../../../src/logic/save_handler.cc:171
 #: ../../../../src/ui/game/main_menu_save_game.cc:379
 msgid "Saving failed!"
-msgstr "Misslyckades att spara!"
+msgstr "Det gick inte att spara!"
 
 #: ../../../../src/logic/save_handler.cc:187
 #: ../../../../src/ui/game/main_menu_save_game.cc:362

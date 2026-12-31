@@ -211,7 +211,7 @@ msgid ""
 "become more advanced workers, who are necessary to operate the enhanced "
 "buildings. Do not enhance a building before you have enough advanced workers"
 " to operate the advanced building!"
-msgstr "Arbetare får erfarenhet genom att arbeta. Med tillräcklig erfarenhet blir de mer kvalificerade, vilket krävs för att driva de uppgraderade byggnaderna. Uppgradera inte en byggnad innan du har tillräckligt med kvalificerade arbetare som kan arbeta där!"
+msgstr "Arbetare får erfarenhet när de utför sitt arbete. Med tillräcklig erfarenhet kan de avancera till mer kvalificerade yrken."
 
 #: ../../../../data/campaigns/bar01.wmf/scripting/texts.lua:91
 msgid ""

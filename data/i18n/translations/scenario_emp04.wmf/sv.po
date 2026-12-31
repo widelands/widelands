@@ -795,7 +795,7 @@ msgid ""
 "Well done, well done. Our road network looks a lot more structured than "
 "before."
 msgstr ""
-"Bra gjort, bra gjort. Vårt vägnät ser mycket mer strukturerat ut än "
+"Bra jobbat, bra gjort. Vårt vägnät ser mycket mer strukturerat ut än "
 "tidigare."
 
 #. TRANSLATORS: Amalea
@@ -996,8 +996,8 @@ msgid ""
 "wheat. Furthermore, the plans enable us to upgrade our current mill and "
 "brewery with the improved technology."
 msgstr ""
-"Bra gjort. Nu kan vi bygga effektivare byggnader för att förädla vårt vete. "
-"Dessutom gör ritningarna det möjligt för oss att uppgradera vår nuvarande "
+"Bra jobbat. Nu kan vi bygga effektivare byggnader för att förädla vårt vete."
+" Dessutom gör ritningarna det möjligt för oss att uppgradera vår nuvarande "
 "kvarn och vårt bryggeri med förbättrad teknik."
 
 #. TRANSLATORS: Amalea

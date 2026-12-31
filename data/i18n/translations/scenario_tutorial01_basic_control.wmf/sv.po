@@ -938,7 +938,7 @@ msgid ""
 "I’ll take all rocks away from the poor stonemasons in the quarries. They "
 "will then send a message each that they can’t find any in their work areas "
 "the next time they try to do some work."
-msgstr "Bra gjort! Nu ska vi se hur meddelanden fungerar i ett riktigt spel. Jag tar bort alla stenar från de stackars stenhuggarna i stenbrotten. Nästa gång de försöker arbeta skickar de varsitt meddelande om att de inte hittar några stenar i sina arbetsområden."
+msgstr "Bra jobbat! Nu ska vi se hur meddelanden fungerar i ett riktigt spel. Jag tar bort alla stenar från de stackars stenhuggarna i stenbrotten. Nästa gång de försöker arbeta skickar de varsitt meddelande om att de inte hittar några stenar i sina arbetsområden."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:595
 msgid "Destroy the two quarries"
@@ -958,7 +958,7 @@ msgstr "Eftersom våra stenbrott är oanvändbara nu kan du förstöra dem och s
 msgid ""
 "There are two different ways of destroying a building: burning down and "
 "dismantling. Try them both out on your quarries."
-msgstr "Det finns två olika sätt att förstöra en byggnad: bränna ner den eller demontera den. Prova båda sätten på dina två stenbrott."
+msgstr "Det finns två sätt att förstöra en byggnad: bränna ner den eller demontera den. Prova båda sätten på dina stenbrott."
 
 #: ../../../../data/campaigns/tutorial01_basic_control.wmf/scripting/texts.lua:600
 msgid ""
