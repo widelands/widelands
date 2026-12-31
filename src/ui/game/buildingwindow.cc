@@ -202,7 +202,8 @@ void BuildingWindow::think() {
 	    building->get_playercaps() != capscache_) {
 		capsbuttons_->delete_all_children();
 		create_capsbuttons(capsbuttons_, building);
-		if (!avoid_fastclick_) {
+		// Only when the window was just opened, later the user may have moved it.
+		if (!caps_setup_ && !avoid_fastclick_) {
 			move_out_of_the_way();
 			warp_mouse_to_fastclick_panel();
 		}
