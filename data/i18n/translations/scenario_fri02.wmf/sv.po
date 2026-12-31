@@ -603,7 +603,7 @@ msgid ""
 "now. However, the miners tell me that the resources are already low, and the"
 " mines may run completely empty soon."
 msgstr ""
-"Bra gjort. Vi har byggt ett vattenbruk och vår gruvekonomi är stabil för "
+"Bra jobbat. Vi har byggt ett vattenbruk och vår gruvekonomi är stabil för "
 "tillfället. Gruvarbetarna säger dock att resurserna redan är knappa och att "
 "gruvorna snart kan vara helt tomma."
 

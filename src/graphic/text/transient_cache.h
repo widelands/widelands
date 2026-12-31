@@ -23,6 +23,7 @@
 #include <list>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <string>
 
 #include <SDL_timer.h>
@@ -38,6 +39,8 @@
 ///
 /// We use shared_ptr so that other objects can hold on to the textures if they need them more
 /// permanently.
+///
+/// The logic thread and the drawing thread may both use a cache at the same time.
 template <typename T> class TransientCache {
 public:
 	/// Create a new cache in which the combined data size for all transient entries is always below
@@ -65,7 +68,7 @@ protected:
 	                                uint32_t entry_size_in_size_unit);
 
 private:
-	/// Drop the oldest entry
+	/// Drop the oldest entry. The caller must hold 'mutex_'.
 	void drop();
 
 	using AccessHistory = std::list<std::string>;
@@ -76,7 +79,9 @@ private:
 		const AccessHistory::iterator list_iterator;
 	};
 
-	uint32_t max_size_in_size_unit_;
+	// Guards everything below. Must never be held while waiting for another thread.
+	std::mutex mutex_;
+	const uint32_t max_size_in_size_unit_;
 	uint32_t size_in_size_unit_{0U};
 	std::map<std::string, Entry> entries_;
 	AccessHistory access_history_;
@@ -95,6 +100,7 @@ template <typename T> TransientCache<T>::~TransientCache() {
 }
 
 template <typename T> void TransientCache<T>::flush() {
+	std::lock_guard<std::mutex> lock(mutex_);
 	access_history_.clear();
 	size_in_size_unit_ = 0;
 	entries_.clear();
@@ -102,6 +108,7 @@ template <typename T> void TransientCache<T>::flush() {
 
 /// Returns an entry if it is cached, nullptr otherwise.
 template <typename T> std::shared_ptr<const T> TransientCache<T>::get(const std::string& hash) {
+	std::lock_guard<std::mutex> lock(mutex_);
 	const auto it = entries_.find(hash);
 	if (it == entries_.end()) {
 		return std::shared_ptr<const T>(nullptr);
@@ -118,6 +125,7 @@ template <typename T>
 std::shared_ptr<const T> TransientCache<T>::insert(const std::string& hash,
                                                    std::shared_ptr<const T> entry,
                                                    uint32_t entry_size_in_size_unit) {
+	std::lock_guard<std::mutex> lock(mutex_);
 	if (entries_.find(hash) != entries_.end()) {  // Should happen only in race conditions
 		return entry;
 	}

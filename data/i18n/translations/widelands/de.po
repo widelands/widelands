@@ -39,7 +39,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-12-24 08:13+0000\n"
+"POT-Creation-Date: 2026-12-31 08:58+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Stephan Lutz <stephan-lutz@gmx.de>, 2018-2026\n"
 "Language-Team: German (http://app.transifex.com/widelands/widelands/language/de/)\n"
@@ -2452,19 +2452,19 @@ msgstr "Prüfe Karte"
 msgid "Postloading map objects"
 msgstr "Kartenobjekte nachladen"
 
-#: ../../../../src/network/gameclient.cc:171
+#: ../../../../src/network/gameclient.cc:172
 #: ../../../../src/network/gamehost.cc:580
 #: ../../../../src/ui/fsmenu/launch_spg.cc:174
 #: ../../../../src/wlapplication.cc:920
 msgid "Preparing game…"
 msgstr "Spiel wird vorbereitet …"
 
-#: ../../../../src/network/gameclient.cc:241
+#: ../../../../src/network/gameclient.cc:242
 #: ../../../../src/network/internet_gaming.cc:104
 msgid "Could not establish connection to host"
 msgstr "Konnte keine Verbindung zum Host erstellen"
 
-#: ../../../../src/network/gameclient.cc:242
+#: ../../../../src/network/gameclient.cc:243
 #, c-format
 msgid ""
 "Widelands could not establish a connection to the given address. Either no "
@@ -2472,42 +2472,42 @@ msgid ""
 " you tried to connect."
 msgstr "Widelands konnte keine Verbindung zu der angegebenen Adresse erstellen. Entweder es war kein Widelandsserver am TCP-Port %u erreichbar, oder der Server wurde gerade geschlossen, als du dich anmelden wolltest."
 
-#: ../../../../src/network/gameclient.cc:842
+#: ../../../../src/network/gameclient.cc:843
 #, c-format
 msgid "%u add-on mismatch detected:\n"
 msgid_plural "%u add-on mismatches detected:\n"
 msgstr[0] "%u Erweiterungsdiskrepanz erkannt:\n"
 msgstr[1] "%u Erweiterungsdiskrepanzen erkannt:\n"
 
-#: ../../../../src/network/gameclient.cc:844
+#: ../../../../src/network/gameclient.cc:845
 #, c-format
 msgid ""
 "%1$s\n"
 "• ‘%2$s’ required by host not found"
 msgstr "%1$s\n• „%2$s“ vom Host benötigt aber nicht gefunden"
 
-#: ../../../../src/network/gameclient.cc:847
+#: ../../../../src/network/gameclient.cc:848
 #, c-format
 msgid ""
 "%1$s\n"
 "• ‘%2$s’ installed at version %3$s but host uses version %4$s"
 msgstr "%1$s\n• „%2$s“ installiert in Version %3$s aber der Host verwendet Version %4$s"
 
-#: ../../../../src/network/gameclient.cc:1014
+#: ../../../../src/network/gameclient.cc:993
 msgid "/me ’s file failed md5 checksumming."
 msgstr "/me s Datei hat die Überprüfung mit MD5 nicht bestanden."
 
-#: ../../../../src/network/gameclient.cc:1056
+#: ../../../../src/network/gameclient.cc:1033
 msgid ""
 "/me checked the received file. Although md5 check summing succeeded, I can "
 "not handle the file."
 msgstr "/me überprüfte die empfangene Datei. Obwohl das md5-Prüfsummenverfahren erfolgreich durchgeführt wurde, kann ich die Datei nicht verarbeiten."
 
-#: ../../../../src/network/gameclient.cc:1404
+#: ../../../../src/network/gameclient.cc:1382
 msgid "Disconnected"
 msgstr "Verbindung verloren"
 
-#: ../../../../src/network/gameclient.cc:1405
+#: ../../../../src/network/gameclient.cc:1383
 #, c-format
 msgid ""
 "The connection with the host was lost for the following reason:\n"
@@ -2946,112 +2946,116 @@ msgid "Server sent a user update for a user that does not exist."
 msgstr "Der Server hat ein Benutzerupdate für einen nicht existenten Benutzer gesendet."
 
 #: ../../../../src/network/network_gaming_messages.cc:52
+msgid "Server sent invalid data for a file transfer."
+msgstr ""
+
+#: ../../../../src/network/network_gaming_messages.cc:53
 msgid "Server uses a different protocol version"
 msgstr "Der Server benutzt eine andere Protokollversion"
 
-#: ../../../../src/network/network_gaming_messages.cc:54
+#: ../../../../src/network/network_gaming_messages.cc:55
 #, c-format
 msgid "Received command number %s, which is not allowed in this state."
 msgstr "Befehl Nummer %s wurde empfangen, welcher im derzeitigen Spielstatus nicht erlaubt ist."
 
-#: ../../../../src/network/network_gaming_messages.cc:56
+#: ../../../../src/network/network_gaming_messages.cc:57
 msgid "Client reports time to host that is running backwards."
 msgstr "Der Client hat dem Host eine Zeit genannt, die rückwärts läuft."
 
-#: ../../../../src/network/network_gaming_messages.cc:58
+#: ../../../../src/network/network_gaming_messages.cc:59
 msgid "Client simulates beyond the game time allowed by the host."
 msgstr "Der Client simuliert außerhalb der vom Server erlaubten Zeit."
 
-#: ../../../../src/network/network_gaming_messages.cc:59
+#: ../../../../src/network/network_gaming_messages.cc:60
 msgid "Client did not submit sync report in time."
 msgstr "Der Client hat den Synchronisationsreport nicht rechtzeitig gesendet."
 
-#: ../../../../src/network/network_gaming_messages.cc:60
+#: ../../../../src/network/network_gaming_messages.cc:61
 msgid "The game has already started."
 msgstr "Das Spiel hat bereits begonnen."
 
-#: ../../../../src/network/network_gaming_messages.cc:61
+#: ../../../../src/network/network_gaming_messages.cc:62
 msgid "Client has no access to other player’s settings."
 msgstr "Der Client hat keinen Zugriff auf die Einstellungen anderer Spieler."
 
-#: ../../../../src/network/network_gaming_messages.cc:62
+#: ../../../../src/network/network_gaming_messages.cc:63
 msgid "Client has no access to server settings."
 msgstr "Der Client hat kein Zugriff auf die Server-Einstellungen."
 
-#: ../../../../src/network/network_gaming_messages.cc:64
+#: ../../../../src/network/network_gaming_messages.cc:65
 msgid "Client sent TIME command even though game is not running."
 msgstr "Der Client hat einen TIME-Befehl gesendet, obwohl noch kein Spiel läuft."
 
-#: ../../../../src/network/network_gaming_messages.cc:65
+#: ../../../../src/network/network_gaming_messages.cc:66
 msgid "Client sent a PLAYERCOMMAND for another player."
 msgstr "Der Client hat einen Spielerbefehl (PLAYERCOMMAND) für einen anderen Spieler gesendet."
 
-#: ../../../../src/network/network_gaming_messages.cc:66
+#: ../../../../src/network/network_gaming_messages.cc:67
 msgid "Client sent unexpected synchronization report."
 msgstr "Der Client hat unerwartet einen Synchronisationsreport geschickt."
 
-#: ../../../../src/network/network_gaming_messages.cc:68
+#: ../../../../src/network/network_gaming_messages.cc:69
 msgid "Client requests file although none is available to send."
 msgstr "Der Client fragt eine Datei an, obwohl keine zum Senden vorhanden ist."
 
-#: ../../../../src/network/network_gaming_messages.cc:69
+#: ../../../../src/network/network_gaming_messages.cc:70
 #, c-format
 msgid "Host sent player %s to the lobby!"
 msgstr "Der Host hat Spieler %s in die Lobby geschickt!"
 
-#: ../../../../src/network/network_gaming_messages.cc:71
+#: ../../../../src/network/network_gaming_messages.cc:72
 #, c-format
 msgid "WARNING: %1$s uses version: %2$s, while Host uses version: %3$s"
 msgstr "WARNUNG: %1$s verwendet Version %2$s, während der Host Version %3$s verwendet"
 
-#: ../../../../src/network/network_gaming_messages.cc:72
+#: ../../../../src/network/network_gaming_messages.cc:73
 #, c-format
 msgid "%s has joined the game"
 msgstr "%s hat das Spiel betreten"
 
-#: ../../../../src/network/network_gaming_messages.cc:73
+#: ../../../../src/network/network_gaming_messages.cc:74
 #, c-format
 msgid "Started to send file %1$s to %2$s!"
 msgstr "Übertragung der Datei %1$s zu %2$s gestartet!"
 
-#: ../../../../src/network/network_gaming_messages.cc:74
+#: ../../../../src/network/network_gaming_messages.cc:75
 #, c-format
 msgid "Completed transfer of file %1$s to %2$s"
 msgstr "Die Übertragung der Datei %1$s zum Empfänger %2$s ist abgeschlossen"
 
-#: ../../../../src/network/network_gaming_messages.cc:75
+#: ../../../../src/network/network_gaming_messages.cc:76
 #, c-format
 msgid "The player ‘%s’ was defeated and became a spectator."
 msgstr "Der Spieler „%s“ wurde besiegt und ist nun Beobachter."
 
-#: ../../../../src/network/network_gaming_messages.cc:76
+#: ../../../../src/network/network_gaming_messages.cc:77
 #, c-format
 msgid "Client %1$s did not answer for more than %2$s."
 msgstr "Der Client %1$s hat für mehr als %2$s nicht geantwortet."
 
-#: ../../../../src/network/network_gaming_messages.cc:77
+#: ../../../../src/network/network_gaming_messages.cc:78
 #, c-format
 msgid "Client %s has cheating features enabled!"
 msgstr "Client %s hat die Funktionen zum Schummeln aktiviert!"
 
-#: ../../../../src/network/network_gaming_messages.cc:78
+#: ../../../../src/network/network_gaming_messages.cc:79
 #, c-format
 msgid "Client %s is cheating!"
 msgstr "Teilnehmer %s schummelt!"
 
 #. * TRANSLATORS: %1 and %2 are user and player names
-#: ../../../../src/network/network_gaming_messages.cc:80
+#: ../../../../src/network/network_gaming_messages.cc:81
 #, c-format
 msgid "Cheating: Client %1$s now controls %2$s"
 msgstr "Schummeln: Client %1$s steuert jetzt %2$s"
 
-#: ../../../../src/network/network_gaming_messages.cc:82
+#: ../../../../src/network/network_gaming_messages.cc:83
 #, c-format
 msgid "Client %1$s has enabled the following additional add-on(s): %2$s"
 msgstr "Spieler %1$s hat folgende zusätzliche Erweiterung(en) aktiviert: %2$s"
 
 #. * TRANSLATORS: %1 and %2 are user and player names
-#: ../../../../src/network/network_gaming_messages.cc:84
+#: ../../../../src/network/network_gaming_messages.cc:85
 #, c-format
 msgid "Client %1$s is cheating, acting as %2$s!"
 msgstr "Client %1$s schummelt, er spielt als %2$s!"

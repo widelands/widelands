@@ -312,7 +312,7 @@ msgstr "Om vi tittar på matbitarna ser vi att det finns bara totalt fem stycken
 msgid ""
 "The second tab shows you all your workers, again those on roads and in "
 "buildings summed up."
-msgstr "Den andra fliken visar dig alla dina arbetare, återigen inklusive dem ute på vägarna och i olika byggnader."
+msgstr "Den andra fliken visar alla dina arbetare, inklusive dem som är ute på vägarna och i byggnader."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:168
 msgid ""
@@ -615,7 +615,7 @@ msgstr "I din situation kanske du vill att bagerierna ska arbeta så fort som m�
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:334
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:336
 msgid "Open the ware statistics window"
-msgstr "Öppna fönstret för lagerstatistik"
+msgstr "Öppna fönstret för varustatistik"
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:337
 msgid "Select the ‘Wares’ entry from the ‘Statistics’ menu."
@@ -852,7 +852,7 @@ msgid ""
 "To ease the process of switching between different economic situations, you "
 "can save and apply economy profiles at the bottom of the economy options "
 "window. A profile for stockpiling and one for efficiency are preset there."
-msgstr "För att underlätta växlingen mellan olika ekonomiska situationer kan du spara och tillämpa ekonomiprofiler längst ner i fönstret för ekonomiinställningar. Där finns förinställda profiler för lagerhållning och effektivitet."
+msgstr "För att enkelt växla mellan olika ekonomiska situationer kan du spara och tillämpa ekonomiprofiler längst ner i fönstret."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:508
 msgid ""
@@ -1096,7 +1096,7 @@ msgstr "När du handlar med en annan stam kan inte alla varor bytas. Varje stam 
 msgid ""
 "Select the wares in the panel and use the arrow buttons below it to increase"
 " or decrease the amount of the wares to exchange."
-msgstr "Välj varorna i panelen och använd pilknapparna nedanför för att öka eller minska mängden varor som ska bytas."
+msgstr "Välj varorna i panelen och använd pilknapparna nedanför för att öka eller minska mängden varor som ska utbytas."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:643
 msgid ""
@@ -1155,7 +1155,7 @@ msgid ""
 "Well done! The Frisians have accepted your trade offer. Soon you will see a "
 "caravan of your donkeys leaving the market to bring wares to the Frisians, "
 "and a caravan of their reindeer bringing you wares in exchange."
-msgstr "Bra gjort! Friserna har accepterat ditt handelserbjudande. Snart kommer du att se en karavan med dina åsnor lämna marknaden för att leverera varor till friserna, och en karavan med deras renar kommer att leverera varor till dig i utbyte."
+msgstr "Bra jobbat! Friserna har accepterat ditt handelserbjudande. Snart kommer du att se en karavan med dina åsnor lämna marknaden för att leverera varor till friserna, och en karavan med deras renar kommer att leverera varor till dig i utbyte."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:683
 msgid ""
@@ -1256,7 +1256,7 @@ msgstr "Du kan göra detta antingen från fönstret Diplomati eller från markna
 msgid ""
 "Well done! That’s all there is to it really; now you know how to send and "
 "manage trade proposals and offers."
-msgstr "Bra gjort! Det är egentligen allt; nu vet du hur du skickar och hanterar handelsförslag och erbjudanden."
+msgstr "Bra jobbat! Det är egentligen allt; nu vet du hur du skickar och hanterar handelsförslag och erbjudanden."
 
 #: ../../../../data/campaigns/tutorial04_economy.wmf/scripting/texts.lua:738
 msgid ""

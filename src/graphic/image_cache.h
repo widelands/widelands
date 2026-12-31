@@ -21,6 +21,7 @@
 
 #include <map>
 #include <memory>
+#include <mutex>
 
 #include "base/macros.h"
 #include "graphic/image.h"
@@ -67,6 +68,10 @@ public:
 	uint8_t get_mipmap_bitset(const std::string& hash);
 
 private:
+	// Guards the maps below, which the logic thread and the drawing thread use.
+	// Must never be held while waiting for another thread.
+	mutable std::mutex mutex_;
+
 	std::vector<std::unique_ptr<Texture>> texture_atlases_;
 	std::map<std::string, std::unique_ptr<const Image>> images_;
 	std::map<std::string, uint8_t /* scales bitset */> mipmap_cache_;

@@ -586,7 +586,7 @@ msgstr "Mat åt soldaterna"
 #. TRANSLATORS: Hauke – better food
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:230
 msgid "Well done. The miners are satisfied and have started working again."
-msgstr "Bra gjort. Gruvarbetarna är nöjda och har börjat arbeta igen."
+msgstr "Bra jobbat. Gruvarbetarna är nöjda och har börjat arbeta igen."
 
 #. TRANSLATORS: Hauke – better food
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:233
@@ -818,7 +818,7 @@ msgstr ""
 
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:319
 msgid "Frisian fighting"
-msgstr "Frisisk krigsföring"
+msgstr "Frisisk krigföring"
 
 #. TRANSLATORS: Reebaud – train soldiers 2
 #: ../../../../data/campaigns/fri01.wmf/scripting/texts.lua:321

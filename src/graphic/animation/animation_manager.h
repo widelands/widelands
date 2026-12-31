@@ -19,7 +19,9 @@
 #ifndef WL_GRAPHIC_ANIMATION_ANIMATION_MANAGER_H
 #define WL_GRAPHIC_ANIMATION_ANIMATION_MANAGER_H
 
+#include <map>
 #include <memory>
+#include <mutex>
 
 #include "graphic/animation/animation.h"
 #include "graphic/color.h"
@@ -71,6 +73,9 @@ private:
 	/// Maps the animations' vector indices + player colors to their representative images
 	std::map<std::pair<uint32_t, const RGBColor*>, std::unique_ptr<const Image>>
 	   representative_images_;
+	/// Guards representative_images_, which the logic thread and the drawing thread use.
+	/// Must never be held while waiting for another thread.
+	std::mutex representative_images_mutex_;
 	/// Maps map object names to the ID of the animations that contain their representative images
 	std::map<std::string, uint32_t> representative_animations_by_map_object_name_;
 };
