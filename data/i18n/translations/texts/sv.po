@@ -71,7 +71,7 @@ msgstr "Där finns licensens fullständiga text samt mer information om dess fil
 
 #: ../../../../data/txts/LICENSE.lua:22
 msgid "We are also shipping the GPL as a text document with Widelands itself."
-msgstr "Vi skickar också med GPL som ett textdokument tillsammans med Widelands."
+msgstr "Vi skickar också med GPL som ett textdokument i Widelands."
 
 #: ../../../../data/txts/LICENSE.lua:23
 msgid ""
@@ -100,7 +100,7 @@ msgid ""
 "For more information and support you can find us at %1% (Website, Wiki, "
 "Forum for questions or general support), %2% (Bugtracker), and %3% "
 "(Translations)."
-msgstr "Mer information och support finns på %1% (webbplats, wiki och forum för frågor eller allmän support), %2% (felhantering) och %3% (översättningar)."
+msgstr "Mer information och support finns på %1% (webbplats, wiki och forum för frågor eller allmän support), %2% (felrapportering) och %3% (översättningar)."
 
 #: ../../../../data/txts/README.lua:9
 msgid "an open source strategy game"
@@ -114,7 +114,7 @@ msgstr "Besök Widelandsprojektets webbplats:"
 msgid ""
 "Widelands is licensed under the GNU General Public License (GPL). For more "
 "information, see the file ‘COPYING’."
-msgstr "Widelands är licensierat under GNU General Public License (GPL). För mer information, se filen 'COPYING’."
+msgstr "Widelands är licensierat under GNU General Public License (GPL). För mer information, se filen ”COPYING”."
 
 #: ../../../../data/txts/README.lua:13
 msgid "Status"
@@ -188,7 +188,7 @@ msgstr "Vilken karta du spelade på när felet uppstod."
 msgid ""
 "If the bug concerns something not being displayed correctly or if it helps "
 "demonstrate the issue, please include one or more screenshots."
-msgstr "Om felet gäller något som inte visas på rätt sätt eller om det kan hjälpa till för att förklara felet, inkludera gärna en eller några skärmdumpar."
+msgstr "Om felet gäller något som inte visas korrekt, eller om skärmbilder kan bidra till att förklara problemet, bifoga gärna en eller flera skärmbilder."
 
 #: ../../../../data/txts/README.lua:34
 msgid ""
@@ -259,7 +259,7 @@ msgstr "Banor och uppdrag"
 
 #: ../../../../data/txts/developers.lua:265
 msgid "Campaign Story"
-msgstr "Fälttågsberättelse"
+msgstr "Berättelse för fälttåget"
 
 #: ../../../../data/txts/developers.lua:269
 msgid "Barbarians"
@@ -279,7 +279,7 @@ msgstr "Friserna"
 
 #: ../../../../data/txts/developers.lua:300
 msgid "Packagers"
-msgstr "Paketerare"
+msgstr "Paketansvariga"
 
 #: ../../../../data/txts/developers.lua:304
 msgid "Debian Linux"
@@ -384,7 +384,7 @@ msgid ""
 "This file contains an initial savegame and all commands that were issued by "
 "all players, such as building a road or attacking an enemy. The filename "
 "will tell you the time you started the game."
-msgstr "Widelands sparar varje spel du spelar i en reprisfil med filändelsen .wry. Denna fil innehåller ett initialt sparat spel och alla kommandon som har utfärdats av alla spelare, såsom att bygga en väg eller attackera en fiende. Filnamnet visar vilken tid du startade spelet."
+msgstr "Widelands spelar in varje spel du spelar i en reprisfil med filändelsen .wry. Filen innehåller ett inledande sparat spel och alla kommandon som spelarna gav, till exempel för att bygga en väg eller anfalla en fiende. Filnamnet visar när du startade spelet."
 
 #: ../../../../data/txts/help/common_helptexts.lua:31
 msgid ""
@@ -440,7 +440,7 @@ msgstr "Till vänster finns en lista över alla klienter, även din egen. Du vä
 msgid ""
 "The player with the color of the flag. If more than one client selected the "
 "same color, these share control over the player (‘shared kingdom mode’)."
-msgstr "Spelaren med flaggans färg. Om flera klienter väljer samma färg delar de kontrollen över spelaren (delat kungarike-läge)."
+msgstr "Spelaren med flaggans färg. Om flera klienter har valt samma färg delar de kontrollen över spelaren (läget delat kungarike)."
 
 #: ../../../../data/txts/help/multiplayer_help.lua:14
 msgid ""
@@ -471,7 +471,7 @@ msgstr "Ansluten till en datorspelare. Ansiktet i bilden och texterna som visas 
 
 #: ../../../../data/txts/help/multiplayer_help.lua:20
 msgid "Set as shared in starting position for another player."
-msgstr "Sätt som delad i startposition för en annan spelare."
+msgstr "Delad startposition med en annan spelare."
 
 #: ../../../../data/txts/help/multiplayer_help.lua:21
 msgid "Closed."
@@ -489,7 +489,7 @@ msgstr "De tre sista kan endast väljas av värdklienten genom att vänsterklick
 msgid ""
 "Every client connected to a player (who isn’t a spectator) can set the tribe"
 " and the team for that player."
-msgstr "Varje klient som är ansluten till en spelare som inte är åskådare kan välja spelarens klan och lag."
+msgstr "Varje klient som är ansluten till en spelare och inte är åskådare kan välja spelarens klan och lag."
 
 #: ../../../../data/txts/help/multiplayer_help.lua:25
 msgid "Map details"
@@ -507,13 +507,13 @@ msgstr "Till höger visas information om den valda kartan eller det sparade spel
 msgid ""
 "Amazons love trees. Build enough jungle preserver’s huts to have enough of "
 "them."
-msgstr "Amazonerna älskar träd. Bygg tillräckligt många djungelbeskyddarhyddor så du får nog av dem."
+msgstr "Amazonerna älskar träd. Bygg tillräckligt många djungelvaktarkojor för att det ska finnas gott om träd."
 
 #: ../../../../data/txts/tips/amazons.lua:8
 msgid ""
 "Rare woods are the backbone of an Amazon economy. Build rare tree "
 "plantations to plant the special trees for these woods."
-msgstr "Sällsynta trädslag är stommen i amazonernas ekonomi. Bygg plantager med sällsynta träd för att plantera träden för dessa skogar."
+msgstr "Sällsynta trädslag är stommen i amazonernas ekonomi. Bygg plantager för att odla de särskilda träd som ger dessa träslag."
 
 #: ../../../../data/txts/tips/amazons.lua:12
 msgid ""
@@ -572,7 +572,7 @@ msgstr "Djungelmästare lär sig yrket som djungelbevarare innan de arbetar i tr
 msgid ""
 "Keep an eye on your fishers and build a fish breeder’s house to regenerate "
 "fish resources."
-msgstr "Håll ett öga på dina fiskare och bygg ett fiskodlarhus för att återskapa fiskresurser."
+msgstr "Håll ett öga på dina fiskare och bygg ett fiskodlarhus för att fylla på fiskbeståndet."
 
 #: ../../../../data/txts/tips/atlanteans.lua:8
 msgid ""
@@ -611,7 +611,7 @@ msgstr "De flesta utbyggda byggnader behöver erfarna arbetare. Bygg inte ut en 
 msgid ""
 "Widelands is creating an emergency save, so you can continue playing exactly"
 " where the game closed."
-msgstr "Widelands skapar en nödsparning så att du kan fortsätta spela exakt där spelet avslutades."
+msgstr "Widelands skapar en nödsparning så att du kan fortsätta spela precis där spelet avslutades."
 
 #. TRANSLATORS: %s = URL to the Widelands website
 #: ../../../../data/txts/tips/editor.lua:8
@@ -696,17 +696,17 @@ msgid ""
 "To produce bricks, you need granite; to produce granite, you need a quarry "
 "or rock mine; to build those, you need bricks. Take care not to get "
 "deadlocked!"
-msgstr "För att producera tegelstenar behöver man granit; för att producera granit behöver man ett stenbrott eller en berggruva; för att bygga dessa behöver man tegelstenar. Se till att inte hamna i ett dödläge!"
+msgstr "För att producera tegelstenar behöver man granit. För att producera granit behöver man ett stenbrott eller en stenruinsgruva. För att bygga dessa behöver man tegelstenar. Se till att inte hamna i ett dödläge!"
 
 #: ../../../../data/txts/tips/frisians.lua:8
 msgid "Always build a forester’s house, so you will not run out of logs."
-msgstr "Bygg alltid ett skogsmästarhus, så att du inte får slut på timmer."
+msgstr "Bygg alltid ett skogvaktarhus så att stockarna inte tar slut."
 
 #: ../../../../data/txts/tips/general_game.lua:7
 msgid ""
 "The building process will only start after a road is built to the "
 "construction site."
-msgstr "Byggnationen kommer bara att påbörjas efter att en väg är ansluten till arbetsplatsen."
+msgstr "Byggandet påbörjas först när en väg har anslutits till byggarbetsplatsen."
 
 #: ../../../../data/txts/tips/general_game.lua:11
 msgid ""
@@ -749,7 +749,7 @@ msgstr "Använd prioritetsreglagen i byggnadsfönstren för att justera leverans
 msgid ""
 "Use the ‘configure economy’ menu to adjust the target quantity of wares. It "
 "can be accessed via the flag menu."
-msgstr "Använd 'ställ in ekonomi' menyn för att justera målet för antal varor i lager. Den kan nås vi flaggmenyn."
+msgstr "Använd menyn ”Konfigurera ekonomi” för att justera målnivån för varor i lager. Du når den via flaggmenyn."
 
 #: ../../../../data/txts/tips/general_game.lua:40
 msgid ""
@@ -777,7 +777,7 @@ msgstr "Nya soldater rekryteras i kaserner. Deras förmågor kan förbättras p�
 msgid ""
 "If you like to live dangerously, pressing Ctrl while clicking the enhance, "
 "dismantle or destroy building buttons will skip the confirmation."
-msgstr "Om du vill leva farligt kan du hålla nere 'Ctrl' medan du klickar på någon av knapparna 'bygg ut', 'demontera' eller 'förstör' byggnad. Då hopas bekräftelsefrågan över."
+msgstr "Om du vill leva farligt kan du hålla ned Ctrl när du klickar på någon av knapparna för att bygga ut, demontera eller förstöra en byggnad. Då hoppar du över bekräftelsefrågan."
 
 #: ../../../../data/txts/tips/general_game.lua:61
 #, lua-format
@@ -808,7 +808,7 @@ msgstr "Vissa byggnader, som bondgården, har mycket små arbetsområden. Om des
 msgid ""
 "Zoom in/out with the mouse wheel or %1%/%2%. Press %3%/%4% for "
 "maximum/minimum zoom level. Press %5% to reset the zoom."
-msgstr "Zooma in/ut med mushjulet eller %1%/%2%. Tryck på %3%/%4% för maximal/minimal zoomnivå. Tryck på %5% för att återställa zoomen."
+msgstr "Zooma in och ut med mushjulet eller %1%/%2%. Tryck på %3%/%4% för högsta respektive lägsta zoomnivå. Tryck på %5% för att återställa zoomen."
 
 #: ../../../../data/txts/tips/general_game.lua:86
 msgid ""
@@ -856,7 +856,7 @@ msgid ""
 "flag from which they can move by road to a connected warehouse. If there are"
 " no such flags in the vicinity, they will keep wandering around and "
 "eventually die."
-msgstr "När en byggnad förstörs kommer dess arbetare att börja leta efter en närbelägen flagga, från vilken de kan följa vägen till en ansluten lagerbyggnad. Om det inte finns någon sådan flagga i närheten kommer de fortsätta att vandra omkring och till slut dö."
+msgstr "När en byggnad förstörs börjar dess arbetare leta efter en närbelägen flagga, varifrån de kan följa vägen till en ansluten lagerbyggnad. Om det inte finns någon sådan flagga i närheten fortsätter de att vandra omkring och dör till slut."
 
 #: ../../../../data/txts/tips/general_game.lua:112
 msgid ""
@@ -868,13 +868,13 @@ msgstr "Handel kan hjälpa din ekonomi och stärka relationerna mellan spelarna.
 msgid ""
 "You can use the ’Page up’ and ‘Page down’ keys to adjust your desired speed "
 "– the real speed is then democratically set."
-msgstr "Du kan använda 'pgup' och 'pgdn' knapparna för att justera spelets hastighet – den verkliga hastigheten sätts sedan demokratiskt."
+msgstr "Du kan använda tangenterna Page up och Page down för att justera din önskade hastighet – den faktiska hastigheten bestäms sedan genom omröstning."
 
 #: ../../../../data/txts/tips/multiplayer.lua:8
 msgid ""
 "You can use ‘/me’ at the beginning of a chatmessage: ‘/me is tired’ will be "
 "printed as ‘-> Nickname is tired’."
-msgstr "Du kan använda '/me' i början av ett chattmeddelande: '/me är trött' kommer att skrivas ut som '->Användarnamn är trött'."
+msgstr "Du kan använda ”/me” i början av ett chattmeddelande. ”/me är trött” visas då som ”-> Användarnamn är trött”."
 
 #: ../../../../data/txts/tips/multiplayer.lua:12
 msgid ""

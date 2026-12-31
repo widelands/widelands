@@ -76,7 +76,7 @@ jobs:
             - '.github/scripts/install_deps.sh' # calls install-dependencies.sh
             - '.github/workflows/build_testsuite.yaml'
           # TODO(tothxa): utils/windows/** has some files that are only relevant to one of
-          #               msvc or mingw, they shouldn't trigger rebuilding the other
+          #               msvc or msys2, they shouldn't trigger rebuilding the other
           inst_windows_msvc:
             - *installer
             # doc/** maybe for some installers TODO(unknown)
