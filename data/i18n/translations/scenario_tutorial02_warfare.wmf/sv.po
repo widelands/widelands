@@ -343,7 +343,7 @@ msgstr "Redo för att ge sig av!"
 msgid ""
 "Well done! Your scout’s hut has been built. While our scout is moving in, "
 "let’s learn a little bit more about him."
-msgstr "Bra gjort! Din spejarkoja är färdigbyggd. Medan spejaren flyttar in kan vi lära oss lite mer om honom."
+msgstr "Bra jobbat! Din spejarkoja är färdigbyggd. Medan spejaren flyttar in kan vi lära oss lite mer om honom."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:158
 msgid ""
@@ -649,7 +649,7 @@ msgstr "Soldater avskedade"
 msgid ""
 "Well done. Now you know how to draw back your soldiers from the places where"
 " you don’t need them."
-msgstr "Bra gjort. Nu vet du hur du drar tillbaka dina soldater från platser där de inte behövs."
+msgstr "Bra jobbat. Nu vet du hur du drar tillbaka dina soldater från platser där de inte behövs."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:302
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:317

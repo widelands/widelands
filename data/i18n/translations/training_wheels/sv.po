@@ -184,7 +184,7 @@ msgid ""
 "Well done! We will soon start producing logs, which we will need for "
 "building more buildings."
 msgstr ""
-"Bra gjort! Vi kommer snart att börja producera timmer, som vi behöver för "
+"Bra jobbat! Vi kommer snart att börja producera timmer, som vi behöver för "
 "att bygga fler byggnader."
 
 #: ../../../../data/scripting/training_wheels/objectives.lua:38
@@ -287,7 +287,7 @@ msgid ""
 "Well done! We will soon start producing granite, which we will need for "
 "building more buildings."
 msgstr ""
-"Bra gjort! Vi kommer snart att börja producera granit, som vi behöver för "
+"Bra jobbat! Vi kommer snart att börja producera granit, som vi behöver för "
 "att bygga fler byggnader."
 
 #: ../../../../data/scripting/training_wheels/welcome.lua:20

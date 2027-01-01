@@ -539,9 +539,8 @@ msgid ""
 "buildings. Besides their strategic value they offer lots of space for "
 "construction, of which the lower island is somewhat short."
 msgstr ""
-"Som Reebaud korrekt påpekar är Uplands den bästa platsen för nya byggnader. "
-"Förutom sitt strategiska värde erbjuder det gott om utrymme för byggnation, "
-"något som den nedre delen av ön har ont om."
+"Som Reebaud påpekar är Uplands den bästa platsen för nya byggnader. Förutom "
+"sitt strategiska värde erbjuder området gott om utrymme."
 
 #. TRANSLATORS: Henneke Lembeck – Getting Started 3
 #: ../../../../data/campaigns/fri05.wmf/scripting/texts.lua:244

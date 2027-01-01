@@ -370,7 +370,7 @@ msgctxt "amazons_ware"
 msgid ""
 "It is smelted out of gold dust by the furnace and used by the dressmaker and"
 " for special buildings."
-msgstr "Det smälts ut ur guldstoft i en ugn och används av sömmerskor och för speciella byggnader."
+msgstr "Det framställs av guldstoft i smältugnen och används av sömmerskan och till särskilda byggnader."
 
 #. TRANSLATORS: Helptext for an Amazon ware: Charcoal, part 1
 #: ../../../../data/tribes/initialization/amazons/units.lua:301
@@ -6776,7 +6776,7 @@ msgstr "Tillverkar hjälmar för soldater."
 msgctxt "barbarians_worker"
 msgid ""
 "Scouts like Scotty the scout scouting unscouted areas in a scouty fashion."
-msgstr "Utforskar okända områden."
+msgstr "Spejare som Scotty utforskar outforskade områden på spejarvis."
 
 #. TRANSLATORS: Helptext for a Barbarian immovable: Reed Field
 #. TRANSLATORS: Helptext for a Frisian immovable: Reed Field
@@ -10965,7 +10965,7 @@ msgstr "Tillverkar rustningar till soldaterna."
 msgctxt "empire_worker"
 msgid ""
 "Scouts like Scotty the scout scouting unscouted areas in a scouty fashion."
-msgstr "Utforskar okända områden."
+msgstr "Spejare som Scotty utforskar outforskade områden på spejarvis."
 
 #. TRANSLATORS: Helptext for an Empire immovable: Grapevine
 #: ../../../../data/tribes/initialization/empire/units.lua:911
@@ -15121,7 +15121,7 @@ msgstr "Denna byggnad kan producera mellan %1$s och %2$s lera, beroende på hur 
 msgctxt "frisians_building"
 msgid ""
 "No other tribe has ever mastered the art of charcoal burning as we have!"
-msgstr "Ingen annan stam har någonsin bemästrat konsten att bränna träkol som vi har gjort!"
+msgstr "Ingen annan stam har bemästrat konsten att bränna träkol så som vi har!"
 
 #. TRANSLATORS: Lore author helptext for a Frisian production site: Charcoal
 #. Burner's House

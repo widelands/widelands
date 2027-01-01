@@ -320,7 +320,7 @@ msgstr "Grundläggande kontroll"
 msgid ""
 "In this tutorial, you will learn how to navigate in Widelands and how to "
 "build buildings and roads."
-msgstr "I den här handledningen lär du dig att navigera i Widelands samt bygga byggnader och vägar."
+msgstr "I den här handledningen lär du dig att navigera i Widelands och bygga hus och vägar."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/elemental:8
 msgid "Warfare"
