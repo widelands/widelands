@@ -1794,7 +1794,7 @@ void GameHost::welcome_client(uint32_t const number, std::string& playername) {
 		std::vector<const AddOns::AddOnInfo*> enabled_addons;
 		for (const auto& pair : AddOns::g_addons) {
 			if (pair.second) {
-				if (AddOns::kAddOnCategories.at(pair.first->category).network_relevant) {
+				if (pair.first->has_category_flag(AddOns::AddOnCategoryInfo::kNetworkRelevant)) {
 					enabled_addons.push_back(pair.first.get());
 				} else {
 					// Unlocalized list
@@ -1809,7 +1809,7 @@ void GameHost::welcome_client(uint32_t const number, std::string& playername) {
 					   AddOns::version_to_string(pair.first->version, false);
 					enabled_non_network_relevant_addons += " (";
 					enabled_non_network_relevant_addons +=
-					   AddOns::kAddOnCategories.at(pair.first->category).internal_name;
+					   AddOns::kAddOnCategories.at(pair.first->get_category()).internal_name;
 					enabled_non_network_relevant_addons += ")";
 				}
 			}
