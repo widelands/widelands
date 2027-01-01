@@ -1993,7 +1993,7 @@ wl.Descriptions():new_tribe {
                -- TRANSLATORS: Performance helptext for an Atlantean training site: Labyrinth, part 1
                pgettext("atlanteans_building", "If all needed wares are delivered in time, a labyrinth can train one soldier one level in defense, evade or health in %s on average."):bformat(format_seconds(36)),
                -- TRANSLATORS: Performance helptext for an Atlantean training site: Labyrinth, part 2
-               pgettext("atlanteans_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes_seconds(3, 6))
+               pgettext("atlanteans_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes(3))
             }
          }
       },

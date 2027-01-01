@@ -1653,7 +1653,7 @@ wl.Descriptions():new_tribe {
                -- TRANSLATORS: Performance helptext for an Amazon training site: Training Glade, part 1
                pgettext("amazons_building", "If all needed wares are delivered in time, a training glade can train one soldier to the first level in evade or health, or both defense levels in %1$s on average. The rest of evade and health levels are trained in %2$s each."):bformat(format_seconds(29), format_seconds(22)),
                -- TRANSLATORS: Performance helptext for an Amazon training site: Training Glade, part 2
-               pgettext("amazons_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes_seconds(3, 33))
+               pgettext("amazons_building", "Complete training of one soldier takes %s on average."):bformat(format_minutes_seconds(3, 22))
             }
          }
       },
