@@ -98,6 +98,32 @@ uint8_t ImageCache::get_mipmap_bitset(const std::string& hash) {
 	return mipmap_cache_.emplace(hash, bitset).first->second;
 }
 
+const Image* ImageCache::find_or_load(const std::string& hash,
+                                      const std::function<std::unique_ptr<const Image>()>& load) {
+	{
+		std::lock_guard<std::mutex> lock(mutex_);
+		const auto it = images_.find(hash);
+		if (it != images_.end()) {
+			return it->second.get();
+		}
+	}
+
+	const Image* result = nullptr;
+	NoteThreadSafeFunction::instantiate(
+	   [this, &hash, &load, &result]() {
+		   std::unique_ptr<const Image> image = load();
+		   std::lock_guard<std::mutex> lock(mutex_);
+		   // Keeps the existing image if there is one by now, it may already be in use.
+		   result = images_.emplace(hash, std::move(image)).first->second.get();
+	   },
+	   true);
+	return result;
+}
+
+const Image* ImageCache::get_playercolor_mask(const std::string& hash) {
+	return find_or_load(hash, [&hash]() { return load_playercolor_mask(hash); });
+}
+
 /** Lazy access to images_ via hash.
  *
  * In case hash is not not found it will we fetched via load_image().
@@ -108,24 +134,7 @@ const Image* ImageCache::get(std::string hash, const bool theme_lookup, const ui
 	}
 
 	if (scale_index == kNoScale) {
-		{
-			std::lock_guard<std::mutex> lock(mutex_);
-			const auto it = images_.find(hash);
-			if (it != images_.end()) {
-				return it->second.get();
-			}
-		}
-
-		const Image* result = nullptr;
-		NoteThreadSafeFunction::instantiate(
-		   [this, &hash, &result]() {
-			   std::unique_ptr<const Image> image = load_image(hash);
-			   std::lock_guard<std::mutex> lock(mutex_);
-			   // Keeps the existing image if there is one by now, it may already be in use.
-			   result = images_.emplace(hash, std::move(image)).first->second.get();
-		   },
-		   true);
-		return result;
+		return find_or_load(hash, [&hash]() { return load_image(hash); });
 	}
 
 	assert(scale_index < kScalesCount);

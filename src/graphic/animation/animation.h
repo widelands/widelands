@@ -46,8 +46,9 @@ constexpr int kFrameLength = 250;
  */
 class Animation {
 public:
-	/// Whether we have an animation consisting of multiple files or of 1 single spritesheet file
-	enum class Type { kFiles, kSpritesheet };
+	/// Whether we have an animation consisting of multiple files, of 1 single spritesheet file, or
+	/// of the pieces in a baked atlas
+	enum class Type { kFiles, kSpritesheet, kBaked };
 
 	/// The mipmap scales supported by the engine as float and filename suffix.
 	/// Ensure that this always matches supported_scales in data/scripting/mapobjects.lua.
