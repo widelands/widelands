@@ -91,11 +91,12 @@ public:
 			// The second way would be much more performance-efficient, but this would clutter
 			// up the high-level UI code a lot with masses of NoteThreadSafeFunction.
 			NoteThreadSafeFunction::instantiate(
-			   [this, &text, &hash, &w]() {
-				   render_cache_->insert(hash, rt_renderer_->render(text, w, fontset()->is_rtl()));
+			   [this, &text, &hash, &w, &rendered_text]() {
+				   // Do not look it up afterwards, it could have been dropped from the cache again.
+				   rendered_text =
+				      render_cache_->insert(hash, rt_renderer_->render(text, w, fontset()->is_rtl()));
 			   },
 			   true);
-			rendered_text = render_cache_->get(hash);
 			assert(rendered_text);
 		}
 		return rendered_text;

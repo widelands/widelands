@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-12-14 16:49+0000\n"
+"POT-Creation-Date: 2026-12-31 08:58+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: ks k, 2017-2021\n"
 "Language-Team: Korean (http://app.transifex.com/widelands/widelands/language/ko/)\n"
@@ -2411,19 +2411,19 @@ msgstr "지도를 검사하고 있음"
 msgid "Postloading map objects"
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:171
+#: ../../../../src/network/gameclient.cc:172
 #: ../../../../src/network/gamehost.cc:580
 #: ../../../../src/ui/fsmenu/launch_spg.cc:174
 #: ../../../../src/wlapplication.cc:920
 msgid "Preparing game…"
 msgstr "놀이를 준비하고 있음…"
 
-#: ../../../../src/network/gameclient.cc:241
+#: ../../../../src/network/gameclient.cc:242
 #: ../../../../src/network/internet_gaming.cc:104
 msgid "Could not establish connection to host"
 msgstr "호스트에 연결할 수 없습니다"
 
-#: ../../../../src/network/gameclient.cc:242
+#: ../../../../src/network/gameclient.cc:243
 #, c-format
 msgid ""
 "Widelands could not establish a connection to the given address. Either no "
@@ -2431,41 +2431,41 @@ msgid ""
 " you tried to connect."
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:842
+#: ../../../../src/network/gameclient.cc:843
 #, c-format
 msgid "%u add-on mismatch detected:\n"
 msgid_plural "%u add-on mismatches detected:\n"
 msgstr[0] "%u 개의 추가 기능 불일치가 감지됨:\n"
 
-#: ../../../../src/network/gameclient.cc:844
+#: ../../../../src/network/gameclient.cc:845
 #, c-format
 msgid ""
 "%1$s\n"
 "• ‘%2$s’ required by host not found"
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:847
+#: ../../../../src/network/gameclient.cc:848
 #, c-format
 msgid ""
 "%1$s\n"
 "• ‘%2$s’ installed at version %3$s but host uses version %4$s"
 msgstr ""
 
-#: ../../../../src/network/gameclient.cc:1014
+#: ../../../../src/network/gameclient.cc:993
 msgid "/me ’s file failed md5 checksumming."
 msgstr "/me 나의 파일이 md5 체크섬에 실패했습니다."
 
-#: ../../../../src/network/gameclient.cc:1056
+#: ../../../../src/network/gameclient.cc:1033
 msgid ""
 "/me checked the received file. Although md5 check summing succeeded, I can "
 "not handle the file."
 msgstr "/me 확보한 파일을 체크했습니다. 비록 md5 체크섬이 성공했을지라도 파일을 다룰 수 없습니다."
 
-#: ../../../../src/network/gameclient.cc:1404
+#: ../../../../src/network/gameclient.cc:1382
 msgid "Disconnected"
 msgstr "연결 끊김"
 
-#: ../../../../src/network/gameclient.cc:1405
+#: ../../../../src/network/gameclient.cc:1383
 #, c-format
 msgid ""
 "The connection with the host was lost for the following reason:\n"
@@ -2902,112 +2902,116 @@ msgid "Server sent a user update for a user that does not exist."
 msgstr "서버가 존재하지 않는 유저의 갱신 내용을 전송했습니다."
 
 #: ../../../../src/network/network_gaming_messages.cc:52
+msgid "Server sent invalid data for a file transfer."
+msgstr ""
+
+#: ../../../../src/network/network_gaming_messages.cc:53
 msgid "Server uses a different protocol version"
 msgstr "서버가 다른 프로토콜 버전을 사용합니다"
 
-#: ../../../../src/network/network_gaming_messages.cc:54
+#: ../../../../src/network/network_gaming_messages.cc:55
 #, c-format
 msgid "Received command number %s, which is not allowed in this state."
 msgstr "지금 상태에서 허용되지 않는 명령 숫자 %s 를 수신했습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:56
+#: ../../../../src/network/network_gaming_messages.cc:57
 msgid "Client reports time to host that is running backwards."
 msgstr "클라이언트가 호스트에게 이전에 운영된 시간을 보고합니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:58
+#: ../../../../src/network/network_gaming_messages.cc:59
 msgid "Client simulates beyond the game time allowed by the host."
 msgstr "클라이언트가 호스트에게 허용된 게임 시간을 초과한 것을 지적합니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:59
+#: ../../../../src/network/network_gaming_messages.cc:60
 msgid "Client did not submit sync report in time."
 msgstr "클라이언트가 제 시간에 동기화 보고서를 제출하지 않았습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:60
+#: ../../../../src/network/network_gaming_messages.cc:61
 msgid "The game has already started."
 msgstr "게임이 이미 시작되었습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:61
+#: ../../../../src/network/network_gaming_messages.cc:62
 msgid "Client has no access to other player’s settings."
 msgstr "클라이언트는 다른 선수의 세팅에 대한 권한이 없습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:62
+#: ../../../../src/network/network_gaming_messages.cc:63
 msgid "Client has no access to server settings."
 msgstr "클라이언트는 서버 설정에 대한 권한이 없습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:64
+#: ../../../../src/network/network_gaming_messages.cc:65
 msgid "Client sent TIME command even though game is not running."
 msgstr "게임이 운영되지 않음에도 클라이언트가 TIME 커맨드를 전송했습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:65
+#: ../../../../src/network/network_gaming_messages.cc:66
 msgid "Client sent a PLAYERCOMMAND for another player."
 msgstr "클라이언트가 다른 선수에게 PLAYERCOMMAND를 전송했습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:66
+#: ../../../../src/network/network_gaming_messages.cc:67
 msgid "Client sent unexpected synchronization report."
 msgstr "클라이언트가 예상치 못한 동기화 보고서를 전송했습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:68
+#: ../../../../src/network/network_gaming_messages.cc:69
 msgid "Client requests file although none is available to send."
 msgstr "클라이언트가 아무도 전송이 불가능한 파일을 요청합니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:69
+#: ../../../../src/network/network_gaming_messages.cc:70
 #, c-format
 msgid "Host sent player %s to the lobby!"
 msgstr "호스트가 %s 선수를 앞마당으로 보냈습니다!"
 
-#: ../../../../src/network/network_gaming_messages.cc:71
+#: ../../../../src/network/network_gaming_messages.cc:72
 #, c-format
 msgid "WARNING: %1$s uses version: %2$s, while Host uses version: %3$s"
 msgstr "경고: %1$s 가 사용하는 버전: %2$s, 호스트가 사용하는 버전: %3$s"
 
-#: ../../../../src/network/network_gaming_messages.cc:72
+#: ../../../../src/network/network_gaming_messages.cc:73
 #, c-format
 msgid "%s has joined the game"
 msgstr "%s 가 게임에 참여했습니다"
 
-#: ../../../../src/network/network_gaming_messages.cc:73
+#: ../../../../src/network/network_gaming_messages.cc:74
 #, c-format
 msgid "Started to send file %1$s to %2$s!"
 msgstr "%1$s 가 %2$s 에게 파일을 전송하기 시작했습니다!"
 
-#: ../../../../src/network/network_gaming_messages.cc:74
+#: ../../../../src/network/network_gaming_messages.cc:75
 #, c-format
 msgid "Completed transfer of file %1$s to %2$s"
 msgstr "%1$s 가 %2$s 에게 파일 전송을 완료했습니다"
 
-#: ../../../../src/network/network_gaming_messages.cc:75
+#: ../../../../src/network/network_gaming_messages.cc:76
 #, c-format
 msgid "The player ‘%s’ was defeated and became a spectator."
 msgstr "선수 ‘%s’ 가 패배했고 관전자가 되었습니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:76
+#: ../../../../src/network/network_gaming_messages.cc:77
 #, c-format
 msgid "Client %1$s did not answer for more than %2$s."
 msgstr "클라이언트 %1$s 는 %2$s 이상으로 대응하지 못합니다."
 
-#: ../../../../src/network/network_gaming_messages.cc:77
+#: ../../../../src/network/network_gaming_messages.cc:78
 #, c-format
 msgid "Client %s has cheating features enabled!"
 msgstr ""
 
-#: ../../../../src/network/network_gaming_messages.cc:78
+#: ../../../../src/network/network_gaming_messages.cc:79
 #, c-format
 msgid "Client %s is cheating!"
 msgstr "클라이언트 %s 이(가) 치트를 쓰고 있습니다!"
 
 #. * TRANSLATORS: %1 and %2 are user and player names
-#: ../../../../src/network/network_gaming_messages.cc:80
+#: ../../../../src/network/network_gaming_messages.cc:81
 #, c-format
 msgid "Cheating: Client %1$s now controls %2$s"
 msgstr ""
 
-#: ../../../../src/network/network_gaming_messages.cc:82
+#: ../../../../src/network/network_gaming_messages.cc:83
 #, c-format
 msgid "Client %1$s has enabled the following additional add-on(s): %2$s"
 msgstr ""
 
 #. * TRANSLATORS: %1 and %2 are user and player names
-#: ../../../../src/network/network_gaming_messages.cc:84
+#: ../../../../src/network/network_gaming_messages.cc:85
 #, c-format
 msgid "Client %1$s is cheating, acting as %2$s!"
 msgstr ""
@@ -7630,7 +7634,7 @@ msgstr "유형"
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:249
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:366
 #: ../../../../src/ui/game/summary.cc:118
-#: ../../../../src/ui/shared/chat_panel.cc:451
+#: ../../../../src/ui/shared/chat_panel.cc:452
 msgid "Team"
 msgstr "편"
 
@@ -10340,12 +10344,12 @@ msgstr "사용자이름:"
 msgid "Recipient"
 msgstr "받는 사람"
 
-#: ../../../../src/ui/shared/chat_panel.cc:375
-#: ../../../../src/ui/shared/chat_panel.cc:500
+#: ../../../../src/ui/shared/chat_panel.cc:376
+#: ../../../../src/ui/shared/chat_panel.cc:501
 msgid "Unknown Recipient"
 msgstr "알 수 없는 받는 사람"
 
-#: ../../../../src/ui/shared/chat_panel.cc:444
+#: ../../../../src/ui/shared/chat_panel.cc:445
 msgctxt "all_players"
 msgid "All"
 msgstr ""

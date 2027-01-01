@@ -328,7 +328,7 @@ std::pair<uint32_t, uint32_t> AbstractTextInputPanel::Data::word_boundary(uint32
 	bool found_non_blank = false;
 	while (start > 0) {
 		uint32_t newpos = prev_char(start);
-		if (isspace(text[newpos]) != 0) {
+		if (isspace(static_cast<unsigned char>(text[newpos])) != 0) {
 			if (!require_non_blank || found_non_blank) {
 				break;
 			}
@@ -341,7 +341,7 @@ std::pair<uint32_t, uint32_t> AbstractTextInputPanel::Data::word_boundary(uint32
 
 	found_non_blank = false;
 	while (end < text.size()) {
-		if (isspace(text[end]) != 0) {
+		if (isspace(static_cast<unsigned char>(text[end])) != 0) {
 			if (!require_non_blank || found_non_blank) {
 				break;
 			}
@@ -650,12 +650,12 @@ bool AbstractTextInputPanel::handle_key(bool const down, SDL_Keysym const code) 
 				d_->ww.enter_cursor_movement_mode();
 				if ((code.mod & KMOD_CTRL) != 0) {
 					uint32_t newpos = d_->prev_char(d_->cursor_pos);
-					while (newpos > 0 && (isspace(d_->text[newpos]) != 0)) {
+					while (newpos > 0 && (isspace(static_cast<unsigned char>(d_->text[newpos])) != 0)) {
 						newpos = d_->prev_char(newpos);
 					}
 					while (newpos > 0) {
 						uint32_t prev = d_->prev_char(newpos);
-						if (isspace(d_->text[prev]) != 0) {
+						if (isspace(static_cast<unsigned char>(d_->text[prev])) != 0) {
 							break;
 						}
 						newpos = prev;
@@ -683,10 +683,12 @@ bool AbstractTextInputPanel::handle_key(bool const down, SDL_Keysym const code) 
 				d_->ww.enter_cursor_movement_mode();
 				if ((code.mod & KMOD_CTRL) != 0) {
 					uint32_t newpos = d_->next_char(d_->cursor_pos);
-					while (newpos < d_->text.size() && (isspace(d_->text[newpos]) != 0)) {
+					while (newpos < d_->text.size() &&
+					       (isspace(static_cast<unsigned char>(d_->text[newpos])) != 0)) {
 						newpos = d_->next_char(newpos);
 					}
-					while (newpos < d_->text.size() && (isspace(d_->text[newpos]) == 0)) {
+					while (newpos < d_->text.size() &&
+					       (isspace(static_cast<unsigned char>(d_->text[newpos])) == 0)) {
 						newpos = d_->next_char(newpos);
 					}
 					if ((code.mod & KMOD_SHIFT) != 0) {

@@ -200,9 +200,10 @@ void BuildingWindow::think() {
 
 	if (!caps_setup_ || capscache_player_number_ != ibase()->player_number() ||
 	    building->get_playercaps() != capscache_) {
-		capsbuttons_->free_children();
+		capsbuttons_->delete_all_children();
 		create_capsbuttons(capsbuttons_, building);
-		if (!avoid_fastclick_) {
+		// Only when the window was just opened, later the user may have moved it.
+		if (!caps_setup_ && !avoid_fastclick_) {
 			move_out_of_the_way();
 			warp_mouse_to_fastclick_panel();
 		}
@@ -470,6 +471,8 @@ void BuildingWindow::create_capsbuttons(UI::Box* capsbuttons, Widelands::Buildin
 		helpbtn->sigclicked.connect([&registry]() { registry.toggle(); });
 		capsbuttons->add(helpbtn);
 	}
+
+	capsbuttons->initialization_complete();
 }
 
 /**

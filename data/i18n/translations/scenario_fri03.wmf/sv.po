@@ -125,8 +125,9 @@ msgid ""
 "marshes of my Föhr under his dastard foot… Let’s make haste."
 msgstr ""
 "Jag vill hitta min gamle vän Reebaud så snart jag kan. Varje sysslolös minut"
-" plågar mig när jag föreställer mig Atterdag som trampar på de gröna "
-"träskmarkerna på mitt Föhr med sina grymma fötter… Låt oss skynda oss."
+" plågar mig när jag föreställer mig hur Atterdag skadeglatt trampar på de "
+"gröna träskmarkerna på mitt Föhr med sina förhatliga fötter … Låt oss skynda"
+" oss."
 
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:85
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:94
@@ -170,7 +171,7 @@ msgid ""
 "weeks ago he landed with some of his allies and a large and well-trained "
 "army on my own island, Föhr, and sought to seize it."
 msgstr ""
-"Atterdag! Kungen av det danska imperiet och min svurna fiende. Många gånger "
+"Atterdag! Kungen av det danska imperiet och min svurne fiende. Många gånger "
 "har jag hjälpt hertigarna på fastlandet att försvara sig mot hans törst "
 "efter krig och erövring, och oftast har vi lyckats slå tillbaka honom. Men "
 "för åtta veckor sedan landsteg han med några av sina allierade och en stor, "
@@ -234,9 +235,9 @@ msgid ""
 "world. If anyone can stand up to Atterdag, it must be him."
 msgstr ""
 "Och det är just en sådan kraft jag söker nu. Reebaud, hövdingen för en liten"
-" men stark frisisk gemenskap som jag en gång blev vän med; hans stolta "
-"högmod och enastående stridsskicklighet är oöverträffade i hela den kända "
-"världen. Om någon kan stå upp mot Atterdag, så måste det vara han."
+" men stark frisisk gemenskap som jag en gång blev vän med, har ett stolt "
+"högmod och en enastående stridsskicklighet som är oöverträffade i hela den "
+"kända världen. Om någon kan stå upp mot Atterdag måste det vara han."
 
 #. TRANSLATORS: Claus Lembeck – Introduction 6
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:121
@@ -314,9 +315,9 @@ msgid ""
 msgstr ""
 "Mina soldater rapporterar att de har hittat en hamnplats! Nu måste vi bygga "
 "en hamn och starta en expedition. Naturligtvis måste vi först bygga upp en "
-"komplett sjöfartsekonomi, med ett varv och en vävfabrik. Men slösa inte för "
-"mycket tid på att fullända vår ekonomi – det enda som spelar roll är att vi "
-"snart kommer till norr."
+"komplett sjöfartsekonomi med ett skeppsvarv och ett väveri. Men slösa inte "
+"för mycket tid på att fullända vår ekonomi – det enda som spelar roll är att"
+" vi snart kommer till norr."
 
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:144
 msgid "A Strange Island"
@@ -445,8 +446,8 @@ msgid ""
 msgstr ""
 "Jag är ledsen att göra er besviken, sir Lembeck, men jag har aldrig hört det"
 " namnet förut och kan därför inte ge er några nyheter om honom. När det "
-"gäller er avsikt att resa norrut – jag är rädd att det bara finns en lämplig"
-" plats för en hamn på denna ö förutom den där ni landade, och den ligger "
+"gäller er avsikt att resa norrut är jag rädd att det bara finns en lämplig "
+"plats för en hamn på denna ö förutom den där ni landade, och den ligger "
 "direkt under mitt palats."
 
 #. TRANSLATORS: Angadthur – Strangers 6
@@ -467,7 +468,7 @@ msgstr ""
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:298
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:307
 msgid "Congratulations"
-msgstr "Gratulationer"
+msgstr "Grattis"
 
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:192
 msgid "May Satul bless you"
@@ -527,8 +528,8 @@ msgid ""
 "We have found a port space on the island. Now we can leave this cold and "
 "bleak ice desert and continue sailing."
 msgstr ""
-"Vi har hittat en hamnyta på ön. Nu kan vi lämna denna kalla och öde isöken "
-"och fortsätta segla."
+"Vi har hittat en hamnplats på ön. Nu kan vi lämna denna kalla och öde isöken"
+" och fortsätta segla."
 
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:218
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:224
@@ -566,11 +567,11 @@ msgid ""
 " to the strange King who congratulated us on destroying his palace."
 msgstr ""
 "Våra soldater har återigen sett främlingar. Jag undrar om de liknar den "
-"märkliga kungen som gratulerade oss till att vi förstört hans palats."
+"märklige kungen som gratulerade oss till att vi förstört hans palats."
 
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:239
 msgid "No troubles, please"
-msgstr "Inga bråk, tack"
+msgstr "Inget bråk, tack"
 
 #. TRANSLATORS: M. C. Iniucundus – Strangers 2
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:241
@@ -596,10 +597,10 @@ msgid ""
 "getting around a lot. Have you heard news of my old friend Reebaud? I only "
 "know that he is living in the North, can you tell us where to find him?"
 msgstr ""
-"Fred, Sir Iniucundus! Jag heter Claus Lembeck och detta är min son Henneke. "
+"Fred, sir Iniucundus! Jag heter Claus Lembeck och detta är min son Henneke. "
 "Vi är också bara på genomresa. Ni är en legat, säger ni? Då måste ni resa "
 "mycket. Har ni hört något om min gamle vän Reebaud? Jag vet bara att han bor"
-" i norr, kan ni tala om var vi kan hitta honom?"
+" i norr. Kan ni tala om var vi kan hitta honom?"
 
 #. TRANSLATORS: M. C. Iniucundus – Strangers 4
 #: ../../../../data/campaigns/fri03.wmf/scripting/texts.lua:253
@@ -611,7 +612,7 @@ msgid ""
 "take you with us if you wish, provided you can pay for the passage."
 msgstr ""
 "Det gläder mig att höra att du vill ha fred. Jag är ledsen, men jag har "
-"aldrig hört namnet Reebaud förut. Om du vill åka norrut har vi dock samma "
+"aldrig hört namnet Reebaud förut. Om du vill resa norrut har vi dock samma "
 "destination, för det är precis dit jag reser i tjänsten, utsänd från "
 "huvudstaden. Vi förbereder just nu ett skepp för avfärd. Vi kan ta med dig "
 "om du vill, förutsatt att du kan betala för överfarten."
@@ -655,7 +656,7 @@ msgstr ""
 "Syftet med min resa är att söka upp prokonsuln i provinsen De nordliga "
 "länderna, som har underlåtit att betala sina skatter i flera år i rad. Min "
 "uppgift är att ge denne Murilius en ordentlig utskällning, och om jag "
-"upptäcker att han inte har betalat av girighet snarare än av nödvändighet, "
+"upptäcker att han inte har betalat av girighet snarare än av nödvändighet "
 "ska jag föra honom tillbaka till huvudstaden i kedjor. Jag måste säga att "
 "jag är ganska glad över att ha fått denna uppgift, för jag har en god chans "
 "att bli utnämnd till prokonsul i hans ställe om jag lyckas."

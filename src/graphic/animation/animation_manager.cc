@@ -65,16 +65,24 @@ const Animation& AnimationManager::get_animation(uint32_t id) const {
 
 const Image* AnimationManager::get_representative_image(uint32_t id, const RGBColor* clr) {
 	const auto hash = std::make_pair(id, clr);
-	if (representative_images_.count(hash) != 1) {
-		NoteThreadSafeFunction::instantiate(
-		   [this, id, hash, clr]() {
-			   representative_images_.insert(std::make_pair(
-			      hash, std::unique_ptr<const Image>(
-			               g_animation_manager->get_animation(id).representative_image(clr))));
-		   },
-		   true);
+	{
+		std::lock_guard<std::mutex> lock(representative_images_mutex_);
+		const auto it = representative_images_.find(hash);
+		if (it != representative_images_.end()) {
+			return it->second.get();
+		}
 	}
-	return representative_images_.at(hash).get();
+
+	const Image* result = nullptr;
+	NoteThreadSafeFunction::instantiate(
+	   [this, id, &hash, clr, &result]() {
+		   std::unique_ptr<const Image> image(get_animation(id).representative_image(clr));
+		   std::lock_guard<std::mutex> lock(representative_images_mutex_);
+		   // Keeps the existing image if there is one by now, it may already be in use.
+		   result = representative_images_.emplace(hash, std::move(image)).first->second.get();
+	   },
+	   true);
+	return result;
 }
 
 const Image* AnimationManager::get_representative_image(const std::string& map_object_name,

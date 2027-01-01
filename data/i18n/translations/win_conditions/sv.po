@@ -267,7 +267,7 @@ msgid ""
 "least 20 minutes, or the one with the most territory after %s, whichever "
 "comes first. If the peaceful mode is selected, the game ends if one player "
 "has more land than any other player could gain."
-msgstr "Varje spelare eller lag försöker få kontroll över mer än hälften av kartområdet. Vinnare blir den spelare eller det lag som kan behålla området i minst 20 minuter, eller den som har störst territorium efter %s, beroende på vad som inträffar först. Om fredligt spelläge är valt avslutas spelet när en spelare har mer land än någon annan kan få."
+msgstr "Varje spelare eller lag försöker få kontroll över mer än hälften av kartområdet. Vinnaren blir den spelare eller det lag som behåller området i minst 20 minuter, eller den som har störst territorium efter %s, beroende på vad som inträffar först. Om fredligt spelläge är valt avslutas spelet när en spelare har mer land än någon annan kan få."
 
 #: ../../../../data/scripting/win_conditions/win_condition_functions.lua:357
 msgid "%1% day"
