@@ -2926,7 +2926,7 @@ msgstr "Servern skickade en användaruppdatering för en användare som ej finns
 
 #: ../../../../src/network/network_gaming_messages.cc:52
 msgid "Server sent invalid data for a file transfer."
-msgstr ""
+msgstr "Servern skickade ogiltiga data för en filöverföring."
 
 #: ../../../../src/network/network_gaming_messages.cc:53
 msgid "Server uses a different protocol version"

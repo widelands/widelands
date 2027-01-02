@@ -7620,7 +7620,7 @@ msgctxt "barbarians_building"
 msgid ""
 "An old Barbarian proverb<br> meaning that you need to take some risks "
 "sometimes."
-msgstr "Ett gammalt barbarordspråk\nmed innebörden att du ibland behöver ta risker."
+msgstr "Ett gammalt barbarordspråk<br>med innebörden att du ibland behöver ta risker."
 
 #. TRANSLATORS: Purpose helptext for a Barbarian production site: Warmill
 #: ../../../../data/tribes/initialization/barbarians/units.lua:1477

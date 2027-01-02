@@ -2920,7 +2920,7 @@ msgstr "De Server hett een Bruker-Vernejen för een Bruker, wat ’t nich gifft,
 
 #: ../../../../src/network/network_gaming_messages.cc:52
 msgid "Server sent invalid data for a file transfer."
-msgstr ""
+msgstr "De Server hett ungültige Daten för een Dateiöverdragen schickt."
 
 #: ../../../../src/network/network_gaming_messages.cc:53
 msgid "Server uses a different protocol version"

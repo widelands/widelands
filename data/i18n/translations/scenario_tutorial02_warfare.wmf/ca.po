@@ -3,14 +3,14 @@
 # 
 # Translators:
 # GunChleoc, 2016
-# Juanjo, 2015-2025
+# Juanjo, 2015-2025,2027
 msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
 "POT-Creation-Date: 2026-12-14 16:49+0000\n"
 "PO-Revision-Date: 2015-02-03 14:47+0000\n"
-"Last-Translator: Juanjo, 2015-2025\n"
+"Last-Translator: Juanjo, 2015-2025,2027\n"
 "Language-Team: Catalan (http://app.transifex.com/widelands/widelands/language/ca/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -402,7 +402,7 @@ msgstr "Herois i novells"
 msgid ""
 "While we wait for our soldiers to start their training, let me tell you what"
 " we can do with them."
-msgstr ""
+msgstr "Encara que podem esperar que els soldats comencin els seu entrenament, deixeu-me explicar-vos què podem fer amb ells."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:191
 msgid ""
@@ -484,31 +484,31 @@ msgstr "El tercer nombre indica el nombre de soldats que falten. Dels 8 soldats 
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:215
 msgid "Send some heroes to the sentry"
-msgstr ""
+msgstr "Envia alguns herois a la guarda sentinella"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:217
 msgid "Try it for yourself"
-msgstr ""
+msgstr "Proveu-ho!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:225
 msgid "Reinforcements"
-msgstr ""
+msgstr "Reforços"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:227
 msgid "Send heroes to the south-eastern sentry"
-msgstr ""
+msgstr "Envia herois a la guarda sentinella del sud-est"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:228
 msgid ""
 "Set the preference of the south-eastern sentry to heroes and watch as the "
 "replacements arrive."
-msgstr ""
+msgstr "Estableix la preferència de la guarda sentinella del sud-est a herois i espereu que hi arribin els reforços."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:229
 msgid ""
 "You can also use this opportunity to experiment with the heroes/rookies "
 "preference and the capacity in the other military buildings too."
-msgstr ""
+msgstr "Aprofiteu aquesta oportunitat per a experimentar amb la preferència d'herois/novells i la capacitat dels altres edificis militars."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:235
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:237
@@ -522,7 +522,7 @@ msgid ""
 "it and its surroundings when attacked. On the other hand, there’s a "
 "difference too: you can’t start an attack with the soldiers in your "
 "headquarters."
-msgstr ""
+msgstr "El quarter també té algunes habilitats dels llocs militars: conquereix part de terreny, els enemics el poden atacar directament i els soldats que hi hagi a dins defensen l'edifici quan l'ataquen. No obstant, hi ha una diferència: no podeu iniciar un atac amb els soldats del quarter."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:239
 msgid ""
@@ -568,16 +568,16 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:259
 msgid "We need guards in our headquarters!"
-msgstr ""
+msgstr "Necessitem guardes al quarter!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:261
 msgid "Bring some soldiers to the headquarters"
-msgstr ""
+msgstr "Envieu uns quants soldats al quarter."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:262
 msgid ""
 "Set the soldier capacity of the headquarters to 5 and watch them arrive."
-msgstr ""
+msgstr "Establiu la capacitat del quarter general a 5 i mireu com hi arriben."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:268
 msgid "Dismantle your sentry"
@@ -593,7 +593,7 @@ msgid ""
 "The last soldier of a building will never come out (unless this building is "
 "attacked). If you want to have your soldier elsewhere, you will have to "
 "dismantle or burn down the building."
-msgstr ""
+msgstr "En els edificis militars, només es pot reduir el nombre de soldats fins a un. L’últim soldat de l’edifici no podrà sortir-ne (excepte si s’ataca l’edifici). Si voleu el soldat per a alguna altra tasca, haureu de cremar o desmantellar l’edifici."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:272
 msgid ""
@@ -639,13 +639,13 @@ msgstr "Desmantelleu la guarda sentinella del nord-oest, al costat de la caserna
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:294
 msgid "Soldiers dismissed"
-msgstr ""
+msgstr "Els soldats trenquen files"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:295
 msgid ""
 "Well done. Now you know how to draw back your soldiers from the places where"
 " you don’t need them."
-msgstr ""
+msgstr "Ben fet. Ara ja sabeu com retirar els soldats dels llocs on no els necessiteu."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:302
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:317
@@ -660,7 +660,7 @@ msgstr "Ampliant els edificis"
 msgid ""
 "Now that you have started training your soldiers, it is time to tell you how"
 " to reinforce your front line."
-msgstr ""
+msgstr "Ara que heu entrenat els soldats, és hora d'explicar-vos com reforçar el front militar."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:306
 msgid ""
@@ -704,17 +704,17 @@ msgstr "La ciutadella pot guarnir 12 soldats i és l’edifici militar més gran
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:327
 msgid "Training preferences: Introduction"
-msgstr ""
+msgstr "Preferències d'entrenament: introducció"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:329
 msgid "Training site preferences"
-msgstr ""
+msgstr "Preferències del lloc d'entrenament"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:330
 msgid ""
 "While the citadel is getting built, let me tell you about the soldier "
 "preference setting of trainingsites."
-msgstr ""
+msgstr "Mentre es construeix la ciutadella, deixeu-me explicar-vos la preferència d'entrenament als camps d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:331
 msgid ""
@@ -743,15 +743,15 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:339
 msgid "Training preferences: Watch the effect"
-msgstr ""
+msgstr "Preferències d'entrenament: vegeu-ne l'efecte"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:341
 msgid "A little demonstration"
-msgstr ""
+msgstr "Una petita demostració"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:342
 msgid "Let me show you what this means."
-msgstr ""
+msgstr "Deixeu-me mostrar-vos què vol dir."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:343
 msgid ""
@@ -783,11 +783,11 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:354
 msgid "Watch the training"
-msgstr ""
+msgstr "Mira l'entrenament"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:356
 msgid "Watch your soldiers getting trained"
-msgstr ""
+msgstr "Mireu l'entrenament dels vostres soldats."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:357
 msgid ""
@@ -797,15 +797,15 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:358
 msgid "Set the number of soldiers to four in both."
-msgstr ""
+msgstr "Establiu el nombre de soldats a quatre als dos llocs."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:359
 msgid "Increase the game speed."
-msgstr ""
+msgstr "Augmenteu la velocitat de la partida."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:360
 msgid "Open the Soldier Statistics window."
-msgstr ""
+msgstr "Obriu la finestra d’estadístiques de soldats."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:361
 msgid ""
@@ -815,13 +815,13 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:362
 msgid "Try to guess which soldier will be the next."
-msgstr ""
+msgstr "Mireu d'endevinar quin soldat serà el següent."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:363
 msgid ""
 "You can also experiment with sending some soldiers away to see who they will"
 " be replaced with."
-msgstr ""
+msgstr "També podeu experimentar i desplaçar soldats i veure qui els ve a reemplaçar."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:364
 msgid ""
@@ -832,11 +832,11 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:370
 msgid "Training preferences: Heroes"
-msgstr ""
+msgstr "Preferències d'entrenament: herois"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:372
 msgid "Strongest first"
-msgstr ""
+msgstr "Els més forts, primer"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:373
 msgid ""
@@ -855,29 +855,29 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:381
 msgid "Training the strongest soldiers"
-msgstr ""
+msgstr "Entrenant els soldats més forts"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:383
 msgid "Watch the strongest soldiers getting trained first"
-msgstr ""
+msgstr "Mireu com s'entrenen primer els soldats més forts."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:384
 msgid ""
 "Make sure the soldier preference is heroes in both the battle arena and the "
 "training camp."
-msgstr ""
+msgstr "Assegureu-vos que la preferència de soldats és la d'herois tant a la palestra com al camp d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:390
 msgid "Training preferences: Rookies"
-msgstr ""
+msgstr "Preferències d'entrenament: novells"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:392
 msgid "It’s time for a change"
-msgstr ""
+msgstr "Cal fer alguns canvis"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:393
 msgid "OK, that will be enough of the heroes setting. Now let’s see rookies."
-msgstr ""
+msgstr "D'acord! Ja n'hi ha prou de la preferència d'herois. Ara, anem a veure els novells."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:394
 msgid ""
@@ -899,30 +899,30 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:402
 msgid "Training the weakest soldiers"
-msgstr ""
+msgstr "Entrenant els soldats més dèbils"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:404
 msgid "Watch the weakest soldiers getting trained first"
-msgstr ""
+msgstr "Mireu com s'entrenen primer els soldats més dèbils."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:405
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " rookies."
-msgstr ""
+msgstr "Establiu la preferència de soldats a novells tant a la palestra com al camp d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:411
 msgid "Training preferences: No preference"
-msgstr ""
+msgstr "Preferències d'entrenament: sense preferència"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:413
 msgid "... and the last one"
-msgstr ""
+msgstr "... i l'última..."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:414
 msgid ""
 "Just a little more patience, please. Now we can switch to no preference."
-msgstr ""
+msgstr "Una mica més de paciència. Ara podem canviar a cap preferència: ni preferir entrenar herois ni preferir entrenar novells."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:415
 msgid ""
@@ -946,29 +946,29 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:423
 msgid "Training with no preference"
-msgstr ""
+msgstr "Entrenant sense preferències"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:425
 msgid "Watch training with no preference"
-msgstr ""
+msgstr "Mireu l'entrenament sense preferències."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:426
 msgid ""
 "Set the soldier preference of both the battle arena and the training camp to"
 " “No preference”."
-msgstr ""
+msgstr "Establiu la preferència de soldats a «cap preferència» tant a la palestra com al camp d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:427
 msgid "Try to make sure that there is a varied mix of soldiers at both sites."
-msgstr ""
+msgstr "Assegureu-vos que hi ha soldats de diferents nivells a ambdós camps d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:434
 msgid "Please watch the training sequence!"
-msgstr ""
+msgstr "Mireu la seqüència d'entrenament!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:442
 msgid "Please keep both training site windows open at the soldiers tabs!"
-msgstr ""
+msgstr "Mantingueu les dues finestres dels camps d'entrenament obertes a la pestanya de soldats!"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:445
 msgid ""
@@ -978,19 +978,19 @@ msgstr ""
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:450
 msgid "Please set both training site preferences to heroes!"
-msgstr ""
+msgstr "Establiu la preferència a herois als dos llocs d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:452
 msgid "Please set both training site preferences to rookies!"
-msgstr ""
+msgstr "Establiu la preferència a novells als dos llocs d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:454
 msgid "Please set both training site preferences to no preference!"
-msgstr ""
+msgstr "Establiu la preferència a «cap preferència» als dos llocs d'entrenament."
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:466
 msgid "End of demonstration"
-msgstr ""
+msgstr "Fi de la demostració"
 
 #: ../../../../data/campaigns/tutorial02_warfare.wmf/scripting/texts.lua:467
 msgid ""
