@@ -160,8 +160,10 @@ EOF
    echo "Re-sign libraries with 'ad-hoc signing' see man codesign"
    codesign --sign - --force $DESTINATION/Widelands.app/Contents/libs/*
 
-   echo "Stripping binary ..."
-   strip -u -r $DESTINATION/Widelands.app/Contents/MacOS/widelands
+   # Only the debugging symbols are removed. The function names stay, because the crash
+   # handler's backtrace names each frame after the nearest symbol it finds in the binary.
+   echo "Stripping debugging symbols from binary ..."
+   strip -S "$DESTINATION/Widelands.app/Contents/MacOS/widelands"
 }
 
 function BuildWidelands() {
