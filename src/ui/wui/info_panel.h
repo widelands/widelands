@@ -20,6 +20,9 @@
 
 #include <list>
 #include <memory>
+#include <mutex>
+#include <optional>
+#include <string>
 
 #include "logic/message_id.h"
 #include "ui/basic/dropdown.h"
@@ -71,6 +74,7 @@ public:
 	void set_fps_string(bool show, bool cheating, double fps, double average);
 	void set_coords_string(const std::string&);
 
+	/// Shows a system message on the next tick. May be called from any thread.
 	void log_message(const std::string& message, const std::string& tooltip = std::string());
 
 	void think() override;
@@ -118,6 +122,18 @@ private:
 	size_t index_of(const MessagePreview*) const;
 	void pop_message(MessagePreview*);
 	void push_message(MessagePreview*);
+	void show_pending_system_message();
+
+	struct SystemMessage {
+		std::string text;
+		std::string tooltip;
+	};
+	/// Only the thread that draws the user interface may create or delete panels, but the logic
+	/// thread logs messages too. Only the latest one matters, as we never show more than one of
+	/// them.
+	std::optional<SystemMessage> pending_system_message_;
+	std::mutex pending_system_message_mutex_;
+
 	const Widelands::MessageQueue* message_queue_{nullptr};
 	std::unique_ptr<Widelands::MessageId> last_message_id_{nullptr};
 

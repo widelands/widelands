@@ -369,6 +369,20 @@ size_t InfoPanel::index_of(const MessagePreview* mp) const {
 }
 
 void InfoPanel::log_message(const std::string& message, const std::string& tooltip) {
+	std::lock_guard<std::mutex> lock(pending_system_message_mutex_);
+	pending_system_message_ = SystemMessage{message, tooltip};
+}
+
+void InfoPanel::show_pending_system_message() {
+	std::optional<SystemMessage> message;
+	{
+		std::lock_guard<std::mutex> lock(pending_system_message_mutex_);
+		message.swap(pending_system_message_);
+	}
+	if (!message.has_value()) {
+		return;
+	}
+
 	// There is never more than 1 system message visible
 	for (MessagePreview* m : messages_) {
 		if (m->is_system_message()) {
@@ -377,7 +391,7 @@ void InfoPanel::log_message(const std::string& message, const std::string& toolt
 		}
 	}
 
-	push_message(new MessagePreview(this, message, tooltip));
+	push_message(new MessagePreview(this, message->text, message->tooltip));
 }
 
 void InfoPanel::pop_message(MessagePreview* m) {
@@ -507,6 +521,8 @@ void InfoPanel::think() {
 			   new MessagePreview(this, (*message_queue_)[*last_message_id_], *last_message_id_));
 		}
 	}
+
+	show_pending_system_message();
 
 	if (draw_real_time_) {
 		// Refresh real time on every tick
