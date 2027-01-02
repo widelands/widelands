@@ -1,5 +1,5 @@
 # Widelands PATH/TO/FILE.PO
-# Copyright (C) 2005-2026 Widelands Development Team
+# Copyright (C) 2005-2027 Widelands Development Team
 # 
 # Translators:
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2010
@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Widelands\n"
 "Report-Msgid-Bugs-To: https://www.widelands.org/wiki/ReportingBugs/\n"
-"POT-Creation-Date: 2026-12-31 08:58+0000\n"
+"POT-Creation-Date: 2027-01-02 08:50+0000\n"
 "PO-Revision-Date: 2015-02-02 13:35+0000\n"
 "Last-Translator: Ola Haugen Havrevoll <havrevoll@gmail.com>, 2025-2026\n"
 "Language-Team: Norwegian Nynorsk (http://app.transifex.com/widelands/widelands/language/nn/)\n"
@@ -3089,7 +3089,7 @@ msgstr "Vel farge…"
 #: ../../../../src/ui/game/main_menu_save_game.cc:100
 #: ../../../../src/ui/game/pinned_note.cc:51
 #: ../../../../src/ui/game/story_message_box.cc:72
-#: ../../../../src/ui/shared/addons_login_box.cc:51
+#: ../../../../src/ui/shared/addons_login_box.cc:58
 msgid "OK"
 msgstr "OK"
 
@@ -3112,7 +3112,7 @@ msgstr "OK"
 #: ../../../../src/ui/game/economy_options_window.cc:683
 #: ../../../../src/ui/game/main_menu_save_game.cc:99
 #: ../../../../src/ui/game/pinned_note.cc:67
-#: ../../../../src/ui/shared/addons_login_box.cc:60
+#: ../../../../src/ui/shared/addons_login_box.cc:67
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -3610,7 +3610,7 @@ msgstr "Gjer om"
 
 #. * TRANSLATORS: This is the helptext for an access key combination.
 #: ../../../../src/ui/editor/editorinteractive.cc:178
-#: ../../../../src/ui/game/buildingwindow.cc:454
+#: ../../../../src/ui/game/buildingwindow.cc:455
 #: ../../../../src/ui/wui/interactive_player.cc:237
 #: ../../../../src/wlapplication_options.cc:875
 msgid "Help"
@@ -4613,8 +4613,9 @@ msgstr "Avbryt"
 msgid "Player Options"
 msgstr "Spelarval"
 
+#. * TRANSLATORS: Column title for number of players in map list
 #: ../../../../src/ui/editor/player_menu.cc:151
-#: ../../../../src/ui/shared/maptable.cc:34
+#: ../../../../src/ui/shared/maptable.cc:44
 msgid "Number of players"
 msgstr "Talet på spelarar"
 
@@ -5032,7 +5033,7 @@ msgstr "Ved å kryssa av her, stadfestar du at du har lese og godteke vilkåra o
 #: ../../../../src/ui/fsmenu/addons/manager.cc:465
 #: ../../../../src/ui/fsmenu/addons/remote_interaction.cc:205
 #: ../../../../src/ui/fsmenu/training_wheel_options.cc:118
-#: ../../../../src/ui/shared/addons_login_box.cc:69
+#: ../../../../src/ui/shared/addons_login_box.cc:76
 msgid "Reset"
 msgstr "Nullstill"
 
@@ -6520,9 +6521,9 @@ msgstr "Last opp skjermbilete for ‘%s’"
 #: ../../../../src/ui/fsmenu/campaigndetails.cc:67
 #: ../../../../src/ui/fsmenu/scenariodetails.cc:64
 #: ../../../../src/ui/shared/mapdetails.cc:210
-#: ../../../../src/ui/shared/savegametable.cc:148
-#: ../../../../src/ui/shared/savegametable.cc:200
-#: ../../../../src/ui/shared/savegametable.cc:259
+#: ../../../../src/ui/shared/savegametable.cc:162
+#: ../../../../src/ui/shared/savegametable.cc:215
+#: ../../../../src/ui/shared/savegametable.cc:275
 msgid "Description"
 msgstr "Skildring"
 
@@ -7065,12 +7066,12 @@ msgid "Nickname:"
 msgstr "Kallenamn:"
 
 #: ../../../../src/ui/fsmenu/login_box.cc:63
-#: ../../../../src/ui/shared/addons_login_box.cc:97
+#: ../../../../src/ui/shared/addons_login_box.cc:104
 msgid "Password:"
 msgstr "Passord:"
 
 #: ../../../../src/ui/fsmenu/login_box.cc:71
-#: ../../../../src/ui/shared/addons_login_box.cc:78
+#: ../../../../src/ui/shared/addons_login_box.cc:85
 #, c-format
 msgid ""
 "In order to use a registered account, you need an account on the Widelands "
@@ -7674,7 +7675,7 @@ msgstr "Type"
 #: ../../../../src/ui/fsmenu/multiplayersetupgroup.cc:249
 #: ../../../../src/ui/fsmenu/singleplayerdropdown.cc:366
 #: ../../../../src/ui/game/summary.cc:118
-#: ../../../../src/ui/shared/chat_panel.cc:452
+#: ../../../../src/ui/shared/chat_panel.cc:461
 msgid "Team"
 msgstr "Lag"
 
@@ -8395,117 +8396,117 @@ msgid_plural "%u soldiers"
 msgstr[0] "%u soldat"
 msgstr[1] "%u soldatar"
 
-#: ../../../../src/ui/game/attack_window.cc:376
+#: ../../../../src/ui/game/attack_window.cc:377
 msgid "Number of ships"
 msgstr "Tal på skip"
 
-#: ../../../../src/ui/game/attack_window.cc:376
+#: ../../../../src/ui/game/attack_window.cc:377
 msgid "Number of soldiers"
 msgstr "Tal på soldatar"
 
-#: ../../../../src/ui/game/attack_window.cc:383
+#: ../../../../src/ui/game/attack_window.cc:384
 msgid "Send less ships. Hold down Ctrl to send no ships"
 msgstr "Send færre skip. Hald nede Ctrl for å senda null skip"
 
-#: ../../../../src/ui/game/attack_window.cc:384
+#: ../../../../src/ui/game/attack_window.cc:385
 msgid "Send less soldiers. Hold down Ctrl to send no soldiers"
 msgstr "Send færre soldatar. Hald nede Ctrl for å senda null soldatar"
 
-#: ../../../../src/ui/game/attack_window.cc:390
+#: ../../../../src/ui/game/attack_window.cc:391
 msgid "Send more ships. Hold down Ctrl to send as many ships as possible"
 msgstr "Send fleire skip. Hald nede Ctrl for å senda så mange skip som mogleg"
 
-#: ../../../../src/ui/game/attack_window.cc:391
+#: ../../../../src/ui/game/attack_window.cc:392
 msgid ""
 "Send more soldiers. Hold down Ctrl to send as many soldiers as possible"
 msgstr "Send fleire soldatar. Hald nede Ctrl for å senda så mange soldatar som mogleg"
 
-#: ../../../../src/ui/game/attack_window.cc:396
+#: ../../../../src/ui/game/attack_window.cc:397
 msgid "Start attack"
 msgstr "Start åtak"
 
-#: ../../../../src/ui/game/attack_window.cc:417
+#: ../../../../src/ui/game/attack_window.cc:418
 msgid "Attackers:"
 msgstr "Angriparar:"
 
-#: ../../../../src/ui/game/attack_window.cc:424
+#: ../../../../src/ui/game/attack_window.cc:425
 msgid "Click on a ship to remove her from the list of attackers"
 msgstr "Klikk på eit skip for å fjerna det frå lista over angriparar"
 
-#: ../../../../src/ui/game/attack_window.cc:425
+#: ../../../../src/ui/game/attack_window.cc:426
 msgid "Click on a soldier to remove him from the list of attackers"
 msgstr "Klikk på ein soldat for å fjerna han frå lista over angriparar"
 
-#: ../../../../src/ui/game/attack_window.cc:427
+#: ../../../../src/ui/game/attack_window.cc:428
 msgid "Hold down Ctrl to remove all ships from the list"
 msgstr "Hald nede Ctrl for å fjerna alle skip frå lista"
 
-#: ../../../../src/ui/game/attack_window.cc:428
+#: ../../../../src/ui/game/attack_window.cc:429
 msgid "Hold down Ctrl to remove all soldiers from the list"
 msgstr "Hald nede Ctrl for å fjerna alle soldatar frå lista"
 
-#: ../../../../src/ui/game/attack_window.cc:432
+#: ../../../../src/ui/game/attack_window.cc:433
 msgid "Hold down Shift to remove all ships up to the one you’re pointing at"
 msgstr "Hald nede Shift for å fjerna alle skip fram til det du peikar på"
 
-#: ../../../../src/ui/game/attack_window.cc:433
+#: ../../../../src/ui/game/attack_window.cc:434
 msgid ""
 "Hold down Shift to remove all soldiers up to the one you’re pointing at"
 msgstr "Hald nede Shift for å fjerna alle soldatar fram til den du peikar på"
 
-#: ../../../../src/ui/game/attack_window.cc:440
+#: ../../../../src/ui/game/attack_window.cc:441
 msgid "Not attacking:"
 msgstr "Angrip ikkje:"
 
-#: ../../../../src/ui/game/attack_window.cc:446
+#: ../../../../src/ui/game/attack_window.cc:447
 msgid "Click on a ship to add her to the list of attackers"
 msgstr "Klikk på eit skip for å leggja det til i lista over angriparar"
 
-#: ../../../../src/ui/game/attack_window.cc:447
+#: ../../../../src/ui/game/attack_window.cc:448
 msgid "Click on a soldier to add him to the list of attackers"
 msgstr "Klikk på ein soldat for å leggja han til i lista over angriparar"
 
-#: ../../../../src/ui/game/attack_window.cc:449
+#: ../../../../src/ui/game/attack_window.cc:450
 msgid "Hold down Ctrl to add all ships to the list"
 msgstr "Hald nede Ctrl for å leggja til alle skip i lista"
 
-#: ../../../../src/ui/game/attack_window.cc:450
+#: ../../../../src/ui/game/attack_window.cc:451
 msgid "Hold down Ctrl to add all soldiers to the list"
 msgstr "Hald nede Ctrl for å leggja til alle soldatar i lista"
 
-#: ../../../../src/ui/game/attack_window.cc:453
+#: ../../../../src/ui/game/attack_window.cc:454
 msgid "Hold down Shift to add all ships up to the one you’re pointing at"
 msgstr "Hald nede Shift for å leggja til alle skip fram til det du peikar på"
 
-#: ../../../../src/ui/game/attack_window.cc:454
+#: ../../../../src/ui/game/attack_window.cc:455
 msgid "Hold down Shift to add all soldiers up to the one you’re pointing at"
 msgstr "Hald nede Shift for å leggja til alle soldatar fram til den du peikar på"
 
-#: ../../../../src/ui/game/attack_window.cc:471
+#: ../../../../src/ui/game/attack_window.cc:472
 msgid "Destroy target"
 msgstr "Øydelegg mål"
 
-#: ../../../../src/ui/game/attack_window.cc:472
+#: ../../../../src/ui/game/attack_window.cc:473
 msgid "Destroy the target building instead of conquering it"
 msgstr "Øydelegg målbygningen i staden for å erobra han"
 
-#: ../../../../src/ui/game/attack_window.cc:483
-#: ../../../../src/ui/game/buildingwindow.cc:426
+#: ../../../../src/ui/game/attack_window.cc:484
+#: ../../../../src/ui/game/buildingwindow.cc:427
 #: ../../../../src/ui/game/shipwindow.cc:196
 msgid "Show Debug Window"
 msgstr "Vis feilsøkingsvindauge"
 
-#: ../../../../src/ui/game/attack_window.cc:487
-#: ../../../../src/ui/game/buildingwindow.cc:442
+#: ../../../../src/ui/game/attack_window.cc:488
+#: ../../../../src/ui/game/buildingwindow.cc:443
 msgid "Center view on this"
 msgstr "Sentrer vising på dette"
 
-#: ../../../../src/ui/game/attack_window.cc:630
+#: ../../../../src/ui/game/attack_window.cc:631
 #, c-format
 msgid "%1$s  HP: %2$u/%3$u  AT: +%4$u%%"
 msgstr "%1$s  HP: %2$u/%3$u  AT: +%4$u%%"
 
-#: ../../../../src/ui/game/attack_window.cc:635
+#: ../../../../src/ui/game/attack_window.cc:636
 #: ../../../../src/ui/game/soldierlist.cc:511
 #, c-format
 msgid "HP: %1$u/%2$u  AT: %3$u/%4$u  DE: %5$u/%6$u  EV: %7$u/%8$u"
@@ -8589,82 +8590,82 @@ msgstr "%1%/%2%"
 msgid "Lacking soldiers:"
 msgstr "Manglar soldatar:"
 
-#: ../../../../src/ui/game/buildingwindow.cc:218
+#: ../../../../src/ui/game/buildingwindow.cc:219
 msgid "Muted – click to unmute"
 msgstr "Dempa – klikk for å slå på lyd"
 
-#: ../../../../src/ui/game/buildingwindow.cc:219
+#: ../../../../src/ui/game/buildingwindow.cc:220
 msgid "Mute this building’s messages"
 msgstr "Demp meldingar frå denne bygningen"
 
-#: ../../../../src/ui/game/buildingwindow.cc:224
+#: ../../../../src/ui/game/buildingwindow.cc:225
 msgid "All buildings of this type are muted – click to unmute"
 msgstr "Alle bygningar av denne typen er dempa – klikk for å slå på lyd"
 
-#: ../../../../src/ui/game/buildingwindow.cc:228
+#: ../../../../src/ui/game/buildingwindow.cc:229
 msgid "Mute all buildings of this type"
 msgstr "Demp alle bygningar av denne typen"
 
 #. * TRANSLATORS: Stop/Continue toggle button for production sites.
-#: ../../../../src/ui/game/buildingwindow.cc:292
+#: ../../../../src/ui/game/buildingwindow.cc:293
 msgid "Continue"
 msgstr "Hald fram"
 
 #. * TRANSLATORS: Stop/Continue toggle button for production sites.
-#: ../../../../src/ui/game/buildingwindow.cc:294
+#: ../../../../src/ui/game/buildingwindow.cc:295
 msgid "Stop"
 msgstr "Stopp"
 
 #. * TRANSLATORS: Infinite Production toggle button for production sites.
-#: ../../../../src/ui/game/buildingwindow.cc:308
+#: ../../../../src/ui/game/buildingwindow.cc:309
 msgid "Stop producing indefinitely"
 msgstr "Stopp uavgrensa produksjon"
 
 #. * TRANSLATORS: Infinite Production toggle button for production sites.
-#: ../../../../src/ui/game/buildingwindow.cc:310
+#: ../../../../src/ui/game/buildingwindow.cc:311
 msgid "Produce indefinitely regardless of the economy’s needs"
 msgstr "Produser uavgrensa uavhengig av økonomien sine behov"
 
-#: ../../../../src/ui/game/buildingwindow.cc:334
+#: ../../../../src/ui/game/buildingwindow.cc:335
 #, c-format
 msgid "Enhance to %s"
 msgstr "Oppgrader til %s"
 
-#: ../../../../src/ui/game/buildingwindow.cc:337
+#: ../../../../src/ui/game/buildingwindow.cc:338
 #: ../../../../src/ui/game/fieldaction.cc:123
 msgid "Construction costs:"
 msgstr "Byggjekostnad:"
 
-#: ../../../../src/ui/game/buildingwindow.cc:355
+#: ../../../../src/ui/game/buildingwindow.cc:356
 msgid "Destroy"
 msgstr "Øydelegg"
 
-#: ../../../../src/ui/game/buildingwindow.cc:370
+#: ../../../../src/ui/game/buildingwindow.cc:371
 msgid "Dismantle"
 msgstr "Demonter"
 
-#: ../../../../src/ui/game/buildingwindow.cc:373
+#: ../../../../src/ui/game/buildingwindow.cc:374
 msgid "Returns:"
 msgstr "Gjev tilbake:"
 
-#: ../../../../src/ui/game/buildingwindow.cc:435
+#: ../../../../src/ui/game/buildingwindow.cc:436
 msgid "Watch the scout"
 msgstr "Sjå på speidaren"
 
-#: ../../../../src/ui/game/buildingwindow.cc:709
+#: ../../../../src/ui/game/buildingwindow.cc:712
 msgid "Hide work area"
 msgstr "Gøym arbeidsområde"
 
-#: ../../../../src/ui/game/buildingwindow.cc:712
+#: ../../../../src/ui/game/buildingwindow.cc:715
 msgid "Show work area"
 msgstr "Vis arbeidsområde"
 
-#: ../../../../src/ui/game/buildingwindow.cc:737
+#: ../../../../src/ui/game/buildingwindow.cc:740
 #: ../../../../src/ui/game/constructionsitewindow.cc:330
 msgid "Start an expedition"
 msgstr "Start ein ekspedisjon"
 
-#: ../../../../src/ui/game/buildingwindow.cc:741
+#: ../../../../src/ui/game/buildingwindow.cc:744
 msgid "Cancel the expedition"
 msgstr "Avbryt ekspedisjonen"
 
@@ -10383,24 +10384,24 @@ msgstr "Følg"
 msgid "Center the main view on this"
 msgstr "Sentrer hovudvisinga på dette"
 
-#: ../../../../src/ui/shared/addons_login_box.cc:34
+#: ../../../../src/ui/shared/addons_login_box.cc:41
 msgid "Login"
 msgstr "Pålogging"
 
-#: ../../../../src/ui/shared/addons_login_box.cc:90
+#: ../../../../src/ui/shared/addons_login_box.cc:97
 msgid "Username:"
 msgstr "Brukarnamn:"
 
-#: ../../../../src/ui/shared/chat_panel.cc:69
+#: ../../../../src/ui/shared/chat_panel.cc:71
 msgid "Recipient"
 msgstr "Mottakar"
 
-#: ../../../../src/ui/shared/chat_panel.cc:376
-#: ../../../../src/ui/shared/chat_panel.cc:501
+#: ../../../../src/ui/shared/chat_panel.cc:385
+#: ../../../../src/ui/shared/chat_panel.cc:510
 msgid "Unknown Recipient"
 msgstr "Ukjend mottakar"
 
-#: ../../../../src/ui/shared/chat_panel.cc:445
+#: ../../../../src/ui/shared/chat_panel.cc:454
 msgctxt "all_players"
 msgid "All"
 msgstr "Alle"
@@ -10633,7 +10634,7 @@ msgstr "Ingen forfattar"
 
 #. * TRANSLATORS: Parent directory/folder
 #: ../../../../src/ui/shared/mapdata.cc:179
-#: ../../../../src/ui/shared/savegametable.cc:127
+#: ../../../../src/ui/shared/savegametable.cc:140
 msgid "parent"
 msgstr "forelder"
 
@@ -10674,28 +10675,28 @@ msgid "Game data error"
 msgstr "Speldatafeil"
 
 #. * TRANSLATORS: Column title for number of players in map list
-#: ../../../../src/ui/shared/maptable.cc:34
+#: ../../../../src/ui/shared/maptable.cc:36
 msgid "Pl."
 msgstr "Sp."
 
-#: ../../../../src/ui/shared/maptable.cc:35
-#: ../../../../src/ui/shared/maptable.cc:69
+#: ../../../../src/ui/shared/maptable.cc:45
+#: ../../../../src/ui/shared/maptable.cc:80
 msgid "Filename"
 msgstr "Filnamn"
 
-#: ../../../../src/ui/shared/maptable.cc:35
+#: ../../../../src/ui/shared/maptable.cc:45
 msgid "The name of the map or scenario"
 msgstr "Namnet på kartet eller scenariet"
 
-#: ../../../../src/ui/shared/maptable.cc:37
+#: ../../../../src/ui/shared/maptable.cc:48
 msgid "Size"
 msgstr "Storleik"
 
-#: ../../../../src/ui/shared/maptable.cc:37
+#: ../../../../src/ui/shared/maptable.cc:48
 msgid "The size of the map (Width x Height)"
 msgstr "Storleiken på kartet (Breidd x Høgd)"
 
-#: ../../../../src/ui/shared/maptable.cc:73
+#: ../../../../src/ui/shared/maptable.cc:84
 msgid "Map Name"
 msgstr "Kartnamn"
 
@@ -10828,17 +10829,17 @@ msgid "saved on %1$s %2$u, %3$u"
 msgstr "lagra den %2$u %1$s %3$u"
 
 #. * TRANSLATORS: %1% is a map's name.
-#: ../../../../src/ui/shared/savegametable.cc:47
+#: ../../../../src/ui/shared/savegametable.cc:60
 msgid "Autosave: %1%"
 msgstr "Autolagring: %1%"
 
 #. * TRANSLATORS: %1% is a number, %2% a map's name.
-#: ../../../../src/ui/shared/savegametable.cc:50
+#: ../../../../src/ui/shared/savegametable.cc:63
 msgid "Autosave %1%: %2%"
 msgstr "Autolagring %1%: %2%"
 
 #. * TRANSLATORS: %1% is a filename, %2% a map's name.
-#: ../../../../src/ui/shared/savegametable.cc:54
+#: ../../../../src/ui/shared/savegametable.cc:67
 msgctxt "filename_mapname"
 msgid "%1%: %2%"
 msgstr "%1%: %2%"
@@ -10848,7 +10849,7 @@ msgstr "%1%: %2%"
 #. * TRANSLATORS: A tooltip will explain the abbreviation.
 #. * TRANSLATORS: Make sure that this translation is consistent with the
 #. tooltip.
-#: ../../../../src/ui/shared/savegametable.cc:65
+#: ../../../../src/ui/shared/savegametable.cc:78
 msgid "SP"
 msgstr "ES"
 
@@ -10858,7 +10859,7 @@ msgstr "ES"
 #. * TRANSLATORS: Make sure that this translation is consistent with the
 #. tooltip.
 #. * TRANSLATORS: %1% is the number of players
-#: ../../../../src/ui/shared/savegametable.cc:74
+#: ../../../../src/ui/shared/savegametable.cc:87
 msgid "H (%1%)"
 msgstr "V (%1%)"
 
@@ -10868,30 +10869,30 @@ msgstr "V (%1%)"
 #. * TRANSLATORS: Make sure that this translation is consistent with the
 #. tooltip.
 #. * TRANSLATORS: %1% is the number of players
-#: ../../../../src/ui/shared/savegametable.cc:83
+#: ../../../../src/ui/shared/savegametable.cc:96
 msgid "MP (%1%)"
 msgstr "FS (%1%)"
 
-#: ../../../../src/ui/shared/savegametable.cc:115
+#: ../../../../src/ui/shared/savegametable.cc:128
 #, c-format
 msgid "Incompatible: %s"
 msgstr "Inkompatibel: %s"
 
-#: ../../../../src/ui/shared/savegametable.cc:147
-#: ../../../../src/ui/shared/savegametable.cc:175
-#: ../../../../src/ui/shared/savegametable.cc:238
+#: ../../../../src/ui/shared/savegametable.cc:160
+#: ../../../../src/ui/shared/savegametable.cc:189
+#: ../../../../src/ui/shared/savegametable.cc:253
 msgid "Save Date"
 msgstr "Lagringsdato"
 
-#: ../../../../src/ui/shared/savegametable.cc:147
-#: ../../../../src/ui/shared/savegametable.cc:175
-#: ../../../../src/ui/shared/savegametable.cc:238
+#: ../../../../src/ui/shared/savegametable.cc:160
+#: ../../../../src/ui/shared/savegametable.cc:189
+#: ../../../../src/ui/shared/savegametable.cc:253
 msgid "The date this game was saved"
 msgstr "Datoen dette spelet vart lagra"
 
-#: ../../../../src/ui/shared/savegametable.cc:149
-#: ../../../../src/ui/shared/savegametable.cc:201
-#: ../../../../src/ui/shared/savegametable.cc:260
+#: ../../../../src/ui/shared/savegametable.cc:163
+#: ../../../../src/ui/shared/savegametable.cc:216
+#: ../../../../src/ui/shared/savegametable.cc:276
 msgid ""
 "The filename that the game was saved under followed by the map’s name, or "
 "the map’s name followed by the last objective achieved."
@@ -10900,70 +10901,70 @@ msgstr "Filnamnet spelet vart lagra under etterfølgt av kartnamnet, eller kartn
 #. * TRANSLATORS: Tooltip header for the "Mode" column when choosing a
 #. game/replay to
 #. load.
-#: ../../../../src/ui/shared/savegametable.cc:179
-#: ../../../../src/ui/shared/savegametable.cc:242
+#: ../../../../src/ui/shared/savegametable.cc:194
+#: ../../../../src/ui/shared/savegametable.cc:258
 msgid "Game Mode"
 msgstr "Spelmodus"
 
 #. * TRANSLATORS: Tooltip for the "Mode" column when choosing a game/replay to
 #. load.
 #. * TRANSLATORS: Make sure that you keep consistency in your translation.
-#: ../../../../src/ui/shared/savegametable.cc:183
+#: ../../../../src/ui/shared/savegametable.cc:198
 msgid "SP = Single Player"
 msgstr "ES = Einspelar"
 
 #. * TRANSLATORS: Tooltip for the "Mode" column when choosing a game/replay to
 #. load.
 #. * TRANSLATORS: Make sure that you keep consistency in your translation.
-#: ../../../../src/ui/shared/savegametable.cc:187
-#: ../../../../src/ui/shared/savegametable.cc:246
+#: ../../../../src/ui/shared/savegametable.cc:202
+#: ../../../../src/ui/shared/savegametable.cc:262
 msgid "MP = Multiplayer"
 msgstr "FS = Fleirspelar"
 
 #. * TRANSLATORS: Tooltip for the "Mode" column when choosing a game/replay to
 #. load.
 #. * TRANSLATORS: Make sure that you keep consistency in your translation.
-#: ../../../../src/ui/shared/savegametable.cc:190
-#: ../../../../src/ui/shared/savegametable.cc:249
+#: ../../../../src/ui/shared/savegametable.cc:205
+#: ../../../../src/ui/shared/savegametable.cc:265
 msgid "H = Multiplayer (Host)"
 msgstr "V = Fleirspelar (Vert)"
 
-#: ../../../../src/ui/shared/savegametable.cc:193
-#: ../../../../src/ui/shared/savegametable.cc:252
+#: ../../../../src/ui/shared/savegametable.cc:208
+#: ../../../../src/ui/shared/savegametable.cc:268
 msgid "Numbers are the number of players."
 msgstr "Tala er talet på spelarar."
 
 #. * TRANSLATORS: Game Mode table column when choosing a game/replay to load.
 #. * TRANSLATORS: Keep this to 5 letters maximum.
 #. * TRANSLATORS: A tooltip will explain if you need to use an abbreviation.
-#: ../../../../src/ui/shared/savegametable.cc:199
-#: ../../../../src/ui/shared/savegametable.cc:258
+#: ../../../../src/ui/shared/savegametable.cc:214
+#: ../../../../src/ui/shared/savegametable.cc:274
 msgid "Mode"
 msgstr "Modus"
 
-#: ../../../../src/ui/shared/savegametable.cc:220
+#: ../../../../src/ui/shared/savegametable.cc:235
 msgctxt "mapname_gametime"
 msgid "%1% (%2%)"
 msgstr "%1% (%2%)"
 
-#: ../../../../src/ui/shared/savegametable.cc:226
+#: ../../../../src/ui/shared/savegametable.cc:241
 msgid "Filename: Map name (start of replay)"
 msgstr "Filnamn: Kartnamn (start på reprise)"
 
-#: ../../../../src/ui/shared/savegametable.cc:227
+#: ../../../../src/ui/shared/savegametable.cc:242
 msgid "Map name (start of replay)"
 msgstr "Kartnamn (start på reprise)"
 
 #. * TRANSLATORS: Tooltip for volume slider in sound options
-#: ../../../../src/ui/shared/sound_options.cc:73
+#: ../../../../src/ui/shared/sound_options.cc:67
 msgid "Changes the volume. Click to hear a sample."
 msgstr "Endrar volumet. Klikk for å høyra eit døme."
 
-#: ../../../../src/ui/shared/sound_options.cc:150
+#: ../../../../src/ui/shared/sound_options.cc:144
 msgid "Play your own music in-game"
 msgstr "Spel di eiga musikk i spelet"
 
-#: ../../../../src/ui/shared/sound_options.cc:152
+#: ../../../../src/ui/shared/sound_options.cc:146
 msgid ""
 "You can play custom in-game music by placing your own music files in "
 "‘<Widelands Home Directory>/music/custom_XX.*’ (where ‘XX’ are sequential "
@@ -10971,43 +10972,43 @@ msgid ""
 "‘.ogg’."
 msgstr "Du kan spela di eiga musikk i spelet ved å leggja dine eigne musikkfiler i ‘<Widelands Home Directory>/music/custom_XX.*’ (der ‘XX’ er sekvensielle tosifra tal som startar med 00). Støtta filformat er ‘.mp3’ og ‘.ogg’."
 
-#: ../../../../src/ui/shared/sound_options.cc:161
+#: ../../../../src/ui/shared/sound_options.cc:155
 msgid "Play the intro music at startup"
 msgstr "Spel introduksjonsmusikken ved oppstart"
 
-#: ../../../../src/ui/shared/sound_options.cc:163
+#: ../../../../src/ui/shared/sound_options.cc:157
 msgid ""
 "Whether to play the intro music when Widelands is started. The splashscreen "
 "is only closed automatically when the intro music ends, but can be skipped "
 "by a keypress or a mouse click."
 msgstr "Om introduksjonsmusikken skal spelast når Widelands startar. Oppstartsskjermen vert berre lukka automatisk når musikken er ferdig, men kan hoppast over med eit tastetrykk eller museklikk."
 
-#: ../../../../src/ui/shared/sound_options.cc:172
+#: ../../../../src/ui/shared/sound_options.cc:166
 msgctxt "sound_options"
 msgid "Music"
 msgstr "Musikk"
 
-#: ../../../../src/ui/shared/sound_options.cc:175
+#: ../../../../src/ui/shared/sound_options.cc:169
 msgctxt "sound_options"
 msgid "Chat Messages"
 msgstr "Pratemeldingar"
 
-#: ../../../../src/ui/shared/sound_options.cc:179
+#: ../../../../src/ui/shared/sound_options.cc:173
 msgctxt "sound_options"
 msgid "Game Messages"
 msgstr "Spelmeldingar"
 
-#: ../../../../src/ui/shared/sound_options.cc:183
+#: ../../../../src/ui/shared/sound_options.cc:177
 msgctxt "sound_options"
 msgid "User Interface"
 msgstr "Brukargrensesnitt"
 
-#: ../../../../src/ui/shared/sound_options.cc:186
+#: ../../../../src/ui/shared/sound_options.cc:180
 msgctxt "sound_options"
 msgid "Ambient Sounds"
 msgstr "Bakgrunnslydar"
 
-#: ../../../../src/ui/shared/sound_options.cc:219
+#: ../../../../src/ui/shared/sound_options.cc:213
 msgid ""
 "Sound is disabled either due to a problem with the sound driver, or because "
 "it was switched off at the command line."
