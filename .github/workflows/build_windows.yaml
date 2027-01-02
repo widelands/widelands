@@ -24,6 +24,8 @@ jobs:
     - name: Installing dependencies
       run: |
         $env:Path = "C:\msys64\usr\bin;$env:Path"
+        # Packages of environments that MSYS2 is phasing out can block the update. We do not use them.
+        bash.exe -c 'pacman -Rdd --noconfirm $(pacman -Qq | grep -e ^mingw-w64-x86_64- -e ^mingw-w64-i686-); true'
         pacman.exe --noconfirm -Syyuu --ignore ca-certificates
         pacman.exe --noconfirm -Syyuu --ignore ca-certificates
         bash.exe -c "./install-dependencies.sh msys${{ matrix.msystem }} --noconfirm --disable-download-timeout"
